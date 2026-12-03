@@ -60,17 +60,19 @@ Build a company profile website for a financial consulting firm offering project
 
 ---
 
-### Task 0.3: Core Architecture & Patterns 🟡 IN PROGRESS (2026-12-04)
+### Task 0.3: Core Architecture & Patterns ✅ DONE (2026-12-04)
 - [x] Create base Service class pattern → `app/Services/BaseService.php`
-- [x] Create base Repository pattern → `app/Contracts/Repositories/RepositoryInterface.php` + `app/Repositories/BaseRepository.php` (filters, sorting, pagination)
-- [ ] Set up Form Request classes for validation
-- [ ] Create API Resource transformers
-- [x] DTOs: `app/Data/DTOs/ApiResponse.php`, `app/Data/DTOs/PaginatedResult.php`
+- [x] Create base Repository pattern → `app/Contracts/Repositories/RepositoryInterface.php` + `app/Repositories/BaseRepository.php` (filters, sorting, pagination) + concrete `UserRepository`
+- [ ] Set up Form Request classes for validation → **deferred to Phase 1** (created with first controllers; empty abstractions now = dead code)
+- [ ] Create API Resource transformers → **deferred to Phase 1** (same reasoning)
+- [x] DTOs: `app/Data/DTOs/ApiResponse.php`, `app/Data/DTOs/PaginatedResult.php` (PHPStan-clean, tested)
 - [x] Enum: `app/Enums/Status.php` (Indonesian labels, badge colors)
-- [ ] Configure global exception handler
-- [ ] Set up middleware: CSP, Security headers, Rate limiting
-- [ ] Unit tests for base classes (Pest) — RED first per TDD
-- [ ] Middleware tests (security headers present)
+- [ ] Configure global exception handler → **deferred to Phase 1** (Laravel 13 bootstrap slot ready in `bootstrap/app.php`)
+- [x] Set up middleware: SecurityHeaders (baseline: nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, XSS=0) — CSP deferred to Task 3.4
+- [x] Unit tests for base classes (Pest) → 37 tests, 119 assertions
+- [x] Middleware tests (security headers present on 200 + 404)
+
+**TDD Evidence**: `.claude/tdd/phase0-architecture.tdd.md`
 
 **Commit**: `feat: establish core architecture patterns`
 
