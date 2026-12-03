@@ -1,0 +1,811 @@
+# Implementation Plan: Company Profile Website - Financial Consulting Services
+
+## Overview
+Build a company profile website for a financial consulting firm offering project financial planning, project financing, bank instruments for credit collateral, trade transactions, and project financial planning.
+
+**Tech Stack**: Laravel 11+, Alpine.js, Tailwind CSS, Livewire 3, PostgreSQL 15+
+**Target**: B2B lead generation & credibility anchor
+**Language**: Indonesian (v1)
+
+---
+
+## Phase 0: Foundation & Setup (Week 1)
+
+### Task 0.1: Laravel Project Initialization
+- [ ] Create Laravel 11 project with PostgreSQL
+- [ ] Configure `.env` for PostgreSQL connection
+- [ ] Run migrations, verify connection
+- [ ] Install Tailwind CSS v4, Alpine.js, Livewire 3
+- [ ] Configure Vite for asset compilation
+- [ ] Set up ESLint, Prettier, PHP CS Fixer, Pint
+
+**Files to create/modify**:
+- `composer.json` (dependencies)
+- `package.json` (dev dependencies)
+- `vite.config.js`
+- `tailwind.config.js`
+- `.env.example`
+- `phpunit.xml` / `pest.php`
+
+**Tests**:
+- [ ] `php artisan migrate` runs without error
+- [ ] `npm run build` compiles assets
+- [ ] Health check endpoint returns 200
+
+**Commit**: `chore: initialize Laravel project with Tailwind, Alpine, Livewire`
+
+---
+
+### Task 0.2: Development Environment & Tooling
+- [ ] Configure Laravel Sail or local Valet/Hered
+- [ ] Set up GitHub Actions CI pipeline (lint, test, build)
+- [ ] Configure Laravel Telescope for local debugging
+- [ ] Set up Pest PHP for testing
+- [ ] Add `.editorconfig`, `.gitignore` enhancements
+
+**Files**:
+- `docker-compose.yml` (if Sail)
+- `.github/workflows/ci.yml`
+- `pest.php`
+- `phpstan.neon`
+
+**Tests**:
+- [ ] CI pipeline passes on push
+- [ ] `./vendor/bin/pest` runs
+- [ ] `./vendor/bin/pint --test` passes
+
+**Commit**: `chore: configure CI, testing, and dev tooling`
+
+---
+
+### Task 0.3: Core Architecture & Patterns
+- [ ] Create base Service class pattern
+- [ ] Create base Repository pattern (optional for v1)
+- [ ] Set up Form Request classes for validation
+- [ ] Create API Resource transformers
+- [ ] Configure global exception handler
+- [ ] Set up middleware: CSP, Security headers, Rate limiting
+
+**Files**:
+- `app/Services/BaseService.php`
+- `app/Http/Requests/BaseFormRequest.php`
+- `app/Http/Resources/JsonResource.php`
+- `app/Exceptions/Handler.php`
+- `app/Http/Middleware/SecurityHeaders.php`
+- `app/Http/Middleware/RateLimit.php`
+
+**Tests**:
+- [ ] Unit tests for base classes
+- [ ] Middleware tests (security headers present)
+
+**Commit**: `feat: establish core architecture patterns`
+
+---
+
+## Phase 1: Content Models & Admin CMS (Week 1-2)
+
+### Task 1.1: Content Models & Migrations
+- [ ] Create migrations for: pages, services, team_members, case_studies, blog_posts, contact_submissions, media
+- [ ] Create Eloquent models with relationships
+- [ ] Add scopes (published, draft, ordered)
+- [ ] Add accessors for SEO fields, URLs
+- [ ] Configure Spatie Media Library for images
+
+**Files**:
+- `database/migrations/*_create_pages_table.php`
+- `database/migrations/*_create_services_table.php`
+- `database/migrations/*_create_team_members_table.php`
+- `database/migrations/*_create_case_studies_table.php`
+- `database/migrations/*_create_blog_posts_table.php`
+- `database/migrations/*_create_contact_submissions_table.php`
+- `app/Models/Page.php`
+- `app/Models/Service.php`
+- `app/Models/TeamMember.php`
+- `app/Models/CaseStudy.php`
+- `app/Models/BlogPost.php`
+- `app/Models/ContactSubmission.php`
+
+**Tests**:
+- [ ] Model factories for each model
+- [ ] Relationship tests
+- [ ] Scope tests (published, draft)
+- [ ] Accessor tests (url, seo fields)
+
+**Commit**: `feat: content models and migrations`
+
+---
+
+### Task 1.2: Admin Authentication & Authorization
+- [ ] Install Laravel Breeze or custom admin auth
+- [ ] Create Admin middleware (role: admin, editor)
+- [ ] Set up password reset, email verification
+- [ ] Configure session timeout (2 hours)
+- [ ] Add audit log (Spatie Activitylog)
+
+**Files**:
+- `app/Http/Middleware/Admin.php`
+- `app/Models/Admin.php` (or use User with roles)
+- `config/permission.php` (Spatie Laravel Permission)
+
+**Tests**:
+- [ ] Login/logout flow
+- [ ] Role-based access (admin vs editor)
+- [ ] Session timeout
+- [ ] Audit log records changes
+
+**Commit**: `feat: admin authentication and authorization`
+
+---
+
+### Task 1.3: Admin Panel - Layout & Navigation
+- [ ] Create admin layout (sidebar, header, breadcrumbs)
+- [ ] Build navigation menu (Pages, Services, Team, Case Studies, Blog, Contacts, Settings)
+- [ ] Responsive sidebar (mobile drawer)
+- [ ] Dark mode toggle (persisted)
+- [ ] User profile dropdown
+
+**Files**:
+- `resources/views/admin/layouts/app.blade.php`
+- `resources/views/admin/partials/sidebar.blade.php`
+- `resources/views/admin/partials/header.blade.php`
+- `resources/js/admin/app.js` (Alpine for sidebar, dark mode)
+
+**Tests**:
+- [ ] Visual regression (optional)
+- [ ] Navigation links work
+- [ ] Mobile drawer opens/closes
+- [ ] Dark mode persists
+
+**Commit**: `feat: admin panel layout and navigation`
+
+---
+
+### Task 1.4: Block-Based Content Editor
+- [ ] Define block types: hero, text, image, gallery, cta, stats, testimonial, accordion, tabs, divider
+- [ ] Create Block component system (Blade + Alpine)
+- [ ] Build block editor UI (drag-drop, add/remove, reorder)
+- [ ] Live preview in editor
+- [ ] Save as JSON to `content_blocks` column
+
+**Block Schema Example**:
+```json
+{
+  "type": "hero",
+  "props": {
+    "headline": "Financial Consulting Excellence",
+    "subheadline": "Your partner in project success",
+    "cta_text": "Get Started",
+    "cta_url": "/contact",
+    "background_image": "media-id"
+  }
+}
+```
+
+**Files**:
+- `app/Models/Concerns/HasContentBlocks.php`
+- `resources/views/admin/blocks/*.blade.php` (editor + preview)
+- `resources/js/admin/blocks.js` (Alpine block editor)
+- `resources/views/components/blocks/*.blade.php` (frontend render)
+
+**Tests**:
+- [ ] Block CRUD (add, edit, delete, reorder)
+- [ ] JSON serialization/deserialization
+- [ ] Frontend render matches editor preview
+- [ ] Required field validation per block type
+
+**Commit**: `feat: block-based content editor`
+
+---
+
+### Task 1.5: Page Management (CRUD)
+- [ ] List pages with status badges, search, filter
+- [ ] Create/Edit page form (slug, title, SEO, blocks)
+- [ ] Preview mode (draft)
+- [ ] Publish/Unpublish/Archive actions
+- [ ] Duplicate page feature
+
+**Files**:
+- `app/Http/Controllers/Admin/PageController.php`
+- `app/Http/Requests/Admin/PageRequest.php`
+- `resources/views/admin/pages/index.blade.php`
+- `resources/views/admin/pages/create.blade.php`
+- `resources/views/admin/pages/edit.blade.php`
+
+**Tests**:
+- [ ] Page CRUD operations
+- [ ] Slug uniqueness
+- [ ] SEO field validation
+- [ ] Status transitions (draft → published → archived)
+- [ ] Preview shows draft content
+
+**Commit**: `feat: page management CRUD`
+
+---
+
+### Task 1.6: Service Management
+- [ ] CRUD for services (5 core services + extensible)
+- [ ] Service-specific fields: icon, short_description, full_content (blocks), order
+- [ ] Service listing page (public) with cards
+
+**Files**:
+- `app/Http/Controllers/Admin/ServiceController.php`
+- `resources/views/admin/services/*.blade.php`
+- `resources/views/services/index.blade.php` (public)
+- `resources/views/services/show.blade.php` (public)
+
+**Tests**:
+- [ ] Service CRUD
+- [ ] Order field works (drag-drop in admin)
+- [ ] Public listing displays correctly
+- [ ] Service detail page renders blocks
+
+**Commit**: `feat: service management`
+
+---
+
+### Task 1.7: Team Member Management
+- [ ] CRUD for team members
+- [ ] Fields: name, role, bio, photo, linkedin_url, order
+- [ ] Public team page with grid layout
+
+**Files**:
+- `app/Http/Controllers/Admin/TeamMemberController.php`
+- `resources/views/admin/team-members/*.blade.php`
+- `resources/views/team/index.blade.php` (public)
+
+**Tests**:
+- [ ] Team member CRUD
+- [ ] Photo upload via Media Library
+- [ ] LinkedIn link opens in new tab
+- [ ] Public team page responsive grid
+
+**Commit**: `feat: team member management`
+
+---
+
+### Task 1.8: Case Study / Project Management
+- [ ] CRUD for case studies
+- [ ] Fields: slug, title, client_name, description, services (many-to-many), results (metrics JSON), featured_image, gallery, status
+- [ ] Public case study listing & detail pages
+
+**Files**:
+- `app/Http/Controllers/Admin/CaseStudyController.php`
+- `resources/views/admin/case-studies/*.blade.php`
+- `resources/views/case-studies/index.blade.php`
+- `resources/views/case-studies/show.blade.php`
+
+**Tests**:
+- [ ] Case study CRUD with relationships
+- [ ] Services sync (many-to-many)
+- [ ] Metrics JSON validation
+- [ ] Gallery lightbox on detail page
+
+**Commit**: `feat: case study management`
+
+---
+
+### Task 1.9: Blog / Insights Management
+- [ ] CRUD for blog posts
+- [ ] Fields: slug, title, excerpt, content (blocks), featured_image, category, tags, author, status, published_at
+- [ ] Category & Tag management
+- [ ] Public blog listing (paginated), detail page, category/tag archives
+
+**Files**:
+- `app/Http/Controllers/Admin/BlogPostController.php`
+- `app/Http/Controllers/Admin/CategoryController.php`
+- `app/Http/Controllers/Admin/TagController.php`
+- `resources/views/admin/blog-posts/*.blade.php`
+- `resources/views/blog/index.blade.php`
+- `resources/views/blog/show.blade.php`
+- `resources/views/blog/category.blade.php`
+
+**Tests**:
+- [ ] Blog post CRUD with categories/tags
+- [ ] Slug generation from title
+- [ ] Published at scheduling
+- [ ] Pagination on listing
+- [ ] Related posts by category/tag
+
+**Commit**: `feat: blog/insights management`
+
+---
+
+### Task 1.10: Contact Form Submissions
+- [ ] Admin list with filters (status, service, date)
+- [ ] Detail view with full submission
+- [ ] Status workflow: New → Contacted → Qualified → Proposal → Won/Lost
+- [ ] Export to CSV
+- [ ] Email notification on new submission
+
+**Files**:
+- `app/Http/Controllers/Admin/ContactSubmissionController.php`
+- `resources/views/admin/contact-submissions/*.blade.php`
+- `app/Notifications/NewContactSubmission.php`
+- `app/Jobs/ProcessContactSubmission.php`
+
+**Tests**:
+- [ ] Submission listing with filters
+- [ ] Status transitions
+- [ ] CSV export
+- [ ] Email notification queued
+
+**Commit**: `feat: contact submission management`
+
+---
+
+## Phase 2: Public Website - Core Pages (Week 2-3)
+
+### Task 2.1: Public Layout & Design System
+- [ ] Create master layout (header, footer, navigation)
+- [ ] Design system components: Button, Card, Section, Container, Grid, Typography
+- [ ] Color palette, spacing scale, typography scale (Tailwind config)
+- [ ] Responsive navigation (mobile hamburger menu with Alpine)
+- [ ] Footer with links, social, newsletter signup
+- [ ] Skip to main content link (accessibility)
+
+**Files**:
+- `resources/views/layouts/app.blade.php`
+- `resources/views/partials/header.blade.php`
+- `resources/views/partials/footer.blade.php`
+- `resources/views/partials/navigation.blade.php`
+- `resources/views/components/*.blade.php` (Button, Card, etc.)
+- `tailwind.config.js` (design tokens)
+- `resources/js/app.js` (Alpine nav, smooth scroll)
+
+**Tests**:
+- [ ] Layout renders on all pages
+- [ ] Mobile menu toggles
+- [ ] Focus visible on all interactive elements
+- [ ] Color contrast passes WCAG AA
+- [ ] Footer links work
+
+**Commit**: `feat: public layout and design system`
+
+---
+
+### Task 2.2: Homepage
+- [ ] Hero section (headline, subheadline, CTA, background)
+- [ ] Services overview (3-5 cards linking to services)
+- [ ] Stats/achievements counter (animated on scroll)
+- [ ] Featured case studies (3 max)
+- [ ] Testimonials carousel
+- [ ] CTA section (contact us)
+- [ ] All content from CMS (Page model with blocks)
+
+**Files**:
+- `app/Http/Controllers/HomeController.php`
+- `resources/views/home.blade.php`
+- `resources/views/components/blocks/*.blade.php` (frontend render)
+
+**Tests**:
+- [ ] Homepage loads with CMS content
+- [ ] Hero CTA links to contact
+- [ ] Service cards link to service pages
+- [ ] Case study cards link to detail
+- [ ] Testimonials carousel works (Alpine)
+- [ ] Stats animate on scroll (IntersectionObserver)
+
+**Commit**: `feat: homepage with CMS-driven content`
+
+---
+
+### Task 2.3: About Page
+- [ ] Company story (blocks)
+- [ ] Mission/Vision/Values (stats or icon cards)
+- [ ] Team section (link to full team page)
+- [ ] Certifications/Partners logos
+- [ ] All from CMS
+
+**Files**:
+- `resources/views/about.blade.php`
+- Route: `/tentang-kami`
+
+**Tests**:
+- [ ] Content renders from CMS
+- [ ] Team link works
+- [ ] Partner logos display
+
+**Commit**: `feat: about page`
+
+---
+
+### Task 2.4: Services Listing Page
+- [ ] Grid of all services with icon, title, short description
+- [ ] Link to service detail
+- [ ] Filter by category (if implemented)
+- [ ] SEO: structured data for Service catalog
+
+**Files**:
+- `resources/views/services/index.blade.php`
+
+**Tests**:
+- [ ] All services display
+- [ ] Cards link to detail pages
+- [ ] JSON-LD Service schema present
+
+**Commit**: `feat: services listing page`
+
+---
+
+### Task 2.5: Service Detail Pages (5 core services)
+- [ ] Each service: Hero, Full content (blocks), Related case studies, CTA
+- [ ] Service-specific content from CMS
+- [ ] Breadcrumb navigation
+- [ ] Share buttons (LinkedIn, Twitter, WhatsApp)
+- [ ] JSON-LD Service schema per page
+
+**Services**:
+1. Perencanaan Keuangan Proyek (Project Financial Planning)
+2. Pembiayaan Proyek (Project Financing)
+3. Instrumen Bank untuk Jaminan Kredit (Bank Instruments for Credit Collateral)
+4. Transaksi Perdagangan (Trade Transactions)
+5. Perencanaan Keuangan untuk Proyek (Financial Planning for Projects)
+
+**Files**:
+- `resources/views/services/show.blade.php`
+
+**Tests**:
+- [ ] Each service page loads correct content
+- [ ] Related case studies display
+- [ ] CTA leads to contact with pre-filled service interest
+- [ ] JSON-LD schema validates
+
+**Commit**: `feat: service detail pages`
+
+---
+
+### Task 2.6: Case Studies Listing & Detail
+- [ ] Listing: filter by service, search, pagination
+- [ ] Detail: hero, challenge/solution/results, gallery, metrics, client logo, CTA
+- [ ] Related case studies
+- [ ] JSON-LD CaseStudy schema
+
+**Files**:
+- `resources/views/case-studies/index.blade.php`
+- `resources/views/case-studies/show.blade.php`
+
+**Tests**:
+- [ ] Listing filters work
+- [ ] Detail page shows all fields
+- [ ] Gallery lightbox
+- [ ] Metrics display correctly
+- [ ] JSON-LD schema validates
+
+**Commit**: `feat: case studies pages`
+
+---
+
+### Task 2.7: Team Page
+- [ ] Grid layout with photo, name, role, LinkedIn
+- [ ] Modal or detail page for bio
+- [ ] Filter by department/role (if applicable)
+
+**Files**:
+- `resources/views/team/index.blade.php`
+
+**Tests**:
+- [ ] All team members display
+- [ ] LinkedIn links open new tab
+- [ ] Photos load from Media Library
+- [ ] Responsive grid (1/2/3/4 columns)
+
+**Commit**: `feat: team page`
+
+---
+
+### Task 2.8: Blog/Insights Pages
+- [ ] Listing: featured post, paginated grid, category/tags sidebar
+- [ ] Detail: hero, content blocks, author bio, related posts, share, newsletter CTA
+- [ ] Category/Tag archive pages
+- [ ] JSON-LD BlogPosting schema
+- [ ] RSS feed (`/blog/rss.xml`)
+
+**Files**:
+- `resources/views/blog/index.blade.php`
+- `resources/views/blog/show.blade.php`
+- `resources/views/blog/category.blade.php`
+- `resources/views/blog/tag.blade.php`
+- `app/Http/Controllers/BlogController.php` (RSS)
+
+**Tests**:
+- [ ] Listing pagination
+- [ ] Category/tag filters
+- [ ] Detail page renders blocks
+- [ ] Related posts by category
+- [ ] RSS feed valid XML
+- [ ] JSON-LD schema validates
+
+**Commit**: `feat: blog/insights pages`
+
+---
+
+### Task 2.9: Contact Page
+- [ ] Contact form (name, email, phone, company, service_interest dropdown, message)
+- [ ] Honeypot field + rate limiting (5/min/IP)
+- [ ] reCAPTCHA v3 or Turnstile (configurable)
+- [ ] Success toast/redirect with reference number
+- [ ] Contact info: address, phone, email, map embed
+- [ ] Office hours
+- [ ] JSON-LD ContactPage schema
+
+**Files**:
+- `app/Http/Controllers/ContactController.php`
+- `app/Http/Requests/ContactRequest.php`
+- `resources/views/contact.blade.php`
+- `app/Jobs/ProcessContactSubmission.php`
+- `app/Notifications/NewContactSubmission.php`
+
+**Tests**:
+- [ ] Form validation (required, email format, phone)
+- [ ] Honeypot rejects bots
+- [ ] Rate limit enforced
+- [ ] Submission stored in DB
+- [ ] Email notification queued
+- [ ] Success message displayed
+- [ ] JSON-LD schema validates
+
+**Commit**: `feat: contact page with form`
+
+---
+
+## Phase 3: SEO, Performance & Polish (Week 3-4)
+
+### Task 3.1: SEO Implementation
+- [ ] Meta tags per page (title, description, og:, twitter:)
+- [ ] JSON-LD structured data: Organization, WebSite, Service, BlogPosting, CaseStudy, ContactPage, BreadcrumbList
+- [ ] Canonical URLs
+- [ ] Sitemap.xml (auto-generated, includes all public pages)
+- [ ] Robots.txt (configurable via admin settings)
+- [ ] Open Graph images (dynamic from CMS media)
+- [ ] Hreflang ready (for future i18n)
+
+**Files**:
+- `app/Services/SeoService.php`
+- `resources/views/partials/seo.blade.php`
+- `app/Http/Controllers/SitemapController.php`
+- `config/seo.php`
+
+**Tests**:
+- [ ] Each page has unique meta tags
+- [ ] JSON-LD validates (Google Rich Results Test)
+- [ ] Sitemap.xml returns 200, valid XML
+- [ ] Robots.txt accessible
+- [ ] Canonical URLs correct
+
+**Commit**: `feat: comprehensive SEO implementation`
+
+---
+
+### Task 3.2: Performance Optimization
+- [ ] Image optimization (Spatie Image Optimizer + WebP conversion)
+- [ ] Lazy loading images (native `loading="lazy"` + Alpine IntersectionObserver for backgrounds)
+- [ ] Critical CSS inlining (optional)
+- [ ] Font optimization (preload, font-display: swap)
+- [ ] Asset versioning (Vite manifest)
+- [ ] Cache headers (Nginx/Apache config)
+- [ ] Database query optimization (eager loading, indexes)
+- [ ] Redis caching for: homepage, services listing, blog listing
+
+**Files**:
+- `vite.config.js` (build optimization)
+- `resources/views/partials/fonts.blade.php`
+- `config/cache.php` (Redis)
+- `nginx.conf` / `.htaccess` (cache headers)
+
+**Tests**:
+- [ ] Lighthouse CI in GitHub Actions (LCP < 2.5s, CLS < 0.1)
+- [ ] Images serve WebP
+- [ ] Fonts preloaded
+- [ ] Cache headers present
+
+**Commit**: `perf: optimization and caching`
+
+---
+
+### Task 3.3: Accessibility Audit & Fixes
+- [ ] Semantic HTML audit (landmarks, headings hierarchy)
+- [ ] Color contrast verification (WCAG AA)
+- [ ] Focus management (visible focus, skip links)
+- [ ] ARIA labels where needed
+- [ ] Form labels associated
+- [ ] Alt text for all images (from CMS)
+- [ ] Keyboard navigation test all pages
+- [ ] Screen reader test (NVDA/VoiceOver)
+
+**Files**:
+- Update existing Blade templates
+
+**Tests**:
+- [ ] axe-core automated test in CI
+- [ ] Manual keyboard navigation checklist
+- [ ] Lighthouse accessibility score > 95
+
+**Commit**: `a11y: accessibility improvements`
+
+---
+
+### Task 3.4: Security Hardening
+- [ ] CSP headers (strict, nonce-based for inline scripts)
+- [ ] Security headers: X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
+- [ ] CSRF protection on all forms
+- [ ] Rate limiting: global + per-route (contact, login)
+- [ ] Input sanitization (Purifier for rich text)
+- [ ] SQL injection prevention (Eloquent only, no raw)
+- [ ] File upload validation (type, size, MIME)
+- [ ] Admin 2FA (optional, configurable)
+
+**Files**:
+- `app/Http/Middleware/SecurityHeaders.php`
+- `config/cors.php`
+- `config/sanctum.php`
+
+**Tests**:
+- [ ] Security headers present
+- [ ] CSP blocks inline scripts (report-only first)
+- [ ] Rate limit works
+- [ ] File upload rejects invalid types
+
+**Commit**: `security: hardening and headers`
+
+---
+
+### Task 3.5: Analytics & Monitoring
+- [ ] GA4 integration (consent-aware)
+- [ ] Custom events: form_submit, cta_click, service_view, case_study_view
+- [ ] Sentry error tracking (production)
+- [ ] Health check endpoint (`/up` or `/health`)
+- [ ] Uptime monitoring config
+- [ ] Laravel Telescope (local/staging only)
+
+**Files**:
+- `resources/views/partials/analytics.blade.php`
+- `config/sentry.php`
+- `routes/web.php` (health route)
+
+**Tests**:
+- [ ] GA4 events fire in debug view
+- [ ] Sentry captures test error
+- [ ] Health endpoint returns 200
+
+**Commit**: `feat: analytics and monitoring`
+
+---
+
+## Phase 4: Testing, QA & Deploy (Week 4)
+
+### Task 4.1: Test Suite Completion
+- [ ] Unit tests: Models, Services, Policies (target 80%+)
+- [ ] Feature tests: All CRUD, Auth, Form submissions
+- [ ] Browser tests (Pest + Playwright): Critical user flows
+  - Homepage → Service → Contact
+  - Admin login → Create page → Publish → View public
+  - Blog listing → Read post → Share
+- [ ] Visual regression (optional): Key pages
+
+**Files**:
+- `tests/Unit/**`
+- `tests/Feature/**`
+- `tests/Browser/**`
+
+**Tests**:
+- [ ] `./vendor/bin/pest --coverage` > 80%
+- [ ] All browser tests pass
+- [ ] No flaky tests
+
+**Commit**: `test: complete test suite`
+
+---
+
+### Task 4.2: Cross-Browser & Device Testing
+- [ ] Chrome, Firefox, Safari, Edge (latest 2)
+- [ ] Mobile: iOS Safari, Chrome Android
+- [ ] Viewports: 320, 375, 768, 1024, 1440, 1920
+- [ ] Test: forms, navigation, modals, carousels
+
+**Tools**: BrowserStack or local device lab
+
+**Deliverable**: Testing checklist with screenshots
+
+---
+
+### Task 4.3: Content Population & Review
+- [ ] Populate all CMS content (Indonesian copy)
+- [ ] Upload images (optimized)
+- [ ] Review all pages for copy, links, images
+- [ ] Verify SEO fields populated
+- [ ] Test all forms end-to-end
+
+---
+
+### Task 4.4: Staging Deployment & Verification
+- [ ] Deploy to staging (Forge/RunCloud/VPS)
+- [ ] Configure SSL (Let's Encrypt)
+- [ ] Set up environment variables
+- [ ] Run migrations, seed admin user
+- [ ] Verify all functionality on staging
+- [ ] Performance test (k6 or Lighthouse CI)
+- [ ] Security scan (OWASP ZAP or similar)
+
+---
+
+### Task 4.5: Production Deployment
+- [ ] DNS cutover
+- [ ] Verify production health
+- [ ] Monitor errors (Sentry)
+- [ ] Submit sitemap to Google Search Console
+- [ ] Configure uptime monitoring
+- [ ] Hand over admin credentials & documentation
+
+---
+
+## Task Dependencies & Parallelization
+
+```
+Phase 0 (Foundation) → Phase 1 (Admin CMS) → Phase 2 (Public) → Phase 3 (SEO/Perf) → Phase 4 (Deploy)
+     │                     │                    │                    │                  │
+     ▼                     ▼                    ▼                    ▼                  ▼
+  0.1-0.3               1.1-1.3              2.1-2.2              3.1-3.2             4.1-4.2
+                        1.4 (blocks)          │                    │                  │
+                           │                 2.3-2.9              3.3-3.5             4.3-4.5
+                           ▼                 (parallel after      (parallel)           (sequential)
+                        1.5-1.10            2.1-2.2 done)
+            (parallel after 1.4)
+```
+
+**Parallel groups**:
+- 1.5-1.10: All admin CRUD modules (after block editor 1.4)
+- 2.3-2.9: All public pages (after layout 2.1 and homepage 2.2)
+- 3.1-3.5: SEO, Perf, A11y, Security, Analytics (can run parallel)
+
+---
+
+## Definition of Done (Per Task)
+
+- [ ] Code written following Laravel/Pest/Tailwind conventions
+- [ ] Unit/Feature tests pass (Pest)
+- [ ] Browser test passes (critical flows)
+- [ ] No Pint/PHPStan errors
+- [ ] No ESLint/Prettier errors
+- [ ] Accessibility check passes (axe-core)
+- [ ] Security headers present
+- [ ] Responsive on all breakpoints
+- [ ] Content editable via admin (where applicable)
+- [ ] Documented in README or code comments
+
+---
+
+## Risks & Mitigations
+
+| Risk | Impact | Likelihood | Mitigation |
+|------|--------|------------|------------|
+| Block editor complexity | High | Medium | Start simple, iterate; use proven Alpine patterns |
+| Image optimization pipeline | Medium | Medium | Use Spatie packages, test early |
+| SEO structured data errors | Medium | Low | Validate with Google Rich Results Test in CI |
+| reCAPTCHA/Turnstile integration | Low | Low | Make configurable, honeypot as fallback |
+| Content migration (if any) | N/A | N/A | Fresh install, no migration |
+
+---
+
+## Estimated Effort
+
+| Phase | Tasks | Est. Days |
+|-------|-------|-----------|
+| 0: Foundation | 3 | 3-4 |
+| 1: Admin CMS | 10 | 8-10 |
+| 2: Public Pages | 9 | 8-10 |
+| 3: SEO/Perf/Polish | 5 | 5-7 |
+| 4: Test/Deploy | 5 | 3-5 |
+| **Total** | **32** | **27-36 days** |
+
+---
+
+## Next Steps
+
+1. **Review this plan** — Use `plan-canvas` to visualize and approve
+2. **Resolve open questions** from capability doc (hosting, email, analytics, etc.)
+3. **Begin Phase 0** — Initialize Laravel project with TDD
+4. **Set up plan-canvas** for ongoing review gates
+
+---
+
+*Plan created using `writing-plans` skill. Ready for `plan-canvas` review.*
