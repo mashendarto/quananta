@@ -26,13 +26,6 @@
             <file>app/Http/Controllers/Controller.php</file>
         </exclude>
     </source>
-    <coverage>
-        <report>
-            <clover outputFile="coverage.xml"/>
-            <html outputDirectory="coverage-html"/>
-            <text outputFile="coverage.txt" showOnlySummary="true"/>
-        </report>
-    </coverage>
     <php>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
@@ -48,7 +41,4 @@
         <env name="SESSION_DRIVER" value="array"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
     </php>
-    <logging>
-        <junit outputFile="junit.xml"/>
-    </logging>
 </phpunit>

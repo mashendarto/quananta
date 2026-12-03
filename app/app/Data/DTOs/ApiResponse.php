@@ -23,7 +23,6 @@ readonly class ApiResponse
     /**
      * Create a successful response.
      *
-     * @template T
      * @param  T|null  $data
      * @return ApiResponse<T>
      */

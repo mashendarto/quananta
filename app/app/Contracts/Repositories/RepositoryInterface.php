@@ -4,6 +4,7 @@ namespace App\Contracts\Repositories;
 
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 /**
  * Base repository interface defining common CRUD operations.
@@ -13,9 +14,16 @@ use Illuminate\Database\Eloquent\Model;
 interface RepositoryInterface
 {
     /**
-     * Get all records with optional filtering and pagination.
+     * Get all records with optional filtering, sorting and pagination.
      */
-    public function all(array $filters = [], int $perPage = 15): LengthAwarePaginator;
+    public function all(array $filters = [], int $perPage = 15, ?array $sort = null): LengthAwarePaginator;
+
+    /**
+     * Get all records as a collection (no pagination).
+     *
+     * @return Collection<int, Model>
+     */
+    public function getAll(array $filters = [], ?array $sort = null): Collection;
 
     /**
      * Find a record by its primary key.
