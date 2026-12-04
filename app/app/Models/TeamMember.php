@@ -5,17 +5,20 @@ namespace App\Models;
 use App\Enums\Status;
 use App\Models\Concerns\HasContentStatus;
 use App\Models\Concerns\HasOrdering;
-use Spatie\Sluggable\HasSlug;
-use Spatie\Sluggable\SlugOptions;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\SlugOptions;
 
+/**
+ * @property int $sort_order
+ */
 class TeamMember extends Model implements HasMedia
 {
-    use HasFactory, HasContentStatus, HasOrdering, InteractsWithMedia, HasSlug;
+    use HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia;
 
     protected $fillable = [
         'name',

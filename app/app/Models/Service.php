@@ -5,16 +5,19 @@ namespace App\Models;
 use App\Enums\Status;
 use App\Models\Concerns\HasContentStatus;
 use App\Models\Concerns\HasOrdering;
-use Spatie\Sluggable\HasSlug;
-use Spatie\Sluggable\SlugOptions;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\SlugOptions;
 
+/**
+ * @property int $sort_order
+ */
 class Service extends Model
 {
-    use HasFactory, HasContentStatus, HasOrdering, HasSlug;
+    use HasContentStatus, HasFactory, HasOrdering, HasSlug;
 
     protected $fillable = [
         'title',
@@ -26,6 +29,7 @@ class Service extends Model
         'meta_description',
         'og_image',
         'status',
+        'sort_order',
         'author_id',
         'published_at',
     ];

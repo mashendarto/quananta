@@ -5,8 +5,15 @@ namespace App\Models\Concerns;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property int $sort_order
+ *
+ * @mixin Model
+ */
 trait HasOrdering
 {
+    protected int $sort_order = 0;
+
     public function scopeOrdered(Builder $query): Builder
     {
         return $query->orderBy('sort_order', 'asc');
@@ -23,11 +30,12 @@ trait HasOrdering
             ->orderBy('sort_order', 'desc')
             ->first();
 
-        if (!$previous) {
+        if (! $previous) {
             return false;
         }
 
         $this->swapSortOrder($previous);
+
         return true;
     }
 
@@ -37,15 +45,16 @@ trait HasOrdering
             ->orderBy('sort_order', 'asc')
             ->first();
 
-        if (!$next) {
+        if (! $next) {
             return false;
         }
 
         $this->swapSortOrder($next);
+
         return true;
     }
 
-    protected function swapSortOrder(Model $other): void
+    protected function swapSortOrder(self $other): void
     {
         $this->sort_order = $other->sort_order;
         $other->sort_order = $this->getOriginal('sort_order');
