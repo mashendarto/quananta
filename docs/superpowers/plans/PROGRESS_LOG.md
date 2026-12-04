@@ -289,3 +289,45 @@
 
 ### Addendum (2026-12-05, re-review):
 - **Bug 4 — teks brand sidebar terpotong di atas**: `APP_NAME="Quananta Financial Consulting"` wrap ±3 baris pada `text-xl`, meluap dari bar brand `h-16` tetap → "Quananta" tumpul di tepi atas. Fix: `text-base font-bold leading-tight` + ikon `w-7` + `min-w-0` pada anchor/span agar nama panjang wrap di dalam bar. Commit `fbee79a`. Tests: 160 passed (354 assertions).
+
+---
+
+## 2026-12-05 - Gate 1A Approved + Task 1.4 Block Editor Foundation (1.4.1–1.4.3)
+
+### Gate 1A — ✅ APPROVED:
+- **Approver**: Mas Hendarto (stakeholder), persetujuan 2026-12-05, tercatat di `REVIEW_GATES.md`
+- Closed di `main`, commit final `e96ed5b` (header flex-shrink fix)
+
+### Work Completed (branch `feature/block-editor`):
+
+**Task 1.4.1 ✅ — BlockRegistry** (commit `988edf4`):
+- Registry 10 tipe blok: hero, text, image, gallery, cta, stats, testimonial, accordion, tabs, divider
+- Per-type: label, icon, category, defaults, rules, **fields schema** (name/label/type ∈ text|textarea|url|number) — fields menggerakkan UI editor
+- Divider: fields kosong; default selalu ⊆ fields
+
+**Task 1.4.2 ✅ — HasContentBlocks trait** (commit `988edf4`):
+- Normalisasi bentuk blok `['id' => ULID, 'type' => string, 'data' => array]`; blok legacy/tanpa id dapat ULID baru saat dibaca
+- reorderBlocks/moveBlock + cast `content_blocks` di model
+
+**Task 1.4.3 ✅ — Block Editor UI** (commit `c59ded5`):
+- `app/Rules/ValidContentBlocks.php`: decode JSON, cek shape, tolak tipe tak dikenal/data non-array, normalisasi id (client id dipertahankan)
+- `PageController`: store/update persist blok ternormalisasi; create/edit kirim `types` + `initialBlocks`
+- `resources/js/admin/block-editor.js`: komponen Alpine `blockEditor` — palette per kategori, add/remove, move up/down, drag & drop, expand/collapse, serialisasi live ke hidden input via `x-effect`
+- `components/admin/block-editor.blade.php` + `admin/pages/create-edit.blade.php` (form lengkap: title/slug/status/published_at, editor, Meta & SEO)
+- **Bug fix kunci** (`resources/js/bootstrap.js`): hapus `Alpine.start()` prematur — dieksekusi sebelum registrasi komponen (akar error runtime `blockEditor is not defined`); entry points kini memanggil start sendiri setelah semua registrasi
+
+### Verification:
+- Full suite: **223 passed / 801 assertions**; Pint clean; PHPStan L5 tanpa error baru (error pre-existing terdokumentasi)
+- Smoke test headless Chrome (`qa-shot/block-editor.mjs`): palette 10 tombol, add hero+text, ketik heading tersinkron ke hidden JSON (valid), move-down reorder OK (`text,hero`), 0 console error; screenshot `block-editor-1-empty.png` / `block-editor-2-blocks.png` untuk demo Gate 1B
+
+### Next Steps:
+1. Task 1.4.4 — Live preview di editor
+2. Task 1.4.5 — Frontend block render components
+3. Task 1.4.6 — Validasi per tipe via registry `rules`
+4. Task 1.4.7 — Test CRUD/serialisasi/render-match
+5. Gate 1B demo → review stakeholder → REVIEW_GATES.md
+
+### Review Gate Status:
+- Gate 1A: ✅ APPROVED (2026-12-05)
+- Gate 1B: 🟡 IN PROGRESS — 1.4.1–1.4.3 done, tersisa 1.4.4–1.4.7
+- Gate 1.5: 🟡 IN PROGRESS — brandbook menunggu review stakeholder

@@ -14,7 +14,7 @@
 | Phase | Status | Progress | Target Completion |
 |-------|--------|----------|-------------------|
 | Phase 0: Foundation | ✅ **COMPLETE** | 100% | 2026-12-04 |
-| Phase 1: Admin CMS | 🟡 **IN PROGRESS** | ~40% | 2026-12-18 |
+| Phase 1: Admin CMS | 🟡 **IN PROGRESS** | ~50% (1.4.1–1.4.3 ✅) | 2026-12-18 |
 | Phase 1.5: Design System & Wireframes | 🟡 **IN PROGRESS** | ~10% (1.5.1 ✅) | 2026-12-11 |
 | Phase 2: Public Website | 🔴 **NOT STARTED** | 0% | 2026-01-08 |
 | Phase 3: SEO, Performance & Polish | 🔴 **NOT STARTED** | 0% | 2026-01-22 |
@@ -43,13 +43,13 @@
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 4 | 1.3.1 | **Complete Admin Layout** (fix failing tests + dark mode + mobile drawer + user dropdown) | 🟡 **ACTIVE** | 0.3, 1.2 | 3 | Gate 1A |
-| 5 | 1.3.2 | Fix `Page` model - add `HasOrdering` trait + `sort_order` migration | 🟡 **ACTIVE** | 1.1 | 1 | Gate 1A |
-| 6 | 1.3.3 | Fix `admin::app-layout` component for AuthTest | 🟡 **ACTIVE** | 1.3 | 1 | Gate 1A |
-| 7 | 1.3.4 | Implement dark mode toggle (Alpine + localStorage) | 🟡 **ACTIVE** | 1.3 | 1 | Gate 1A |
-| 8 | 1.3.5 | Implement mobile sidebar drawer (Alpine) | 🟡 **ACTIVE** | 1.3 | 1 | Gate 1A |
-| 9 | 1.3.6 | Implement user profile dropdown in header | 🟡 **ACTIVE** | 1.2 | 1 | Gate 1A |
-| 10 | 1.3.7 | Breadcrumbs component | 🟡 **ACTIVE** | 1.3 | 1 | Gate 1A |
+| 4 | 1.3.1 | **Complete Admin Layout** (fix failing tests + dark mode + mobile drawer + user dropdown) | ✅ **Done** | 0.3, 1.2 | 3 | Gate 1A |
+| 5 | 1.3.2 | Fix `Page` model - add `HasOrdering` trait + `sort_order` migration | ✅ **Done** | 1.1 | 1 | Gate 1A |
+| 6 | 1.3.3 | Fix `admin::app-layout` component for AuthTest | ✅ **Done** | 1.3 | 1 | Gate 1A |
+| 7 | 1.3.4 | Implement dark mode toggle (Alpine + localStorage) | ✅ **Done** | 1.3 | 1 | Gate 1A |
+| 8 | 1.3.5 | Implement mobile sidebar drawer (Alpine) | ✅ **Done** | 1.3 | 1 | Gate 1A |
+| 9 | 1.3.6 | Implement user profile dropdown in header | ✅ **Done** | 1.2 | 1 | Gate 1A |
+| 10 | 1.3.7 | Breadcrumbs component | ✅ **Done** | 1.3 | 1 | Gate 1A |
 
 > **Gate 1A Criteria**: All 135+ tests pass (0 failed), admin layout fully functional, dark mode persisted, mobile drawer works, user dropdown works.
 
@@ -57,15 +57,16 @@
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 11 | 1.4.1 | Define block types schema (hero, text, image, gallery, cta, stats, testimonial, accordion, tabs, divider) | 🔴 Not Started | Gate 1A | 2 | Gate 1B |
-| 12 | 1.4.2 | Create `HasContentBlocks` trait + JSON serialization | 🔴 Not Started | 1.4.1 | 3 | Gate 1B |
-| 13 | 1.4.3 | Build block editor UI (Blade + Alpine: drag-drop, add/remove, reorder) | 🔴 Not Started | 1.4.2 | 8 | Gate 1B |
-| 14 | 1.4.4 | Live preview in editor | 🔴 Not Started | 1.4.3 | 4 | Gate 1B |
+| 11 | 1.4.1 | Define block types schema (hero, text, image, gallery, cta, stats, testimonial, accordion, tabs, divider) | ✅ **Done** (`988edf4`) | Gate 1A | 2 | Gate 1B |
+| 12 | 1.4.2 | Create `HasContentBlocks` trait + JSON serialization | ✅ **Done** (`988edf4`) | 1.4.1 | 3 | Gate 1B |
+| 13 | 1.4.3 | Build block editor UI (Blade + Alpine: drag-drop, add/remove, reorder) | ✅ **Done** (`c59ded5`) | 1.4.2 | 8 | Gate 1B |
+| 14 | 1.4.4 | Live preview in editor | 🔴 **Next** | 1.4.3 | 4 | Gate 1B |
 | 15 | 1.4.5 | Frontend block render components | 🔴 Not Started | 1.4.2 | 4 | Gate 1B |
 | 16 | 1.4.6 | Block validation per type | 🔴 Not Started | 1.4.3 | 2 | Gate 1B |
 | 17 | 1.4.7 | Tests: Block CRUD, JSON serialization, frontend render match | 🔴 Not Started | 1.4.3-1.4.6 | 3 | Gate 1B |
 
 > **Gate 1B Criteria**: Block editor functional end-to-end, JSON save/load works, frontend render matches preview, all block tests pass.
+> **Progress (2026-12-05)**: 1.4.1–1.4.3 selesai di branch `feature/block-editor` (commit `988edf4`, `c59ded5`); berikutnya Task 1.4.4 live preview.
 
 #### Phase 1C: Admin CRUD Modules (Parallel after Gate 1B)
 
@@ -243,7 +244,7 @@ Phase 4: Test/QA/Deploy (Sequential - ~25 hrs)
 | 2 | ~~Create MASTER_PLAN, PROGRESS_LOG, REVIEW_GATES~~ | Dev | 2026-12-04 | ✅ Done |
 | 3 | ~~Brand Discovery (Task 1.5.1)~~ → **Stakeholder review `brand-identity/90_SYNTHESIS.md`** | Dev + Stakeholder | 2026-12-05 | 🟡 Awaiting review |
 | 4 | Design Tokens + Component Inventory (Tasks 1.5.2–1.5.3) | Dev | 2026-12-06 | 🔴 Next |
-| 5 | Begin Task 1.4 Block Editor after Gate 1A full approval | Dev | 2026-12-06 | 🔴 Blocked on Gate 1A |
+| 5 | ~~Begin Task 1.4 Block Editor after Gate 1A full approval~~ → lanjut Tasks 1.4.4–1.4.7 (1.4.1–1.4.3 ✅) | Dev | 2026-12-06 | 🟡 In Progress (`c59ded5`) |
 
 ---
 
