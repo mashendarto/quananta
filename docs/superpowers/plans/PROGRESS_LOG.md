@@ -243,3 +243,46 @@
 ### Review Gate Status:
 - **Gate 1A: 🟢 READY FOR APPROVAL** — Test baseline ✅ (135→154 passed), UI polish ✅ (4/4 features TDD-verified), no regressions
 - Gate 1.5: 🟡 IN PROGRESS — 1.5.1 ✅ done, awaiting stakeholder review brandbook
+
+## 2026-12-05 - Gate 1A Review Fixes: 3 Bugs Resolved (TDD)
+
+**Session Type**: Bug Fix (TDD)  
+**Duration**: ~45 minutes  
+**Tasks**: Gate 1A remediation  
+**Status**: ✅ FIXED — **awaiting stakeholder re-verification in browser**
+
+### Bugs Found (stakeholder review, Gate 1A):
+1. **Dark mode tidak berfungsi** — toggle klik tapi tak ada perubahan visual
+2. **Breadcrumb "Dashboard" dead link** — `href="javascript:void(0)"`
+3. **Sidebar tak terlihat di semua ukuran layar** — `x-show="sidebarOpen"` set inline `display:none` yang mengalahkan `lg:static`/`lg:translate-x-0`
+
+### Root Causes & Fixes:
+1. **Tailwind v4 class-based dark mode**: `app.css` missing `@custom-variant dark (&:where(.dark, .dark *))` — tanpa deklarasi ini, semua utilitas `dark:*` inert. + Early dark init script di `<head>` (sebelum paint) mencegah flash of wrong theme. + Ikon toggle diswap: moon saat light (ajak ke dark), sun saat dark.
+2. **Breadcrumbs**: partial kini menerima pasangan `{label, url}` (backward-compatible dengan string); `<a>` hanya jika `url` ada; item tengah tanpa url jadi span statis. Pemanggil diperbarui: `profile.blade.php`, `admin/pages/index.blade.php`, header partial membaca `label`.
+3. **Sidebar**: ganti `x-show` → transform-based (default `-translate-x-full`, `lg:translate-x-0 lg:static`), `x-cloak` anti-flash, + **mobile overlay backdrop** (`bg-black/50 lg:hidden`, klik untuk tutup) yang sebelumnya tidak ada di komponen `admin-layout` (hanya ada di layout lama). Hapus `lg:ml-64` pada wrapper konten.
+
+### Files Changed (8):
+- `resources/css/app.css` (+ `@custom-variant dark`)
+- `resources/views/components/admin-layout.blade.php` (early dark script, overlay, hapus `lg:ml-64`)
+- `resources/views/admin/partials/sidebar.blade.php` (transform-based)
+- `resources/views/admin/partials/breadcrumbs.blade.php` (label+url pairs)
+- `resources/views/admin/partials/header.blade.php` (label parsing, ikon swap)
+- `resources/views/admin/profile.blade.php`, `resources/views/admin/pages/index.blade.php` (breadcrumbs dengan url)
+- `tests/Feature/Admin/AdminLayoutTest.php` (+5 regression tests)
+
+### Commits:
+- `bbddacb` - fix(1A): resolve 3 gate review bugs — dark mode, breadcrumb links, sidebar visibility
+
+### Test Results:
+- **159 passed, 0 failed (350 assertions)** — **+5 tests** dari 154
+- PHPStan L5: 8 errors (semua pre-existing, terdokumentasi; 0 baru)
+- Pint: clean
+
+### Next Steps:
+1. **Stakeholder re-verifikasi browser** (Gate 1A): dark mode toggle persist + tanpa flash, breadcrumb Dashboard clickable ke /admin/dashboard, sidebar terlihat desktop + drawer+overlay di mobile
+2. Bila lulus → REVIEW_GATES.md Gate 1A → ✅ APPROVED
+3. Paralel: review `brand-identity/90_SYNTHESIS.md` (Gate 1.5)
+
+### Review Gate Status:
+- **Gate 1A: 🟡 RE-VERIFICATION PENDING** — 3/3 bug fixed, test baseline naik 154→159
+- Gate 1.5: 🟡 IN PROGRESS — brandbook menunggu review stakeholder
