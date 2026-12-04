@@ -1,8 +1,7 @@
-<x-app-layout>
-    <x-slot:title>Login Admin</x-slot:title>
+<x-auth-layout>
+    <x-slot:title>Masuk</x-slot:title>
 
-    <div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6">
-        <div class="max-w-md w-full space-y-8">
+    <div class="space-y-8">
             <div>
                 <h2 class="mt-6 text-center text-3xl font-bold text-gray-900">
                     Masuk ke Admin Panel
@@ -90,4 +89,4 @@
             </form>
         </div>
     </div>
-</x-app-layout>
+</x-auth-layout>
