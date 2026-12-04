@@ -106,6 +106,23 @@ describe('Admin Layout - Mobile Drawer (Sidebar)', function () {
         $response->assertSee('lg:translate-x-0', false);
         $response->assertSee('lg:static', false);
     });
+
+    test('sidebar brand text fits in fixed 64px bar (wraps, does not clip top)', function () {
+        // APP_NAME="Quananta Financial Consulting" wraps to 2-3 lines; with text-xl
+        // the wrapped text overflowed the h-16 brand bar and clipped "Quananta" at the top.
+        // Fix: compact size + leading-tight + min-w-0 so text wraps inside the bar.
+        $admin = User::factory()->create()->assignRole('admin');
+
+        $response = $this->actingAs($admin)->get(route('admin.dashboard'));
+
+        $response->assertSee(config('app.name'), false);
+        // Scope to the aside: text-xl is legitimately used in dashboard stat cards
+        preg_match('/<aside.*<\/aside>/s', $response->getContent(), $m);
+        $aside = $m[0] ?? '';
+        expect($aside)->toContain('leading-tight');
+        expect($aside)->toContain('min-w-0');
+        expect($aside)->not->toContain('text-xl');
+    });
 });
 
 /**

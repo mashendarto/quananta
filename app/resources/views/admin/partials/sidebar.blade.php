@@ -6,11 +6,11 @@
     <div class="flex flex-col h-full">
         {{-- Logo/Brand --}}
         <div class="flex items-center justify-between h-16 px-6 border-b border-gray-200 dark:border-gray-700">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 text-xl font-bold text-gray-900 dark:text-white" aria-label="{{ config('app.name', 'Quananta') }} - Beranda Admin">
-                <svg class="w-8 h-8 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 min-w-0 text-base font-bold leading-tight text-gray-900 dark:text-white" aria-label="{{ config('app.name', 'Quananta') }} - Beranda Admin">
+                <svg class="w-7 h-7 flex-shrink-0 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
-                <span>{{ config('app.name', 'Quananta') }}</span>
+                <span class="min-w-0">{{ config('app.name', 'Quananta') }}</span>
             </a>
             <button type="button" class="lg:hidden p-2 rounded-md text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-700" @click="sidebarOpen = false" aria-label="Tutup sidebar">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
