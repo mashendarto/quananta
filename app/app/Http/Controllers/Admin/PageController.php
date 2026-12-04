@@ -2,9 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\Status;
 use App\Http\Controllers\Controller;
 use App\Models\Page;
+use App\Rules\ValidContentBlocks;
+use App\Services\Blocks\BlockRegistry;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class PageController extends Controller
 {
@@ -17,19 +21,31 @@ class PageController extends Controller
 
     public function create()
     {
-        return view('admin.pages.create-edit');
+        return view('admin.pages.create-edit', [
+            'page' => null,
+            'types' => (new BlockRegistry)->getTypes(),
+            'initialBlocks' => [],
+        ]);
     }
 
     public function store(Request $request)
     {
+        $blocksRule = new ValidContentBlocks;
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:pages,slug',
-            'status' => 'in:draft,published',
-            'published_at' => 'nullable|date|before_or_now',
+            'status' => ['nullable', Rule::enum(Status::class)],
+            'published_at' => 'nullable|date',
+            'content_blocks' => ['nullable', 'string', $blocksRule],
         ]);
 
-        $page = Page::create($validated);
+        $page = Page::create(collect($validated)->except('content_blocks')->all());
+
+        if ($blocksRule->normalized() !== null) {
+            $page->content_blocks = $blocksRule->normalized();
+            $page->save();
+        }
 
         return redirect()->route('admin.pages.index')
             ->with('success', 'Halaman berhasil dibuat.');
@@ -42,19 +58,31 @@ class PageController extends Controller
 
     public function edit(Page $page)
     {
-        return view('admin.pages.create-edit', compact('page'));
+        return view('admin.pages.create-edit', [
+            'page' => $page,
+            'types' => (new BlockRegistry)->getTypes(),
+            'initialBlocks' => $page->contentBlocks(),
+        ]);
     }
 
     public function update(Request $request, Page $page)
     {
+        $blocksRule = new ValidContentBlocks;
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:pages,slug,'.$page->id,
-            'status' => 'in:draft,published',
-            'published_at' => 'nullable|date|before_or_now',
+            'status' => ['nullable', Rule::enum(Status::class)],
+            'published_at' => 'nullable|date',
+            'content_blocks' => ['nullable', 'string', $blocksRule],
         ]);
 
-        $page->update($validated);
+        $page->update(collect($validated)->except('content_blocks')->all());
+
+        if ($blocksRule->normalized() !== null) {
+            $page->content_blocks = $blocksRule->normalized();
+            $page->save();
+        }
 
         return redirect()->route('admin.pages.index')
             ->with('success', 'Halaman berhasil diperbarui.');
