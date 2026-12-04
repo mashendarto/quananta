@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\Status;
+use App\Models\Concerns\HasContentBlocks;
 use App\Models\Concerns\HasContentStatus;
 use App\Models\Concerns\HasOrdering;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,7 +16,7 @@ use Spatie\Sluggable\SlugOptions;
 
 class Page extends Model implements HasMedia
 {
-    use HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia;
+    use HasContentBlocks, HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia;
 
     protected $fillable = [
         'title',
