@@ -2,6 +2,7 @@
 
 use App\Enums\Status;
 use App\Models\Page;
+use Carbon\CarbonInterface;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -69,7 +70,7 @@ test('page casts content_blocks to an array', function () {
 test('page casts published_at to a carbon instance', function () {
     $page = Page::factory()->create(['published_at' => now()]);
 
-    expect($page->published_at)->toBeInstanceOf(Carbon\CarbonInterface::class);
+    expect($page->published_at)->toBeInstanceOf(CarbonInterface::class);
 });
 
 test('home page url is the root path', function () {

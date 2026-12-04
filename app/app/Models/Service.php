@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
@@ -17,7 +19,7 @@ use Spatie\Sluggable\SlugOptions;
  */
 class Service extends Model
 {
-    use HasContentStatus, HasFactory, HasOrdering, HasSlug;
+    use HasContentStatus, HasFactory, HasOrdering, HasSlug, LogsActivity;
 
     protected $fillable = [
         'title',
@@ -79,5 +81,13 @@ class Service extends Model
     public function getUrlAttribute(): string
     {
         return "/layanan/{$this->slug}";
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logAll()
+            ->logOnlyDirty()
+            ->useLogName('service');
     }
 }

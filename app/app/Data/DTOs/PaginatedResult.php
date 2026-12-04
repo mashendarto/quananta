@@ -2,6 +2,7 @@
 
 namespace App\Data\DTOs;
 
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
 /**
@@ -27,10 +28,10 @@ readonly class PaginatedResult
     /**
      * Create from Laravel paginator.
      *
-     * @param  \Illuminate\Pagination\LengthAwarePaginator<int, T>  $paginator
+     * @param  LengthAwarePaginator<int, T>  $paginator
      * @return PaginatedResult<T>
      */
-    public static function fromPaginator(\Illuminate\Pagination\LengthAwarePaginator $paginator): self
+    public static function fromPaginator(LengthAwarePaginator $paginator): self
     {
         return new self(
             data: $paginator->getCollection(),

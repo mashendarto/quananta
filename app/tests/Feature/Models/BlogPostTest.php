@@ -3,6 +3,7 @@
 use App\Enums\Status;
 use App\Models\BlogPost;
 use App\Models\User;
+use Carbon\CarbonInterface;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -94,7 +95,7 @@ test('blog post casts tags to an array', function () {
 test('blog post casts published_at to a carbon instance', function () {
     $post = BlogPost::factory()->create(['published_at' => now()]);
 
-    expect($post->published_at)->toBeInstanceOf(Carbon\CarbonInterface::class);
+    expect($post->published_at)->toBeInstanceOf(CarbonInterface::class);
 });
 
 test('blog post url uses the blog prefix', function () {

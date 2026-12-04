@@ -14,14 +14,14 @@ class Admin
     public function handle(Request $request, Closure $next): mixed
     {
         // Jika belum login, redirect ke login
-        if (!Auth::check()) {
+        if (! Auth::check()) {
             return redirect()->route('admin.login');
         }
 
         // Cek role - hanya admin atau editor yang diizinkan
         $user = Auth::user();
 
-        if (!$user->hasAnyRole(['admin', 'editor'])) {
+        if (! $user->hasAnyRole(['admin', 'editor'])) {
             abort(403, 'Unauthorized action.');
         }
 

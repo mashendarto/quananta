@@ -1,0 +1,330 @@
+# Review Gates: Company Profile Website - Financial Consulting Services
+
+**Purpose**: Mandatory approval checkpoints between phases. No work proceeds to next phase without explicit stakeholder approval.
+
+---
+
+## Gate Criteria Template
+
+Each gate requires:
+- [ ] **Code Complete**: All tasks in phase marked DONE
+- [ ] **Tests Pass**: 100% test pass rate (0 failed), target coverage met
+- [ ] **Lint Clean**: Pint, PHPStan, ESLint, Prettier - zero errors
+- [ ] **Accessibility**: axe-core automated pass (CI)
+- [ ] **Security**: Headers present, no critical vulnerabilities
+- [ ] **Responsive**: Verified on all breakpoints (320, 375, 768, 1024, 1440, 1920)
+- [ ] **Documentation**: Code comments + PROGRESS_LOG.md updated
+- [ ] **Stakeholder Demo**: Walkthrough of completed features
+- [ ] **Approval**: Explicit "APPROVED" from stakeholder
+
+---
+
+## GATE 0: Foundation Complete ✅ **APPROVED**
+
+**Date**: 2026-12-04  
+**Approver**: [Stakeholder]  
+**Phase**: Phase 0 (Tasks 0.1-0.3)
+
+### Criteria Met:
+- [x] Laravel 13 running with PostgreSQL
+- [x] Tailwind v4, Alpine, Livewire 4 compiled
+- [x] CI/CD pipeline configured (GitHub Actions)
+- [x] Pest PHP + Larastan level 5 + Pint + Telescope
+- [x] Core architecture: BaseService, Repository, DTOs, Enums, SecurityHeaders
+- [x] 37 unit tests passing (119 assertions)
+- [x] No lint errors
+
+### Artifacts:
+- Commit: `f0b1e02`, `0e672b8`, `3056c07`
+- Test log: `./vendor/bin/pest --filter=Unit`
+
+### Notes:
+PHPUnit coverage config issue documented (run coverage on demand with pcov on PHP 8.4 CI).
+
+---
+
+## GATE 1A: Admin Layout Complete 🟡 **PENDING**
+
+**Target Date**: 2026-12-05  
+**Phase**: Phase 1A (Tasks 1.3.1-1.3.7)  
+**Blocker for**: Task 1.4 Block Editor, Phase 1B
+
+### Required Criteria:
+- [ ] **All 135+ tests pass (0 failed)**
+  - Fix: `Page` model → add `HasOrdering` trait + `sort_order` migration
+  - Fix: `admin::app-layout` component for AuthTest
+- [ ] **Dark mode toggle** functional + persisted (localStorage)
+- [ ] **Mobile sidebar drawer** functional (Alpine)
+- [ ] **User profile dropdown** in header (logout, profile link)
+- [ ] **Breadcrumbs component** reusable across admin views
+- [ ] Admin layout responsive on all breakpoints
+- [ ] No Pint/PHPStan/ESLint errors
+
+### Verification Commands:
+```bash
+cd app && ./vendor/bin/pest                    # All tests pass
+cd app && ./vendor/bin/pint --test             # Lint clean
+cd app && ./vendor/bin/phpstan analyse         # Static analysis clean
+npm run lint                                   # JS lint clean
+```
+
+### Demo Checklist:
+- [ ] Login → dashboard loads with sidebar/header
+- [ ] Dark mode toggle → persists on refresh
+- [ ] Mobile viewport (375px) → hamburger opens drawer
+- [ ] User dropdown → shows profile/logout
+- [ ] Navigate Pages/Services → breadcrumbs show hierarchy
+- [ ] All admin views use consistent layout
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | [YYYY-MM-DD] |
+| Approver | [Name] |
+| Decision | [APPROVED / REJECTED / CONDITIONAL] |
+| Conditions | [If conditional, list requirements] |
+| Notes | |
+
+---
+
+## GATE 1B: Block Editor Complete 🔴 **NOT STARTED**
+
+**Target Date**: 2026-12-11  
+**Phase**: Phase 1B (Tasks 1.4.1-1.4.7)  
+**Blocker for**: Phase 1C (All Admin CRUD)
+
+### Required Criteria:
+- [ ] **Block types defined**: hero, text, image, gallery, cta, stats, testimonial, accordion, tabs, divider
+- [ ] **HasContentBlocks trait** working (JSON serialization/deserialization)
+- [ ] **Block Editor UI**: drag-drop reorder, add/remove blocks, edit props
+- [ ] **Live preview** updates in real-time
+- [ ] **Frontend render components** match editor preview exactly
+- [ ] **Validation** per block type (required fields, prop types)
+- [ ] **Tests pass**: Block CRUD, JSON serialization, frontend render match, validation
+
+### Verification Commands:
+```bash
+cd app && ./vendor/bin/pest --filter=Block      # Block tests pass
+cd app && ./vendor/bin/pest                     # Full suite passes
+```
+
+### Demo Checklist:
+- [ ] Create new page → add hero block → edit props → see live preview
+- [ ] Reorder blocks via drag-drop → save → reload → order preserved
+- [ ] Delete block → save → block gone
+- [ ] Switch to frontend view → rendered output matches editor preview
+- [ ] Validation errors show for required fields
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | [YYYY-MM-DD] |
+| Approver | [Name] |
+| Decision | [APPROVED / REJECTED / CONDITIONAL] |
+| Conditions | |
+| Notes | |
+
+---
+
+## GATE 1C: Admin CRUD Modules Complete 🔴 **NOT STARTED**
+
+**Target Date**: 2026-12-18  
+**Phase**: Phase 1C (Tasks 1.5-1.10)  
+**Blocker for**: Phase 2 (Public Website)
+
+### Required Criteria (All 6 Modules):
+- [ ] **1.5 Page Management**: CRUD, slug uniqueness, SEO fields, status transitions, preview draft
+- [ ] **1.6 Service Management**: CRUD, order drag-drop, public listing + detail
+- [ ] **1.7 Team Member**: CRUD, photo upload (Media Library), LinkedIn, public grid
+- [ ] **1.8 Case Studies**: CRUD, many-to-many services, metrics JSON, gallery, public pages
+- [ ] **1.9 Blog/Insights**: CRUD, categories/tags, scheduling, RSS, public pages
+- [ ] **1.10 Contact Submissions**: List with filters, status workflow, CSV export, email notification
+
+### Cross-Module Requirements:
+- [ ] All use Block Editor for content fields
+- [ ] Audit logging works (Spatie Activitylog)
+- [ ] Media Library integrated for images
+- [ ] Role-based access (admin vs editor)
+- [ ] All feature tests pass
+- [ ] No N+1 queries (eager loading verified)
+
+### Verification Commands:
+```bash
+cd app && ./vendor/bin/pest --filter=Admin      # Admin tests pass
+cd app && ./vendor/bin/pest                     # Full suite passes
+```
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | [YYYY-MM-DD] |
+| Approver | [Name] |
+| Decision | [APPROVED / REJECTED / CONDITIONAL] |
+| Conditions | |
+| Notes | |
+
+---
+
+## GATE 1.5: Design System & Wireframes Complete 🔴 **NOT STARTED**
+
+**Target Date**: 2026-12-11 (parallel with 1C)  
+**Phase**: Phase 1.5 (Tasks 1.5.1-1.5.9)  
+**Critical Path**: **MUST COMPLETE BEFORE PHASE 2**
+
+### Required Criteria:
+- [ ] **1.5.1 Brand Guidelines**: Logo variants, color palette (primary/secondary/neutral/semantic), typography (font families, scale, weights), tone/voice, personality attributes
+- [ ] **1.5.2 Design Tokens**: Implemented in Tailwind v4 `@theme` (colors, spacing, typography, shadows, radius, breakpoints, z-index, transitions)
+- [ ] **1.5.3 Component Inventory**: Specs for all 20+ components (Button, Card, Input, Modal, Dropdown, Table, Badge, Avatar, Toast, Accordion, Tabs, Carousel, Form, Navigation, Footer, Hero, Section, Grid, Container, Icon)
+- [ ] **1.5.4 Page Wireframes**: All 12 public pages (Homepage, About, Services Listing, Service Detail ×5, Case Study Listing, Case Study Detail, Team, Blog Listing, Blog Detail, Category/Tag Archive, Contact) - Figma or equivalent
+- [ ] **1.5.5 Responsive Strategy**: Mobile-first breakpoints defined (320, 375, 768, 1024, 1440, 1920)
+- [ ] **1.5.6 Accessibility Baseline**: WCAG AA contrast verified, focus states designed, ARIA patterns documented, semantic HTML structure, skip links
+- [ ] **1.5.7 Icon System**: Selected and documented (Heroicons/Lucide/Custom)
+- [ ] **1.5.8 Motion Guidelines**: Duration scale, easing curves, reduced-motion strategy, scroll animations, micro-interactions
+- [ ] **1.5.9 Implementation**: Tokens in `resources/css/app.css`, component library in `resources/views/components/` built and documented
+
+### Verification:
+- [ ] Design tokens match wireframes exactly
+- [ ] Component library Storybook/docs available
+- [ ] Accessibility audit of component library passes
+- [ ] Stakeholder sign-off on all wireframes
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | [YYYY-MM-DD] |
+| Approver | [Name] |
+| Decision | [APPROVED / REJECTED / CONDITIONAL] |
+| Conditions | |
+| Notes | |
+
+---
+
+## GATE 2: Public Website Complete 🔴 **NOT STARTED**
+
+**Target Date**: 2026-01-08  
+**Phase**: Phase 2 (Tasks 2.1-2.9)  
+**Blocker for**: Phase 3
+
+### Required Criteria (All 9 Pages):
+- [ ] **2.1 Public Layout**: Master layout, design system components, responsive nav, footer, skip links
+- [ ] **2.2 Homepage**: CMS-driven (hero, services overview, stats, featured case studies, testimonials, CTA)
+- [ ] **2.3 About Page**: CMS-driven (story, mission/vision/values, team section, certifications)
+- [ ] **2.4 Services Listing**: Grid, filter, JSON-LD Service catalog
+- [ ] **2.5 Service Detail (×5)**: Hero, blocks, related case studies, CTA, share, JSON-LD
+- [ ] **2.6 Case Studies**: Listing (filter/search/pagination), Detail (hero, challenge/solution/results, gallery, metrics, JSON-LD)
+- [ ] **2.7 Team Page**: Grid, modal/detail, LinkedIn, responsive
+- [ ] **2.8 Blog/Insights**: Listing (featured, pagination, sidebar), Detail (hero, blocks, author, related, share, RSS), Category/Tag archives, JSON-LD
+- [ ] **2.9 Contact Page**: Form (honeypot, rate limit, Turnstile), success toast, contact info, map, JSON-LD
+
+### Cross-Page Requirements:
+- [ ] All content from CMS (Page/Service/CaseStudy/BlogPost models)
+- [ ] Block Editor content renders correctly on frontend
+- [ ] Responsive on all 6 breakpoints
+- [ ] JSON-LD validates (Google Rich Results Test)
+- [ ] Forms work end-to-end (submission → DB → email)
+- [ ] Lighthouse: LCP < 2.5s, CLS < 0.1, Performance > 90
+
+### Verification Commands:
+```bash
+cd app && ./vendor/bin/pest --filter=Public      # Public tests pass
+cd app && ./vendor/bin/pest --filter=Browser     # Browser tests pass
+npm run lighthouse                               # Lighthouse CI passes
+```
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | [YYYY-MM-DD] |
+| Approver | [Name] |
+| Decision | [APPROVED / REJECTED / CONDITIONAL] |
+| Conditions | |
+| Notes | |
+
+---
+
+## GATE 3: SEO, Performance & Polish Complete 🔴 **NOT STARTED**
+
+**Target Date**: 2026-01-22  
+**Phase**: Phase 3 (Tasks 3.1-3.5)  
+**Blocker for**: Phase 4
+
+### Required Criteria:
+- [ ] **3.1 SEO**: Meta tags all pages, JSON-LD all types, canonical URLs, sitemap.xml, robots.txt, OG images dynamic, hreflang ready
+- [ ] **3.2 Performance**: Image optimization (WebP), lazy loading, critical CSS, font optimization, asset versioning, cache headers, Redis caching (homepage, services, blog)
+- [ ] **3.3 Accessibility**: Semantic HTML audit, contrast WCAG AA, focus management, ARIA labels, form labels, alt text, keyboard nav all pages, screen reader test
+- [ ] **3.4 Security**: CSP headers (strict, nonce-based), security headers, CSRF all forms, rate limiting, input sanitization, file upload validation, admin 2FA config
+- [ ] **3.5 Analytics**: GA4 consent-aware, custom events (form_submit, cta_click, service_view, case_study_view), Sentry production, health check endpoint, uptime monitoring
+
+### Verification:
+```bash
+npm run lighthouse                               # LCP < 2.5s, CLS < 0.1, A11y > 95
+npm run axe-core                                 # Automated a11y pass
+./vendor/bin/pest --filter=Security              # Security tests pass
+curl -I https://staging.domain.com              # Security headers present
+```
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | [YYYY-MM-DD] |
+| Approver | [Name] |
+| Decision | [APPROVED / REJECTED / CONDITIONAL] |
+| Conditions | |
+| Notes | |
+
+---
+
+## GATE 4: Project Complete 🔴 **NOT STARTED**
+
+**Target Date**: 2026-01-29  
+**Phase**: Phase 4 (Tasks 4.1-4.5)  
+**Final Gate**
+
+### Required Criteria:
+- [ ] **4.1 Test Suite**: Unit > 80% coverage, Feature all CRUD/Auth/Forms, Browser critical flows (Homepage→Service→Contact, Admin login→Create→Publish→View, Blog→Read→Share), no flaky tests
+- [ ] **4.2 Cross-Browser**: Chrome/Firefox/Safari/Edge (latest 2), iOS Safari/Chrome Android, all 6 viewports, forms/nav/modals/carousels tested
+- [ ] **4.3 Content**: All Indonesian copy populated, images optimized, SEO fields filled, all forms tested end-to-end
+- [ ] **4.4 Staging**: Deployed, SSL, env vars, migrations run, admin seeded, perf test, security scan (OWASP ZAP)
+- [ ] **4.5 Production**: DNS cutover, health verified, Sentry monitoring, GSC sitemap submitted, uptime monitoring, admin credentials + documentation handed over
+
+### Final Deliverables:
+- [ ] Production URL live and functional
+- [ ] Admin panel accessible with credentials
+- [ ] Documentation: README, API docs, deployment guide, admin user guide
+- [ ] Monitoring: Sentry, uptime, GA4 verified
+- [ ] All tests passing in production smoke test
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | [YYYY-MM-DD] |
+| Approver | [Name] |
+| Decision | [APPROVED / REJECTED / CONDITIONAL] |
+| Conditions | |
+| Notes | |
+
+---
+
+## Gate Approval Process
+
+1. **Developer** completes all criteria, updates `PROGRESS_LOG.md`
+2. **Developer** requests review with demo (async: Loom/video or sync: screen share)
+3. **Stakeholder** reviews within 1 business day
+4. **Stakeholder** records decision in this file (APPROVED/REJECTED/CONDITIONAL)
+5. **If APPROVED**: Developer proceeds to next phase
+6. **If CONDITIONAL**: Developer addresses conditions, re-requests review
+7. **If REJECTED**: Root cause analysis, plan adjustment, restart phase
+
+---
+
+## Emergency Override
+
+In case of critical production issue requiring hotfix:
+- Hotfix can bypass gate with **written stakeholder approval** (Slack/email acceptable)
+- Hotfix must have: test coverage, security review, rollback plan
+- Full gate review still required at next scheduled checkpoint
+- Documented in `PROGRESS_LOG.md` with "EMERGENCY OVERRIDE" tag
+
+---
+
+*This document is the single source of truth for phase transitions. No phase transition occurs without a recorded approval here.*

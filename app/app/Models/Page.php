@@ -4,17 +4,18 @@ namespace App\Models;
 
 use App\Enums\Status;
 use App\Models\Concerns\HasContentStatus;
-use Spatie\Sluggable\HasSlug;
-use Spatie\Sluggable\SlugOptions;
+use App\Models\Concerns\HasOrdering;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\SlugOptions;
 
 class Page extends Model implements HasMedia
 {
-    use HasFactory, HasContentStatus, InteractsWithMedia, HasSlug;
+    use HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia;
 
     protected $fillable = [
         'title',
@@ -26,12 +27,14 @@ class Page extends Model implements HasMedia
         'status',
         'author_id',
         'published_at',
+        'sort_order',
     ];
 
     protected $casts = [
         'content_blocks' => 'array',
         'published_at' => 'datetime',
         'status' => Status::class,
+        'sort_order' => 'integer',
     ];
 
     protected $appends = ['seo_title', 'seo_description'];
