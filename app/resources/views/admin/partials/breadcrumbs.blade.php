@@ -8,14 +8,23 @@
                             <path d="M5 12h14M5 12l4 4M5 12l4-4" />
                         </svg>
                     @endif
-                    @if($index < count($breadcrumbs) - 1)
-                        <a href="javascript:void(0)"
+                    @php
+                        $label = is_array($breadcrumb) ? ($breadcrumb['label'] ?? $breadcrumb) : $breadcrumb;
+                        $url = is_array($breadcrumb) ? ($breadcrumb['url'] ?? null) : null;
+                        $isLast = $index === count($breadcrumbs) - 1;
+                    @endphp
+                    @if(!$isLast && $url)
+                        <a href="{{ $url }}"
                            class="ml-2 text-sm font-medium text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
-                            {{ $breadcrumb }}
+                            {{ $label }}
                         </a>
+                    @elseif(!$isLast)
+                        <span class="ml-2 text-sm font-medium text-gray-500 dark:text-gray-400 cursor-default">
+                            {{ $label }}
+                        </span>
                     @else
                         <span class="ml-2 text-sm font-medium text-gray-900 dark:text-white" aria-current="page">
-                            {{ $breadcrumb }}
+                            {{ $label }}
                         </span>
                     @endif
                 </li>

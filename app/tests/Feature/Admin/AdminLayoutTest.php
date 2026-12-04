@@ -24,13 +24,13 @@ describe('Admin Layout - Dark Mode Toggle', function () {
             ->assertSee('Toggle tema gelap terang', false); // aria-label
     });
 
-    test('dark mode toggle button has sun icon by default', function () {
+    test('dark mode toggle button has moon icon by default (light mode)', function () {
         $admin = User::factory()->create()->assignRole('admin');
 
         $response = $this->actingAs($admin)->get(route('admin.dashboard'));
 
-        // Sun icon path: M12 3v1m0 16h1m-7-7h1m11 0h1m-14 7h1M4 12a8 8 0 0116 0H4m-4 8a8 8 0 01-8-8v-.01
-        $response->assertSee('M12 3v1m0 16h1m-7-7h1m11 0h1m-14 7h1M4 12a8 8 0 0116 0H4m-4 8a8 8 0 01-8-8v-.01', false);
+        // Moon icon path (shown in light mode to indicate "switch to dark"): M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z
+        $response->assertSee('M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z', false);
     });
 
     test('dark mode state persists via localStorage (Alpine persist plugin)', function () {
@@ -196,5 +196,78 @@ describe('Admin Layout - Breadcrumbs', function () {
         $response = $this->actingAs($admin)->get(route('admin.pages.index'));
 
         $response->assertSee('aria-current="page"', false);
+    });
+
+    test('breadcrumb links point to real routes (not javascript:void(0))', function () {
+        $admin = User::factory()->create()->assignRole('admin');
+
+        $response = $this->actingAs($admin)->get(route('admin.pages.index'));
+
+        $response->assertSee('href="http://localhost/admin/dashboard"', false);
+        $response->assertDontSee('javascript:void(0)', false);
+    });
+});
+
+/**
+ * @group admin-layout
+ */
+describe('Admin Layout - Dark Mode Early Init', function () {
+    test('inline dark mode init script in head prevents flash', function () {
+        $admin = User::factory()->create()->assignRole('admin');
+
+        $response = $this->actingAs($admin)->get(route('admin.dashboard'));
+
+        $response->assertSee('localStorage.getItem(\'darkMode\')', false);
+        $response->assertSee('document.documentElement.classList.add(\'dark\')', false);
+    });
+});
+
+/**
+ * @group admin-layout
+ */
+describe('Admin Layout - Mobile Overlay', function () {
+    test('mobile sidebar overlay exists', function () {
+        $admin = User::factory()->create()->assignRole('admin');
+
+        $response = $this->actingAs($admin)->get(route('admin.dashboard'));
+
+        $response->assertSee('sidebarOpen', false);
+        $response->assertSee('x-transition:enter', false);
+        $response->assertSee('bg-black/50', false);
+        $response->assertSee('lg:hidden', false);
+        $response->assertSee('@click="sidebarOpen = false"', false);
+    });
+});
+
+/**
+ * @group admin-layout
+ */
+describe('Admin Layout - Sidebar Transform-based Visibility', function () {
+    test('sidebar uses x-cloak not x-show (no display:none)', function () {
+        $admin = User::factory()->create()->assignRole('admin');
+
+        $response = $this->actingAs($admin)->get(route('admin.dashboard'));
+
+        $response->assertSee('x-cloak', false);
+        // Sidebar (aside) should NOT have x-show="sidebarOpen" which causes display:none
+        // Check that aside tag contains x-cloak and transform classes, not x-show
+        $content = $response->getContent();
+        // Find the aside tag and verify it doesn't have x-show
+        expect($content)->toContain('<aside x-cloak');
+        expect($content)->not->toContain('<aside x-show="sidebarOpen"');
+        // Should have transform classes
+        $response->assertSee('-translate-x-full', false);
+        $response->assertSee('lg:translate-x-0', false);
+        $response->assertSee('transition-transform', false);
+    });
+});
+
+/**
+ * @group admin-layout
+ */
+describe('Admin Layout - Tailwind v4 Dark Variant', function () {
+    test('app.css declares class-based dark variant', function () {
+        $css = file_get_contents(base_path('resources/css/app.css'));
+        expect($css)->toContain('@custom-variant dark');
     });
 });

@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Class-based dark mode (Alpine toggles .dark on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Hide elements until Alpine initializes (prevents dropdown flash) */
 [x-cloak] {
     display: none !important;

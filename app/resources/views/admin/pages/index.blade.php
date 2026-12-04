@@ -1,4 +1,4 @@
-<x-admin-layout>
+<x-admin-layout :breadcrumbs="[['label' => 'Dashboard', 'url' => route('admin.dashboard')], ['label' => 'Halaman']]">
     <x-slot:title>Halaman</x-slot:title>
 
     <div class="mb-6">

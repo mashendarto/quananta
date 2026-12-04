@@ -1,4 +1,8 @@
-<aside x-show="sidebarOpen" x-transition:enter="transition ease-in-out duration-300" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition ease-in-out duration-300" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full" class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 transform lg:translate-x-0" :class="{ 'lg:static lg:z-auto': true }" aria-label="Sidebar navigasi">
+<aside x-cloak
+       class="fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 transform transition-transform duration-300 ease-in-out -translate-x-full lg:translate-x-0 lg:static lg:z-auto lg:shadow-none"
+       :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+       aria-label="Sidebar navigasi"
+       role="navigation">
     <div class="flex flex-col h-full">
         {{-- Logo/Brand --}}
         <div class="flex items-center justify-between h-16 px-6 border-b border-gray-200 dark:border-gray-700">
