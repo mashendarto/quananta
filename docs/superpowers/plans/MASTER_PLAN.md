@@ -2,7 +2,7 @@
 
 **Project**: Quananta Company Profile Website  
 **Tech Stack**: Laravel 13, Tailwind CSS v4, Alpine.js, Livewire 4, PostgreSQL 15+  
-**Language**: Indonesian (v1)  
+**Language**: Bilingual — Bahasa Indonesia (default) + English, language switcher di Header Menu Utama  
 **Target**: B2B Lead Generation & Credibility Anchor  
 **Created**: 2026-12-04  
 **Last Updated**: 2026-12-04  
@@ -15,7 +15,7 @@
 |-------|--------|----------|-------------------|
 | Phase 0: Foundation | ✅ **COMPLETE** | 100% | 2026-12-04 |
 | Phase 1: Admin CMS | 🟡 **IN PROGRESS** | ~40% | 2026-12-18 |
-| Phase 1.5: Design System & Wireframes | 🔴 **NOT STARTED** | 0% | 2026-12-11 |
+| Phase 1.5: Design System & Wireframes | 🟡 **IN PROGRESS** | ~10% (1.5.1 ✅) | 2026-12-11 |
 | Phase 2: Public Website | 🔴 **NOT STARTED** | 0% | 2026-01-08 |
 | Phase 3: SEO, Performance & Polish | 🔴 **NOT STARTED** | 0% | 2026-01-22 |
 | Phase 4: Testing, QA & Deploy | 🔴 **NOT STARTED** | 0% | 2026-01-29 |
@@ -79,6 +79,8 @@
 | 23 | 1.10 | Contact Form Submissions Management | 🔴 Not Started | Gate 1B | 6 | Gate 1C |
 
 > **Gate 1C Criteria**: All 6 admin CRUD modules functional, tests pass, audit logging works, media library integrated.
+>
+> **⚠️ i18n Requirement (added 2026-12-04, dari Brand Discovery)**: Content models (Page, Service, TeamMember, CaseStudy, BlogPost) wajib integrasi **Spatie Translatable** — field konten (title, excerpt, description, content) dalam ID + EN. Form CRUD admin harus punya input dua bahasa (tab ID/EN, fallback ID). **Bangun dari awal, jangan retrofit setelah Gate 1C.**
 
 ---
 
@@ -88,7 +90,7 @@
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 24 | 1.5.1 | **Brand Discovery & Guidelines** (logo, colors, typography, tone, personality) | 🔴 Not Started | — | 4 | Gate 1.5 |
+| 24 | 1.5.1 | **Brand Discovery & Guidelines** (logo, colors, typography, tone, personality) | ✅ **Done** | — | 4 | Gate 1.5 |
 | 25 | 1.5.2 | **Design Tokens Definition** (Tailwind v4 `@theme`: colors, spacing, typography, shadows, radius, breakpoints, z-index) | 🔴 Not Started | 1.5.1 | 3 | Gate 1.5 |
 | 26 | 1.5.3 | **Component Inventory & Specs** (Button, Card, Input, Modal, Dropdown, Table, Badge, Avatar, Toast, Accordion, Tabs, Carousel, Form, Navigation, Footer, Hero, Section, Grid, Container) | 🔴 Not Started | 1.5.1 | 4 | Gate 1.5 |
 | 27 | 1.5.4 | **Page Wireframes/Figma** (Homepage, About, Services Listing, Service Detail ×5, Case Study Listing, Case Study Detail, Team, Blog Listing, Blog Detail, Category/Tag Archive, Contact) | 🔴 Not Started | 1.5.1 | 8 | Gate 1.5 |
@@ -99,6 +101,8 @@
 | 32 | 1.5.9 | **Design Handoff & Implementation** (implement tokens in `resources/css/app.css`, build component library in `resources/views/components/`) | 🔴 Not Started | 1.5.2-1.5.8, Gate 1B | 6 | Gate 1.5 |
 
 > **Gate 1.5 Criteria**: Design tokens implemented in Tailwind config, component library built and documented, all wireframes approved, accessibility baseline verified.
+>
+> **Task 1.5.1 Output (2026-12-04)**: `brand-identity/90_SYNTHESIS.md` (brandbook v1.0 DRAFT) + 7 module captures (`module-1`..`module-7`) + `state.json` checkpoint. Status: **awaiting stakeholder review**. Key outcomes: positioning "Company Growth Architect", archetype The Ruler, values Integritas+Excellence, voice "Authoritative tapi accessible", design direction deep navy/charcoal + gold/emerald accent.
 
 **Skills/Plugins to Use for Design Planning**:
 - `brand-discovery` - Structured brand identity interview
@@ -115,10 +119,12 @@
 ### PHASE 2: PUBLIC WEBSITE - CORE PAGES
 
 > **Dependencies**: Gate 1C (Admin CRUD done) + Gate 1.5 (Design System ready)
+> **Bilingual**: Semua halaman tersedia dalam ID (default) + EN via language switcher di header (Task 2.0)
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 33 | 2.1 | Public Layout & Design System Implementation | 🔴 Not Started | Gate 1C, Gate 1.5 | 8 | Gate 2 |
+| 32.5 | 2.0 | **Locale & i18n Architecture** (Spatie Translatable pada content models, locale routing `/` + `/en`, SetLocale middleware, language switcher component) | 🔴 Not Started | Gate 1C (i18n-ready models), Gate 1.5 | 6 | Gate 2 |
+| 33 | 2.1 | Public Layout & Design System Implementation (incl. language switcher di header) | 🔴 Not Started | 2.0, Gate 1C, Gate 1.5 | 8 | Gate 2 |
 | 34 | 2.2 | Homepage (CMS-driven: hero, services overview, stats, featured case studies, testimonials, CTA) | 🔴 Not Started | 2.1 | 6 | Gate 2 |
 | 35 | 2.3 | About Page (company story, mission/vision/values, team section, certifications) | 🔴 Not Started | 2.1 | 4 | Gate 2 |
 | 36 | 2.4 | Services Listing Page (grid, filter, JSON-LD Service catalog) | 🔴 Not Started | 2.1, 1.6 | 4 | Gate 2 |
@@ -138,7 +144,7 @@
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 42 | 3.1 | SEO Implementation (meta tags, JSON-LD, canonical, sitemap.xml, robots.txt, OG images, hreflang ready) | 🔴 Not Started | Gate 2 | 6 | Gate 3 |
+| 42 | 3.1 | SEO Implementation (meta tags, JSON-LD, canonical, sitemap.xml per locale, robots.txt, OG images, hreflang ID↔EN) | 🔴 Not Started | Gate 2 | 6 | Gate 3 |
 | 43 | 3.2 | Performance Optimization (image optimization, lazy loading, critical CSS, font optimization, asset versioning, cache headers, Redis caching) | 🔴 Not Started | Gate 2 | 8 | Gate 3 |
 | 44 | 3.3 | Accessibility Audit & Fixes (semantic HTML, contrast, focus management, ARIA, form labels, alt text, keyboard nav, screen reader) | 🔴 Not Started | Gate 2, 1.5.6 | 6 | Gate 3 |
 | 45 | 3.4 | Security Hardening (CSP headers, security headers, CSRF, rate limiting, input sanitization, file upload validation, admin 2FA) | 🔴 Not Started | Gate 2 | 4 | Gate 3 |
@@ -156,7 +162,7 @@
 |-------|---------|-----------|--------|--------------|------------|-------------|
 | 47 | 4.1 | Test Suite Completion (unit 80%+, feature all CRUD, browser tests critical flows) | 🔴 Not Started | Gate 3 | 8 | Gate 4 |
 | 48 | 4.2 | Cross-Browser & Device Testing (Chrome, Firefox, Safari, Edge; iOS Safari, Chrome Android; viewports 320-1920) | 🔴 Not Started | 4.1 | 4 | Gate 4 |
-| 49 | 4.3 | Content Population & Review (Indonesian copy, images, SEO fields, form testing) | 🔴 Not Started | Gate 3 | 6 | Gate 4 |
+| 49 | 4.3 | Content Population & Review (ID + EN copy, images, SEO fields, form testing) | 🔴 Not Started | Gate 3 | 6 | Gate 4 |
 | 50 | 4.4 | Staging Deployment & Verification (SSL, env vars, migrations, seed admin, perf test, security scan) | 🔴 Not Started | 4.3 | 4 | Gate 4 |
 | 51 | 4.5 | Production Deployment (DNS cutover, health verify, Sentry monitor, GSC sitemap, uptime monitoring, handover) | 🔴 Not Started | 4.4 | 3 | **PROJECT COMPLETE** |
 
@@ -231,12 +237,13 @@ Phase 4: Test/QA/Deploy (Sequential - ~25 hrs)
 
 ## 🎯 Current Immediate Next Steps (This Week)
 
-| Priority | Task | Owner | Target |
-|----------|------|-------|--------|
-| 1 | Complete Task 1.3 (Admin Layout + fix 7 failing tests) | Dev | 2026-12-05 |
-| 2 | Create `MASTER_PLAN.md`, `PROGRESS_LOG.md`, `REVIEW_GATES.md` | Dev | 2026-12-04 |
-| 3 | Start Phase 1.5 Design System (Brand Discovery) | Dev + Stakeholder | 2026-12-05 |
-| 4 | Begin Task 1.4 Block Editor after Gate 1A | Dev | 2026-12-06 |
+| Priority | Task | Owner | Target | Status |
+|----------|------|-------|--------|--------|
+| 1 | Complete Task 1.3 UI Polish (dark mode toggle, mobile drawer, user dropdown, breadcrumbs) | Dev | 2026-12-05 | 🟡 Pending (test baseline ✅ 135 passed) |
+| 2 | ~~Create MASTER_PLAN, PROGRESS_LOG, REVIEW_GATES~~ | Dev | 2026-12-04 | ✅ Done |
+| 3 | ~~Brand Discovery (Task 1.5.1)~~ → **Stakeholder review `brand-identity/90_SYNTHESIS.md`** | Dev + Stakeholder | 2026-12-05 | 🟡 Awaiting review |
+| 4 | Design Tokens + Component Inventory (Tasks 1.5.2–1.5.3) | Dev | 2026-12-06 | 🔴 Next |
+| 5 | Begin Task 1.4 Block Editor after Gate 1A full approval | Dev | 2026-12-06 | 🔴 Blocked on Gate 1A |
 
 ---
 
@@ -247,6 +254,8 @@ Phase 4: Test/QA/Deploy (Sequential - ~25 hrs)
 | `MASTER_PLAN.md` | This file - complete work sequence | `docs/superpowers/plans/` |
 | `PROGRESS_LOG.md` | Append-only session progress log | `docs/superpowers/plans/` |
 | `REVIEW_GATES.md` | Gate criteria & approval records | `docs/superpowers/plans/` |
+| `90_SYNTHESIS.md` | **Brandbook** — master brand identity document (Task 1.5.1 output) | `brand-identity/` (project root) |
+| `module-1`..`module-7` + `state.json` | Brand discovery module captures & resumable checkpoint | `brand-identity/` (project root) |
 | `2026-12-04-company-profile-financial-consulting.md` | Original implementation plan | `docs/superpowers/plans/` |
 | `capability.md` | Product capability document | `docs/product/` |
 
