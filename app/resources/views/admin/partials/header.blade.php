@@ -1,4 +1,4 @@
-<header class="flex items-center justify-between h-16 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 lg:px-8">
+<header class="flex items-center justify-between h-16 flex-shrink-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 lg:px-8">
     <div class="flex items-center">
         {{-- Mobile menu button --}}
         <button type="button"

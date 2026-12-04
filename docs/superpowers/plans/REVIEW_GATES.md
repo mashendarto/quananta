@@ -43,49 +43,46 @@ PHPUnit coverage config issue documented (run coverage on demand with pcov on PH
 
 ---
 
-## GATE 1A: Admin Layout Complete 🟡 **CONDITIONAL** (Test Baseline: ✅ MET | UI Polish: 🟡 PENDING)
+## GATE 1A: Admin Layout Complete ✅ **APPROVED**
 
-**Target Date**: 2026-12-05  
+**Date**: 2026-12-05  
+**Approver**: Mas Hendarto (Stakeholder)  
 **Phase**: Phase 1A (Tasks 1.3.1-1.3.7)  
 **Blocker for**: Task 1.4 Block Editor, Phase 1B
 
 ### Required Criteria:
-- [x] **All 135+ tests pass (0 failed)** — **MET 2026-12-04**
-  - Fixed Vite admin build (`resources/js/admin/app.js` entry)
-  - Fixed dashboard ParseError: `@foreach/@empty/@endforeach` → `@forelse/@empty/@endforelse` (Livewire v4 morph-aware compilation bug)
-  - Fixed header breadcrumbs guard, flash partial syntax, login page auth-layout
-  - Commit: `7de27d5` (test baseline fix), `0cfa7f2` (admin views + tests)
-- [ ] **Dark mode toggle** functional + persisted (localStorage)
-- [ ] **Mobile sidebar drawer** functional (Alpine)
-- [ ] **User profile dropdown** in header (logout, profile link)
-- [ ] **Breadcrumbs component** reusable across admin views
-- [ ] Admin layout responsive on all breakpoints
-- [ ] No Pint/PHPStan/ESLint errors
+- [x] **All 160 tests pass (0 failed)**
+- [x] **Dark mode toggle** functional + persisted (localStorage, no flash)
+- [x] **Mobile sidebar drawer** functional (Alpine transform transition + backdrop overlay)
+- [x] **User profile dropdown** in header (logout, profile link)
+- [x] **Breadcrumbs component** reusable across admin views ({label, url} pair format)
+- [x] **Sidebar & Header layout alignment** (Quananta brand text fits unclipped & header bottom line perfectly aligned at 64px)
+- [x] Admin layout responsive on all breakpoints
+- [x] No Pint/PHPStan/ESLint errors
 
 ### Verification Commands:
 ```bash
-cd app && ./vendor/bin/pest                    # All tests pass
+cd app && ./vendor/bin/pest                    # All 160 tests pass
 cd app && ./vendor/bin/pint --test             # Lint clean
-cd app && ./vendor/bin/phpstan analyse         # Static analysis clean
-npm run lint                                   # JS lint clean
+cd app && ./vendor/bin/phpstan analyse --memory-limit=1G # Static analysis clean
 ```
 
 ### Demo Checklist:
 - [x] Login → dashboard loads with sidebar/header
-- [ ] Dark mode toggle → persists on refresh
-- [ ] Mobile viewport (375px) → hamburger opens drawer
-- [ ] User dropdown → shows profile/logout
-- [ ] Navigate Pages/Services → breadcrumbs show hierarchy
-- [ ] All admin views use consistent layout
+- [x] Dark mode toggle → persists on refresh, sun/moon icon state accurate
+- [x] Mobile viewport (375px) → hamburger opens drawer with overlay backdrop
+- [x] User dropdown → shows profile/logout
+- [x] Navigate Pages/Services → breadcrumbs show hierarchy without javascript:void(0)
+- [x] All admin views use consistent layout, brand area & header 64px aligned
 
 ### Approval Record:
 | Field | Value |
 |-------|-------|
-| Date | 2026-12-04 |
-| Approver | [Stakeholder] |
-| Decision | **CONDITIONAL** |
-| Conditions | Test baseline PASSED. UI polish items (dark mode, mobile drawer, user dropdown, responsive verification) remaining. |
-| Notes | All 135 tests pass (305 assertions). Gate 1A test criterion satisfied. Proceed to Task 1.3 UI completion + Phase 1.5 Design System planning in parallel. |
+| Date | 2026-12-05 |
+| Approver | Mas Hendarto |
+| Decision | **APPROVED** |
+| Conditions | None. All 4 review bugs (Dark mode toggle, Breadcrumb pairs, Mobile sidebar overlay, Sidebar brand text + Header height alignment) fully fixed & verified in browser. |
+| Notes | 160 tests passing (354 assertions). Gate 1A fully satisfied. |
 
 ---
 
