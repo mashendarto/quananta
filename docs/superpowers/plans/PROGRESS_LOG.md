@@ -286,3 +286,6 @@
 ### Review Gate Status:
 - **Gate 1A: 🟡 RE-VERIFICATION PENDING** — 3/3 bug fixed, test baseline naik 154→159
 - Gate 1.5: 🟡 IN PROGRESS — brandbook menunggu review stakeholder
+
+### Addendum (2026-12-05, re-review):
+- **Bug 4 — teks brand sidebar terpotong di atas**: `APP_NAME="Quananta Financial Consulting"` wrap ±3 baris pada `text-xl`, meluap dari bar brand `h-16` tetap → "Quananta" tumpul di tepi atas. Fix: `text-base font-bold leading-tight` + ikon `w-7` + `min-w-0` pada anchor/span agar nama panjang wrap di dalam bar. Commit `fbee79a`. Tests: 160 passed (354 assertions).
