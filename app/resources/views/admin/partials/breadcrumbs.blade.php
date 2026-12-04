@@ -1,7 +1,7 @@
 @if(count($breadcrumbs) > 1)
     <nav class="flex mb-6" aria-label="Breadcrumb">
         <ol class="inline-flex items-center space-x-1 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
-            @foreach($breadcrumbs as $index => $breadcrumb)
+            @forelse($breadcrumbs as $index => $breadcrumb)
                 <li class="flex items-center">
                     @if($index > 0)
                         <svg class="w-4 h-4 text-gray-400 dark:text-gray-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -19,7 +19,11 @@
                         </span>
                     @endif
                 </li>
-            @endforeach
+            @empty
+                <li class="text-sm font-medium text-gray-900 dark:text-white" aria-current="page">
+                    {{ __('Dashboard') }}
+                </li>
+            @endforelse
         </ol>
     </nav>
 @endif

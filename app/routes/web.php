@@ -1,9 +1,13 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\BlogPostController;
+use App\Http\Controllers\Admin\CaseStudyController;
+use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\TeamMemberController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
@@ -19,6 +23,10 @@ Route::prefix('admin')
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
+        // Profile (stub — full profile management comes later)
+        Route::get('/profile', fn () => view('admin.profile'))
+            ->name('profile.edit');
+
         // Pages
         Route::resource('pages', PageController::class)
             ->names('pages');
@@ -28,19 +36,19 @@ Route::prefix('admin')
             ->names('services');
 
         // Team Members
-        Route::resource('team-members', \App\Http\Controllers\Admin\TeamMemberController::class)
+        Route::resource('team-members', TeamMemberController::class)
             ->names('team-members');
 
         // Case Studies
-        Route::resource('case-studies', \App\Http\Controllers\Admin\CaseStudyController::class)
+        Route::resource('case-studies', CaseStudyController::class)
             ->names('case-studies');
 
         // Blog Posts
-        Route::resource('blog-posts', \App\Http\Controllers\Admin\BlogPostController::class)
+        Route::resource('blog-posts', BlogPostController::class)
             ->names('blog-posts');
 
         // Contact Submissions
-        Route::resource('contact-submissions', \App\Http\Controllers\Admin\ContactSubmissionController::class)
+        Route::resource('contact-submissions', ContactSubmissionController::class)
             ->names('contact-submissions')
             ->only(['index', 'show', 'destroy', 'update']);
     });

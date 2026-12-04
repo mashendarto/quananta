@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* Hide elements until Alpine initializes (prevents dropdown flash) */
+[x-cloak] {
+    display: none !important;
+}
+
 @theme {
     --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
 }

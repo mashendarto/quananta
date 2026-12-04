@@ -49,7 +49,7 @@ class PageController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'slug' => 'required|string|max:255|unique:pages,slug,' . $page->id,
+            'slug' => 'required|string|max:255|unique:pages,slug,'.$page->id,
             'status' => 'in:draft,published',
             'published_at' => 'nullable|date|before_or_now',
         ]);

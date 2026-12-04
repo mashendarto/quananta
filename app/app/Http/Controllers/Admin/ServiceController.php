@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use Illuminate\Http\Request;
-use Spatie\Activitylog\Models\Concerns\LogsActivity;
 
 class ServiceController extends Controller
 {
@@ -53,7 +52,7 @@ class ServiceController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'slug' => 'nullable|string|max:255|unique:services,slug,' . $service->id,
+            'slug' => 'nullable|string|max:255|unique:services,slug,'.$service->id,
             'short_description' => 'nullable|string',
             'description' => 'nullable|string',
             'icon' => 'nullable|string|max:255',

@@ -191,33 +191,55 @@
 
 ---
 
-## [TEMPLATE FOR FUTURE ENTRIES]
+## 2026-12-04 - Task 1.3 UI Polish Complete: Dark Mode, Mobile Drawer, User Dropdown, Breadcrumbs
 
-## YYYY-MM-DD - Task X.Y: [Task Name]
-
-**Session Type**: [Feature / Bugfix / Planning / Refactor]  
-**Duration**: ~X hours  
-**Tasks Completed**: [Task IDs]  
-**Status**: [NOT_STARTED | IN_PROGRESS | IN_REVIEW | DONE | BLOCKED]
+**Session Type**: Feature (TDD)  
+**Duration**: ~1 hour  
+**Tasks Completed**: 1.3 (UI Polish)  
+**Status**: ✅ DONE — **Gate 1A FULL APPROVAL REQUESTED**
 
 ### Completed Work:
-- [Bullet points of what was done]
+- **Dark Mode Toggle** (already existed, verified via TDD): localStorage persist, `prefers-color-scheme` fallback, Alpine `$watch` syncs HTML `dark` class, sun/moon icon swap
+- **Mobile Drawer** (already existed, verified via TDD): `sidebarOpen` state, `@click="sidebarOpen = true/false"`, `x-transition` enter/leave, responsive `lg:translate-x-0 lg:static`, overlay click-to-close
+- **User Dropdown** (NEW — implemented via TDD):
+  - Dropdown menu with user name/email display
+  - **Profil** link → `admin.profile.edit` (stub route + placeholder view created)
+  - **Keluar** button → POST form to `admin.logout` with CSRF
+  - Click-outside close via `@click.outside` (Alpine)
+  - ESC key close via `@keydown.escape.window`
+  - Arrow animation (`rotate-180` transition)
+  - `x-cloak` to prevent flash (added `[x-cloak] { display: none !important; }` to app.css)
+- **Breadcrumbs** (FIXED — Livewire 4 compat): `@foreach` → `@forelse/@empty/@endforelse` pattern (morph-aware compilation requirement); `aria-current="page"` on last item
+
+### Files Changed:
+- `tests/Feature/Admin/AdminLayoutTest.php` (new — 19 tests, 29 assertions)
+- `resources/views/admin/partials/header.blade.php` (user dropdown implementation)
+- `resources/views/admin/partials/breadcrumbs.blade.php` (`@forelse` pattern fix)
+- `resources/css/app.css` (added `[x-cloak]` rule)
+- `routes/web.php` (added `admin.profile.edit` stub route)
+- `resources/views/admin/profile.blade.php` (new placeholder view)
 
 ### Commits:
-- `<hash>` - [commit message]
+- `7de27d5` - fix: Vite admin entry + dashboard @forelse
+- `0cfa7f2` - fix: header breadcrumbs guard + flash session() syntax
+- `3063355` - fix: auth-layout component + login migration + sidebar null-safety
+- (Current changes to be committed)
 
 ### Test Results:
-- [X passed, Y failed - details]
-
-### Blockers/Issues:
-- [Any blockers or issues encountered]
+- **154 passed, 0 failed (334 assertions)** — **+19 tests** from baseline 135
+- All 4 Task 1.3 UI features covered with granular TDD (RED→GREEN→REFACTOR)
+- No regressions; pre-existing 8 PHPStan errors unchanged (4 missing controllers registered ahead, 4 view-string for views not yet created — planned for Task 1.4+)
 
 ### Decisions Made:
-- [Key technical/design decisions]
+1. Profile route stub with closure + view placeholder (full profile = later task)
+2. `@forelse` pattern enforced for all new Blade loops (Livewire v4 morph-aware rule)
+3. `x-cloak` CSS rule required for any Alpine `x-show`/`x-cloak` usage
 
 ### Next Session Plan:
-1. [Next actionable item]
-2. [Next actionable item]
+1. Commit current changes
+2. **Gate 1A Full Approval** — stakeholder sign-off on completed Task 1.3
+3. Parallel: Stakeholder review `brand-identity/90_SYNTHESIS.md` for Phase 1.5 continuation
 
 ### Review Gate Status:
-- Gate X: [PENDING | APPROVED | REJECTED] - [Date] - [Approver notes]
+- **Gate 1A: 🟢 READY FOR APPROVAL** — Test baseline ✅ (135→154 passed), UI polish ✅ (4/4 features TDD-verified), no regressions
+- Gate 1.5: 🟡 IN PROGRESS — 1.5.1 ✅ done, awaiting stakeholder review brandbook
