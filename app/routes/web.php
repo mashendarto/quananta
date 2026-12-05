@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\TeamMemberController;
+use App\Http\Controllers\PageController as PublicPageController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
@@ -74,3 +75,7 @@ Route::prefix('admin')
             ->name('login')
             ->middleware('throttle:5,1');
     });
+
+// Dynamic Page Route (catch-all — must stay last so it never shadows other routes)
+Route::get('/{slug}', [PublicPageController::class, 'show'])
+    ->name('pages.show');
