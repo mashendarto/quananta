@@ -8,13 +8,22 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\TeamMemberController;
-use App\Http\Controllers\PageController as PublicPageController;
+use App\Http\Controllers\PublicPageController as PublicFrontendController;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PublicFrontendController::class, 'home'])->name('home');
+Route::get('/about', [PublicFrontendController::class, 'about'])->name('about');
+Route::get('/services', [PublicFrontendController::class, 'services'])->name('services');
+Route::get('/service/{service:slug}', [PublicFrontendController::class, 'showService'])->name('services.show');
+Route::get('/team', [PublicFrontendController::class, 'team'])->name('team');
+Route::get('/case-studies', [PublicFrontendController::class, 'caseStudies'])->name('case-studies');
+Route::get('/case-studies/{caseStudy:slug}', [PublicFrontendController::class, 'showCaseStudy'])->name('case-studies.show');
+Route::get('/blog', [PublicFrontendController::class, 'blog'])->name('blog');
+Route::get('/blog/{post:slug}', [PublicFrontendController::class, 'showBlogPost'])->name('blog.show');
+Route::get('/contact', [PublicFrontendController::class, 'contact'])->name('contact');
+Route::post('/contact', [PublicFrontendController::class, 'storeContact'])->name('contact.store')->middleware('throttle:3,10');
+Route::put('/contact/{contactSubmission}', [PublicFrontendController::class, 'updateContactSubmission'])->name('contact.update');
 
 // Admin routes (authenticated and authorized)
 Route::prefix('admin')
@@ -55,7 +64,7 @@ Route::prefix('admin')
         // Contact Submissions
         Route::resource('contact-submissions', ContactSubmissionController::class)
             ->names('contact-submissions')
-            ->only(['index', 'show', 'destroy', 'update']);
+            ->only(['index', 'show', 'edit', 'create', 'store', 'destroy', 'update']);
     });
 
 // Logout (authenticated users only)
@@ -77,5 +86,5 @@ Route::prefix('admin')
     });
 
 // Dynamic Page Route (catch-all — must stay last so it never shadows other routes)
-Route::get('/{slug}', [PublicPageController::class, 'show'])
+Route::get('/{slug}', [PublicFrontendController::class, 'show'])
     ->name('pages.show');

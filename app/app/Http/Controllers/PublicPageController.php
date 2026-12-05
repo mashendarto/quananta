@@ -1,0 +1,232 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Enums\Status;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\ContactSubmissionRequest;
+use App\Models\BlogPost;
+use App\Models\CaseStudy;
+use App\Models\ContactSubmission;
+use App\Models\Page;
+use App\Models\Service;
+use App\Models\TeamMember;
+use App\Services\Blocks\BlockRenderer;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class PublicPageController extends Controller
+{
+    /**
+     * Display the home page.
+     */
+    public function home(): View
+    {
+        $services = Service::query()
+            ->published()
+            ->orderBy('sort_order')
+            ->get();
+
+        $caseStudies = CaseStudy::query()
+            ->published()
+            ->orderBy('sort_order')
+            ->get();
+
+        $teamMembers = TeamMember::query()
+            ->published()
+            ->get();
+
+        $featuredPosts = BlogPost::query()
+            ->published()
+            ->orderBy('published_at', 'desc')
+            ->limit(3)
+            ->get();
+
+        return view('public.home', compact('services', 'caseStudies', 'teamMembers', 'featuredPosts'));
+    }
+
+    /**
+     * Display the about page.
+     */
+    public function about(): View
+    {
+        // Try to find a page with slug 'about'
+        $page = Page::query()
+            ->published()
+            ->where('slug', 'about')
+            ->first();
+
+        $renderedContent = $page ? app(BlockRenderer::class)->render($page->content_blocks ?? []) : '';
+
+        return view('public.about', [
+            'page' => $page,
+            'renderedContent' => $renderedContent,
+        ]);
+    }
+
+    /**
+     * Display the services listing page.
+     */
+    public function services(): View
+    {
+        $services = Service::query()
+            ->published()
+            ->orderBy('sort_order')
+            ->get();
+
+        return view('public.services', compact('services'));
+    }
+
+    /**
+     * Display a single service page.
+     */
+    public function showService(Service $service): View
+    {
+        if ($service->status !== Status::ACTIVE) {
+            abort(404);
+        }
+
+        $renderedContent = app(BlockRenderer::class)->render($service->full_content ?? []);
+
+        return view('public.services.show', [
+            'service' => $service,
+            'renderedContent' => $renderedContent,
+        ]);
+    }
+
+    /**
+     * Display the team page.
+     */
+    public function team(): View
+    {
+        $teamMembers = TeamMember::query()
+            ->published()
+            ->orderBy('sort_order')
+            ->get();
+
+        return view('public.team', compact('teamMembers'));
+    }
+
+    /**
+     * Display the case studies listing page.
+     */
+    public function caseStudies(): View
+    {
+        $caseStudies = CaseStudy::query()
+            ->published()
+            ->orderBy('sort_order')
+            ->get();
+
+        return view('public.case-studies', compact('caseStudies'));
+    }
+
+    /**
+     * Display a single case study page.
+     */
+    public function showCaseStudy(CaseStudy $caseStudy): View
+    {
+        if ($caseStudy->status !== Status::ACTIVE) {
+            abort(404);
+        }
+
+        $renderedContent = app(BlockRenderer::class)->render($caseStudy->results ?? []);
+
+        return view('public.case-studies.show', [
+            'caseStudy' => $caseStudy,
+            'renderedContent' => $renderedContent,
+        ]);
+    }
+
+    /**
+     * Display the blog listing page.
+     */
+    public function blog(): View
+    {
+        $posts = BlogPost::query()
+            ->published()
+            ->orderBy('published_at', 'desc')
+            ->paginate(10);
+
+        return view('public.blog', compact('posts'));
+    }
+
+    /**
+     * Display a single blog post page.
+     */
+    public function showBlogPost(BlogPost $post): View
+    {
+        if ($post->status !== Status::ACTIVE) {
+            abort(404);
+        }
+
+        $renderedContent = app(BlockRenderer::class)->render($post->content_blocks ?? []);
+
+        return view('public.blog.show', [
+            'post' => $post,
+            'renderedContent' => $renderedContent,
+        ]);
+    }
+
+    /**
+     * Display the contact page.
+     */
+    public function contact(): View
+    {
+        return view('public.contact');
+    }
+
+    /**
+     * Display a dynamic page by slug.
+     */
+    public function show(string $slug): View
+    {
+        $page = Page::query()
+            ->published()
+            ->where('slug', $slug)
+            ->firstOrFail();
+
+        $renderedContent = app(BlockRenderer::class)->render($page->content_blocks ?? []);
+
+        return view('public.page', [
+            'page' => $page,
+            'renderedContent' => $renderedContent,
+        ]);
+    }
+
+    /**
+     * Handle contact form submission via AJAX (no create route).
+     */
+    public function storeContact(ContactSubmissionRequest $request)
+    {
+        $submission = ContactSubmission::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'message' => $request->message,
+            'status' => \App\Enums\LeadStatus::NEW->value,
+        ]);
+
+        // Send notification email to admin
+        \Mail::to(config('mail.from.address'))->send(new \App\Mail\ContactSubmissionReceived($submission));
+
+        return redirect()->route('contact')
+            ->with('success', 'Terima kasih! Pesan Anda telah dikirim.');
+    }
+
+    /**
+     * Handle contact form submission via AJAX (no create route).
+     */
+    public function updateContactSubmission(Request $request, ContactSubmission $contactSubmission)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'phone' => 'nullable|string|max:20',
+            'subject' => 'required|string|max:255',
+            'message' => 'required|string|min:10',
+        ]);
+
+        $contactSubmission->update($validated);
+
+        return response()->json(['success' => true]);
+    }
+}
