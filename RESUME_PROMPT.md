@@ -10,7 +10,8 @@ Servers (sudah jalan, tinggal refresh):
 - Laravel: php artisan serve --host=127.0.0.1 --port=8000 → http://localhost:8000
 - Vite HMR: npm run dev → http://localhost:5173
 
-Login Demo: admin@quananta.test / password (role: admin)
+Login Demo lokal: admin@quananta.com / password (role: admin, guard: web)
+Provisioning: jalankan `php artisan db:seed` dari direktori `app` setelah migrasi, dengan `APP_ENV=local`. Seeder dapat diulang tanpa mereset password yang sudah diganti. Akun demo tidak dibuat di staging/production.
 
 ---
 ✅ YANG SUDAH SELESAI (JANGAN DIULANG)

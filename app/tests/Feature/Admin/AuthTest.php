@@ -23,6 +23,39 @@ test('guest is redirected from admin dashboard to login', function () {
     $response->assertRedirect(route('admin.login'));
 });
 
+test('login form respects the remember me selection', function (bool $remember) {
+    $admin = User::factory()->create()->assignRole('admin');
+    $page = $this->get(route('admin.login'))->assertOk();
+    $document = new DOMDocument;
+    @$document->loadHTML($page->getContent());
+    $xpath = new DOMXPath($document);
+    $payload = [];
+
+    // Submit the controls a browser would send, including any hidden defaults.
+    foreach ($xpath->query('//form//input[@name]') as $input) {
+        if ($input->getAttribute('type') === 'checkbox' && ! $remember) {
+            continue;
+        }
+
+        $payload[$input->getAttribute('name')] = $input->getAttribute('value')
+            ?: ($input->getAttribute('type') === 'checkbox' ? 'on' : '');
+    }
+
+    $payload['email'] = $admin->email;
+    $payload['password'] = 'password';
+    $response = $this->post(route('admin.login'), $payload);
+    $response->assertRedirect(route('admin.dashboard'));
+    $this->assertAuthenticatedAs($admin);
+
+    $cookie = auth()->guard('web')->getRecallerName();
+
+    if ($remember) {
+        $response->assertCookie($cookie);
+    } else {
+        $response->assertCookieMissing($cookie);
+    }
+})->with(['unchecked' => false, 'checked' => true]);
+
 test('user can log in with valid credentials', function () {
     $user = User::factory()->create();
 

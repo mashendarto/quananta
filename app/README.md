@@ -7,6 +7,28 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Login admin lokal Quananta
+
+Pastikan `.env` menggunakan `APP_ENV=local` dan koneksi database pengembangan yang benar. Lingkungan lokal saat perbaikan login memakai PostgreSQL database `quananta`; `.env.example` masih menyediakan pilihan SQLite.
+
+Dari direktori ini, jalankan:
+
+```sh
+php artisan migrate
+php artisan db:seed
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+Buka `http://localhost:8000/admin/login` dengan email **admin@quananta.com** dan password awal **password**. Seeder membuat role `admin` dan `editor` untuk guard `web`, lalu memberikan role `admin` ke akun tersebut. Pengguna lain tidak dihapus. Menjalankan seeder ulang tidak menggandakan akun/role atau menimpa password dan profil yang sudah diubah.
+
+Kredensial demo ini hanya disediakan pada environment `local` dan `testing`. Seeder tidak membuat akun demo di staging atau production, termasuk ketika dipanggil dengan `--force`.
+
+Tes regresi login dapat dijalankan tanpa mengubah database pengembangan:
+
+```sh
+DB_CONNECTION=sqlite DB_DATABASE=:memory: DB_URL='' ./vendor/bin/pest tests/Feature/Admin/LocalAdminSeederTest.php tests/Feature/Admin/AuthTest.php tests/Feature/Admin/MiddlewareTest.php tests/Feature/Admin/AdminLayoutTest.php
+```
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
