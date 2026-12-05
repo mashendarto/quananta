@@ -289,3 +289,69 @@
 
 ### Addendum (2026-12-05, re-review):
 - **Bug 4 — teks brand sidebar terpotong di atas**: `APP_NAME="Quananta Financial Consulting"` wrap ±3 baris pada `text-xl`, meluap dari bar brand `h-16` tetap → "Quananta" tumpul di tepi atas. Fix: `text-base font-bold leading-tight` + ikon `w-7` + `min-w-0` pada anchor/span agar nama panjang wrap di dalam bar. Commit `fbee79a`. Tests: 160 passed (354 assertions).
+
+---
+
+## 2026-12-05 - Task 1.4.6: Per-Type Block Validation via Registry Rules ✅
+
+**Session Type**: TDD Implementation  
+**Duration**: ~45 minutes  
+**Tasks Completed**: 1.4.6  
+**Status**: ✅ DONE
+
+### Completed Work:
+- **Per-type validation**: `ValidContentBlocks` now validates each block's `data` against `rules` from the BlockRegistry
+- **Error messages**: Fail with positioned message "Blok #N (Label): error" in Indonesian
+- **Security hardening**: Strip unknown data keys using registry `fields` names — prevents JSON injection of arbitrary variables into block view scope
+- **Contract fix**: `normalized()` now returns `null` on any failure (was accumulating blocks before subsequent `$fail` call)
+- **Field preservation**: Fields without rules (`button_text`, `button_url`, `caption`) kept intact because strip uses `fields`, not `rules`
+
+### Files Changed:
+- `app/Rules/ValidContentBlocks.php` - Added per-block validation loop, field whitelisting
+- `tests/Unit/Rules/ValidContentBlocksTest.php` - NEW (7 tests, 15 assertions)
+- `tests/Feature/Blocks/BlockEditorPersistenceTest.php` - Added per-type validation tests
+
+### Test Results:
+- **Suite: 272 passed, 0 failed (883 assertions)** — baseline 263 + 9 new tests
+- Pint: clean
+- PHPStan L5: 6 pre-existing documented errors (unchanged)
+
+### Commits:
+- `340ad79` - feat(blocks): per-type data validation via registry rules
+
+---
+
+## 2026-12-05 - Task 1.4.7: CRUD Test, Page Show View, Render Match ✅
+
+**Session Type**: TDD Implementation + Bug Fix  
+**Duration**: ~1 hour  
+**Tasks Completed**: 1.4.7  
+**Status**: ✅ DONE
+
+### Completed Work:
+- **Admin Page Show view**: Created `resources/views/admin/pages/show.blade.php` — displays published page content using shared BlockRenderer
+- **Page CRUD tests**: Added `tests/Feature/Admin/PageCrudTest.php` — index, create/store, destroy, show coverage
+- **Render-match test**: Proves public page HTML contains same block-rendered content as shared BlockRenderer
+
+### Key Test: Render-Match Validation
+Test verifies that public pages render content blocks via the **exact same BlockRenderer** used by the admin preview endpoint — guaranteeing preview = public output by construction.
+
+### Files Changed:
+- `resources/views/admin/pages/show.blade.php` - NEW view (admin page detail)
+- `app/Http/Controllers/Admin/PageController.php` - Added `renderedContent` to show method
+- `tests/Feature/Admin/PageCrudTest.php` - NEW (4 tests)
+- `tests/Feature/Public/PageDisplayTest.php` - Added render-match test
+
+### Test Results:
+- **Suite: 277 passed, 0 failed (901 assertions)** — +5 tests
+- Pint: clean
+- PHPStan L5: 6 pre-existing errors (unrelated to new code)
+
+### Commits:
+- `31504db` - docs(1.4.7): CRUD test, page show view, render-match test
+
+---
+
+## Review Gate Status:
+- **Gate 1A: 🟢 APPROVED** — 160→159 passed (stability), stakeholder re-verified in browser
+- **Gate 1B: ⏳ IN PROGRESS** — Task 1.4.6 ✅ + 1.4.7 ✅; awaiting Stakeholder review for demo
