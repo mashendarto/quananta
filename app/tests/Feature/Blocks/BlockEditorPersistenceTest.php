@@ -105,6 +105,40 @@ describe('Block editor persistence via PageController', function () {
         $response->assertSessionHasErrors('content_blocks');
     });
 
+    test('store rejects block data violating per-type registry rules', function () {
+        $payload = json_encode([
+            ['type' => 'hero', 'data' => ['heading' => str_repeat('x', 256)]],
+        ]);
+
+        $response = $this->actingAs($this->admin)->post(route('admin.pages.store'), [
+            'title' => 'Heading Kepanjangan',
+            'slug' => 'heading-kepanjangan',
+            'content_blocks' => $payload,
+        ]);
+
+        $response->assertSessionHasErrors('content_blocks');
+        expect(Page::where('slug', 'heading-kepanjangan')->exists())->toBeFalse();
+
+        $message = session('errors')->get('content_blocks')[0] ?? '';
+        expect($message)->toContain('Blok #1')->toContain('Hero');
+    });
+
+    test('store strips keys outside the block field definitions', function () {
+        $payload = json_encode([
+            ['type' => 'text', 'data' => ['text' => 'Aman', 'rogue' => 'dibuang']],
+        ]);
+
+        $this->actingAs($this->admin)->post(route('admin.pages.store'), [
+            'title' => 'Halaman Bersih',
+            'slug' => 'halaman-bersih',
+            'content_blocks' => $payload,
+        ]);
+
+        $page = Page::where('slug', 'halaman-bersih')->first();
+
+        expect($page->contentBlocks()[0]['data'])->toBe(['text' => 'Aman']);
+    });
+
     test('store allows pages without content_blocks (nullable)', function () {
         $response = $this->actingAs($this->admin)->post(route('admin.pages.store'), [
             'title' => 'Halaman Polos',

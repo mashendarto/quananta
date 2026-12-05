@@ -5,6 +5,7 @@ namespace App\Rules;
 use App\Services\Blocks\BlockRegistry;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Translation\PotentiallyTranslatedString;
 
@@ -54,7 +55,12 @@ class ValidContentBlocks implements ValidationRule
             return;
         }
 
+        $position = 0;
+        $blocks = [];
+
         foreach ($decoded as $block) {
+            $position++;
+
             if (! is_array($block)) {
                 $fail('Setiap blok harus berupa objek.');
 
@@ -77,7 +83,27 @@ class ValidContentBlocks implements ValidationRule
                 return;
             }
 
-            $this->normalized[] = [
+            $definition = $this->registry->getDefinition($type);
+
+            $validator = Validator::make($data, $definition['rules']);
+
+            if ($validator->fails()) {
+                $fail(sprintf(
+                    'Blok #%d (%s): %s',
+                    $position,
+                    $definition['label'],
+                    $validator->errors()->first(),
+                ));
+
+                return;
+            }
+
+            // Keep only fields declared in the registry so hand-crafted JSON
+            // cannot inject arbitrary variables into the block view scope.
+            $known = array_column($definition['fields'], 'name');
+            $data = array_intersect_key($data, array_flip($known));
+
+            $blocks[] = [
                 'id' => is_string($block['id'] ?? null) && $block['id'] !== ''
                     ? $block['id']
                     : (string) Str::ulid(),
@@ -85,6 +111,8 @@ class ValidContentBlocks implements ValidationRule
                 'data' => $data,
             ];
         }
+
+        $this->normalized = $blocks;
     }
 
     /**
