@@ -54,7 +54,9 @@ class PageController extends Controller
 
     public function show(Page $page)
     {
-        return view('admin.pages.show', compact('page'));
+        $renderedContent = app(BlockRenderer::class)->render($page->contentBlocks() ?? []);
+
+        return view('admin.pages.show', compact('page', 'renderedContent'));
     }
 
     public function edit(Page $page)

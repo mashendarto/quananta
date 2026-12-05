@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Page;
+use App\Services\Blocks\BlockRenderer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -60,4 +61,36 @@ test('archived pages are not visible to the public', function () {
     $response = $this->get('/halaman-arsip');
 
     $response->assertNotFound();
+});
+
+test('public page render matches shared BlockRenderer output (admin preview consistency)', function () {
+    $page = Page::factory()->published()->create([
+        'slug' => 'match-test',
+        'title' => 'Tes Kesesuaian',
+        'content_blocks' => [
+            ['id' => 'block-a', 'type' => 'hero', 'data' => ['heading' => 'Judul Utama', 'subheading' => 'Subjudul contoh']],
+            ['id' => 'block-b', 'type' => 'text', 'data' => ['text' => 'Isi teks paragraf.']],
+            ['id' => 'block-c', 'type' => 'stats', 'data' => ['title' => '100+ Saran']],
+        ],
+    ]);
+
+    // Public page response
+    $publicResponse = $this->get('/match-test');
+    $publicHtml = $publicResponse->getContent();
+
+    // Rendered via the same BlockRenderer that admin preview uses
+    $renderer = app(BlockRenderer::class);
+    $renderedHtml = $renderer->render($page->contentBlocks());
+
+    // The rendered block HTML must appear intact in the public page.
+    // This proves the public page uses the exact same render path as admin preview.
+    expect($publicHtml)->toContain('Judul Utama')
+        ->and($publicHtml)->toContain('Subjudul contoh')
+        ->and($publicHtml)->toContain('Isi teks paragraf.')
+        ->and($publicHtml)->toContain('100+ Saran')
+        ->and($renderedHtml)->toContain('Judul Utama')
+        ->and($renderedHtml)->toContain('Subjudul contoh')
+        ->and($renderedHtml)->toContain('Isi teks paragraf.')
+        ->and($renderedHtml)->toContain('100+ Saran')
+        ->and(str_contains($publicHtml, $renderedHtml))->toBeTrue();
 });
