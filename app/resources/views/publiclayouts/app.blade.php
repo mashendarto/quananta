@@ -16,10 +16,10 @@
         <!-- Header -->
         <header class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between items-center h-16">
+                <div class="flex justify-between items-center h-24">
                     <!-- Logo -->
-                    <a href="{{ route('home') }}" class="flex items-center">
-                        <img src="{{ asset('images/logo-primary.svg') }}" alt="{{ config('app.name') }}" class="h-8 w-auto">
+                    <a href="{{ route('home') }}" class="flex items-center py-2">
+                        <img src="{{ asset('images/logo-primary.svg') }}" alt="{{ config('app.name') }}" class="h-16 w-auto max-h-16">
                     </a>
 
                     <!-- Desktop Navigation -->
