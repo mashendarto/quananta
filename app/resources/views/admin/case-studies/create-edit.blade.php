@@ -1,0 +1,151 @@
+<x-admin-layout :breadcrumbs="[['label' => 'Dashboard', 'url' => route('admin.dashboard')], ['label' => 'Studi Kasus', 'url' => route('admin.case-studies.index')], ['label' => $caseStudy ? 'Edit' : 'Tambah', 'url' => null]]">
+    <x-slot:title>{{ $caseStudy ? 'Edit Studi Kasus' : 'Tambah Studi Kasus' }}</x-slot:title>
+
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $caseStudy ? 'Edit Studi Kasus' : 'Tambah Studi Kasus' }}</h1>
+        <p class="text-gray-600 dark:text-gray-400 mt-1">{{ $caseStudy ? 'Perbarui informasi studi kasus' : 'Buat studi kasus baru' }}</p>
+    </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow max-w-4xl">
+        <form action="{{ $caseStudy ? route('admin.case-studies.update', $caseStudy) : route('admin.case-studies.store') }}" method="POST" enctype="multipart/form-data" class="p-6 space-y-6">
+            @csrf
+            @if ($caseStudy)
+                @method('PUT')
+            @endif
+
+            @if ($errors->any())
+                <div class="bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg p-4">
+                    <p class="text-sm text-red-800 dark:text-red-200 font-medium mb-2">Terdapat kesalahan validasi:</p>
+                    <ul class="list-disc list-inside text-sm text-red-700 dark:text-red-300 space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <div>
+                <label for="title" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Judul <span class="text-red-500">*</span></label>
+                <input type="text" id="title" name="title" value="{{ old('title', $caseStudy->title ?? '') }}" required
+                       class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                       placeholder="Contoh: Proyek Pembiayaan Infrastruktur Toll Jakarta">
+                @error('title')
+                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="slug" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Slug (URL) <span class="text-red-500">*</span></label>
+                <input type="text" id="slug" name="slug" value="{{ old('slug', $caseStudy->slug ?? '') }}" required
+                       class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                       placeholder="proyek-pembiayaan-infrastruktur-toll-jakarta">
+                @error('slug')
+                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Deskripsi <span class="text-red-500">*</span></label>
+                <textarea id="description" name="description" rows="6" required
+                          class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                          placeholder="Tulis deskripsi lengkap studi kasus...">{{ old('description', $caseStudy->description ?? '') }}</textarea>
+                @error('description')
+                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="results" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Hasil (Array JSON)</label>
+                <textarea id="results" name="results" rows="4"
+                          class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors font-mono text-sm"
+                          placeholder='["Mencapai dana Rp 500M", "Sukses restructuring utang", "Mempercepat timeline 3 bulan"]'>{{ old('results', is_array($caseStudy->results ?? null) ? json_encode($caseStudy->results, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : ($caseStudy->results ?? '')) }}</textarea>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Format array JSON. Contoh: <code class="bg-gray-100 dark:bg-gray-800 px-1 rounded">["Hasil 1", "Hasil 2"]</code></p>
+                @error('results')
+                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label for="client_name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Klien</label>
+                    <input type="text" id="client_name" name="client_name" value="{{ old('client_name', $caseStudy->client_name ?? '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                           placeholder="Contoh: PT Infrastruktur Nusantara">
+                    @error('client_name')
+                        <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div>
+                    <label for="project_duration" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Durasi Proyek</label>
+                    <input type="text" id="project_duration" name="project_duration" value="{{ old('project_duration', $caseStudy->project_duration ?? '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                           placeholder="Contoh: 6 bulan">
+                    @error('project_duration')
+                        <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div>
+                    <label for="project_value" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nilai Proyek</label>
+                    <input type="text" id="project_value" name="project_value" value="{{ old('project_value', $caseStudy->project_value ?? '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                           placeholder="Contoh: Rp 500 Miliar">
+                    @error('project_value')
+                        <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
+                    <select id="status" name="status"
+                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                        <option value="draft" {{ (old('status', $caseStudy->status ?? 'draft') === 'draft') ? 'selected' : '' }}>Draf</option>
+                        <option value="pending" {{ (old('status', $caseStudy->status ?? 'draft') === 'pending') ? 'selected' : '' }}>Menunggu</option>
+                        <option value="active" {{ (old('status', $caseStudy->status ?? 'draft') === 'active') ? 'selected' : '' }}>Aktif</option>
+                        <option value="inactive" {{ (old('status', $caseStudy->status ?? 'draft') === 'inactive') ? 'selected' : '' }}>Tidak Aktif</option>
+                        <option value="archived" {{ (old('status', $caseStudy->status ?? 'draft') === 'archived') ? 'selected' : '' }}>Diarsipkan</option>
+                        <option value="rejected" {{ (old('status', $caseStudy->status ?? 'draft') === 'rejected') ? 'selected' : '' }}>Ditolak</option>
+                    </select>
+                    @error('status')
+                        <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div>
+                    <label for="published_at" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tanggal Terbit</label>
+                    <input type="datetime-local" id="published_at" name="published_at" value="{{ old('published_at', $caseStudy?->published_at ? $caseStudy->published_at->format('Y-m-d\TH:i') : '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Kosongkan jika belum dipublikasikan.</p>
+                    @error('published_at')
+                        <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Layanan Terkait</label>
+                <div class="space-y-2">
+                    @foreach ($services as $service)
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" name="services[]" value="{{ $service->id }}"
+                                   {{ $caseStudy && $caseStudy->services->contains('id', $service->id) ? 'checked' : '' }}
+                                   class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                            <span class="text-sm text-gray-900 dark:text-white">{{ $service->title }}</span>
+                        </label>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
+                <a href="{{ route('admin.case-studies.index') }}"
+                   class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    Batal
+                </a>
+                <button type="submit"
+                        class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-colors">
+                    {{ $caseStudy ? 'Perbarui' : 'Buat' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</x-admin-layout>

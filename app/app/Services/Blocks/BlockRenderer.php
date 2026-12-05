@@ -2,8 +2,6 @@
 
 namespace App\Services\Blocks;
 
-use Illuminate\Contracts\View\View;
-
 /**
  * Renders normalized content blocks into HTML using the shared block views
  * under resources/views/blocks. These are the exact views the public
@@ -51,10 +49,10 @@ class BlockRenderer
      *
      * @param  array<string, mixed>  $data
      */
-    protected function renderBlock(string $type, array $data, string $id): View
+    protected function renderBlock(string $type, array $data, string $id): string
     {
         $data['blockId'] = $id;
 
-        return view('blocks.'.$type, $data);
+        return view('blocks.'.$type, $data)->render();
     }
 }

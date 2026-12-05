@@ -8,6 +8,8 @@ use App\Models\Concerns\HasOrdering;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Sluggable\HasSlug;
@@ -18,7 +20,7 @@ use Spatie\Sluggable\SlugOptions;
  */
 class TeamMember extends Model implements HasMedia
 {
-    use HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia;
+    use HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia, LogsActivity;
 
     protected $fillable = [
         'name',
@@ -66,5 +68,13 @@ class TeamMember extends Model implements HasMedia
         $this->addMediaCollection('photo')
             ->singleFile()
             ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logAll()
+            ->logOnlyDirty()
+            ->useLogName('team_member');
     }
 }

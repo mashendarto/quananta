@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +20,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Custom validation rule for published_at and responded_at dates
+        Validator::extend('before_or_now', function ($attribute, $value, $parameters, $validator) {
+            return strtotime($value) <= strtotime('now');
+        });
+
+        Validator::replacer('before_or_now', function ($message, $attribute, $rule, $parameters) {
+            return str_replace(':attribute', $attribute, 'Tanggal :attribute tidak boleh di masa depan.');
+        });
     }
 }

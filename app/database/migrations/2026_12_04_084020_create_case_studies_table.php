@@ -21,6 +21,7 @@ return new class extends Migration
             $table->text('meta_description')->nullable();
             $table->string('og_image')->nullable();
             $table->enum('status', ['draft', 'pending', 'active', 'inactive', 'archived', 'rejected'])->default('draft');
+            $table->unsignedInteger('sort_order')->default(0);
             $table->foreignId('author_id')->nullable()->constrained('users')->nullOnDelete();
             $table->timestamp('published_at')->nullable();
             $table->timestamps();

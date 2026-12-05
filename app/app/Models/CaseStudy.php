@@ -4,10 +4,13 @@ namespace App\Models;
 
 use App\Enums\Status;
 use App\Models\Concerns\HasContentStatus;
+use App\Models\Concerns\HasOrdering;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Sluggable\HasSlug;
@@ -15,7 +18,7 @@ use Spatie\Sluggable\SlugOptions;
 
 class CaseStudy extends Model implements HasMedia
 {
-    use HasContentStatus, HasFactory, HasSlug, InteractsWithMedia;
+    use HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia, LogsActivity;
 
     protected $fillable = [
         'title',
@@ -88,5 +91,13 @@ class CaseStudy extends Model implements HasMedia
     public function getUrlAttribute(): string
     {
         return "/studi-kasus/{$this->slug}";
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logAll()
+            ->logOnlyDirty()
+            ->useLogName('case_study');
     }
 }

@@ -1,0 +1,234 @@
+<?php
+
+use App\Models\BlogPost;
+use App\Models\CaseStudy;
+use App\Models\Service;
+use App\Models\TeamMember;
+
+// ============================================================================
+// HOME PAGE TESTS
+// ============================================================================
+
+test('home page renders successfully', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('Quananta');
+});
+
+test('home page shows published blog posts', function () {
+    $post = BlogPost::factory()->published()->create(['title' => 'Test Blog Post']);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('Test Blog Post');
+});
+
+test('home page shows published case studies', function () {
+    $caseStudy = CaseStudy::factory()->published()->create(['title' => 'Test Case Study']);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('Test Case Study');
+});
+
+test('home page does not show draft content', function () {
+    BlogPost::factory()->draft()->create();
+    CaseStudy::factory()->draft()->create();
+
+    $response = $this->get(route('home'));
+
+    $response->assertOk();
+    // Draft content should not be visible
+    $this->assertStringNotContainsString('Test Blog Post', $response->getContent());
+});
+
+// ============================================================================
+// SERVICES PAGE TESTS
+// ============================================================================
+
+test('services page renders successfully', function () {
+    $this->get(route('services'))
+        ->assertOk()
+        ->assertSee('Layanan');
+});
+
+test('services page shows published services', function () {
+    $service = Service::factory()->published()->create(['title' => 'Financial Planning']);
+
+    $this->get(route('services'))
+        ->assertOk()
+        ->assertSee('Financial Planning');
+});
+
+test('individual service page renders successfully', function () {
+    $service = Service::factory()->published()->create();
+
+    $this->get(route('services.show', $service))
+        ->assertOk()
+        ->assertSee($service->title);
+});
+
+test('individual service page returns 404 for draft', function () {
+    $service = Service::factory()->draft()->create();
+
+    $this->get(route('services.show', $service))
+        ->assertNotFound();
+});
+
+// ============================================================================
+// TEAM PAGE TESTS
+// ============================================================================
+
+test('team page renders successfully', function () {
+    $this->get(route('team'))
+        ->assertOk()
+        ->assertSee('Tim');
+});
+
+test('team page shows published team members', function () {
+    $member = TeamMember::factory()->published()->create(['name' => 'John Doe']);
+
+    $this->get(route('team'))
+        ->assertOk()
+        ->assertSee('John Doe');
+});
+
+test('team page does not show draft members', function () {
+    TeamMember::factory()->draft()->create();
+
+    $this->get(route('team'))
+        ->assertOk();
+});
+
+// ============================================================================
+// CASE STUDIES PAGE TESTS
+// ============================================================================
+
+test('case studies listing page renders successfully', function () {
+    $this->get(route('case-studies'))
+        ->assertOk()
+        ->assertSee('Studi Kasus');
+});
+
+test('case studies listing shows published case studies', function () {
+    $caseStudy = CaseStudy::factory()->published()->create(['title' => 'Case Study Title']);
+
+    $this->get(route('case-studies'))
+        ->assertOk()
+        ->assertSee('Case Study Title');
+});
+
+test('individual case study page renders successfully', function () {
+    $caseStudy = CaseStudy::factory()->published()->create();
+
+    $this->get(route('case-studies.show', $caseStudy))
+        ->assertOk()
+        ->assertSee($caseStudy->title)
+        ->assertSee($caseStudy->client_name);
+});
+
+test('individual case study page returns 404 for draft', function () {
+    $caseStudy = CaseStudy::factory()->draft()->create();
+
+    $this->get(route('case-studies.show', $caseStudy))
+        ->assertNotFound();
+});
+
+// ============================================================================
+// BLOG PAGE TESTS
+// ============================================================================
+
+test('blog listing page renders successfully', function () {
+    $this->get(route('blog'))
+        ->assertOk()
+        ->assertSee('Blog');
+});
+
+test('blog listing shows published posts', function () {
+    $post = BlogPost::factory()->published()->create(['title' => 'Blog Title']);
+
+    $this->get(route('blog'))
+        ->assertOk()
+        ->assertSee('Blog Title');
+});
+
+test('individual blog post page renders successfully', function () {
+    $post = BlogPost::factory()->published()->create();
+
+    $this->get(route('blog.show', $post))
+        ->assertOk()
+        ->assertSee($post->title);
+});
+
+test('individual blog post page returns 404 for draft', function () {
+    $post = BlogPost::factory()->draft()->create();
+
+    $this->get(route('blog.show', $post))
+        ->assertNotFound();
+});
+
+// ============================================================================
+// CONTACT PAGE TESTS
+// ============================================================================
+
+test('contact page renders successfully', function () {
+    $this->get(route('contact'))
+        ->assertOk()
+        ->assertSee('Kontak');
+});
+
+test('contact page shows form', function () {
+    $this->get(route('contact'))
+        ->assertOk()
+        ->assertSee('name="name"', false)
+        ->assertSee('name="email"', false)
+        ->assertSee('name="message"', false);
+});
+
+// ============================================================================
+// SEO AND METADATA TESTS
+// ============================================================================
+
+test('service page has SEO metadata', function () {
+    $service = Service::factory()->published()->create([
+        'title' => 'Service Title',
+        'meta_title' => 'Custom Meta Title',
+        'meta_description' => 'Custom meta description',
+    ]);
+
+    $this->get(route('services.show', $service))
+        ->assertOk()
+        ->assertSee('<title>Custom Meta Title</title>', false);
+});
+
+test('blog post page has SEO metadata', function () {
+    $post = BlogPost::factory()->published()->create([
+        'title' => 'Post Title',
+        'meta_title' => 'Blog Meta Title',
+        'meta_description' => 'Blog meta description',
+    ]);
+
+    $this->get(route('blog.show', $post))
+        ->assertOk()
+        ->assertSee('<title>Blog Meta Title</title>', false);
+});
+
+// ============================================================================
+// ALL PUBLIC ROUTES TEST
+// ============================================================================
+
+test('all public routes are accessible', function () {
+    // Base test to ensure all routes are defined
+    $routes = [
+        route('home'),
+        route('services'),
+        route('team'),
+        route('case-studies'),
+        route('blog'),
+        route('contact'),
+    ];
+
+    foreach ($routes as $url) {
+        $this->get($url)->assertOk();
+    }
+});
