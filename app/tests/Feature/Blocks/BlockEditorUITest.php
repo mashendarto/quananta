@@ -62,4 +62,16 @@ describe('Block editor UI rendering', function () {
 
         $response->assertOk()->assertSee(route('admin.pages.update', $page), false);
     });
+
+    test('block editor renders a preview toggle and preview panel', function () {
+        $response = $this->actingAs($this->admin)->get(route('admin.pages.create'));
+
+        $response->assertOk();
+
+        $content = $response->getContent();
+
+        expect($content)->toContain('Pratinjau')
+            ->and($content)->toContain('data-preview-toggle')
+            ->and($content)->toContain('data-preview-panel');
+    });
 });

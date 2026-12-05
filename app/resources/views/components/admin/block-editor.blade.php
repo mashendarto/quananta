@@ -4,10 +4,10 @@
 ])
 
 <div
-    x-data="blockEditor({{ Js::from($initialBlocks) }}, {{ Js::from($types) }})"
+    x-data="blockEditor({{ Js::from($initialBlocks) }}, {{ Js::from($types) }}, {{ Js::from(['previewUrl' => route('admin.pages.preview')]) }})"
     data-block-editor
     class="space-y-4"
-    x-effect="syncPayload()"
+    x-effect="syncPayload(); schedulePreview()"
 >
     <input type="hidden" name="content_blocks" x-ref="json" value="{{ json_encode($initialBlocks) }}">
 
@@ -40,6 +40,47 @@
                 </div>
             @endforeach
         </div>
+    </div>
+
+    {{-- Live preview toggle: renders server-side with the same block views as the frontend --}}
+    <div class="flex items-center gap-3">
+        <button
+            type="button"
+            data-preview-toggle
+            @click="togglePreview()"
+            :aria-pressed="showPreview"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg border transition"
+            :class="showPreview
+                ? 'bg-indigo-600 border-indigo-600 text-white hover:bg-indigo-500'
+                : 'bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 dark:hover:bg-indigo-900/40 dark:hover:text-indigo-300'"
+        >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            Pratinjau
+        </button>
+
+        <span x-show="previewLoading" class="text-xs text-gray-400 dark:text-gray-500" x-cloak>Memuat pratinjau&hellip;</span>
+    </div>
+
+    <div
+        data-preview-panel
+        x-show="showPreview"
+        x-cloak
+        class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-800"
+    >
+        <div class="flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/40">
+            <p class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">Pratinjau Halaman</p>
+        </div>
+
+        <p x-show="previewError" x-cloak class="px-4 py-3 text-sm text-red-600 dark:text-red-400" x-text="previewError"></p>
+
+        <div x-show="! previewError && isEmpty" x-cloak class="px-4 py-12 text-center text-sm text-gray-400 dark:text-gray-500">
+            Belum ada blok untuk dipratinjau.
+        </div>
+
+        <div class="preview-canvas max-h-[600px] overflow-y-auto" x-html="previewHtml"></div>
     </div>
 
     {{-- Block list --}}

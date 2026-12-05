@@ -7,12 +7,18 @@ import Alpine from 'alpinejs';
  * list is serialized into a hidden `content_blocks` input on every change
  * and submitted with the surrounding form.
  */
-Alpine.data('blockEditor', (initialBlocks = [], types = {}) => ({
+Alpine.data('blockEditor', (initialBlocks = [], types = {}, options = {}) => ({
     blocks: Array.isArray(initialBlocks) ? initialBlocks : [],
     types: types ?? {},
     dragIndex: null,
     dragOverIndex: null,
     expanded: {},
+    previewUrl: options.previewUrl ?? '',
+    showPreview: false,
+    previewHtml: '',
+    previewLoading: false,
+    previewError: '',
+    previewTimer: null,
 
     get isEmpty() {
         return this.blocks.length === 0;
@@ -130,5 +136,69 @@ Alpine.data('blockEditor', (initialBlocks = [], types = {}) => ({
 
     syncPayload() {
         this.$refs.json.value = JSON.stringify(this.blocks);
+    },
+
+    togglePreview() {
+        this.showPreview = ! this.showPreview;
+
+        if (this.showPreview) {
+            this.fetchPreview();
+        }
+    },
+
+    schedulePreview() {
+        if (! this.showPreview) {
+            return;
+        }
+
+        clearTimeout(this.previewTimer);
+        this.previewTimer = setTimeout(() => this.fetchPreview(), 400);
+    },
+
+    async fetchPreview() {
+        if (! this.previewUrl) {
+            return;
+        }
+
+        const csrf = document.querySelector('meta[name="csrf-token"]')?.content;
+
+        this.previewLoading = true;
+        this.previewError = '';
+
+        try {
+            const response = await fetch(this.previewUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrf ?? '',
+                },
+                body: JSON.stringify({ content_blocks: JSON.stringify(this.blocks) }),
+            });
+
+            if (! response.ok) {
+                throw new Error('Request failed');
+            }
+
+            const payload = await response.json();
+
+            this.previewHtml = payload.html ?? '';
+
+            // Injected markup contains Alpine components (accordion, tabs);
+            // re-initialize the tree so they become interactive.
+            this.$nextTick(() => {
+                const panel = document.querySelector('[data-preview-panel]');
+
+                if (panel) {
+                    Alpine.destroyTree(panel);
+                    Alpine.initTree(panel);
+                }
+            });
+        } catch {
+            this.previewHtml = '';
+            this.previewError = 'Pratinjau tidak dapat dimuat. Coba lagi.';
+        } finally {
+            this.previewLoading = false;
+        }
     },
 }));

@@ -31,6 +31,10 @@ Route::prefix('admin')
         Route::resource('pages', PageController::class)
             ->names('pages');
 
+        // Block preview (rendered server-side with the shared block views)
+        Route::post('/pages/preview', [PageController::class, 'preview'])
+            ->name('pages.preview');
+
         // Services
         Route::resource('services', ServiceController::class)
             ->names('services');

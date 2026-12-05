@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Page;
 use App\Rules\ValidContentBlocks;
 use App\Services\Blocks\BlockRegistry;
+use App\Services\Blocks\BlockRenderer;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -94,5 +95,22 @@ class PageController extends Controller
 
         return redirect()->route('admin.pages.index')
             ->with('success', 'Halaman berhasil dihapus.');
+    }
+
+    /**
+     * Render content blocks server-side using the same block views as the
+     * public frontend, so the editor preview always matches the final render.
+     */
+    public function preview(Request $request)
+    {
+        $blocksRule = new ValidContentBlocks;
+
+        $request->validate([
+            'content_blocks' => ['nullable', 'string', $blocksRule],
+        ]);
+
+        return response()->json([
+            'html' => app(BlockRenderer::class)->render($blocksRule->normalized() ?? []),
+        ]);
     }
 }
