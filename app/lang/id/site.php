@@ -107,6 +107,8 @@ return [
     'team' => [
         'title' => 'Tim Ahli Keuangan',
         'subtitle' => 'Profesional dengan pengalaman luas di industri perbankan dan keuangan.',
+        'view_profile' => 'Lihat profil',
+        'close' => 'Tutup',
     ],
     'trust' => [
         'title' => 'Dipercaya Oleh Mitra Strategis',

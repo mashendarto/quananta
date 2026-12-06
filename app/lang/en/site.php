@@ -107,6 +107,8 @@ return [
     'team' => [
         'title' => 'Financial Experts Team',
         'subtitle' => 'Professionals with extensive experience in banking and finance.',
+        'view_profile' => 'View profile',
+        'close' => 'Close',
     ],
     'trust' => [
         'title' => 'Trusted by Strategic Partners',

@@ -5,6 +5,7 @@ use App\Models\CaseStudy;
 use App\Models\Page;
 use App\Models\Service;
 use App\Models\TeamMember;
+use Illuminate\Http\UploadedFile;
 
 // ============================================================================
 // HOME PAGE TESTS
@@ -95,10 +96,49 @@ test('team page shows published team members', function () {
 });
 
 test('team page does not show draft members', function () {
-    TeamMember::factory()->draft()->create();
+    TeamMember::factory()->draft()->create(['name' => 'Hidden Draft Person']);
 
     $this->get(route('team'))
-        ->assertOk();
+        ->assertOk()
+        ->assertDontSee('Hidden Draft Person');
+});
+
+test('team page renders media photo and linkedin in a new tab', function () {
+    $member = TeamMember::factory()->published()->create([
+        'name' => 'Photo Member T1',
+        'linkedin_url' => 'https://linkedin.com/in/photo-member-t1',
+    ]);
+    $member->addMedia(UploadedFile::fake()->image('photo.jpg'))->toMediaCollection('photo');
+
+    $photoUrl = $member->getFirstMediaUrl('photo');
+
+    expect($photoUrl)->not->toBe('');
+
+    $this->get(route('team'))
+        ->assertOk()
+        ->assertSee($photoUrl)
+        ->assertSee('href="https://linkedin.com/in/photo-member-t1" target="_blank"', false);
+});
+
+test('team page shows bio in a modal and follows the active locale', function () {
+    TeamMember::factory()->published()->create([
+        'name' => 'Bilingual Member T2',
+        'role' => ['id' => 'Analis Kredit', 'en' => 'Credit Analyst'],
+        'bio' => ['id' => 'Bio Bahasa Indonesia.', 'en' => 'English bio.'],
+    ]);
+
+    $this->get(route('team'))
+        ->assertOk()
+        ->assertSee('Analis Kredit')
+        ->assertSee('Bio Bahasa Indonesia.')
+        ->assertSee('Lihat profil');
+
+    $this->get('/en/team')
+        ->assertOk()
+        ->assertSee('Credit Analyst')
+        ->assertSee('English bio.')
+        ->assertSee('View profile')
+        ->assertDontSee('Bio Bahasa Indonesia.');
 });
 
 // ============================================================================

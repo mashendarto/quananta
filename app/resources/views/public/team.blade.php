@@ -4,35 +4,94 @@
 @section('meta_description', __('site.team.subtitle'))
 
 @section('content')
-    <section class="py-16 bg-white dark:bg-gray-900">
+    {{-- HERO --}}
+    <section class="bg-primary py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">{{ __('site.team.title') }}</h1>
-                <p class="text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{{ __('site.team.subtitle') }}</p>
+            <div class="max-w-3xl">
+                <div class="w-16 h-1 bg-accent mb-6"></div>
+                <h1 class="font-heading text-4xl sm:text-5xl font-bold text-white mb-4">
+                    {{ __('site.team.title') }}
+                </h1>
+                <p class="text-slate-300 text-lg leading-relaxed">
+                    {{ __('site.team.subtitle') }}
+                </p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        </div>
+    </section>
+
+    {{-- TEAM GRID --}}
+    <section class="py-16 bg-white dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
                 @forelse($teamMembers as $member)
                     @php($photo = $member->getFirstMediaUrl('photo'))
-                    <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 text-center hover:shadow-lg transition-shadow">
+                    <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-6 text-center border-t-4 border-accent flex flex-col">
                         @if($photo)
-                            <img src="{{ $photo }}" alt="{{ $member->name }}" class="w-24 h-24 rounded-full mx-auto object-cover mb-4">
+                            <img src="{{ $photo }}" alt="{{ $member->name }}"
+                                 class="w-28 h-28 rounded-full object-cover mx-auto mb-4" loading="lazy">
                         @else
-                            <div class="w-24 h-24 rounded-full bg-gray-200 dark:bg-gray-700 mx-auto mb-4 flex items-center justify-center">
-                                <span class="text-2xl font-bold text-gray-400">{{ substr($member->name, 0, 1) }}</span>
+                            <div class="w-28 h-28 rounded-full bg-slate-200 dark:bg-slate-700 mx-auto mb-4 flex items-center justify-center">
+                                <span class="font-heading text-3xl font-bold text-slate-400">{{ mb_substr($member->name, 0, 1) }}</span>
                             </div>
                         @endif
-                        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-1">{{ $member->name }}</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-2">{{ $member->role }}</p>
-                        @if($member->linkedin_url)
-                            <a href="{{ $member->linkedin_url }}" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline text-sm">
-                                LinkedIn
-                            </a>
-                        @endif
+                        <h2 class="font-heading text-xl font-semibold text-primary dark:text-white mb-1">{{ $member->name }}</h2>
+                        <p class="text-slate-600 dark:text-slate-400 mb-4">{{ $member->role }}</p>
+
+                        <div class="mt-auto flex flex-col items-center gap-2">
+                            @if(filled($member->bio))
+                                <button type="button"
+                                        @click="$refs['member-{{ $member->id }}'].showModal()"
+                                        class="text-sm font-semibold text-primary dark:text-accent hover:underline">
+                                    {{ __('site.team.view_profile') }}
+                                </button>
+                            @endif
+                            @if($member->linkedin_url)
+                                <a href="{{ $member->linkedin_url }}" target="_blank" rel="noopener noreferrer"
+                                   class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-accent">
+                                    LinkedIn
+                                </a>
+                            @endif
+                        </div>
                     </div>
+
+                    @if(filled($member->bio))
+                        <dialog x-ref="member-{{ $member->id }}"
+                                class="rounded-xl p-0 max-w-lg w-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 backdrop:bg-slate-900/60">
+                            <div class="p-6">
+                                <div class="flex items-start justify-between gap-4 mb-4">
+                                    <div>
+                                        <h2 class="font-heading text-xl font-bold text-primary dark:text-white">{{ $member->name }}</h2>
+                                        <p class="text-sm text-slate-600 dark:text-slate-400">{{ $member->role }}</p>
+                                    </div>
+                                    <button type="button" @click="$refs['member-{{ $member->id }}'].close()"
+                                            aria-label="{{ __('site.team.close') }}"
+                                            class="text-2xl leading-none text-slate-400 hover:text-primary dark:hover:text-white">&times;</button>
+                                </div>
+                                <p class="leading-relaxed mb-4">{{ $member->bio }}</p>
+                                @if($member->linkedin_url)
+                                    <a href="{{ $member->linkedin_url }}" target="_blank" rel="noopener noreferrer"
+                                       class="text-sm font-semibold text-primary dark:text-accent hover:underline">
+                                        LinkedIn →
+                                    </a>
+                                @endif
+                            </div>
+                        </dialog>
+                    @endif
                 @empty
-                    <p class="text-center text-gray-600 dark:text-gray-400">{{ __('site.common.empty') }}</p>
+                    <p class="text-center text-slate-600 dark:text-slate-400 sm:col-span-2 lg:col-span-3 xl:col-span-4">{{ __('site.common.empty') }}</p>
                 @endforelse
             </div>
+        </div>
+    </section>
+
+    {{-- CTA --}}
+    <section class="py-16 bg-slate-50 dark:bg-slate-950">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-heading text-2xl font-bold text-primary dark:text-white mb-3">{{ __('site.cta-band.heading') }}</h2>
+            <p class="text-slate-600 dark:text-slate-400 mb-6">{{ __('site.cta-band.subheadline') }}</p>
+            <a href="{{ localized_route('contact') }}" class="inline-block bg-primary text-white font-semibold px-6 py-3 rounded-lg hover:bg-primary-600 transition">
+                {{ __('site.cta-band.button') }}
+            </a>
         </div>
     </section>
 @endsection

@@ -540,6 +540,53 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
 
 ---
 
+## GATE 2B (Task 2.7): Team Page 🟡 **READY FOR REVIEW**
+
+**Date**: 2026-12-07  
+**Approver**: [Pending]  
+**Phase**: Phase 2 (Task 2.7)  
+**Blocker for**: Task 2.8 (Blog/Insights)
+
+### Required Criteria:
+- [x] **Grid**: 1/2/3/4 kolom responsif, kartu dengan foto `photo`, nama, jabatan, border aksen gold
+- [x] **Modal bio**: `<dialog>` native + Alpine `showModal()/close()`, tombol tutup `aria-label`, Esc/backdrop native
+- [x] **LinkedIn**: tampil di kartu dan modal, `target="_blank"` + `rel="noopener noreferrer"`
+- [x] **Media Library**: `getFirstMediaUrl('photo')`, inisialisasi huruf bila belum ada foto, `loading="lazy"`
+- [x] **Data**: published-only, urut `sort_order`
+- [x] **i18n**: `site.team.view_profile`, `site.team.close` (ID + EN); jabatan/bio translatable
+- [x] **Design tokens**: `bg-primary`, `text-accent`, `font-heading`
+- [x] **Seeder demo bilingual**: `TeamMemberContentSeeder` (4 anggota, role/bio ID/EN)
+- [x] **Tests**: 415/415 green (1.273 assertions), +3 test (foto+LinkedIn new tab, modal bio + locale, draft tersembunyi)
+
+> **Catatan filter department/role**: belum diterapkan — model `TeamMember` belum punya field department terstruktur; `role` adalah teks bebas translatable. Filter akan ditambahkan bila data departemen tersedia.
+
+### Verification Commands:
+```bash
+cd app && php artisan db:seed --class=TeamMemberContentSeeder
+cd app && ./vendor/bin/pest --filter=PublicPageTest   # 41 tests pass
+cd app && ./vendor/bin/pest                           # 415 tests pass
+cd app && ./vendor/bin/pint --test                    # PASS
+cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
+```
+
+### Demo Checklist:
+- [ ] `/team` dan `/en/team` render grid 4 kolom desktop
+- [ ] Klik "Lihat profil" membuka modal bio; tombol tutup dan Esc berfungsi
+- [ ] LinkedIn membuka tab baru
+- [ ] Anggota draft tidak tampil
+- [ ] Responsif 1/2/3/4 kolom
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | [YYYY-MM-DD] |
+| Approver | [Name] |
+| Decision | [APPROVED / REJECTED / CONDITIONAL] |
+| Conditions | |
+| Notes | |
+
+---
+
 ## GATE 2: Public Website Complete 🔴 **NOT STARTED**
 
 **Target Date**: 2026-01-08  

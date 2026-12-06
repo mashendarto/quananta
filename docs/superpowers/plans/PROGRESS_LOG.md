@@ -474,6 +474,7 @@ Test verifies that public pages render content blocks via the **exact same Block
 - **Gate 2B (Task 2.4): 🟢 APPROVED** — Services listing approved 2026-12-07
 - **Gate 2B (Task 2.5): 🟢 APPROVED** — Service detail approved after bilingual hero fix (`93f57c3`)
 - **Gate 2B (Task 2.6): 🟢 APPROVED** — Case studies approved 2026-12-07; admin status enum fix (`admin/services` crash)
+- **Gate 2B (Task 2.7): 🟡 READY FOR REVIEW** — Team page grid + modal bio + LinkedIn + bilingual seeder, 415 tests green
 
 ---
 
@@ -734,3 +735,32 @@ Konten service lain (pages, case studies, team, blog) juga belum tentu punya ter
 
 ### Next:
 1. Stakeholder verifikasi `/admin/services` (dan badge status admin lain) lalu mulai Task 2.7 (Team Page)
+
+---
+
+## 2026-12-07 - Task 2.7: Team Page ✅
+
+**Session Type**: Implementation  
+**Tasks**: 2.7 — Team Page  
+**Status**: ✅ DONE — READY FOR REVIEW
+
+### Completed Work:
+- **Grid** 1/2/3/4 kolom responsif; kartu foto `photo`, nama, jabatan, border aksen gold, `loading="lazy"`.
+- **Modal bio** memakai `<dialog>` native + Alpine `showModal()`/`close()`; tombol tutup `aria-label`; Esc/backdrop gratis dari dialog.
+- **LinkedIn** di kartu dan modal, `target="_blank"` + `rel="noopener noreferrer"`.
+- **Hero + CTA** mengikuti pola halaman lain (`bg-primary`, `font-heading`, `cta-band`).
+- **i18n**: keys `site.team.view_profile`, `site.team.close` (ID + EN).
+- **Seeder**: `TeamMemberContentSeeder` — 4 anggota, role/bio ID/EN. Tidak terdaftar di `DatabaseSeeder`.
+- **Draft test** dipertegas: assert nama draft tidak tampil (sebelumnya hanya assert 200).
+
+### Known Gap:
+- Filter department/role belum dibuat — belum ada field department terstruktur; `role` teks bebas translatable.
+
+### Test Results:
+- **415 passed, 0 failed (1.273 assertions)** — +3 test
+- Pint PASS, ESLint PASS, Vitest PASS, PHPStan 6 pre-existing.
+- Live: `/team` dan `/en/team` 200; 4 modal bio; foto dari Media Library; bio berganti bahasa.
+
+### Next:
+1. Stakeholder review Gate 2B (Task 2.7) — demo grid, modal, LinkedIn, ID/EN
+2. Setelah approve → Task 2.8 (Blog/Insights: listing, detail, kategori/tag, RSS, JSON-LD)
