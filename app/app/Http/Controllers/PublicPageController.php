@@ -60,9 +60,16 @@ class PublicPageController extends Controller
 
         $renderedContent = $page ? app(BlockRenderer::class)->render($page->contentBlocks()) : '';
 
+        $teamMembers = TeamMember::query()
+            ->published()
+            ->orderBy('sort_order')
+            ->limit(4)
+            ->get();
+
         return view('public.about', [
             'page' => $page,
             'renderedContent' => $renderedContent,
+            'teamMembers' => $teamMembers,
         ]);
     }
 

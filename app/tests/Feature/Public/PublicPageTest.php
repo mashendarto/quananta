@@ -265,3 +265,25 @@ test('blog listing paginates posts', function () {
         ->assertOk()
         ->assertSee('page=2', false);
 });
+
+test('about page shows published team members and hides drafts', function () {
+    $published = TeamMember::factory()->published()->create(['name' => 'Budi Santoso']);
+    TeamMember::factory()->draft()->create(['name' => 'Draft Person']);
+
+    $this->get(route('about'))
+        ->assertOk()
+        ->assertSee($published->name)
+        ->assertDontSee('Draft Person');
+});
+
+test('about page renders brand values in the active locale', function () {
+    $this->get('/en/about')
+        ->assertOk()
+        ->assertSee('Our Values')
+        ->assertSee('Integrity');
+
+    $this->get('/about')
+        ->assertOk()
+        ->assertSee('Nilai Kami')
+        ->assertSee('Integritas');
+});

@@ -470,6 +470,7 @@ Test verifies that public pages render content blocks via the **exact same Block
 - **Gate 2B (Task 2.0): 🟢 APPROVED** — Locale & i18n architecture complete, 397 tests green
 - **Gate 2B (Task 2.1): 🟢 APPROVED** — Public layout & design system approved 2026-12-07
 - **Gate 2B (Task 2.2): 🟢 APPROVED** — Homepage redesign (`636ce4e`, fixes `98bee49`) approved 2026-12-07
+- **Gate 2B (Task 2.3): 🟡 READY FOR REVIEW** — About page CMS-driven, 402 tests green
 
 ---
 
@@ -544,3 +545,31 @@ Test verifies that public pages render content blocks via the **exact same Block
 - Gate 2B (Task 2.2) approval stakeholder.
 - Fitur lanjutan 2.4–2.9: filter/pencarian, JSON-LD, Turnstile/honeypot, modal tim, kategori/tag/RSS, toast, related content.
 - Phase 3 dan Phase 4 belum mulai.
+
+---
+
+## 2026-12-07 - Task 2.3: About Page ✅
+
+**Session Type**: Implementation  
+**Tasks**: 2.3 — About Page  
+**Status**: ✅ DONE — READY FOR REVIEW
+
+### Completed Work:
+- **Controller**: `PublicPageController@about()` mengirim `teamMembers` (published, `sort_order`, limit 4) selain `page` + `renderedContent`.
+- **View** `public/about.blade.php` dibangun ulang dengan urutan: hero navy → story CMS (`BlockRenderer`) → vision/mission → values → team preview → partner network → CTA.
+- **CMS-driven**: isi story & vision memakai Page slug `about`; fallback copy bila page belum ada.
+- **i18n**: keys baru `site.about.story_title`, `values_title`, `values[]`, `team_cta` (ID + EN); seluruh copy lain dari `site.about.*`, `site.trust.*`, `site.partners.*`, `site.cta-band.*`.
+- **Media**: foto tim via `getFirstMediaUrl('photo')`, inisial bila kosong.
+- **SEO**: meta title/description dari `$page->seo_title` / `seo_description` dengan fallback lang keys.
+- **Tests**: +2 — team published tampil & draft tersembunyi; values tampil sesuai locale.
+
+### Test Results:
+- **402 passed, 0 failed (1.219 assertions)**
+- Pint PASS, ESLint PASS, Vitest PASS, PHPStan 6 pre-existing.
+
+### Known Gap:
+- **Certifications** belum dirender — belum ada data sertifikasi resmi. Tidak dibuat klaim palsu; tunggu data dari stakeholder atau isi via CMS block.
+
+### Next:
+1. Stakeholder review Gate 2B (Task 2.3) — demo `/about` dan `/en/about`
+2. Setelah approve → Task 2.4 (Services Listing: grid, filter, JSON-LD)

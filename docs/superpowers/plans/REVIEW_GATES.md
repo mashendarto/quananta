@@ -360,6 +360,52 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G # 6 pre-existing only
 
 ---
 
+## GATE 2B (Task 2.3): About Page 🟡 **READY FOR REVIEW**
+
+**Date**: 2026-12-07  
+**Approver**: [Pending]  
+**Phase**: Phase 2 (Task 2.3)  
+**Blocker for**: Task 2.4 (Services Listing)
+
+### Required Criteria:
+- [x] **CMS-driven story**: Page slug `about` → `$renderedContent` via `BlockRenderer`; fallback copy bila page belum ada
+- [x] **Vision & Mission**: section terpisah, copy `site.about.vision*`
+- [x] **Values**: Integritas + Excellence, copy `site.about.values` (ID + EN)
+- [x] **Team section**: maks 4 member published, urut `sort_order`, foto dari media collection `photo`, link ke `/team`
+- [x] **Partner network**: nama bank mitra dari `site.partners.*`
+- [x] **CTA**: heading/subheadline/button dari `site.cta-band.*` → halaman kontak
+- [x] **SEO**: meta title/description dari `$page->seo_*` dengan fallback lang keys; OG/canonical/hreflang dari layout
+- [x] **i18n**: seluruh copy via `__('site.*')`; copy EN tidak lagi menampilkan teks Indonesia
+- [x] **Design tokens**: `bg-primary`, `text-accent`, `font-heading` (Merriweather)
+- [x] **Tests**: 402/402 green (1.219 assertions), +2 test (team published/draft, values per locale)
+
+> **Catatan certifications**: belum dirender karena belum ada data sertifikasi/izin resmi di CMS atau brandbook. Jangan mengarang klaim; tambahkan lewat CMS Page `about` (block teks/gallery) atau model baru bila stakeholder menyediakan data.
+
+### Verification Commands:
+```bash
+cd app && ./vendor/bin/pest --filter=PublicPageTest    # about tests pass
+cd app && ./vendor/bin/pest                            # 402 tests pass
+cd app && ./vendor/bin/pint --test                     # PASS
+cd app && npm run lint && npm run test                 # PASS
+```
+
+### Demo Checklist:
+- [ ] `/about` dan `/en/about` render lengkap (hero, story, values, team, partners, CTA)
+- [ ] Isi story berubah saat Page `about` diedit di admin
+- [ ] Team preview hanya menampilkan member published
+- [ ] Bahasa berganti benar lewat language switcher
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | [YYYY-MM-DD] |
+| Approver | [Name] |
+| Decision | [APPROVED / REJECTED / CONDITIONAL] |
+| Conditions | |
+| Notes | |
+
+---
+
 ## GATE 2: Public Website Complete 🔴 **NOT STARTED**
 
 **Target Date**: 2026-01-08  

@@ -109,10 +109,17 @@ return [
     'about' => [
         'title' => 'About Quananta',
         'subtitle' => 'We are a financial consulting firm committed to helping Indonesian businesses reach their financial goals.',
+        'story_title' => 'Our Story',
         'vision_title' => 'Vision & Mission',
         'vision' => 'We deliver integrated, sustainable, and data-driven financial solutions.',
+        'values_title' => 'Our Values',
+        'values' => [
+            ['title' => 'Integrity', 'desc' => 'We place integrity above transactions. Every recommendation is built on what is best for the client.'],
+            ['title' => 'Excellence', 'desc' => 'We hold every engagement to rigorous analytical and professional standards.'],
+        ],
         'team_title' => 'Our Team',
         'team_intro' => 'Our team consists of professionals with decades of experience in finance, investment, and risk management.',
+        'team_cta' => 'Meet the full team',
     ],
     'contact' => [
         'title' => 'Contact Us',

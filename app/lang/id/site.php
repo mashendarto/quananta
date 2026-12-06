@@ -109,10 +109,17 @@ return [
     'about' => [
         'title' => 'Tentang Quananta',
         'subtitle' => 'Quananta adalah firma financial consulting yang berkomitmen membantu bisnis Indonesia mencapai tujuan keuangannya.',
+        'story_title' => 'Cerita Kami',
         'vision_title' => 'Visi & Misi',
         'vision' => 'Kami menghadirkan solusi keuangan yang terintegrasi, berkelanjutan, dan berbasis data.',
+        'values_title' => 'Nilai Kami',
+        'values' => [
+            ['title' => 'Integritas', 'desc' => 'Kami menempatkan integritas di atas transaksi. Setiap rekomendasi dibangun untuk kepentingan terbaik klien.'],
+            ['title' => 'Excellence', 'desc' => 'Setiap penugasan kami jalankan dengan standar analitis dan profesional yang ketat.'],
+        ],
         'team_title' => 'Tim Kami',
         'team_intro' => 'Tim kami terdiri dari profesional dengan pengalaman puluhan tahun di bidang keuangan, investasi, dan manajemen risiko.',
+        'team_cta' => 'Lihat seluruh tim',
     ],
     'contact' => [
         'title' => 'Kontak Kami',
