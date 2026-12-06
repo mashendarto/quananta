@@ -3,6 +3,7 @@
 return [
 
     'nav' => [
+        'menu' => 'Menu utama',
         'home' => 'Beranda',
         'about' => 'Tentang',
         'services' => 'Layanan',

@@ -3,6 +3,7 @@
 return [
 
     'nav' => [
+        'menu' => 'Main menu',
         'home' => 'Home',
         'about' => 'About',
         'services' => 'Services',
