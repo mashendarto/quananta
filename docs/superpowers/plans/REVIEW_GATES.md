@@ -269,10 +269,10 @@ cd app && ./vendor/bin/pest                                  # All 397 tests pas
 
 ---
 
-## GATE 2B (Task 2.1): Public Layout & Design System 🟡 **READY FOR REVIEW**
+## GATE 2B (Task 2.1): Public Layout & Design System ✅ **APPROVED**
 
 **Date**: 2026-12-06  
-**Approver**: [Pending]  
+**Approver**: Mas Hendarto (Stakeholder)  
 **Phase**: Phase 2 (Task 2.1)  
 **Blocker for**: Task 2.2 (Homepage)
 
@@ -315,11 +315,11 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G       # Static analysis
 ### Approval Record:
 | Field | Value |
 |-------|-------|
-| Date | [YYYY-MM-DD] |
-| Approver | [Name] |
-| Decision | [APPROVED / REJECTED / CONDITIONAL] |
-| Conditions | |
-| Notes | |
+| Date | 2026-12-07 |
+| Approver | Mas Hendarto |
+| Decision | **APPROVED** |
+| Conditions | None. |
+| Notes | Disetujui via chat. Public layout & design system diterima; lanjut Task 2.2. Catatan: `pint --test` merah setelah perubahan Task 2.2 (21 file), bukan dari Task 2.1. |
 
 ---
 

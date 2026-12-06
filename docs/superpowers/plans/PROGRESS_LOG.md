@@ -468,4 +468,25 @@ Test verifies that public pages render content blocks via the **exact same Block
 - **Gate 1B: ⏳ IN PROGRESS** — Task 1.4.6 ✅ + 1.4.7 ✅; awaiting Stakeholder review for demo
 - **Gate 2A: 🟢 APPROVED** — Logo fix committed, full suite green
 - **Gate 2B (Task 2.0): 🟢 APPROVED** — Locale & i18n architecture complete, 397 tests green
-- **Gate 2B (Task 2.1): 🟡 READY FOR REVIEW** — Public layout & design system complete, 397 tests green, awaiting stakeholder sign-off
+- **Gate 2B (Task 2.1): 🟢 APPROVED** — Public layout & design system approved 2026-12-07
+- **Gate 2B (Task 2.2): 🟡 COMMITTED, AWAITING REVIEW** — Homepage redesign (`636ce4e`), belum ada entri review
+
+---
+
+## 2026-12-07 - Gate 2B (Task 2.1) Approval Recorded
+
+**Session Type**: Review Gate Approval  
+**Tasks**: Gate 2B (Task 2.1) — Public Layout & Design System  
+**Status**: ✅ APPROVED
+
+### Approval Record:
+- **Gate 2B (Task 2.1)**: **APPROVED** via chat oleh Mas Hendarto (2026-12-07). Public layout, header/footer/nav partials, komponen publik, dan design tokens diterima. Lanjut Task 2.2.
+
+### Catatan:
+- Task 2.2 (homepage) sudah ter-commit (`636ce4e`) tetapi belum punya entri `PROGRESS_LOG`/`REVIEW_GATES` — menunggu review stakeholder.
+- `pint --test` merah (21 file) setelah perubahan Task 2.2; harus dibereskan sebelum CI/push.
+
+### Next:
+1. Review Gate 2B (Task 2.2) — homepage
+2. Perbaikan bug halaman publik 2.3–2.9 + i18n copy
+3. Pint fix, Vitest config, script `lint`
