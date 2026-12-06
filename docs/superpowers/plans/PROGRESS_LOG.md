@@ -473,6 +473,7 @@ Test verifies that public pages render content blocks via the **exact same Block
 - **Gate 2B (Task 2.3): 🟢 APPROVED** — About page approved after visual review 2026-12-07
 - **Gate 2B (Task 2.4): 🟢 APPROVED** — Services listing approved 2026-12-07
 - **Gate 2B (Task 2.5): 🟢 APPROVED** — Service detail approved after bilingual hero fix (`93f57c3`)
+- **Gate 2B (Task 2.6): 🟡 READY FOR REVIEW** — Case studies listing/detail, search+filter+pagination, 412 tests green
 
 ---
 
@@ -676,3 +677,30 @@ Konten service lain (pages, case studies, team, blog) juga belum tentu punya ter
 
 ### Next:
 1. Task 2.6 — Case Studies Listing & Detail (filter/search/pagination, hero, challenge/solution/results, gallery, metrics, JSON-LD)
+
+---
+
+## 2026-12-07 - Task 2.6: Case Studies ✅
+
+**Session Type**: Implementation  
+**Tasks**: 2.6 — Case Studies Listing & Detail  
+**Status**: ✅ DONE — READY FOR REVIEW
+
+### Completed Work:
+- **Listing**: grid 1/2/3 kolom; gambar `featured_image`; klien; ringkasan; pagination 9/halaman dengan query string dipertahankan.
+- **Search**: `?q=` pada title + description + client_name (case-insensitive, locale-aware).
+- **Filter layanan**: `?service=` memakai `whereRelation('services', 'services.slug', ...)`; dropdown dari service published.
+- **Detail**: hero navy (back-link, klien, durasi, nilai proyek), story, metrik `results`, galeri media `gallery` (lazy + alt), layanan terkait, CTA.
+- **JSON-LD**: `Article` (headline, description, url, about, publisher).
+- **SEO fix**: `getSeoDescriptionAttribute()` pada `CaseStudy`, `Service`, `BlogPost` memakai `filled()` — sebelumnya `meta_description` null lolos cek `!== ''` sehingga meta description kosong.
+- **i18n**: keys `site.case-studies.*` baru (search, filter, hasil, durasi, nilai proyek, hasil, layanan terkait) ID + EN.
+- **Seeder**: `CaseStudyContentSeeder` — 3 studi kasus bilingual ID/EN + metrik + relasi ke layanan. Tidak terdaftar di `DatabaseSeeder`; jalankan manual.
+
+### Test Results:
+- **412 passed, 0 failed (1.255 assertions)** — +5 test
+- Pint PASS, ESLint PASS, Vitest PASS, PHPStan 6 pre-existing.
+- Live: `/case-studies`, `/en/case-studies`, detail ID/EN 200; H1 berganti bahasa; metrik + JSON-LD tampil.
+
+### Next:
+1. Stakeholder review Gate 2B (Task 2.6) — demo listing, search, filter, pagination, detail ID/EN, JSON-LD
+2. Setelah approve → Task 2.7 (Team Page: grid, modal/detail, sosial, filter)

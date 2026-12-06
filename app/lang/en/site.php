@@ -92,6 +92,17 @@ return [
     'case-studies' => [
         'title' => 'Case Studies',
         'subtitle' => 'Real results we\'ve achieved for our clients.',
+        'search_placeholder' => 'Search case studies...',
+        'search_button' => 'Search',
+        'clear_search' => 'Clear search',
+        'results_for' => 'Results for ":term"',
+        'service_filter' => 'Filter by service',
+        'all_services' => 'All services',
+        'back_to_list' => 'Back to case studies',
+        'duration' => 'Duration',
+        'project_value' => 'Project value',
+        'results_title' => 'Results',
+        'related_services' => 'Related Services',
     ],
     'team' => [
         'title' => 'Financial Experts Team',

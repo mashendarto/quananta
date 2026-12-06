@@ -63,7 +63,7 @@ class CaseStudy extends Model implements HasMedia
 
     public function getSeoDescriptionAttribute(): ?string
     {
-        return $this->meta_description !== '' ? $this->meta_description : $this->description;
+        return filled($this->meta_description) ? $this->meta_description : $this->description;
     }
 
     public function author(): BelongsTo

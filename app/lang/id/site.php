@@ -92,6 +92,17 @@ return [
     'case-studies' => [
         'title' => 'Studi Kasus',
         'subtitle' => 'Hasil nyata yang kami capai untuk klien.',
+        'search_placeholder' => 'Cari studi kasus...',
+        'search_button' => 'Cari',
+        'clear_search' => 'Hapus pencarian',
+        'results_for' => 'Hasil untuk ":term"',
+        'service_filter' => 'Filter berdasarkan layanan',
+        'all_services' => 'Semua layanan',
+        'back_to_list' => 'Kembali ke studi kasus',
+        'duration' => 'Durasi',
+        'project_value' => 'Nilai proyek',
+        'results_title' => 'Hasil',
+        'related_services' => 'Layanan Terkait',
     ],
     'team' => [
         'title' => 'Tim Ahli Keuangan',

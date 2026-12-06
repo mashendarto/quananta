@@ -490,6 +490,56 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
 
 ---
 
+## GATE 2B (Task 2.6): Case Studies 🟡 **READY FOR REVIEW**
+
+**Date**: 2026-12-07  
+**Approver**: [Pending]  
+**Phase**: Phase 2 (Task 2.6)  
+**Blocker for**: Task 2.7 (Team Page)
+
+### Required Criteria:
+- [x] **Listing grid**: 3 kolom desktop, kartu dengan gambar `featured_image`, klien, ringkasan
+- [x] **Search**: `?q=` pada title + description + client_name, tombol clear, info hasil `aria-live`
+- [x] **Filter layanan**: `?service=` via relasi pivot `case_study_service`, dropdown dari service published
+- [x] **Pagination**: 9 per halaman, query string dipertahankan
+- [x] **Detail hero**: navy, back-link, title, ringkasan, meta klien/durasi/nilai proyek
+- [x] **Story + results**: deskripsi penuh, metrik dari `results` (key di-headline)
+- [x] **Gallery**: media collection `gallery`, `loading="lazy"`, alt dari custom property
+- [x] **Related services**: published-only via `whereRelation('caseStudies','case_studies.id',...)`
+- [x] **JSON-LD**: `Article` (headline, description, url, about, publisher)
+- [x] **SEO**: `seo_title`/`seo_description`; fallback meta description diperbaiki di `CaseStudy`, `Service`, `BlogPost`
+- [x] **i18n**: label filter/hasil/durasi/nilai/hasil/terkait (ID + EN)
+- [x] **Seed demo bilingual**: `CaseStudyContentSeeder` (3 studi kasus ID/EN + relasi layanan)
+- [x] **Tests**: 412/412 green (1.255 assertions), +5 test (search, filter layanan, pagination, detail metrik/relasi/JSON-LD, meta fallback)
+
+### Verification Commands:
+```bash
+cd app && php artisan db:seed --class=CaseStudyContentSeeder
+cd app && ./vendor/bin/pest --filter=PublicPageTest   # 38 tests pass
+cd app && ./vendor/bin/pest                           # 412 tests pass
+cd app && ./vendor/bin/pint --test                    # PASS
+cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
+```
+
+### Demo Checklist:
+- [ ] `/case-studies` dan `/en/case-studies` render grid
+- [ ] Cari kata kunci dan filter layanan → hasil menyempit, tombol clear muncul
+- [ ] Pagination halaman 2 berfungsi dan mempertahankan query
+- [ ] `/case-studies/{slug}` menampilkan hero, metrik hasil, galeri, layanan terkait
+- [ ] Draft case study → 404
+- [ ] JSON-LD `Article` valid (Rich Results Test)
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | [YYYY-MM-DD] |
+| Approver | [Name] |
+| Decision | [APPROVED / REJECTED / CONDITIONAL] |
+| Conditions | |
+| Notes | |
+
+---
+
 ## GATE 2: Public Website Complete 🔴 **NOT STARTED**
 
 **Target Date**: 2026-01-08  

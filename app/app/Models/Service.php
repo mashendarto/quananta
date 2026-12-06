@@ -63,7 +63,7 @@ class Service extends Model
 
     public function getSeoDescriptionAttribute(): ?string
     {
-        return $this->meta_description !== '' ? $this->meta_description : $this->short_description;
+        return filled($this->meta_description) ? $this->meta_description : $this->short_description;
     }
 
     public function author(): BelongsTo

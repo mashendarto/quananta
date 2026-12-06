@@ -15,6 +15,8 @@ use App\Models\TeamMember;
 use App\Services\Blocks\BlockRenderer;
 use App\Support\Translations;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 use Illuminate\View\View;
 
 class PublicPageController extends Controller
@@ -143,14 +145,58 @@ class PublicPageController extends Controller
     /**
      * Display the case studies listing page.
      */
-    public function caseStudies(): View
+    public function caseStudies(Request $request): View
     {
-        $caseStudies = CaseStudy::query()
+        $search = trim((string) $request->query('q', ''));
+        $serviceFilter = trim((string) $request->query('service', ''));
+
+        $services = Service::query()
             ->published()
             ->orderBy('sort_order')
             ->get();
 
-        return view('public.case-studies', compact('caseStudies'));
+        $query = CaseStudy::query()
+            ->published()
+            ->with('services')
+            ->orderBy('sort_order');
+
+        if ($serviceFilter !== '') {
+            $query->whereRelation('services', 'services.slug', $serviceFilter);
+        }
+
+        $caseStudies = $query->get();
+
+        if ($search !== '') {
+            $needle = mb_strtolower($search);
+
+            $caseStudies = $caseStudies
+                ->filter(fn (CaseStudy $caseStudy) => str_contains(
+                    mb_strtolower($caseStudy->title.' '.$caseStudy->description.' '.$caseStudy->client_name),
+                    $needle
+                ))
+                ->values();
+        }
+
+        $perPage = 9;
+        $page = Paginator::resolveCurrentPage();
+
+        $paginator = new LengthAwarePaginator(
+            $caseStudies->forPage($page, $perPage)->values(),
+            $caseStudies->count(),
+            $perPage,
+            $page,
+            [
+                'path' => Paginator::resolveCurrentPath(),
+                'query' => $request->query(),
+            ]
+        );
+
+        return view('public.case-studies', [
+            'caseStudies' => $paginator,
+            'services' => $services,
+            'search' => $search,
+            'serviceFilter' => $serviceFilter,
+        ]);
     }
 
     /**
@@ -162,11 +208,15 @@ class PublicPageController extends Controller
             abort(404);
         }
 
-        $renderedContent = app(BlockRenderer::class)->render(Translations::unwrap($caseStudy->getTranslations('results')) ?? []);
-
         return view('public.case-studies.show', [
             'caseStudy' => $caseStudy,
-            'renderedContent' => $renderedContent,
+            'results' => $caseStudy->results ?? [],
+            'gallery' => $caseStudy->getMedia('gallery'),
+            'relatedServices' => Service::query()
+                ->published()
+                ->whereRelation('caseStudies', 'case_studies.id', $caseStudy->id)
+                ->orderBy('sort_order')
+                ->get(),
         ]);
     }
 

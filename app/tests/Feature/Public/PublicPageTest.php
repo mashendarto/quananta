@@ -135,6 +135,65 @@ test('individual case study page returns 404 for draft', function () {
         ->assertNotFound();
 });
 
+test('case studies listing filters by search term', function () {
+    CaseStudy::factory()->published()->create(['title' => 'Alpha Restructuring K1', 'client_name' => 'Alpha Co']);
+    CaseStudy::factory()->published()->create(['title' => 'Beta Expansion K2', 'client_name' => 'Beta Co']);
+
+    $content = $this->get(route('case-studies', ['q' => 'Alpha']))->assertOk()->getContent();
+    [$main] = explode('<footer', $content);
+
+    expect($main)->toContain('Alpha Restructuring K1')
+        ->not->toContain('Beta Expansion K2');
+});
+
+test('case studies listing filters by related service', function () {
+    $service = Service::factory()->published()->create(['slug' => 'filter-service-k3', 'title' => 'Filter Service K3']);
+    $matching = CaseStudy::factory()->published()->create(['title' => 'Matching Case K4']);
+    CaseStudy::factory()->published()->create(['title' => 'Unrelated Case K5']);
+    $matching->services()->attach($service->id);
+
+    $content = $this->get(route('case-studies', ['service' => 'filter-service-k3']))->assertOk()->getContent();
+    [$main] = explode('<footer', $content);
+
+    expect($main)->toContain('Matching Case K4')
+        ->not->toContain('Unrelated Case K5');
+});
+
+test('case studies listing paginates results', function () {
+    CaseStudy::factory()->count(10)->published()->create();
+
+    $this->get(route('case-studies'))
+        ->assertOk()
+        ->assertSee('page=2', false);
+});
+
+test('case study detail shows metrics, related services, and JSON-LD', function () {
+    $service = Service::factory()->published()->create(['title' => 'Advisory Service K6']);
+    $caseStudy = CaseStudy::factory()->published()->create([
+        'title' => 'Metrics Case K7',
+        'results' => ['nilai_proyek' => 'Rp 250 miliar', 'durasi' => '18 bulan'],
+    ]);
+    $caseStudy->services()->attach($service->id);
+
+    $this->get(route('case-studies.show', $caseStudy))
+        ->assertOk()
+        ->assertSee('Rp 250 miliar')
+        ->assertSee('18 bulan')
+        ->assertSee('Advisory Service K6')
+        ->assertSee('"@type":"Article"', false);
+});
+
+test('case study meta description falls back to its description', function () {
+    $caseStudy = CaseStudy::factory()->published()->create([
+        'description' => 'Fallback meta description K8',
+        'meta_description' => null,
+    ]);
+
+    $this->get(route('case-studies.show', $caseStudy))
+        ->assertOk()
+        ->assertSee('content="Fallback meta description K8"', false);
+});
+
 // ============================================================================
 // BLOG PAGE TESTS
 // ============================================================================
