@@ -472,7 +472,7 @@ Test verifies that public pages render content blocks via the **exact same Block
 - **Gate 2B (Task 2.2): 🟢 APPROVED** — Homepage redesign (`636ce4e`, fixes `98bee49`) approved 2026-12-07
 - **Gate 2B (Task 2.3): 🟢 APPROVED** — About page approved after visual review 2026-12-07
 - **Gate 2B (Task 2.4): 🟢 APPROVED** — Services listing approved 2026-12-07
-- **Gate 2B (Task 2.5): 🟡 READY FOR REVIEW** — Service detail hero/blocks/related/share/JSON-LD, 406 tests green
+- **Gate 2B (Task 2.5): 🟢 APPROVED** — Service detail approved after bilingual hero fix (`93f57c3`)
 
 ---
 
@@ -658,3 +658,21 @@ Konten service lain (pages, case studies, team, blog) juga belum tentu punya ter
 ### Test Results:
 - **407 passed, 0 failed (1.240 assertions)** — +1 test regresi
 - Pint PASS, PHPStan 6 pre-existing.
+
+---
+
+## 2026-12-07 - Gate 2B (Task 2.5) Approval Recorded
+
+**Session Type**: Review Gate Approval  
+**Tasks**: Gate 2B (Task 2.5) — Service Detail  
+**Status**: ✅ APPROVED
+
+### Approval Record:
+- **Gate 2B (Task 2.5)**: **APPROVED** setelah visual review oleh Mas Hendarto (2026-12-07). Hero bilingual, related case studies, share, dan JSON-LD diterima. Lanjut Task 2.6 (Case Studies Listing & Detail).
+
+### Catatan:
+- Defek hero tidak berubah bahasa sudah ditutup: root cause data EN kosong; `ServiceContentSeeder` + test regresi (`93f57c3`).
+- **Backlog i18n admin**: form CRUD admin belum punya input locale EN (`en[...]`), sehingga konten baru hanya terisi 1 locale. Harus dibenahi sebelum Phase 4 content population.
+
+### Next:
+1. Task 2.6 — Case Studies Listing & Detail (filter/search/pagination, hero, challenge/solution/results, gallery, metrics, JSON-LD)

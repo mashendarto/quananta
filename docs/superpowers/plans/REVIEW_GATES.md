@@ -447,10 +447,10 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
 
 ---
 
-## GATE 2B (Task 2.5): Service Detail 🟡 **READY FOR REVIEW**
+## GATE 2B (Task 2.5): Service Detail ✅ **APPROVED**
 
 **Date**: 2026-12-07  
-**Approver**: [Pending]  
+**Approver**: Mas Hendarto (Stakeholder)  
 **Phase**: Phase 2 (Task 2.5)  
 **Blocker for**: Task 2.6 (Case Studies)
 
@@ -482,11 +482,11 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
 ### Approval Record:
 | Field | Value |
 |-------|-------|
-| Date | [YYYY-MM-DD] |
-| Approver | [Name] |
-| Decision | [APPROVED / REJECTED / CONDITIONAL] |
-| Conditions | |
-| Notes | |
+| Date | 2026-12-07 |
+| Approver | Mas Hendarto |
+| Decision | **APPROVED** |
+| Conditions | None. |
+| Notes | Disetujui setelah visual review. Defek hero bilingual sudah diperbaiki (`93f57c3`): root cause data EN kosong, bukan kode; `ServiceContentSeeder` + test regresi ditambahkan. Lanjut Task 2.6. |
 
 ---
 
