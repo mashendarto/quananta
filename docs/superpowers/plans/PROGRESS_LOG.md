@@ -469,7 +469,26 @@ Test verifies that public pages render content blocks via the **exact same Block
 - **Gate 2A: 🟢 APPROVED** — Logo fix committed, full suite green
 - **Gate 2B (Task 2.0): 🟢 APPROVED** — Locale & i18n architecture complete, 397 tests green
 - **Gate 2B (Task 2.1): 🟢 APPROVED** — Public layout & design system approved 2026-12-07
-- **Gate 2B (Task 2.2): 🟡 COMMITTED, AWAITING REVIEW** — Homepage redesign (`636ce4e`), belum ada entri review
+- **Gate 2B (Task 2.2): 🟢 APPROVED** — Homepage redesign (`636ce4e`, fixes `98bee49`) approved 2026-12-07
+
+---
+
+## 2026-12-07 - Gate 2B (Task 2.2) Approval Recorded
+
+**Session Type**: Review Gate Approval  
+**Tasks**: Gate 2B (Task 2.2) — Homepage Redesign  
+**Status**: ✅ APPROVED
+
+### Approval Record:
+- **Gate 2B (Task 2.2)**: **APPROVED** via chat oleh Mas Hendarto (2026-12-07). Hero, metodologi 6 langkah, section dinamis, CTA band, i18n penuh, dan design tokens diterima. Lanjut Task 2.3 (About Page).
+
+### Verifikasi saat approval:
+- Pest 400/400 (1.210 assertions), Pint PASS, ESLint PASS, Vitest PASS, PHPStan 6 pre-existing.
+
+### Next:
+1. Task 2.3 — About Page (CMS-driven: story, mission/vision/values, team section, certifications)
+2. Lanjut 2.4–2.9 satu task per siklus review
+3. Phase 3 (SEO/perf/a11y/security/analytics) setelah Gate 2
 
 ---
 

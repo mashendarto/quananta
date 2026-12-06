@@ -323,6 +323,43 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G       # Static analysis
 
 ---
 
+## GATE 2B (Task 2.2): Homepage Redesign ✅ **APPROVED**
+
+**Date**: 2026-12-07  
+**Approver**: Mas Hendarto (Stakeholder)  
+**Phase**: Phase 2 (Task 2.2)  
+**Blocker for**: Task 2.3 (About Page)
+
+### Required Criteria:
+- [x] **Hero**: Navy+gold gradient, split layout (headline + CTA kiri, 3 KPI card kanan), badge mitra
+- [x] **Metodologi 6 langkah**: kartu journey, copy dari `site.methodology.*`
+- [x] **Services / Case Studies / Team / Blog**: 3–4 item featured, sumber data published + `sort_order`
+- [x] **CTA Band**: konversi, navy background
+- [x] **i18n penuh**: semua copy via `__('site.*')` (ID + EN), termasuk nama bank mitra & label KPI
+- [x] **MediaLibrary**: `featured_image` (case study, blog), `photo` (team)
+- [x] **Design tokens**: `--color-primary-*`, `--color-accent-*`, `--color-emerald-brand`, Merriweather/Figtree
+- [x] **SEO**: meta/OG/canonical/hreflang di layout + accessor SEO per model
+- [x] **Tests**: 400/400 green (1.210 assertions)
+
+### Verification Commands:
+```bash
+cd app && ./vendor/bin/pest                              # 400 tests pass
+cd app && ./vendor/bin/pint --test                       # PASS
+cd app && npm run lint && npm run test                   # PASS
+cd app && ./vendor/bin/phpstan analyse --memory-limit=1G # 6 pre-existing only
+```
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-07 |
+| Approver | Mas Hendarto |
+| Decision | **APPROVED** |
+| Conditions | None. |
+| Notes | Disetujui via chat. Homepage redesign diterima; lanjut Task 2.3. Bug halaman publik lain (about CMS, media, pagination) sudah diperbaiki dalam commit `98bee49`. |
+
+---
+
 ## GATE 2: Public Website Complete 🔴 **NOT STARTED**
 
 **Target Date**: 2026-01-08  
