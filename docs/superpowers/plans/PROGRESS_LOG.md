@@ -471,7 +471,8 @@ Test verifies that public pages render content blocks via the **exact same Block
 - **Gate 2B (Task 2.1): 🟢 APPROVED** — Public layout & design system approved 2026-12-07
 - **Gate 2B (Task 2.2): 🟢 APPROVED** — Homepage redesign (`636ce4e`, fixes `98bee49`) approved 2026-12-07
 - **Gate 2B (Task 2.3): 🟢 APPROVED** — About page approved after visual review 2026-12-07
-- **Gate 2B (Task 2.4): 🟡 READY FOR REVIEW** — Services listing grid + search + JSON-LD, 404 tests green
+- **Gate 2B (Task 2.4): 🟢 APPROVED** — Services listing approved 2026-12-07
+- **Gate 2B (Task 2.5): 🟡 READY FOR REVIEW** — Service detail hero/blocks/related/share/JSON-LD, 406 tests green
 
 ---
 
@@ -600,3 +601,31 @@ Test verifies that public pages render content blocks via the **exact same Block
 ### Next:
 1. Stakeholder review Gate 2B (Task 2.4) — demo `/services` + search + view source JSON-LD
 2. Setelah approve → Task 2.5 (Service Detail: hero, blocks, related case studies, CTA, share, JSON-LD)
+
+---
+
+## 2026-12-07 - Gate 2B (Task 2.4) Approved + Task 2.5: Service Detail ✅
+
+**Session Type**: Review Gate Approval + Implementation  
+**Tasks**: Gate 2B (Task 2.4) approved, Task 2.5  
+**Status**: ✅ DONE — READY FOR REVIEW (2.5)
+
+### Gate 2B (Task 2.4) Approval:
+- **APPROVED** oleh Mas Hendarto (2026-12-07). Lanjut Task 2.5.
+
+### Task 2.5 Completed Work:
+- **Hero**: navy, back-link ke listing, title, short description, CTA kontak, share LinkedIn/X dengan `aria-label` + URL ter-encode.
+- **Content blocks**: `full_content` dirender `BlockRenderer`; empty state via `site.common.empty`.
+- **Related case studies**: query `CaseStudy::published()->whereRelation('services', 'services.id', ...)`, maks 3, urut `sort_order`; gambar `getFirstMediaUrl('featured_image')`.
+- **JSON-LD**: schema `Service` (name, description, url, provider Organization).
+- **SEO**: `seo_title`/`seo_description` accessor; canonical/hreflang dari layout.
+- **i18n**: keys `back_to_services`, `related_cases`, `share`, `share_linkedin`, `share_x` (ID + EN).
+- **Catatan teknis**: `whereRelation` dipakai (bukan `$service->caseStudies()->published()`) karena PHPStan menandai scope pada `BelongsToMany`; kolom `services.id` diqualify untuk menghindari ambiguous column PostgreSQL.
+
+### Test Results:
+- **406 passed, 0 failed (1.233 assertions)** — +2 test (related published-only, JSON-LD + share)
+- Pint PASS, PHPStan 6 pre-existing.
+
+### Next:
+1. Stakeholder review Gate 2B (Task 2.5) — demo service detail ID/EN + share + JSON-LD
+2. Setelah approve → Task 2.6 (Case Studies listing & detail)

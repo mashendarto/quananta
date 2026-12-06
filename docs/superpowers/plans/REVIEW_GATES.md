@@ -406,10 +406,10 @@ cd app && npm run lint && npm run test                 # PASS
 
 ---
 
-## GATE 2B (Task 2.4): Services Listing 🟡 **READY FOR REVIEW**
+## GATE 2B (Task 2.4): Services Listing ✅ **APPROVED**
 
 **Date**: 2026-12-07  
-**Approver**: [Pending]  
+**Approver**: Mas Hendarto (Stakeholder)  
 **Phase**: Phase 2 (Task 2.4)  
 **Blocker for**: Task 2.5 (Service Detail)
 
@@ -435,6 +435,49 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
 - [ ] Cari kata kunci → hasil terfilter, tombol clear muncul
 - [ ] `/en/services` copy Inggris
 - [ ] View source: JSON-LD `ItemList`/`Service` valid (Rich Results Test)
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-07 |
+| Approver | Mas Hendarto |
+| Decision | **APPROVED** |
+| Conditions | None. |
+| Notes | Disetujui setelah review. Lanjut Task 2.5 (Service Detail). |
+
+---
+
+## GATE 2B (Task 2.5): Service Detail 🟡 **READY FOR REVIEW**
+
+**Date**: 2026-12-07  
+**Approver**: [Pending]  
+**Phase**: Phase 2 (Task 2.5)  
+**Blocker for**: Task 2.6 (Case Studies)
+
+### Required Criteria:
+- [x] **Hero**: navy, back-link ke listing, title + short description, CTA kontak, share LinkedIn/X (URL ter-encode, `aria-label`)
+- [x] **Content blocks**: `$service->full_content` via `BlockRenderer`, empty state i18n
+- [x] **Related case studies**: published-only, relasi pivot `case_study_service`, maks 3, gambar media `featured_image`
+- [x] **CTA band**: `site.cta-band.*`
+- [x] **JSON-LD**: `Service` (name, description, url, provider Organization)
+- [x] **SEO**: `seo_title`/`seo_description` accessor + canonical/hreflang layout
+- [x] **i18n**: `back_to_services`, `related_cases`, `share`, `share_linkedin`, `share_x` (ID + EN)
+- [x] **Tests**: 406/406 green (1.233 assertions), +2 test (related published-only, JSON-LD + share)
+
+### Verification Commands:
+```bash
+cd app && ./vendor/bin/pest --filter=PublicPageTest   # 33 tests pass
+cd app && ./vendor/bin/pest                           # 406 tests pass
+cd app && ./vendor/bin/pint --test                    # PASS
+cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
+```
+
+### Demo Checklist:
+- [ ] `/service/{slug}` dan `/en/service/{slug}` render hero + blocks + related + CTA
+- [ ] Related case studies hilang saat draft
+- [ ] Tombol share LinkedIn/X membuka URL benar
+- [ ] JSON-LD `Service` valid (Rich Results Test)
+- [ ] Service draft → 404
 
 ### Approval Record:
 | Field | Value |
