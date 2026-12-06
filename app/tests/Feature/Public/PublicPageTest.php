@@ -308,3 +308,27 @@ test('services listing exposes a JSON-LD service catalog', function () {
         ->assertSee('"@type":"Service"', false)
         ->assertSee('Gamma Structuring Z3');
 });
+
+test('service detail shows related published case studies only', function () {
+    $service = Service::factory()->published()->create(['title' => 'Debt Structuring A9']);
+    $related = CaseStudy::factory()->published()->create(['title' => 'Related Case B8']);
+    $draft = CaseStudy::factory()->draft()->create(['title' => 'Draft Case C7']);
+    $service->caseStudies()->attach([$related->id, $draft->id]);
+
+    $content = $this->get(route('services.show', $service))->assertOk()->getContent();
+    [$main] = explode('<footer', $content);
+
+    expect($main)
+        ->toContain('Related Case B8')
+        ->not->toContain('Draft Case C7');
+});
+
+test('service detail exposes Service JSON-LD and share links', function () {
+    $service = Service::factory()->published()->create(['title' => 'Equity Advisory D6']);
+
+    $this->get(route('services.show', $service))
+        ->assertOk()
+        ->assertSee('"@type":"Service"', false)
+        ->assertSee('Equity Advisory D6')
+        ->assertSee('linkedin.com/sharing', false);
+});

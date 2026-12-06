@@ -113,9 +113,17 @@ class PublicPageController extends Controller
 
         $renderedContent = app(BlockRenderer::class)->render($service->full_content ?? []);
 
+        $relatedCaseStudies = CaseStudy::query()
+            ->published()
+            ->whereRelation('services', 'services.id', $service->id)
+            ->orderBy('sort_order')
+            ->limit(3)
+            ->get();
+
         return view('public.services.show', [
             'service' => $service,
             'renderedContent' => $renderedContent,
+            'relatedCaseStudies' => $relatedCaseStudies,
         ]);
     }
 

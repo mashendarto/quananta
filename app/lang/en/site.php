@@ -83,6 +83,11 @@ return [
         'search_button' => 'Search',
         'clear_search' => 'Clear search',
         'results_for' => 'Results for ":term"',
+        'back_to_services' => 'Back to services',
+        'related_cases' => 'Related Case Studies',
+        'share' => 'Share',
+        'share_linkedin' => 'Share on LinkedIn',
+        'share_x' => 'Share on X',
     ],
     'case-studies' => [
         'title' => 'Case Studies',

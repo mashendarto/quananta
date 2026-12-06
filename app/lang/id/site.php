@@ -83,6 +83,11 @@ return [
         'search_button' => 'Cari',
         'clear_search' => 'Hapus pencarian',
         'results_for' => 'Hasil untuk ":term"',
+        'back_to_services' => 'Kembali ke layanan',
+        'related_cases' => 'Studi Kasus Terkait',
+        'share' => 'Bagikan',
+        'share_linkedin' => 'Bagikan di LinkedIn',
+        'share_x' => 'Bagikan di X',
     ],
     'case-studies' => [
         'title' => 'Studi Kasus',
