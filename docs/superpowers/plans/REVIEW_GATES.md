@@ -360,10 +360,10 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G # 6 pre-existing only
 
 ---
 
-## GATE 2B (Task 2.3): About Page 🟡 **READY FOR REVIEW**
+## GATE 2B (Task 2.3): About Page ✅ **APPROVED**
 
 **Date**: 2026-12-07  
-**Approver**: [Pending]  
+**Approver**: Mas Hendarto (Stakeholder)  
 **Phase**: Phase 2 (Task 2.3)  
 **Blocker for**: Task 2.4 (Services Listing)
 
@@ -394,6 +394,47 @@ cd app && npm run lint && npm run test                 # PASS
 - [ ] Isi story berubah saat Page `about` diedit di admin
 - [ ] Team preview hanya menampilkan member published
 - [ ] Bahasa berganti benar lewat language switcher
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-07 |
+| Approver | Mas Hendarto |
+| Decision | **APPROVED** |
+| Conditions | None. |
+| Notes | Disetujui setelah visual review. Halaman About diterima; lanjut Task 2.4 (Services Listing). Catatan: certifications masih menunggu data resmi. |
+
+---
+
+## GATE 2B (Task 2.4): Services Listing 🟡 **READY FOR REVIEW**
+
+**Date**: 2026-12-07  
+**Approver**: [Pending]  
+**Phase**: Phase 2 (Task 2.4)  
+**Blocker for**: Task 2.5 (Service Detail)
+
+### Required Criteria:
+- [x] **Grid**: 3 kolom desktop, 2 tablet, 1 mobile; border aksen gold
+- [x] **Filter**: pencarian `?q=` pada title + short_description (translatable), tombol clear, info hasil, `aria-live`
+- [x] **JSON-LD**: `ItemList` berisi `Service` (name, description, url, provider Organization)
+- [x] **SEO**: meta title/description dari `site.services.*`, canonical/hreflang dari layout
+- [x] **i18n**: placeholder, tombol, label hasil, empty state (ID + EN)
+- [x] **Footer dinamis**: 3 layanan pertama dari DB (sebelumnya hardcoded nama layanan)
+- [x] **Tests**: 404/404 green (1.226 assertions), +2 test (filter, JSON-LD)
+
+### Verification Commands:
+```bash
+cd app && ./vendor/bin/pest --filter=PublicPageTest   # 31 tests pass
+cd app && ./vendor/bin/pest                           # 404 tests pass
+cd app && ./vendor/bin/pint --test                    # PASS
+cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
+```
+
+### Demo Checklist:
+- [ ] `/services` menampilkan grid layanan
+- [ ] Cari kata kunci → hasil terfilter, tombol clear muncul
+- [ ] `/en/services` copy Inggris
+- [ ] View source: JSON-LD `ItemList`/`Service` valid (Rich Results Test)
 
 ### Approval Record:
 | Field | Value |

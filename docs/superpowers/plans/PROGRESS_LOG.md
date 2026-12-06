@@ -470,7 +470,8 @@ Test verifies that public pages render content blocks via the **exact same Block
 - **Gate 2B (Task 2.0): 🟢 APPROVED** — Locale & i18n architecture complete, 397 tests green
 - **Gate 2B (Task 2.1): 🟢 APPROVED** — Public layout & design system approved 2026-12-07
 - **Gate 2B (Task 2.2): 🟢 APPROVED** — Homepage redesign (`636ce4e`, fixes `98bee49`) approved 2026-12-07
-- **Gate 2B (Task 2.3): 🟡 READY FOR REVIEW** — About page CMS-driven, 402 tests green
+- **Gate 2B (Task 2.3): 🟢 APPROVED** — About page approved after visual review 2026-12-07
+- **Gate 2B (Task 2.4): 🟡 READY FOR REVIEW** — Services listing grid + search + JSON-LD, 404 tests green
 
 ---
 
@@ -573,3 +574,29 @@ Test verifies that public pages render content blocks via the **exact same Block
 ### Next:
 1. Stakeholder review Gate 2B (Task 2.3) — demo `/about` dan `/en/about`
 2. Setelah approve → Task 2.4 (Services Listing: grid, filter, JSON-LD)
+
+---
+
+## 2026-12-07 - Gate 2B (Task 2.3) Approved + Task 2.4: Services Listing ✅
+
+**Session Type**: Review Gate Approval + Implementation  
+**Tasks**: Gate 2B (Task 2.3) approved, Task 2.4  
+**Status**: ✅ DONE — READY FOR REVIEW (2.4)
+
+### Gate 2B (Task 2.3) Approval:
+- **APPROVED** setelah visual review oleh Mas Hendarto (2026-12-07). Lanjut Task 2.4.
+
+### Task 2.4 Completed Work:
+- **Filter/pencarian**: `PublicPageController@services(Request)` menerima `?q=`; filter case-insensitive pada `title + short_description` (nilai translatable sesuai locale aktif), urutan `sort_order` dipertahankan.
+- **View** `public/services.blade.php`: form `role="search"`, label `sr-only`, tombol cari, tombol clear, info `results_for` dengan `aria-live`, empty state, grid responsif 1/2/3 kolom + border aksen gold.
+- **JSON-LD**: `ItemList` schema.org berisi `Service` (name, description, url, provider Organization) di `@push('head')`; layout mendapat `@stack('head')`.
+- **i18n**: keys `site.services.search_placeholder`, `search_button`, `clear_search`, `results_for` (ID + EN).
+- **Footer**: daftar layanan kini dinamis dari 3 service published (sebelumnya nama hardcoded "Financial Planning/Investment Advisory/Risk Management").
+
+### Test Results:
+- **404 passed, 0 failed (1.226 assertions)** — +2 test (filter pencarian, JSON-LD catalog)
+- Pint PASS, PHPStan 6 pre-existing.
+
+### Next:
+1. Stakeholder review Gate 2B (Task 2.4) — demo `/services` + search + view source JSON-LD
+2. Setelah approve → Task 2.5 (Service Detail: hero, blocks, related case studies, CTA, share, JSON-LD)
