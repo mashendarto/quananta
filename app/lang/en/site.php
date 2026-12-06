@@ -15,6 +15,14 @@ return [
     'footer' => [
         'tagline' => 'Strategic financial consulting partner for your business growth.',
         'rights' => 'All rights reserved.',
+        'layanan' => 'Services',
+        'perusahaan' => 'Company',
+        'kontak' => 'Contact',
+    ],
+
+    'a11y' => [
+        'skip_to_content' => 'Skip to main content',
+        'main_navigation' => 'Main navigation',
     ],
 
     'cta' => [

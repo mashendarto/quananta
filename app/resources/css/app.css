@@ -15,12 +15,25 @@
     --font-body: 'Figtree', ui-sans-serif, system-ui, sans-serif;
 
     /* Primary Navy & Charcoal */
+    --color-primary-50: #e8eaf5;
+    --color-primary-100: #d0d5e5;
+    --color-primary-200: #b8bdd9;
+    --color-primary-300: #9fa6c7;
+    --color-primary-400: #868fb5;
     --color-primary: #0F172A;
-    --color-primary-foreground: #FFFFFF;
-    --color-slate-800: #1E293B;
+    --color-primary-500: #0F172A;
+    --color-primary-600: #1a2542;
+    --color-primary-700: #253055;
+    --color-primary-800: #303b6a;
+    --color-primary-900: #0F172A;
 
     /* Accent Gold & Emerald */
+    --color-accent-300: #ffdb99;
+    --color-accent-400: #eab308;
     --color-accent: #D4A843;
+    --color-accent-500: #D4A843;
+    --color-accent-600: #b58900;
+    --color-accent-700: #927c0c;
     --color-emerald-brand: #059669;
 
     /* Motion token duration */

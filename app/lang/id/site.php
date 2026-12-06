@@ -15,6 +15,14 @@ return [
     'footer' => [
         'tagline' => 'Mitra konsultansi keuangan strategis untuk pertumbuhan bisnis Anda.',
         'rights' => 'Hak cipta dilindungi undang-undang.',
+        'layanan' => 'Layanan',
+        'perusahaan' => 'Perusahaan',
+        'kontak' => 'Kontak',
+    ],
+
+    'a11y' => [
+        'skip_to_content' => 'Skip to main content',
+        'main_navigation' => 'Main navigation',
     ],
 
     'cta' => [

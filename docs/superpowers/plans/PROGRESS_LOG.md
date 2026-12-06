@@ -390,3 +390,82 @@ Test verifies that public pages render content blocks via the **exact same Block
 ## Review Gate Status:
 - **Gate 1A: 🟢 APPROVED** — 160→159 passed (stability), stakeholder re-verified in browser
 - **Gate 1B: ⏳ IN PROGRESS** — Task 1.4.6 ✅ + 1.4.7 ✅; awaiting Stakeholder review for demo
+
+---
+
+## 2026-12-06 - Task 2.0: Locale & i18n Architecture ✅
+
+**Session Type**: TDD Implementation  
+**Duration**: ~3 hours  
+**Tasks Completed**: 2.0  
+**Status**: ✅ DONE — **Gate 2B (Task 2.0) APPROVED**
+
+### Completed Work:
+- **Locale Routing**: ID default (no prefix), EN under `/en/*` prefix via `SetLocale` middleware + `localized_route()` helper
+- **Language Switcher Component**: `resources/views/components/public/language-switcher.blade.php` — bidirectional ID↔EN link on current page, `aria-current="locale"`, preserves route params on detail pages
+- **HasTranslatable Trait**: Custom trait for models (Page, Service, TeamMember, CaseStudy, BlogPost) — wraps Spatie Translatable with fallback logic (ID → EN → key)
+- **Translations Support**: Service model `translated()` scope, `getTranslationWithFallback()` for frontend queries
+- **Bilingual Fields Migration**: `2026_12_06_000001_add_translatable_fields_to_content_models.php` — JSON columns for title, short_description, content, excerpt, meta fields (ID + EN)
+- **CMS Catch-all**: Bilingual page rendering with fallback
+- **Middleware**: `SetLocale` validates locale against `config('app.locales')`, sets `app()->setLocale()`, falls back to default
+
+### Tests Added (41 tests):
+- `LocaleRoutingTest` — 8 tests (root ID, /en prefix, all public pages under /en, 404 for unsupported locales)
+- `LanguageSwitcherTest` — 5 tests (switcher links, preserves params, marks active, CMS pages)
+- `TranslatableModelTest` — 12 tests (fallback, scope, frontend queries)
+- `PublicPageDisplayTest` — 16 tests (home, about, services, team, case-studies, blog, contact, CMS pages — both locales)
+
+### Test Results:
+- **397 passed, 0 failed (1198 assertions)** — full suite green
+- **No regressions** to Phase 0, 1A, 1B tests
+
+### Commits:
+- `085dcb9` - feat(2.0): locale routing, HasTranslatable trait, bilingual migrations, 41 tests (397/397 green)
+
+### Approval:
+- **Gate 2B (Task 2.0) APPROVED** by stakeholder via chat — proceed to Task 2.1
+
+---
+
+## 2026-12-06 - Task 2.1: Public Layout & Design System ✅
+
+**Session Type**: TDD Implementation  
+**Duration**: ~2 hours  
+**Tasks Completed**: 2.1  
+**Status**: ✅ DONE — **Gate 2B (Task 2.1) READY FOR REVIEW**
+
+### Completed Work:
+- **Master Layout Refactor**: `resources/views/publiclayouts/app.blade.php` → header/footer partials + skip-to-main link + `main` landmark
+- **Header Partial**: `resources/views/partials/header.blade.php` — sticky, logo, desktop nav (7 items), **language switcher in header** (Gate 1.5), mobile menu button (Alpine `x-data`)
+- **Footer Partial**: `resources/views/partials/footer.blade.php` — 4-column (Brand, Layanan, Perusahaan, Kontak) + copyright + social links (LinkedIn/IG placeholders)
+- **Navigation Partial**: `resources/views/partials/navigation.blade.php` — reusable desktop nav
+- **Design System Components** (`resources/views/components/public/`):
+  - `button.blade.php` — 6 variants (primary, secondary, accent, emerald, outline, ghost), 3 sizes, `<button>` & `<a href>`
+  - `card.blade.php` — hover shadow, padding toggle, dark-mode ready
+  - `section.blade.php` — 3 sizes (sm/base/lg), container toggle
+  - `grid.blade.php` — 1/2/3/4 cols, 3 gap sizes
+  - `typography.blade.php` — heading-1..6 (Merriweather, text-primary), body-lg..xs (Figtree, slate scale), color/align/balance props
+- **Design Tokens in `@theme`** (`resources/css/app.css`):
+  - Colors: `--color-primary #0F172A`, `--color-accent #D4A843`, `--color-emerald-brand #059669`, slate scale
+  - Fonts: `--font-heading Merriweather`, `--font-body Figtree`
+  - Motion: `--duration-micro 150ms`, `--duration-macro 300ms`, `--duration-page 400ms`, `--ease-brand cubic-bezier(0.4, 0, 0.2, 1)`
+  - Accessibility: `:focus-visible` ring (accent), `.skip-link`, `@media (prefers-reduced-motion)`
+
+### Test Results:
+- **397 passed, 0 failed (1198 assertions)** — **no regressions**, all existing tests still green
+
+### Commits:
+- `bbf90d7` - feat: public layout and design system (Task 2.1)
+
+### Next:
+- Stakeholder review for Gate 2B (Task 2.1) approval
+- Then proceed to Task 2.2 (Homepage)
+
+---
+
+## Review Gate Status:
+- **Gate 1A: 🟢 APPROVED** — 160→159 passed, stakeholder re-verified in browser
+- **Gate 1B: ⏳ IN PROGRESS** — Task 1.4.6 ✅ + 1.4.7 ✅; awaiting Stakeholder review for demo
+- **Gate 2A: 🟢 APPROVED** — Logo fix committed, full suite green
+- **Gate 2B (Task 2.0): 🟢 APPROVED** — Locale & i18n architecture complete, 397 tests green
+- **Gate 2B (Task 2.1): 🟡 READY FOR REVIEW** — Public layout & design system complete, 397 tests green, awaiting stakeholder sign-off

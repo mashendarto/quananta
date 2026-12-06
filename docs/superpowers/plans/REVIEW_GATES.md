@@ -234,6 +234,95 @@ cd app && ./vendor/bin/pest                     # Full suite passes
 
 ---
 
+## GATE 2B (Task 2.0): Locale & i18n Architecture ✅ **APPROVED**
+
+**Date**: 2026-12-06  
+**Approver**: Mas Hendarto (Stakeholder)  
+**Phase**: Phase 2 (Task 2.0)  
+**Blocker for**: Task 2.1
+
+### Required Criteria:
+- [x] **Locale Routing**: ID default (no prefix), EN under `/en/*` prefix via `SetLocale` middleware
+- [x] **Language Switcher**: Bidirectional ID↔EN link on current page, `aria-current="locale"`, preserves route params
+- [x] **HasTranslatable Trait**: Custom trait wrapping Spatie Translatable with ID→EN→key fallback
+- [x] **Bilingual Migrations**: JSON columns for all translatable fields on 5 content models (Page, Service, TeamMember, CaseStudy, BlogPost)
+- [x] **Translations Support**: `translated()` scope, `getTranslationWithFallback()` for frontend
+- [x] **All Tests Pass**: 41 new tests added, full suite 397/397 green (1198 assertions)
+
+### Verification Commands:
+```bash
+cd app && ./vendor/bin/pest --filter=LocaleRoutingTest       # 8 tests pass
+cd app && ./vendor/bin/pest --filter=LanguageSwitcherTest    # 5 tests pass
+cd app && ./vendor/bin/pest --filter=TranslatableModelTest   # 12 tests pass
+cd app && ./vendor/bin/pest --filter=PublicPageDisplayTest   # 16 tests pass
+cd app && ./vendor/bin/pest                                  # All 397 tests pass
+```
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-06 |
+| Approver | Mas Hendarto |
+| Decision | **APPROVED** |
+| Conditions | None. |
+| Notes | Disetujui via chat. Locale & i18n architecture complete. Proceeding to Task 2.1. |
+
+---
+
+## GATE 2B (Task 2.1): Public Layout & Design System 🟡 **READY FOR REVIEW**
+
+**Date**: 2026-12-06  
+**Approver**: [Pending]  
+**Phase**: Phase 2 (Task 2.1)  
+**Blocker for**: Task 2.2 (Homepage)
+
+### Required Criteria:
+- [x] **Master Layout Refactor**: `publiclayouts/app.blade.php` → header/footer partials + skip-to-main link + `<main>` landmark
+- [x] **Header Partial**: Sticky, logo, desktop nav (7 items), **language switcher in header** (Gate 1.5), mobile menu button (Alpine)
+- [x] **Footer Partial**: 4-column (Brand, Layanan, Perusahaan, Kontak) + copyright + social links (LinkedIn/IG placeholders)
+- [x] **Navigation Partial**: Reusable desktop nav
+- [x] **Design System Components** (`resources/views/components/public/`):
+  - `button.blade.php` — 6 variants, 3 sizes, `<button>` & `<a href>`
+  - `card.blade.php` — hover shadow, padding toggle, dark-mode ready
+  - `section.blade.php` — 3 sizes (sm/base/lg), container toggle
+  - `grid.blade.php` — 1/2/3/4 cols, 3 gap sizes
+  - `typography.blade.php` — heading-1..6 (Merriweather), body-lg..xs (Figtree), color/align/balance props
+- [x] **Design Tokens in `@theme`** (`resources/css/app.css`):
+  - Colors: `--color-primary #0F172A`, `--color-accent #D4A843`, `--color-emerald-brand #059669`, slate scale
+  - Fonts: `--font-heading Merriweather`, `--font-body Figtree`
+  - Motion: `--duration-micro 150ms`, `--duration-macro 300ms`, `--duration-page 400ms`, `--ease-brand cubic-bezier(0.4, 0, 0.2, 1)`
+  - Accessibility: `:focus-visible` ring (accent), `.skip-link`, `@media (prefers-reduced-motion)`
+- [x] **All Tests Pass**: 397/397 green (1198 assertions) — **no regressions**
+
+### Verification Commands:
+```bash
+cd app && ./vendor/bin/pest                                    # All 397 tests pass
+cd app && ./vendor/bin/pint --test                             # Lint clean
+cd app && ./vendor/bin/phpstan analyse --memory-limit=1G       # Static analysis (6 pre-existing only)
+```
+
+### Demo Checklist:
+- [ ] Homepage (`/`) renders with new layout (header, footer, skip link)
+- [ ] Language switcher visible in header, toggles ID↔EN correctly
+- [ ] Mobile menu opens/closes (Alpine `x-data`, `x-show`, `x-transition`)
+- [ ] Footer 4-column layout correct on desktop, stacked on mobile
+- [ ] Focus-visible ring (gold) on all interactive elements
+- [ ] Skip-to-main link appears on Tab, jumps to `<main>`
+- [ ] Reduced-motion media query disables animations
+- [ ] Dark mode toggle works (persists, no flash)
+- [ ] All public pages (`/about`, `/services`, `/team`, `/case-studies`, `/blog`, `/contact`) use new layout
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | [YYYY-MM-DD] |
+| Approver | [Name] |
+| Decision | [APPROVED / REJECTED / CONDITIONAL] |
+| Conditions | |
+| Notes | |
+
+---
+
 ## GATE 2: Public Website Complete 🔴 **NOT STARTED**
 
 **Target Date**: 2026-01-08  
