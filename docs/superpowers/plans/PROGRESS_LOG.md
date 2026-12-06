@@ -6,6 +6,21 @@
 
 ---
 
+## 2026-12-06 - Gate 1C & Gate 1.5 Approval Recorded, Task 2.0 Kickoff
+
+**Session Type**: Review Gate Approval & Feature Work  
+**Tasks Completed**: Gate 1C approval, Gate 1.5 approval, Task 2.0 (Locale & i18n Architecture)  
+**Status**: ✅ DONE — **Gate 1C APPROVED**, **Gate 1.5 APPROVED**, **Task 2.0 IN PROGRESS**
+
+### Approval Records:
+- **Gate 1C** (Admin CRUD Modules): **APPROVED** via chat oleh Mas Hendarto (2026-12-06).
+- **Gate 1.5** (Design System & Wireframes): **APPROVED** via chat oleh Mas Hendarto (2026-12-06); pembangunan komponen publik dilanjutkan di Task 2.1.
+
+### Gate 2B Execution Order (disepakati stakeholder):
+Task 2.0 → review → Task 2.1 → review → dst. (satu task per siklus review).
+
+---
+
 ## 2026-12-04 - Project Initialization & Phase 0 Complete
 
 **Session Type**: Foundation Setup  
@@ -318,6 +333,26 @@
 
 ### Commits:
 - `340ad79` - feat(blocks): per-type data validation via registry rules
+
+---
+
+## 2026-12-06 - Gate 2A Approval Recorded & Logo Fix Committed
+
+**Session Type**: Review Gate Approval & Bugfix  
+**Duration**: ~30 mins  
+**Tasks Completed**: Gate 2A Approval, Logo viewBox fix  
+**Status**: ✅ DONE — **Gate 2A APPROVED**, proceeding to Gate 2B Planning
+
+### Completed Work:
+- **Logo Fix**: Expanded SVG `viewBox` width in `logo-primary.svg` (from `1342` to `1842`) to fix text clipping on "Quananta". Updated header layout in `app.blade.php` to `h-24` and image container to `h-16 w-auto max-h-16 py-2`. Verified SVG rendering in browser.
+- **Commit**: `52829f5` `fix(logo): expand viewBox width of logo-primary.svg to prevent text clipping & adjust header logo size`
+- **Gate 2A Approval**: Recorded formal stakeholder approval in `REVIEW_GATES.md`.
+- **Test Suite**: 356 passed (1,121 assertions) — full suite green.
+
+### Next Session Plan:
+1. Kick off Gate 2B planning (Public Pages & Full Integration)
+2. Follow `docs/Phase-1D-Public-Pages.md` implementation plan
+3. Verify public page rendering, routing, and bilingual infrastructure
 
 ---
 
