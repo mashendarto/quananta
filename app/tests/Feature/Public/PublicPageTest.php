@@ -287,3 +287,24 @@ test('about page renders brand values in the active locale', function () {
         ->assertSee('Nilai Kami')
         ->assertSee('Integritas');
 });
+
+test('services listing filters by search term', function () {
+    Service::factory()->published()->create(['title' => 'Alpha Advisory X1', 'short_description' => 'Advisory']);
+    Service::factory()->published()->create(['title' => 'Beta Capital Y2', 'short_description' => 'Capital']);
+
+    $content = $this->get(route('services', ['q' => 'Alpha']))->assertOk()->getContent();
+    [$main] = explode('<footer', $content);
+
+    expect($main)->toContain('Alpha Advisory X1')
+        ->not->toContain('Beta Capital Y2');
+});
+
+test('services listing exposes a JSON-LD service catalog', function () {
+    Service::factory()->published()->create(['title' => 'Gamma Structuring Z3']);
+
+    $this->get(route('services'))
+        ->assertOk()
+        ->assertSee('"@type":"ItemList"', false)
+        ->assertSee('"@type":"Service"', false)
+        ->assertSee('Gamma Structuring Z3');
+});

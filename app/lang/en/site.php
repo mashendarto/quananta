@@ -79,6 +79,10 @@ return [
     'services' => [
         'title' => 'Our Services',
         'subtitle' => 'Comprehensive financial solutions for your business growth.',
+        'search_placeholder' => 'Search services...',
+        'search_button' => 'Search',
+        'clear_search' => 'Clear search',
+        'results_for' => 'Results for ":term"',
     ],
     'case-studies' => [
         'title' => 'Case Studies',

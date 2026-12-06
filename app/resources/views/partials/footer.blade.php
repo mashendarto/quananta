@@ -18,9 +18,10 @@
                 <h4 class="font-semibold text-slate-900 dark:text-white mb-4 text-sm tracking-wide uppercase">{{ __('site.footer.layanan') }}</h4>
                 <ul class="space-y-2">
                     <li><a href="{{ localized_route('services') }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">{{ __('site.nav.services') }}</a></li>
-                    <li><a href="{{ localized_route('services') }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">Financial Planning</a></li>
-                    <li><a href="{{ localized_route('services') }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">Investment Advisory</a></li>
-                    <li><a href="{{ localized_route('services') }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">Risk Management</a></li>
+                    @php($footerServices = \App\Models\Service::query()->published()->orderBy('sort_order')->limit(3)->get())
+                    @foreach($footerServices as $footerService)
+                        <li><a href="{{ localized_route('services.show', $footerService) }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">{{ $footerService->title }}</a></li>
+                    @endforeach
                 </ul>
             </div>
 

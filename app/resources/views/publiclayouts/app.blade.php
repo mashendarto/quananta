@@ -29,6 +29,7 @@
     @endforeach
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
+    @stack('head')
 
     <!-- Brand typefaces: Merriweather (headings), Figtree (body) -->
     <link rel="preconnect" href="https://fonts.bunny.net">

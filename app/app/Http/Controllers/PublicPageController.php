@@ -76,14 +76,30 @@ class PublicPageController extends Controller
     /**
      * Display the services listing page.
      */
-    public function services(): View
+    public function services(Request $request): View
     {
+        $search = trim((string) $request->query('q', ''));
+
         $services = Service::query()
             ->published()
             ->orderBy('sort_order')
             ->get();
 
-        return view('public.services', compact('services'));
+        if ($search !== '') {
+            $needle = mb_strtolower($search);
+
+            $services = $services
+                ->filter(fn (Service $service) => str_contains(
+                    mb_strtolower($service->title.' '.$service->short_description),
+                    $needle
+                ))
+                ->values();
+        }
+
+        return view('public.services', [
+            'services' => $services,
+            'search' => $search,
+        ]);
     }
 
     /**

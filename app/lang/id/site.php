@@ -79,6 +79,10 @@ return [
     'services' => [
         'title' => 'Layanan Kami',
         'subtitle' => 'Solusi keuangan komprehensif untuk pertumbuhan bisnis Anda.',
+        'search_placeholder' => 'Cari layanan...',
+        'search_button' => 'Cari',
+        'clear_search' => 'Hapus pencarian',
+        'results_for' => 'Hasil untuk ":term"',
     ],
     'case-studies' => [
         'title' => 'Studi Kasus',
