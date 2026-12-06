@@ -20,7 +20,7 @@
                             <p class="text-gray-500 dark:text-gray-400 text-sm mb-2">Klien: {{ $caseStudy->client_name }}</p>
                         @endif
                         <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">{{ Str::limit($caseStudy->short_description, 100) }}</p>
-                        <a href="{{ route('case-studies.show', $caseStudy) }}" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">
+                        <a href="{{ localized_route('case-studies.show', $caseStudy) }}" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">
                             Lihat detail →
                         </a>
                     </div>

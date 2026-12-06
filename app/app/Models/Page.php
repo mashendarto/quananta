@@ -13,10 +13,13 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
+use App\Models\Concerns\HasTranslatable;
 
 class Page extends Model implements HasMedia
 {
-    use HasContentBlocks, HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia;
+    use HasContentBlocks, HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia, HasTranslatable;
+
+    public $translatable = ['title', 'meta_title', 'meta_description', 'content_blocks'];
 
     protected $fillable = [
         'title',
@@ -51,12 +54,12 @@ class Page extends Model implements HasMedia
 
     public function getSeoTitleAttribute(): string
     {
-        return $this->meta_title ?? $this->title;
+        return $this->meta_title !== '' ? $this->meta_title : $this->title;
     }
 
     public function getSeoDescriptionAttribute(): ?string
     {
-        return $this->meta_description;
+        return $this->meta_description !== '' ? $this->meta_description : null;
     }
 
     public function author(): BelongsTo

@@ -13,13 +13,16 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
+use App\Models\Concerns\HasTranslatable;
 
 /**
  * @property int $sort_order
  */
 class Service extends Model
 {
-    use HasContentStatus, HasFactory, HasOrdering, HasSlug, LogsActivity;
+    use HasContentStatus, HasFactory, HasOrdering, HasSlug, LogsActivity, HasTranslatable;
+
+    public $translatable = ['title', 'short_description', 'full_content', 'meta_title', 'meta_description'];
 
     protected $fillable = [
         'title',
@@ -55,12 +58,12 @@ class Service extends Model
 
     public function getSeoTitleAttribute(): string
     {
-        return $this->meta_title ?? $this->title;
+        return $this->meta_title !== '' ? $this->meta_title : $this->title;
     }
 
     public function getSeoDescriptionAttribute(): ?string
     {
-        return $this->meta_description ?? $this->short_description;
+        return $this->meta_description !== '' ? $this->meta_description : $this->short_description;
     }
 
     public function author(): BelongsTo

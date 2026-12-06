@@ -14,7 +14,7 @@
                     <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 hover:shadow-lg transition-shadow">
                         <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">{{ $service->title }}</h3>
                         <p class="text-gray-600 dark:text-gray-400 mb-4">{{ $service->short_description }}</p>
-                        <a href="{{ route('services.show', $service) }}" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">
+                        <a href="{{ localized_route('services.show', $service) }}" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">
                             Pelajari lebih lanjut →
                         </a>
                     </div>

@@ -76,7 +76,7 @@ document.getElementById('contact-form')?.addEventListener('submit', async functi
     const formData = new FormData(form);
     
     try {
-        const response = await fetch('{{ route("contact.store") }}', {
+        const response = await fetch('{{ localized_route("contact.store") }}', {
             method: 'POST',
             headers: {
                 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),

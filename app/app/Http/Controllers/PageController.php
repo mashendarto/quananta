@@ -16,7 +16,7 @@ class PageController extends Controller
             ->firstOrFail();
 
         // Render konten blok menggunakan shared service
-        $renderedContent = app(BlockRenderer::class)->render($page->content_blocks ?? []);
+        $renderedContent = app(BlockRenderer::class)->render($page->contentBlocks());
 
         return view('pages.show', [
             'page' => $page,

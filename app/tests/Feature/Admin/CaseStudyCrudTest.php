@@ -82,7 +82,7 @@ test('admin can edit case study', function () {
 
     $this->assertDatabaseHas('case_studies', [
         'id' => $caseStudy->id,
-        'title' => 'Judul Baru',
+        'title' => json_encode(['id' => 'Judul Baru']),
         'slug' => 'judul-baru',
     ]);
 

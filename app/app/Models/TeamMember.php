@@ -14,13 +14,16 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
+use App\Models\Concerns\HasTranslatable;
 
 /**
  * @property int $sort_order
  */
 class TeamMember extends Model implements HasMedia
 {
-    use HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia, LogsActivity;
+    use HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia, LogsActivity, HasTranslatable;
+
+    public $translatable = ['role', 'bio'];
 
     protected $fillable = [
         'name',

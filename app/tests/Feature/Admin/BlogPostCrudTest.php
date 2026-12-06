@@ -71,7 +71,7 @@ test('admin can edit blog post', function () {
 
     $this->assertDatabaseHas('blog_posts', [
         'id' => $blogPost->id,
-        'title' => 'Judul Baru',
+        'title' => json_encode(['id' => 'Judul Baru']),
         'slug' => 'judul-baru',
     ]);
 });

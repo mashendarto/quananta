@@ -18,26 +18,24 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex justify-between items-center h-24">
                     <!-- Logo -->
-                    <a href="{{ route('home') }}" class="flex items-center py-2">
+                    <a href="{{ localized_route('home') }}" class="flex items-center py-2">
                         <img src="{{ asset('images/logo-primary.svg') }}" alt="{{ config('app.name') }}" class="h-16 w-auto max-h-16">
                     </a>
 
                     <!-- Desktop Navigation -->
                     <nav class="hidden md:flex md:items-center md:space-x-8">
-                        <a href="{{ route('home') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Beranda</a>
-                        <a href="{{ route('about') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Tentang</a>
-                        <a href="{{ route('services') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Layanan</a>
-                        <a href="{{ route('team') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Tim</a>
-                        <a href="{{ route('case-studies') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Studi Kasus</a>
-                        <a href="{{ route('blog') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Blog</a>
-                        <a href="{{ route('contact') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Kontak</a>
+                        <a href="{{ localized_route('home') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{{ __('site.nav.home') }}</a>
+                        <a href="{{ localized_route('about') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{{ __('site.nav.about') }}</a>
+                        <a href="{{ localized_route('services') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{{ __('site.nav.services') }}</a>
+                        <a href="{{ localized_route('team') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{{ __('site.nav.team') }}</a>
+                        <a href="{{ localized_route('case-studies') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{{ __('site.nav.case-studies') }}</a>
+                        <a href="{{ localized_route('blog') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{{ __('site.nav.blog') }}</a>
+                        <a href="{{ localized_route('contact') }}" class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{{ __('site.nav.contact') }}</a>
                     </nav>
 
                     <!-- Language Switcher -->
                     <div class="flex items-center space-x-4">
-                        <a href="{{ url()->current() . '?lang=en' }}" class="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors">EN</a>
-                        <span class="text-gray-400">·</span>
-                        <a href="{{ url()->current() . '?lang=id' }}" class="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors font-medium">ID</a>
+                        <x-public.language-switcher />
 
                         <!-- Mobile menu button -->
                         <button @click="mobileMenuOpen = true" class="md:hidden text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 focus:outline-none" aria-label="Open main menu">
@@ -52,13 +50,13 @@
             <!-- Mobile Navigation -->
             <div x-show="mobileMenuOpen" x-transition class="lg:hidden bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
                 <nav class="px-2 pt-2 pb-3 space-y-1">
-                    <a href="{{ route('home') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Beranda</a>
-                    <a href="{{ route('about') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Tentang</a>
-                    <a href="{{ route('services') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Layanan</a>
-                    <a href="{{ route('team') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Tim</a>
-                    <a href="{{ route('case-studies') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Studi Kasus</a>
-                    <a href="{{ route('blog') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Blog</a>
-                    <a href="{{ route('contact') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">Kontak</a>
+                    <a href="{{ localized_route('home') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">{{ __('site.nav.home') }}</a>
+                    <a href="{{ localized_route('about') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">{{ __('site.nav.about') }}</a>
+                    <a href="{{ localized_route('services') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">{{ __('site.nav.services') }}</a>
+                    <a href="{{ localized_route('team') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">{{ __('site.nav.team') }}</a>
+                    <a href="{{ localized_route('case-studies') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">{{ __('site.nav.case-studies') }}</a>
+                    <a href="{{ localized_route('blog') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">{{ __('site.nav.blog') }}</a>
+                    <a href="{{ localized_route('contact') }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">{{ __('site.nav.contact') }}</a>
                 </nav>
             </div>
         </header>
@@ -81,17 +79,17 @@
                     <div>
                         <h4 class="font-medium text-gray-900 dark:text-gray-100 mb-4">Layanan</h4>
                         <ul class="space-y-2 text-sm">
-                            <li><a href="{{ route('services') }}" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">Financial Planning</a></li>
-                            <li><a href="{{ route('services') }}" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">Investment Advisory</a></li>
-                            <li><a href="{{ route('services') }}" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">Risk Management</a></li>
+                            <li><a href="{{ localized_route('services') }}" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">Financial Planning</a></li>
+                            <li><a href="{{ localized_route('services') }}" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">Investment Advisory</a></li>
+                            <li><a href="{{ localized_route('services') }}" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">Risk Management</a></li>
                         </ul>
                     </div>
                     <div>
                         <h4 class="font-medium text-gray-900 dark:text-gray-100 mb-4">Perusahaan</h4>
                         <ul class="space-y-2 text-sm">
-                            <li><a href="{{ route('about') }}" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">Tentang Kami</a></li>
-                            <li><a href="{{ route('team') }}" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">Tim Kami</a></li>
-                            <li><a href="{{ route('case-studies') }}" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">Studi Kasus</a></li>
+                            <li><a href="{{ localized_route('about') }}" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">Tentang Kami</a></li>
+                            <li><a href="{{ localized_route('team') }}" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">Tim Kami</a></li>
+                            <li><a href="{{ localized_route('case-studies') }}" class="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">Studi Kasus</a></li>
                         </ul>
                     </div>
                     <div>

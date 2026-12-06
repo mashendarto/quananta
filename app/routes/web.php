@@ -11,19 +11,48 @@ use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\PublicPageController as PublicFrontendController;
 use Illuminate\Support\Facades\Route;
 
-// Public routes
-Route::get('/', [PublicFrontendController::class, 'home'])->name('home');
-Route::get('/about', [PublicFrontendController::class, 'about'])->name('about');
-Route::get('/services', [PublicFrontendController::class, 'services'])->name('services');
-Route::get('/service/{service:slug}', [PublicFrontendController::class, 'showService'])->name('services.show');
-Route::get('/team', [PublicFrontendController::class, 'team'])->name('team');
-Route::get('/case-studies', [PublicFrontendController::class, 'caseStudies'])->name('case-studies');
-Route::get('/case-studies/{caseStudy:slug}', [PublicFrontendController::class, 'showCaseStudy'])->name('case-studies.show');
-Route::get('/blog', [PublicFrontendController::class, 'blog'])->name('blog');
-Route::get('/blog/{post:slug}', [PublicFrontendController::class, 'showBlogPost'])->name('blog.show');
-Route::get('/contact', [PublicFrontendController::class, 'contact'])->name('contact');
-Route::post('/contact', [PublicFrontendController::class, 'storeContact'])->name('contact.store')->middleware('throttle:3,10');
-Route::put('/contact/{contactSubmission}', [PublicFrontendController::class, 'updateContactSubmission'])->name('contact.update');
+/*
+|--------------------------------------------------------------------------
+| Public routes — locale routing
+|--------------------------------------------------------------------------
+| Dua grup paralel dengan nama route berbeda:
+| - EN  : /en/...  → nama en.home, en.about, …  (middleware setlocale:en)
+| - ID  : /...     → nama home, about, …        (locale bawaan, tanpa prefix)
+|
+| Grup EN didaftarkan lebih dulu agar catch-all ID /{slug} tidak
+| membayangi /en dan /en/*.
+|
+| Helper localized_route() memilih nama grup sesuai locale aktif.
+*/
+
+$registerPublicRoutes = function () {
+    Route::get('/', [PublicFrontendController::class, 'home'])->name('home');
+    Route::get('/about', [PublicFrontendController::class, 'about'])->name('about');
+    Route::get('/services', [PublicFrontendController::class, 'services'])->name('services');
+    Route::get('/service/{service:slug}', [PublicFrontendController::class, 'showService'])->name('services.show');
+    Route::get('/team', [PublicFrontendController::class, 'team'])->name('team');
+    Route::get('/case-studies', [PublicFrontendController::class, 'caseStudies'])->name('case-studies');
+    Route::get('/case-studies/{caseStudy:slug}', [PublicFrontendController::class, 'showCaseStudy'])->name('case-studies.show');
+    Route::get('/blog', [PublicFrontendController::class, 'blog'])->name('blog');
+    Route::get('/blog/{post:slug}', [PublicFrontendController::class, 'showBlogPost'])->name('blog.show');
+    Route::get('/contact', [PublicFrontendController::class, 'contact'])->name('contact');
+    Route::post('/contact', [PublicFrontendController::class, 'storeContact'])->name('contact.store')->middleware('throttle:3,10');
+    Route::put('/contact/{contactSubmission}', [PublicFrontendController::class, 'updateContactSubmission'])->name('contact.update');
+
+    // Dynamic Page Route (catch-all — harus terakhir agar tidak membayangi route lain)
+    Route::get('/{slug}', [PublicFrontendController::class, 'show'])
+        ->name('pages.show');
+};
+
+// Grup EN — /en/...
+Route::prefix('en')
+    ->name('en.')
+    ->middleware('setlocale:en')
+    ->group($registerPublicRoutes);
+
+// Grup ID — tanpa prefix (locale bawaan)
+Route::middleware('setlocale')
+    ->group($registerPublicRoutes);
 
 // Admin routes (authenticated and authorized)
 Route::prefix('admin')
@@ -84,7 +113,3 @@ Route::prefix('admin')
             ->name('login')
             ->middleware('throttle:5,1');
     });
-
-// Dynamic Page Route (catch-all — must stay last so it never shadows other routes)
-Route::get('/{slug}', [PublicFrontendController::class, 'show'])
-    ->name('pages.show');

@@ -11,10 +11,10 @@
                 Membantu bisnis Anda mencapai tujuan keuangan melalui solusi konsultasi yang terpercaya.
             </p>
             <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="{{ route('contact') }}" class="inline-block bg-white text-blue-700 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors">
+                <a href="{{ localized_route('contact') }}" class="inline-block bg-white text-blue-700 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors">
                     Konsultasi Gratis
                 </a>
-                <a href="{{ route('services') }}" class="inline-block bg-blue-500/20 text-white font-semibold px-8 py-4 rounded-lg hover:bg-blue-400 transition-colors">
+                <a href="{{ localized_route('services') }}" class="inline-block bg-blue-500/20 text-white font-semibold px-8 py-4 rounded-lg hover:bg-blue-400 transition-colors">
                     Lihat Layanan
                 </a>
             </div>
@@ -40,7 +40,7 @@
                         </div>
                         <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">{{ $service->title }}</h3>
                         <p class="text-gray-600 dark:text-gray-400 mb-4">{{ $service->short_description }}</p>
-                        <a href="{{ route('services.show', $service) }}" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">
+                        <a href="{{ localized_route('services.show', $service) }}" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">
                             Pelajari lebih lanjut →
                         </a>
                     </div>
@@ -92,7 +92,7 @@
                         <div class="p-6">
                             <h3 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">{{ $post->title }}</h3>
                             <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">{{ Str::limit($post->excerpt ?? '', 150) }}</p>
-                            <a href="{{ route('blog.show', $post) }}" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">
+                            <a href="{{ localized_route('blog.show', $post) }}" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">
                                 Baca →
                             </a>
                         </div>

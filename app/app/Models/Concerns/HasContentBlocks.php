@@ -3,6 +3,7 @@
 namespace App\Models\Concerns;
 
 use App\Services\Blocks\BlockRegistry;
+use App\Support\Translations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -21,7 +22,9 @@ trait HasContentBlocks
      */
     public function contentBlocks(): array
     {
-        $raw = $this->content_blocks ?? [];
+        // Gunakan Translations::unwrap untuk menangani peta terjemahan (locale => nilai)
+        // atau nilai legacy (plain list) dengan aman.
+        $raw = Translations::unwrap($this->getTranslations('content_blocks')) ?? [];
 
         return array_values(array_map(function ($block): array {
             $block = is_array($block) ? $block : [];

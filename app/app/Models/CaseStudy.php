@@ -15,10 +15,13 @@ use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
+use App\Models\Concerns\HasTranslatable;
 
 class CaseStudy extends Model implements HasMedia
 {
-    use HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia, LogsActivity;
+    use HasContentStatus, HasFactory, HasOrdering, HasSlug, InteractsWithMedia, LogsActivity, HasTranslatable;
+
+    public $translatable = ['title', 'description', 'results', 'meta_title', 'meta_description'];
 
     protected $fillable = [
         'title',
@@ -55,12 +58,12 @@ class CaseStudy extends Model implements HasMedia
 
     public function getSeoTitleAttribute(): string
     {
-        return $this->meta_title ?? $this->title;
+        return $this->meta_title !== '' ? $this->meta_title : $this->title;
     }
 
     public function getSeoDescriptionAttribute(): ?string
     {
-        return $this->meta_description ?? $this->description;
+        return $this->meta_description !== '' ? $this->meta_description : $this->description;
     }
 
     public function author(): BelongsTo

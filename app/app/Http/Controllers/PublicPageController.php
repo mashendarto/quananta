@@ -12,6 +12,7 @@ use App\Models\Page;
 use App\Models\Service;
 use App\Models\TeamMember;
 use App\Services\Blocks\BlockRenderer;
+use App\Support\Translations;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -56,7 +57,7 @@ class PublicPageController extends Controller
             ->where('slug', 'about')
             ->first();
 
-        $renderedContent = $page ? app(BlockRenderer::class)->render($page->content_blocks ?? []) : '';
+        $renderedContent = $page ? app(BlockRenderer::class)->render($page->contentBlocks()) : '';
 
         return view('public.about', [
             'page' => $page,
@@ -129,7 +130,7 @@ class PublicPageController extends Controller
             abort(404);
         }
 
-        $renderedContent = app(BlockRenderer::class)->render($caseStudy->results ?? []);
+        $renderedContent = app(BlockRenderer::class)->render(Translations::unwrap($caseStudy->getTranslations('results')) ?? []);
 
         return view('public.case-studies.show', [
             'caseStudy' => $caseStudy,
@@ -159,7 +160,7 @@ class PublicPageController extends Controller
             abort(404);
         }
 
-        $renderedContent = app(BlockRenderer::class)->render($post->content_blocks ?? []);
+        $renderedContent = app(BlockRenderer::class)->render(Translations::unwrap($post->getTranslations('content')) ?? []);
 
         return view('public.blog.show', [
             'post' => $post,
@@ -185,7 +186,7 @@ class PublicPageController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
-        $renderedContent = app(BlockRenderer::class)->render($page->content_blocks ?? []);
+        $renderedContent = app(BlockRenderer::class)->render($page->contentBlocks());
 
         return view('public.page', [
             'page' => $page,
@@ -208,7 +209,7 @@ class PublicPageController extends Controller
         // Send notification email to admin
         \Mail::to(config('mail.from.address'))->send(new \App\Mail\ContactSubmissionReceived($submission));
 
-        return redirect()->route('contact')
+        return redirect()->to(localized_route('contact'))
             ->with('success', 'Terima kasih! Pesan Anda telah dikirim.');
     }
 
