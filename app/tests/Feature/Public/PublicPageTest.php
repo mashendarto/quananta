@@ -332,3 +332,22 @@ test('service detail exposes Service JSON-LD and share links', function () {
         ->assertSee('Equity Advisory D6')
         ->assertSee('linkedin.com/sharing', false);
 });
+
+test('service detail hero follows the active locale', function () {
+    $service = Service::factory()->published()->create([
+        'slug' => 'bilingual-service',
+        'title' => ['id' => 'Pembiayaan Proyek Terstruktur', 'en' => 'Structured Project Financing'],
+        'short_description' => ['id' => 'Deskripsi Bahasa Indonesia', 'en' => 'English description'],
+    ]);
+
+    $this->get(route('services.show', $service))
+        ->assertOk()
+        ->assertSee('Pembiayaan Proyek Terstruktur')
+        ->assertSee('Deskripsi Bahasa Indonesia');
+
+    $this->get('/en/service/'.$service->slug)
+        ->assertOk()
+        ->assertSee('Structured Project Financing')
+        ->assertSee('English description')
+        ->assertDontSee('Pembiayaan Proyek Terstruktur');
+});

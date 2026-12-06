@@ -629,3 +629,32 @@ Test verifies that public pages render content blocks via the **exact same Block
 ### Next:
 1. Stakeholder review Gate 2B (Task 2.5) — demo service detail ID/EN + share + JSON-LD
 2. Setelah approve → Task 2.6 (Case Studies listing & detail)
+
+---
+
+## 2026-12-07 - Task 2.5 Review Fix: Hero Tidak Berubah Bahasa
+
+**Session Type**: Bug Investigation + Fix  
+**Tasks**: Task 2.5 (post-review defect)  
+**Status**: ✅ FIXED
+
+### Laporan:
+Hero service detail tidak berubah saat language switcher ID ⇄ EN diklik.
+
+### Root Cause:
+Bukan bug kode. Mekanisme translasi (`HasTranslatable` → Spatie Translatable) dan switcher (`locale_url()` mempertahankan parameter route) bekerja benar. Masalahnya **data**: 3 service di DB hanya punya terjemahan `id` (isinya pun teks Inggris). Fallback ID → EN mengembalikan nilai yang sama, sehingga hero tampak tidak berubah.
+
+Verifikasi: URL switcher benar (`/en/service/{slug}`), dan test baru dengan terjemahan `id`+`en` menunjukkan hero berganti sesuai locale.
+
+### Perbaikan:
+- **Test regresi** `service detail hero follows the active locale` — memastikan hero ID tampil Indonesia, `/en/service/{slug}` tampil Inggris (`assertDontSee` versi ID).
+- **Seeder** `ServiceContentSeeder` (bilingual: title + short_description ID/EN untuk 3 service). Tidak didaftarkan di `DatabaseSeeder`; jalankan manual:
+  `php artisan db:seed --class=ServiceContentSeeder`
+- Data lokal sudah di-seed ulang; verifikasi live: ID "Pembiayaan Proyek Terstruktur", EN "Structured Project Financing".
+
+### Catatan:
+Konten service lain (pages, case studies, team, blog) juga belum tentu punya terjemahan EN. Entry data via admin saat ini hanya mengisi locale aktif (form admin belum punya input EN) — perlu dibenahi sebelum Phase 4 content population.
+
+### Test Results:
+- **407 passed, 0 failed (1.240 assertions)** — +1 test regresi
+- Pint PASS, PHPStan 6 pre-existing.
