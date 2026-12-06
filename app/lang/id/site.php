@@ -20,14 +20,90 @@ return [
         'perusahaan' => 'Perusahaan',
         'kontak' => 'Kontak',
     ],
+    'partners' => [
+        'subtitle' => 'Dipercaya oleh bank mitra strategis',
+        'bank_mandiri' => 'Bank Mandiri',
+        'bank_bca' => 'Bank BCA',
+        'bank_bni' => 'Bank BNI',
+        'bank_cimb_niaga' => 'Bank CIMB Niaga',
+        'maybank' => 'Maybank',
+    ],
 
     'a11y' => [
-        'skip_to_content' => 'Skip to main content',
-        'main_navigation' => 'Main navigation',
+        'skip_to_content' => 'Langsung ke konten utama',
+        'main_navigation' => 'Navigasi utama',
     ],
 
     'cta' => [
         'contact_us' => 'Hubungi Kami',
         'learn_more' => 'Pelajari Lebih Lanjut',
+    ],
+
+    /* Homepage — Task 2.2 (Persuade narrative) */
+    'hero' => [
+        'headline' => 'Pembiayaan Proyek yang Terstruktur, Tidak Hanya Produk Keuangan.',
+        'subheadline' => 'Quananta memetakan masalah finansial Anda secara menyeluruh sebelum menentukan skema pembiayaan: analisis kemampuan finansial, evaluasi portofolio kredit, penetapan instrumen dan institusi keuangan, hingga mitigasi risiko.',
+        'cta_primary' => 'Konsultasi Proyek',
+        'cta_secondary' => 'Lihat Studi Kasus',
+    ],
+    'methodology' => [
+        'title' => 'Metode Pembiayaan yang Terbukti',
+        'subtitle' => 'Enam tahapan dari identifikasi masalah hingga struktur pembiayaan akhir.',
+        'steps' => [
+            [
+                'title' => 'Identifikasi Masalah',
+                'desc' => 'Memapping tantangan finansial dan kebutuhan pembiayaan proyek Anda.',
+            ],
+            [
+                'title' => 'Analisis Kemampuan Keuangan',
+                'desc' => 'Menilai kesehatan finansial dan kapasitas pembayaran Anda.',
+            ],
+            [
+                'title' => 'Evaluasi Hubungan Bank',
+                'desc' => 'Mempelajari portofolio kredit dan hubungan Anda dengan bank mitra.',
+            ],
+            [
+                'title' => 'Penetapan Instrumen Keuangan',
+                'desc' => 'Menentukan instrumen keuangan yang tepat untuk skenario Anda.',
+            ],
+            [
+                'title' => 'Pemilihan Institusi Keuangan',
+                'desc' => 'Memilih bank dan lembaga keuangan yang paling sesuai.',
+            ],
+            [
+                'title' => 'Mitigasi Risiko & Struktur',
+                'desc' => 'Merancang skema dan model pembiayaan yang aman dan optimal.',
+            ],
+        ],
+    ],
+    'services' => [
+        'title' => 'Layanan Kami',
+        'subtitle' => 'Solusi keuangan komprehensif untuk pertumbuhan bisnis Anda.',
+    ],
+    'case-studies' => [
+        'title' => 'Studi Kasus',
+        'subtitle' => 'Hasil nyata yang kami capai untuk klien.',
+    ],
+    'team' => [
+        'title' => 'Tim Ahli Keuangan',
+        'subtitle' => 'Profesional dengan pengalaman luas di industri perbankan dan keuangan.',
+    ],
+    'trust' => [
+        'title' => 'Dipercaya Oleh Mitra Strategis',
+        'subtitle' => 'Jaringan bank dan institusi keuangan terkemuka.',
+    ],
+    'metrics' => [
+        'structured_financing' => 'Total Pembiayaan Terstruktur',
+        'bank_institutions' => 'Bank & Institusi Mitra',
+        'approval_rate' => 'Tingkat Persetujuan Pengajuan',
+    ],
+    'cta-band' => [
+        'heading' => 'Siap struktur pembiayaan proyek Anda?',
+        'subheadline' => 'Jadwalkan konsultasi gratis dengan tim ahli Quananta dan dapatkan skema pembiayaan yang sesuai untuk bisnis Anda.',
+        'button' => 'Konsultasi Gratis',
+    ],
+    'blog' => [
+        'title' => 'Terbaru dari Blog',
+        'subtitle' => 'Wawasan tentang pembiayaan terstruktur, perbankan, dan pertumbuhan bisnis.',
     ],
 ];

@@ -1,19 +1,43 @@
 {{-- Master Layout — Public Pages (Task 2.1) --}}
 {{-- Header + Footer + Main Content with skip link for accessibility --}}
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full scroll-smooth" x-data="{ mobileMenuOpen: false, darkMode: false }">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full scroll-smooth" x-data="{ mobileMenuOpen: false }">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="@yield('meta_description', 'Financial consulting firm') ">
     <title>@yield('meta_title', config('app.name', 'Quananta'))</title>
+
+    {{-- Open Graph / Twitter Card for social sharing --}}
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:site_name" content="{{ config('app.name', 'Quananta') }}">
+    <meta property="og:locale" content="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <meta property="og:title" content="@yield('meta_title', config('app.name', 'Quananta'))">
+    <meta property="og:description" content="@yield('meta_description', 'Financial consulting firm')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    @hasSection('og_image')
+        <meta property="og:image" content="@yield('og_image')">
+    @endif
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('meta_title', config('app.name', 'Quananta'))">
+    <meta name="twitter:description" content="@yield('meta_description', 'Financial consulting firm')">
+
+    {{-- Canonical + hreflang alternates for bilingual SEO --}}
+    <link rel="canonical" href="{{ url()->current() }}">
+    @foreach(config('app.supported_locales', ['id', 'en']) as $ogLocale)
+        <link rel="alternate" hreflang="{{ $ogLocale }}" href="{{ locale_url($ogLocale) }}">
+    @endforeach
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
+
+    <!-- Brand typefaces: Merriweather (headings), Figtree (body) -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&family=merriweather:400,700&display=swap" rel="stylesheet">
 </head>
 <body class="h-full bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 antialiased">
 
     <!-- Skip to main content link (accessibility) -->
-    <a href="#main" class="skip-link">{{ __('site.footer.rights') === 'All rights reserved.' ? 'Skip to main content' : 'Langsung ke konten utama' }}</a>
+    <a href="#main" class="skip-link">{{ __('site.a11y.skip_to_content') }}</a>
 
     <div class="flex flex-col min-h-full">
 

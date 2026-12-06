@@ -20,6 +20,14 @@ return [
         'perusahaan' => 'Company',
         'kontak' => 'Contact',
     ],
+    'partners' => [
+        'subtitle' => 'Trusted by strategic partner banks',
+        'bank_mandiri' => 'Bank Mandiri',
+        'bank_bca' => 'Bank BCA',
+        'bank_bni' => 'Bank BNI',
+        'bank_cimb_niaga' => 'Bank CIMB Niaga',
+        'maybank' => 'Maybank',
+    ],
 
     'a11y' => [
         'skip_to_content' => 'Skip to main content',
@@ -29,5 +37,73 @@ return [
     'cta' => [
         'contact_us' => 'Contact Us',
         'learn_more' => 'Learn More',
+    ],
+
+    /* Homepage — Task 2.2 (Persuade narrative) */
+    'hero' => [
+        'headline' => 'Structured Project Financing, Not Just Financial Products.',
+        'subheadline' => 'Quananta maps your financial challenges comprehensively before determining a financing scheme: financial capacity analysis, credit portfolio evaluation, instrument and institution selection, and risk mitigation.',
+        'cta_primary' => 'Consult Project',
+        'cta_secondary' => 'View Case Studies',
+    ],
+    'methodology' => [
+        'title' => 'Proven Financing Methodology',
+        'subtitle' => 'Six stages from problem identification to final financing structure.',
+        'steps' => [
+            [
+                'title' => 'Problem Identification',
+                'desc' => 'Mapping financial challenges and project financing needs.',
+            ],
+            [
+                'title' => 'Financial Capacity Analysis',
+                'desc' => 'Assessing financial health and repayment capacity.',
+            ],
+            [
+                'title' => 'Bank Relationship Evaluation',
+                'desc' => 'Studying credit portfolio and your relationship with bank partners.',
+            ],
+            [
+                'title' => 'Financial Instrument Selection',
+                'desc' => 'Determining the right financial instruments for your scenario.',
+            ],
+            [
+                'title' => 'Institution Selection',
+                'desc' => 'Selecting the most suitable banks and financial institutions.',
+            ],
+            [
+                'title' => 'Risk Mitigation & Structure',
+                'desc' => 'Designing safe and optimal financing schemes and models.',
+            ],
+        ],
+    ],
+    'services' => [
+        'title' => 'Our Services',
+        'subtitle' => 'Comprehensive financial solutions for your business growth.',
+    ],
+    'case-studies' => [
+        'title' => 'Case Studies',
+        'subtitle' => 'Real results we\'ve achieved for our clients.',
+    ],
+    'team' => [
+        'title' => 'Financial Experts Team',
+        'subtitle' => 'Professionals with extensive experience in banking and finance.',
+    ],
+    'trust' => [
+        'title' => 'Trusted by Strategic Partners',
+        'subtitle' => 'Top-tier bank and financial institution network.',
+    ],
+    'metrics' => [
+        'structured_financing' => 'Total Structured Financing',
+        'bank_institutions' => 'Bank & Institution Partners',
+        'approval_rate' => 'Application Approval Rate',
+    ],
+    'cta-band' => [
+        'heading' => 'Ready to structure your project financing?',
+        'subheadline' => 'Schedule a free consultation with the Quananta expert team and get a financing scheme suited for your business.',
+        'button' => 'Free Consultation',
+    ],
+    'blog' => [
+        'title' => 'Latest from the Blog',
+        'subtitle' => 'Insights on structured financing, banking, and business growth.',
     ],
 ];

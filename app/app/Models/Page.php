@@ -54,7 +54,7 @@ class Page extends Model implements HasMedia
 
     public function getSeoTitleAttribute(): string
     {
-        return $this->meta_title !== '' ? $this->meta_title : $this->title;
+        return filled($this->meta_title) ? $this->meta_title : $this->title;
     }
 
     public function getSeoDescriptionAttribute(): ?string
