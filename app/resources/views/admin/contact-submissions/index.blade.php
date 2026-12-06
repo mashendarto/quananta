@@ -34,7 +34,7 @@
                 </thead>
                 <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
                     @forelse ($submissions as $submission)
-                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 {{ $submission->status === 'new' ? 'bg-blue-50/50 dark:bg-blue-900/10' : '' }}">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700 {{ $submission->status === \App\Enums\LeadStatus::NEW ? 'bg-blue-50/50 dark:bg-blue-900/10' : '' }}">
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
                                 {{ $submission->name }}
                             </td>
@@ -49,22 +49,22 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium
-                                    @if($submission->status === 'new')
+                                    @if($submission->status === \App\Enums\LeadStatus::NEW)
                                         bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-200
-                                    @elseif($submission->status === 'contacted')
+                                    @elseif($submission->status === \App\Enums\LeadStatus::CONTACTED)
                                         bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-200
-                                    @elseif($submission->status === 'qualified')
+                                    @elseif($submission->status === \App\Enums\LeadStatus::QUALIFIED)
                                         bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-200
-                                    @elseif($submission->status === 'proposal')
+                                    @elseif($submission->status === \App\Enums\LeadStatus::PROPOSAL)
                                         bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-200
-                                    @elseif($submission->status === 'won')
+                                    @elseif($submission->status === \App\Enums\LeadStatus::WON)
                                         bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-200
-                                    @elseif($submission->status === 'lost')
+                                    @elseif($submission->status === \App\Enums\LeadStatus::LOST)
                                         bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-200
                                     @else
                                         bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-200
                                     @endif">
-                                    {{ $submission->status?->label() ?? ucfirst($submission->status) }}
+                                    {{ $submission->status?->label() }}
                                 </span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">

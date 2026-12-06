@@ -142,22 +142,22 @@
                             <dt class="text-sm text-gray-500 dark:text-gray-400">Status</dt>
                             <dd class="mt-1">
                                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium
-                                    @if($contactSubmission->status === 'new')
+                                    @if($contactSubmission->status === \App\Enums\LeadStatus::NEW)
                                         bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-200
-                                    @elseif($contactSubmission->status === 'contacted')
+                                    @elseif($contactSubmission->status === \App\Enums\LeadStatus::CONTACTED)
                                         bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-200
-                                    @elseif($contactSubmission->status === 'qualified')
+                                    @elseif($contactSubmission->status === \App\Enums\LeadStatus::QUALIFIED)
                                         bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-200
-                                    @elseif($contactSubmission->status === 'proposal')
+                                    @elseif($contactSubmission->status === \App\Enums\LeadStatus::PROPOSAL)
                                         bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-200
-                                    @elseif($contactSubmission->status === 'won')
+                                    @elseif($contactSubmission->status === \App\Enums\LeadStatus::WON)
                                         bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-200
-                                    @elseif($contactSubmission->status === 'lost')
+                                    @elseif($contactSubmission->status === \App\Enums\LeadStatus::LOST)
                                         bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-200
                                     @else
                                         bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-200
                                     @endif">
-                                    {{ $contactSubmission->status?->label() ?? ucfirst($contactSubmission->status) }}
+                                    {{ $contactSubmission->status?->label() }}
                                 </span>
                             </dd>
                         </div>

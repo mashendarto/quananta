@@ -490,10 +490,10 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
 
 ---
 
-## GATE 2B (Task 2.6): Case Studies 🟡 **READY FOR REVIEW**
+## GATE 2B (Task 2.6): Case Studies ✅ **APPROVED**
 
 **Date**: 2026-12-07  
-**Approver**: [Pending]  
+**Approver**: Mas Hendarto (Stakeholder)  
 **Phase**: Phase 2 (Task 2.6)  
 **Blocker for**: Task 2.7 (Team Page)
 
@@ -532,11 +532,11 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
 ### Approval Record:
 | Field | Value |
 |-------|-------|
-| Date | [YYYY-MM-DD] |
-| Approver | [Name] |
-| Decision | [APPROVED / REJECTED / CONDITIONAL] |
-| Conditions | |
-| Notes | |
+| Date | 2026-12-07 |
+| Approver | Mas Hendarto |
+| Decision | **APPROVED** |
+| Conditions | None. |
+| Notes | Disetujui. Saat review ditemukan error `/admin/services` (`ucfirst()` pada enum `Status`); diperbaiki bersama perbandingan status enum-vs-string di seluruh admin. Lanjut Task 2.7 setelah fix diverifikasi. |
 
 ---
 

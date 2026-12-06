@@ -473,7 +473,7 @@ Test verifies that public pages render content blocks via the **exact same Block
 - **Gate 2B (Task 2.3): 🟢 APPROVED** — About page approved after visual review 2026-12-07
 - **Gate 2B (Task 2.4): 🟢 APPROVED** — Services listing approved 2026-12-07
 - **Gate 2B (Task 2.5): 🟢 APPROVED** — Service detail approved after bilingual hero fix (`93f57c3`)
-- **Gate 2B (Task 2.6): 🟡 READY FOR REVIEW** — Case studies listing/detail, search+filter+pagination, 412 tests green
+- **Gate 2B (Task 2.6): 🟢 APPROVED** — Case studies approved 2026-12-07; admin status enum fix (`admin/services` crash)
 
 ---
 
@@ -704,3 +704,33 @@ Konten service lain (pages, case studies, team, blog) juga belum tentu punya ter
 ### Next:
 1. Stakeholder review Gate 2B (Task 2.6) — demo listing, search, filter, pagination, detail ID/EN, JSON-LD
 2. Setelah approve → Task 2.7 (Team Page: grid, modal/detail, sosial, filter)
+
+---
+
+## 2026-12-07 - Gate 2B (Task 2.6) Approved + Fix Admin Services Crash
+
+**Session Type**: Review Gate Approval + Bug Fix  
+**Tasks**: Gate 2B (Task 2.6) approved; admin services index error  
+**Status**: ✅ FIXED
+
+### Approval:
+- **Gate 2B (Task 2.6)**: **APPROVED** oleh Mas Hendarto (2026-12-07).
+
+### Bug Report:
+`GET /admin/services` → `TypeError: ucfirst(): Argument #1 ($string) must be of type string, App\Enums\Status given` di `resources/views/admin/services/index.blade.php:51`.
+
+### Root Cause:
+`Service::$casts['status'] = Status::class`, jadi `$service->status` adalah enum, bukan string. View memanggil `ucfirst($service->status)` dan membandingkan `=== 'published'` (nilai yang tidak ada di enum — enum memakai `active`).
+
+### Perbaikan:
+- `admin/services/index.blade.php`: `ucfirst($service->status)` → `$service->status?->label()`; `=== 'published'` → `=== \App\Enums\Status::ACTIVE`.
+- **Kelas bug sama** di seluruh admin: perbandingan `status === 'active'|'draft'|'archived'` dan `LeadStatus` string tidak pernah cocok karena cast enum, sehingga badge selalu jatuh ke cabang `else`.
+  - Diperbaiki: `admin/blog-posts/{index,show}`, `admin/case-studies/{index,show}`, `admin/team-members/{index,show}`, `admin/contact-submissions/{index,show}` → perbandingan ke `\App\Enums\Status::*` / `\App\Enums\LeadStatus::*`; fallback `ucfirst()` dihapus.
+- **Test regresi** `tests/Feature/Admin/ServiceCrudTest.php` — index render dengan status ACTIVE/DRAFT, assert label `Aktif`/`Draf`.
+
+### Test Results:
+- **413 passed, 0 failed (1.259 assertions)**
+- Pint PASS, PHPStan 6 pre-existing.
+
+### Next:
+1. Stakeholder verifikasi `/admin/services` (dan badge status admin lain) lalu mulai Task 2.7 (Team Page)
