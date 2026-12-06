@@ -9,7 +9,7 @@
             <div class="text-center mb-12">
                 <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">{{ $caseStudy->title }}</h1>
                 @if($caseStudy->client_name)
-                    <p class="text-gray-600 dark:text-gray-400">Klien: {{ $caseStudy->client_name }}</p>
+                    <p class="text-gray-600 dark:text-gray-400">{{ __('site.common.client') }}: {{ $caseStudy->client_name }}</p>
                 @endif
             </div>
             <div class="prose prose-lg max-w-none text-gray-800 dark:text-gray-200">

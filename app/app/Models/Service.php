@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\Status;
 use App\Models\Concerns\HasContentStatus;
 use App\Models\Concerns\HasOrdering;
+use App\Models\Concerns\HasTranslatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,14 +14,13 @@ use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
-use App\Models\Concerns\HasTranslatable;
 
 /**
  * @property int $sort_order
  */
 class Service extends Model
 {
-    use HasContentStatus, HasFactory, HasOrdering, HasSlug, LogsActivity, HasTranslatable;
+    use HasContentStatus, HasFactory, HasOrdering, HasSlug, HasTranslatable, LogsActivity;
 
     public $translatable = ['title', 'short_description', 'full_content', 'meta_title', 'meta_description'];
 

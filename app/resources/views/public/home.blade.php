@@ -244,9 +244,10 @@
             <x-public.grid cols="3" gap="lg">
                 @foreach($featuredPosts as $post)
                     <x-public.card class="flex flex-col">
-                        @if($post->featured_image)
+                        @php($postImage = $post->getFirstMediaUrl('featured_image'))
+                        @if($postImage)
                             <div class="-m-6 mb-4 overflow-hidden rounded-t-xl">
-                                <img src="{{ $post->getFirstMediaUrl('featured_image') }}" alt="{{ $post->title }}"
+                                <img src="{{ $postImage }}" alt="{{ $post->title }}"
                                      class="w-full h-48 object-cover" loading="lazy">
                             </div>
                         @endif

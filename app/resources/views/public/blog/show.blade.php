@@ -7,8 +7,9 @@
     <section class="py-16 bg-white dark:bg-gray-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <article class="max-w-none">
-                @if($post->featured_image)
-                    <img src="{{ $post->featured_image }}" alt="{{ $post->title }}" class="w-full rounded-xl mb-8">
+                @php($image = $post->getFirstMediaUrl('featured_image'))
+                @if($image)
+                    <img src="{{ $image }}" alt="{{ $post->title }}" class="w-full rounded-xl mb-8">
                 @endif
                 <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">{{ $post->title }}</h1>
                 @if($post->excerpt)

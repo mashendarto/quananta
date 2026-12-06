@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\LeadStatus;
 use App\Enums\Status;
-use App\Http\Controllers\Controller;
 use App\Http\Requests\ContactSubmissionRequest;
+use App\Mail\ContactSubmissionReceived;
 use App\Models\BlogPost;
 use App\Models\CaseStudy;
 use App\Models\ContactSubmission;
@@ -203,11 +204,11 @@ class PublicPageController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'message' => $request->message,
-            'status' => \App\Enums\LeadStatus::NEW->value,
+            'status' => LeadStatus::NEW->value,
         ]);
 
         // Send notification email to admin
-        \Mail::to(config('mail.from.address'))->send(new \App\Mail\ContactSubmissionReceived($submission));
+        \Mail::to(config('mail.from.address'))->send(new ContactSubmissionReceived($submission));
 
         return redirect()->to(localized_route('contact'))
             ->with('success', 'Terima kasih! Pesan Anda telah dikirim.');

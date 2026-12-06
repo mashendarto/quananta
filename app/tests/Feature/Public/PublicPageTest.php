@@ -2,6 +2,7 @@
 
 use App\Models\BlogPost;
 use App\Models\CaseStudy;
+use App\Models\Page;
 use App\Models\Service;
 use App\Models\TeamMember;
 
@@ -231,4 +232,36 @@ test('all public routes are accessible', function () {
     foreach ($routes as $url) {
         $this->get($url)->assertOk();
     }
+});
+
+// ============================================================================
+// CMS & I18N REGRESSION TESTS
+// ============================================================================
+
+test('about page renders CMS content when an about page exists', function () {
+    Page::factory()->published()->create([
+        'slug' => 'about',
+        'content_blocks' => [
+            ['type' => 'text', 'data' => ['text' => 'Konten CMS tentang kami.']],
+        ],
+    ]);
+
+    $this->get(route('about'))
+        ->assertOk()
+        ->assertSee('Konten CMS tentang kami.');
+});
+
+test('public listing pages render english copy under en locale', function () {
+    $this->get('/en/services')->assertOk()->assertSee('Our Services');
+    $this->get('/en/team')->assertOk()->assertSee('Financial Experts Team');
+    $this->get('/en/case-studies')->assertOk()->assertSee('Case Studies');
+    $this->get('/en/contact')->assertOk()->assertSee('Send Message');
+});
+
+test('blog listing paginates posts', function () {
+    BlogPost::factory()->count(11)->published()->create();
+
+    $this->get(route('blog'))
+        ->assertOk()
+        ->assertSee('page=2', false);
 });

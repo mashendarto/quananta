@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\LeadStatus;
 use App\Models\ContactSubmission;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -45,7 +46,7 @@ test('contact submission is stored with NEW status', function () {
         'name' => 'Jane Doe',
         'email' => 'jane@example.com',
         'message' => 'This is another test message.',
-        'status' => \App\Enums\LeadStatus::NEW->value,
+        'status' => LeadStatus::NEW->value,
     ]);
 
     expect($submission->status->value)->toBe('new');

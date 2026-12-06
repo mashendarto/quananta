@@ -490,3 +490,38 @@ Test verifies that public pages render content blocks via the **exact same Block
 1. Review Gate 2B (Task 2.2) — homepage
 2. Perbaikan bug halaman publik 2.3–2.9 + i18n copy
 3. Pint fix, Vitest config, script `lint`
+
+---
+
+## 2026-12-07 - Task 2.2 Recorded + Public Pages Bugfix & i18n Pass
+
+**Session Type**: Bugfix + i18n + Quality Gate  
+**Tasks**: Task 2.2 (dicatat), perbaikan awal 2.3–2.9  
+**Status**: ✅ DONE — 400/400 tests green
+
+### Task 2.2 (homepage redesign)
+- Commit `636ce4e` (hero navy+gold, metodologi 6 langkah, services/case studies/team/blog dinamis, CTA band, lang keys `site.*`).
+- Status review: 🟡 menunggu keputusan stakeholder (bundled dengan approval 2.1).
+
+### Bug Fungsional Diperbaiki
+1. **About CMS diabaikan** — `about.blade.php` sekarang merender `$renderedContent` dari Page slug `about`; fallback copy via lang keys.
+2. **Gambar case study & blog tidak muncul** — view memakai kolom `cover_image`/`featured_image` yang tidak ada; diganti `getFirstMediaUrl('featured_image')` (termasuk beranda).
+3. **Avatar tim selalu placeholder** — kolom `avatar` tidak ada; diganti `getFirstMediaUrl('photo')`; jabatan pakai `role` translatable.
+4. **Pagination blog dead-end** — `{{ $posts->links() }}` ditambahkan; 10 post pertama tidak lagi satu-satunya halaman.
+5. **Gambar page mati** — Page tidak punya koleksi `featured_image`; blok gambar dihapus.
+
+### i18n Halaman Publik
+- Copy hardcoded diganti lang keys: `site.services.*`, `site.team.*`, `site.case-studies.*`, `site.blog.*`, `site.about.*`, `site.contact.*`, `site.common.*` (ID + EN).
+- Typo "pertanyaan lebihan lanjut" → "lebih lanjut".
+- Meta title/description per halaman listing + detail.
+
+### Quality Gates
+- **Pest**: 400 passed, 0 failed (1,210 assertions) — +3 tests (About CMS render, EN copy, blog pagination).
+- **Pint**: clean (21 file diformat; sebelumnya merah).
+- **ESLint**: clean. **Vitest**: pass (dijalankan di `app/`, sebelumnya salah dijalankan di root sehingga terbaca `vendor/telescope`).
+- **PHPStan L5**: 6 error pre-existing (tidak berubah).
+
+### Sisa (belum dikerjakan)
+- Gate 2B (Task 2.2) approval stakeholder.
+- Fitur lanjutan 2.4–2.9: filter/pencarian, JSON-LD, Turnstile/honeypot, modal tim, kategori/tag/RSS, toast, related content.
+- Phase 3 dan Phase 4 belum mulai.

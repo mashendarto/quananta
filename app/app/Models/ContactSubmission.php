@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\LeadStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Activitylog\Models\Activity;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
@@ -51,6 +52,6 @@ class ContactSubmission extends Model
 
     public function activitiesAsSubject()
     {
-        return $this->hasMany(\Spatie\Activitylog\Models\Activity::class, 'subject_id');
+        return $this->hasMany(Activity::class, 'subject_id');
     }
 }

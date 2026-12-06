@@ -52,7 +52,7 @@ class Translations
      * Nilai non-peta dikembalikan apa adanya.
      *
      * @param  string|array|null  $value  Nilai kolom (JSON string atau array decoded)
-     * @param  string|null        $locale Locale target (default: locale aktif aplikasi)
+     * @param  string|null  $locale  Locale target (default: locale aktif aplikasi)
      */
     public static function unwrap(mixed $value, ?string $locale = null): mixed
     {

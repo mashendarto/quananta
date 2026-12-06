@@ -7,9 +7,6 @@
     <section class="py-16 bg-white dark:bg-gray-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <article class="max-w-none">
-                @if($page->featured_image)
-                    <img src="{{ $page->featured_image }}" alt="{{ $page->title }}" class="w-full rounded-xl mb-8">
-                @endif
                 @if($page->title)
                     <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">{{ $page->title }}</h1>
                 @endif

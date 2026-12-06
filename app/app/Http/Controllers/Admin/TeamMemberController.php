@@ -6,7 +6,6 @@ use App\Enums\Status;
 use App\Http\Controllers\Controller;
 use App\Models\TeamMember;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class TeamMemberController extends Controller
