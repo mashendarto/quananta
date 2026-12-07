@@ -792,6 +792,12 @@ Konten service lain (pages, case studies, team, blog) juga belum tentu punya ter
 - Pint PASS (`pint --test`), ESLint PASS, Vitest PASS, PHPStan 6 pre-existing.
 - Live: `/blog`, `/en/blog`, `/blog/kategori/pembiayaan-korporasi`, `/en/blog/kategori/corporate-financing`, `/blog/tag/manajemen-risiko`, `/blog/membaca-siklus-suku-bunga-pembiayaan`, `/blog/rss.xml` HTTP 200.
 
-### Next:
-1. Stakeholder review Gate 2B (Task 2.8) — demo `/blog`, `/en/blog`, tag archive, detail, RSS, JSON-LD.
-2. Setelah approve → Task 2.9 (Contact Page).
+## 2026-12-07 - Gate 2B (Task 2.8) Approval Recorded
+
+**Session Type**: Documentation  
+**Tasks**: Gate 2B (Task 2.8) — Blog/Insights  
+**Status**: ✅ APPROVED
+
+- **Gate 2B (Task 2.8)**: **APPROVED** oleh Mas Hendarto (2026-12-07) setelah polish kategori bilingual, arsip kategori, share X, dan slug SEO-friendly. Lanjut Task 2.9 (Contact Page).
+
+---

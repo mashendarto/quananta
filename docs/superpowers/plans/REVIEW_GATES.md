@@ -587,10 +587,10 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
 
 ---
 
-## GATE 2B (Task 2.8): Blog/Insights 🟡 **READY FOR REVIEW**
+## GATE 2B (Task 2.8): Blog/Insights ✅ **APPROVED**
 
 **Date**: 2026-12-07  
-**Approver**: [Pending]  
+**Approver**: Mas Hendarto (Stakeholder)  
 **Phase**: Phase 2 (Task 2.8)  
 **Blocker for**: Task 2.9 (Contact Page)
 
@@ -635,11 +635,11 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G
 ### Approval Record:
 | Field | Value |
 |-------|-------|
-| Date | [YYYY-MM-DD] |
-| Approver | [Name] |
-| Decision | [APPROVED / REJECTED / CONDITIONAL] |
-| Conditions | |
-| Notes | |
+| Date | 2026-12-07 |
+| Approver | Mas Hendarto |
+| Decision | **APPROVED** |
+| Conditions | None. |
+| Notes | Disetujui via chat. Polish sebelum approval: kategori bilingual + arsip kategori, share `x.com/intent/post`, slug seeder SEO-friendly. Lanjut Task 2.9 (Contact Page). |
 
 ---
 
