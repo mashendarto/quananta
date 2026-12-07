@@ -1754,3 +1754,139 @@ ramah pembaca layar dengan sendirinya — uji manual di atas yang menutup celah 
   VoiceOver sudah lulus).
 
 ---
+
+## 2026-12-07 - Task 3.4: Security hardening & headers
+
+**Tasks**: Task 3.4 — CSP nonce, security headers, CSRF, rate limiting, sanitasi input, validasi upload, 2FA admin  
+**Status**: implementasi selesai, menunggu review Gate 3
+
+### Temuan audit: sebagian sudah dibangun di Task 2.0
+
+Task ini **bukan** greenfield. Commit `9475065` sudah memasang CSP nonce, security
+headers, TOTP 2FA, dan sanitasi input. Audit menemukan empat celah nyata dan satu
+celah konfigurasi; sisanya diverifikasi ulang, bukan ditulis ulang.
+
+| Komponen | Sebelum | Tindakan |
+|---|---|---|
+| CSP nonce per request | Ada, enforcing (bukan report-only) | Dipertahankan; tambah `Cross-Origin-Resource-Policy` + `X-Permitted-Cross-Domain-Policies` |
+| Security headers | `nosniff`, `XFO`, `Referrer-Policy`, `Permissions-Policy`, `X-XSS-Protection`, `COOP` | Ditambah 2 header di atas |
+| HSTS | Hanya kalau `$request->secure()` | Diperbaiki akar masalahnya: trusted proxy (lihat bawah) |
+| CSRF | 21/21 form punya `@csrf` | Diverifikasi, tidak berubah |
+| Sanitasi input | `strip_tags` di form kontak; block editor memakai allowlist | Diverifikasi, tidak berubah |
+| SQL injection | 0 `DB::raw`/`whereRaw`/`selectRaw`; hanya Eloquent | Diverifikasi, tidak berubah |
+| 2FA TOTP | Ada; tidak ada recovery code, kode bisa di-replay dalam window 30 detik | Recovery code + anti-replay |
+| Rate limit login | `throttle:5,1` — **per IP saja** | Limiter `login` dua bucket: per IP **dan** per email |
+| Rate limit global | Tidak ada | Limiter `public` 300/menit per IP |
+| Upload berkas | **Tidak ada endpoint sama sekali** (tidak ada `type="file"` di view mana pun) | Endpoint + rule validasi ketat + UI admin |
+| Trusted proxy | Tidak ada | `TRUSTED_PROXIES` → HSTS & secure cookie hidup di belakang proxy |
+| Cookie sesi | `SESSION_SECURE_COOKIE` tidak diset | Didokumentasikan di `.env.example` + `deploy/README.md` |
+
+**Celah yang paling berbahaya bukan yang terlihat:** throttle login lama hanya
+mengunci per alamat IP. Botnet dengan seribu IP tetap mendapat lima tebakan per
+menit untuk satu akun — cukup untuk menebak password lemah. Limiter baru mengunci
+per email, jadi rotasi IP tidak menambah kuota.
+
+### Perubahan
+
+**1. Rate limiting** (`AppServiceProvider::configureRateLimiting()`)
+
+- `public`: 300/menit per IP, dipasang di semua route publik (grup ID + EN,
+  sitemap, robots). Cukup longgar untuk NAT kantor dan crawler, cukup ketat untuk
+  mencegah enumerasi.
+- `login`: 20/menit per IP **dan** 5/menit per email. Email dinormalisasi
+  (`Str::lower`). Konsekuensi yang diterima: penyerang bisa mengunci satu email
+  selama satu menit — lebih murah daripada password yang berhasil ditebak.
+- Throttle form kontak (`3/10 menit`) dan upload admin (`30/menit`) tidak berubah.
+
+**2. Upload gambar admin**
+
+- `POST /admin/media` + `DELETE /admin/media/{media}`, hanya untuk role
+  `admin`/`editor` (FormRequest `authorize`).
+- `MediaUploadRequest`: MIME terdeteksi (`image/jpeg|png|webp`), ekstensi
+  (`jpg|jpeg|png|webp`), maksimal 5 MB, dimensi 200–4000 px. **SVG dikecualikan**
+  karena bisa membawa `<script>` dan disajikan dari origin yang sama.
+- Target tidak pernah berupa nama kelas dari request: `MediaTargets` adalah
+  allowlist (`blog-post`, `case-study`, `team-member`) beserta koleksi yang sah.
+  Model di-resolve dari peta itu, jadi request tidak bisa menyentuh model lain.
+- Hapus dibatasi ke media yang menempel pada model allowlist, sehingga route ini
+  bukan endpoint penghancur media generik.
+- UI: komponen `<x-admin.media-field>` (preview, ganti, hapus) di form blog, studi
+  kasus (termasuk galeri), dan tim. Pada form "create" komponen menampilkan
+  instruksi simpan-dulu, karena media butuh ID record.
+
+**3. 2FA: recovery code + anti-replay**
+
+- Migrasi `two_factor_recovery_codes` (JSON, hash) dan
+  `two_factor_last_used_step`.
+- Konfirmasi 2FA membuat **8 kode sekali pakai** (`XXXXX-XXXXX`, alfabet tanpa
+  karakter mirip: tanpa I/L/O/0/1). Plaintext hanya ada di session flash satu
+  halaman; yang tersimpan hanya `Hash::make()` dari kode ternormalisasi.
+- Kode pemulihan diterima di halaman challenge (huruf besar/kecil dan tanda hubung
+  diabaikan). Setiap kode dihapus dari set setelah dipakai.
+- TOTP anti-replay: langkah waktu yang cocok disimpan; kode dengan step ≤ step
+  terakhir ditolak. Tanpa ini, kode yang terlihat (shoulder surfing, log proxy,
+  screenshot) bisa dipakai ulang selama window 30 detik + toleransi drift ±1 step.
+- Regenerasi kode pemulihan butuh password saat ini dan membatalkan seluruh set
+  lama. Disable 2FA membersihkan secret, kode, dan state replay.
+
+**4. Trusted proxy & cookie**
+
+- `bootstrap/app.php` membaca `TRUSTED_PROXIES` (`*` atau daftar CIDR) lewat
+  `App\Support\TrustedProxies::parse()`. Header yang dipercaya:
+  `X-Forwarded-For|Host|Port|Proto`.
+- Tanpa ini, di belakang Cloudflare/Nginx `$request->secure()` selalu false:
+  HSTS tidak pernah dikirim dan cookie `Secure` tidak pernah dipasang — dua
+  kontrol yang tampak "ada di kode" tapi mati di produksi.
+- `.env.example` mendokumentasikan `TRUSTED_PROXIES`, `SESSION_SECURE_COOKIE`,
+  `SESSION_SAME_SITE`, `SESSION_ENCRYPT`, `TELESCOPE_ENABLED`.
+- `deploy/README.md` diperluas: peringatan bahwa `TRUSTED_PROXIES=*` hanya boleh
+  dipakai kalau app tidak bisa diakses langsung, dan batas upload PHP
+  (`upload_max_filesize`, `post_max_size`) harus ≥ 6 MB agar pesan error berasal
+  dari validasi aplikasi.
+
+### Test baru (33)
+
+| Berkas | Cakupan |
+|---|---|
+| `tests/Feature/Admin/MediaUploadTest.php` (11) | upload sah (admin/editor), guest ditolak, SVG ditolak, PHP script bernama `.png` ditolak, PNG berekstensi `.php` ditolak, >5 MB ditolak, dimensi terlalu kecil ditolak, target/koleksi tak dikenal ditolak, hapus, form upload tidak bersarang di form konten |
+| `tests/Feature/Http/RateLimitTest.php` (4) | konfigurasi limiter `public`, dua bucket `login`, 6 kegagalan dari 6 IP berbeda tetap 429, route publik memakai `throttle:public` |
+| `tests/Feature/Http/TwoFactorRecoveryTest.php` (7) | 8 kode tersimpan sebagai hash, kode pemulihan sekali pakai, format longgar diterima, TOTP replay ditolak, step tidak lebih baru ditolak, kode setup tidak bisa dipakai ulang untuk login, regenerasi butuh password + membatalkan set lama, disable membersihkan state, halaman keamanan merender state pending/aktif |
+| `tests/Feature/Http/TrustedProxiesTest.php` (6) | parsing env (null/`*`/satu/list), proxy tepercaya + `X-Forwarded-Proto` → HSTS, header dari IP tak tepercaya diabaikan |
+| `SecurityHardeningTest` / `SecurityHeadersTest` (+2) | `script-src` non-local tanpa `'unsafe-inline'`; `Cross-Origin-Resource-Policy` + `X-Permitted-Cross-Domain-Policies` |
+
+`phpunit.xml` menetapkan `TRUSTED_PROXIES=127.0.0.1` supaya dua test perilaku
+proxy bisa berjalan tanpa mengubah default aplikasi.
+
+### Verifikasi
+
+| Gate | Hasil |
+|---|---|
+| Pest | **532 passed** (1.922 assertions) — naik dari 499 (+33) |
+| Pint | PASS |
+| PHPStan | [OK] No errors |
+| ESLint | PASS |
+| Vite build | PASS |
+| axe-core (38 URL) | 0 violation, 0 focus stop tanpa indikator |
+| Lighthouse (strict, 3 run median) | Perf 98–99, A11y 100 ×6, 0 audit gagal |
+
+### Risiko residual (dicatat, tidak disembunyikan)
+
+1. **CSP masih mengizinkan `'unsafe-eval'`** karena Alpine.js mengevaluasi
+   ekspresi `x-*` dengan `Function`. Menghapusnya berarti mengganti mekanisme
+   reaktivitas Alpine; itu perubahan arsitektur front-end, bukan hardening.
+2. **`img-src https:`** membolehkan gambar dari origin https mana pun. Dilonggarkan
+   untuk media/OG image eksternal; `default-src 'self'` tetap menahan script/style.
+3. **2FA bersifat opt-in per user**, bukan dipaksa global — sesuai kriteria
+   "configurable". Enforcement global butuh keputusan operasional (siapa yang
+   boleh dikecualikan) dan belum diminta.
+4. **Rate limiter memakai cache store.** Di produksi store-nya database; kalau
+   cache dibersihkan, hitungan throttle ikut hilang. Ini dapat diterima, tetapi
+   bukan penghitung yang tahan restart.
+5. **Upload belum punya virus scan** dan tidak memeriksa EXIF. Keduanya di luar
+   cakupan Task 3.4; MIME + ekstensi + dimensi menutup vektor upload paling umum.
+
+### Lanjutan
+- Task 3.5 Analytics.
+- Review Gate 3 (3.1–3.4 sudah terpenuhi; 3.5 masih terbuka).
+
+---

@@ -621,14 +621,14 @@ Build a company profile website for a financial consulting firm offering project
 ---
 
 ### Task 3.4: Security Hardening
-- [ ] CSP headers (strict, nonce-based for inline scripts)
-- [ ] Security headers: X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
-- [ ] CSRF protection on all forms
-- [ ] Rate limiting: global + per-route (contact, login)
-- [ ] Input sanitization (Purifier for rich text)
-- [ ] SQL injection prevention (Eloquent only, no raw)
-- [ ] File upload validation (type, size, MIME)
-- [ ] Admin 2FA (optional, configurable)
+- [x] CSP headers (strict, nonce-based for inline scripts)
+- [x] Security headers: X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy
+- [x] CSRF protection on all forms
+- [x] Rate limiting: global + per-route (contact, login)
+- [x] Input sanitization (Purifier for rich text)
+- [x] SQL injection prevention (Eloquent only, no raw)
+- [x] File upload validation (type, size, MIME)
+- [x] Admin 2FA (optional, configurable)
 
 **Files**:
 - `app/Http/Middleware/SecurityHeaders.php`
@@ -636,10 +636,22 @@ Build a company profile website for a financial consulting firm offering project
 - `config/sanctum.php`
 
 **Tests**:
-- [ ] Security headers present
-- [ ] CSP blocks inline scripts (report-only first)
-- [ ] Rate limit works
-- [ ] File upload rejects invalid types
+- [x] Security headers present
+- [x] CSP blocks inline scripts (report-only first)
+- [x] Rate limit works
+- [x] File upload rejects invalid types
+
+**Catatan implementasi (2026-12-07):**
+- CSP langsung **enforcing**, bukan report-only: nonce sudah dipakai seluruh inline
+  script (JSON-LD) sejak Task 2.0, jadi tidak ada fase report-only yang perlu.
+- Rich text tidak disimpan sebagai HTML bebas. Block editor menyimpan struktur
+  blok tervalidasi (`ValidContentBlocks`) dan renderer meng-escape tiap field,
+  sehingga HTMLPurifier tidak diperlukan — allowlist blok lebih ketat daripada
+  purifikasi string HTML.
+- 2FA tetap opt-in per user (kriteria "optional, configurable"), ditambah 8
+  recovery code sekali pakai dan penolakan TOTP replay.
+- Bukti lengkap: `PROGRESS_LOG.md` (2026-12-07, Task 3.4) dan
+  `REVIEW_GATES.md` (Gate 3, Task 3.4 Evidence).
 
 **Commit**: `security: hardening and headers`
 

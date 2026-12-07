@@ -799,7 +799,7 @@ curl -s localhost:8000/robots.txt
 
 ---
 
-## GATE 3: SEO, Performance & Polish Complete 🟡 **IN PROGRESS** (3.1 ✅, 3.2 ✅, 3.3 ✅)
+## GATE 3: SEO, Performance & Polish Complete 🟡 **IN PROGRESS** (3.1 ✅, 3.2 ✅, 3.3 ✅, 3.4 ✅)
 
 **Target Date**: 2026-01-22  
 **Phase**: Phase 3 (Tasks 3.1-3.5)  
@@ -809,7 +809,7 @@ curl -s localhost:8000/robots.txt
 - [x] **3.1 SEO**: Meta tags all pages, JSON-LD all types, canonical URLs, sitemap.xml, robots.txt, OG images dynamic, hreflang ready
 - [x] **3.2 Performance**: WebP + `srcset`, lazy loading, font optimization (self-hosted woff2 + preload), asset versioning, cache headers (Apache + Nginx template), data caching with observer invalidation, Lighthouse harness + budget. *Critical CSS deferred by approval (2026-12-07); Redis digantikan cache database (lihat catatan).*
 - [x] **3.3 Accessibility**: Semantic HTML audit, contrast WCAG AA, focus management, ARIA labels, form labels, alt text, keyboard nav all pages, screen reader test. *Uji screen reader manual dijalankan approver dengan VoiceOver + Safari di 10 halaman, tanpa temuan (2026-12-07).*
-- [ ] **3.4 Security**: CSP headers (strict, nonce-based), security headers, CSRF all forms, rate limiting, input sanitization, file upload validation, admin 2FA config
+- [x] **3.4 Security**: CSP headers (strict, nonce-based), security headers, CSRF all forms, rate limiting, input sanitization, file upload validation, admin 2FA config. *CSP + headers + CSRF + sanitasi sudah ada sejak Task 2.0; yang ditambahkan: limiter login per email, limiter publik global, endpoint upload + validasi ketat, recovery code 2FA + anti-replay, trusted proxy (HSTS/secure cookie di belakang proxy).*
 - [ ] **3.5 Analytics**: GA4 consent-aware, custom events (form_submit, cta_click, service_view, case_study_view), Sentry production, health check endpoint, uptime monitoring
 
 ### Task 3.2 Evidence — 2026-12-07
@@ -893,6 +893,41 @@ Tabel bukti per-uji dihapus dari panduan: hasilnya sudah dicatat di sini, dan ta
 **Batas yang tetap dicatat:** uji manual memakai satu pasangan AT + browser (VoiceOver + Safari) karena approver memakai MacBook — NVDA bersifat Windows-only dan tidak tersedia di lingkungan itu. Kriteria Gate 3 berbunyi "NVDA/VoiceOver", sehingga terpenuhi lewat screen reader natif platform. Panduan `docs/a11y/manual-checklist-id.md` + `npm run a11y:serve` tetap tersedia bila suatu saat perlu pass di Windows.
 
 **Approval:** disetujui, 2026-12-07. Cakupan tetap situs publik; admin panel tidak pernah masuk cakupan.
+
+### Task 3.4 Evidence — 2026-12-07
+
+Audit menemukan sebagian besar kontrol sudah ada di commit `9475065`; pekerjaan
+Task 3.4 adalah menutup celah, bukan membangun ulang. Detail lengkap ada di
+`PROGRESS_LOG.md` (entri 2026-12-07, Task 3.4).
+
+| Komponen | Status sebelum | Tindakan |
+|---|---|---|
+| CSP nonce + security headers | Ada (enforcing) | Tambah `Cross-Origin-Resource-Policy`, `X-Permitted-Cross-Domain-Policies` |
+| CSRF | 21/21 form | Diverifikasi |
+| Sanitasi input | `strip_tags` + allowlist blok | Diverifikasi |
+| SQL injection | 0 raw query, hanya Eloquent | Diverifikasi |
+| Rate limit login | Per IP saja (`throttle:5,1`) | Dua bucket: per IP (20/menit) + per email (5/menit) |
+| Rate limit publik | Tidak ada | `throttle:public` 300/menit per IP |
+| Upload gambar | Tidak ada endpoint | `POST/DELETE /admin/media` + validasi MIME/ekstensi/ukuran/dimensi + allowlist target |
+| 2FA | TOTP tanpa recovery code, rawan replay | 8 recovery code sekali pakai (hash) + tolak TOTP step yang sudah dipakai |
+| Trusted proxy | Tidak ada — HSTS/secure cookie mati di belakang proxy | `TRUSTED_PROXIES` (CIDR list / `*`) |
+| Cookie sesi | `SESSION_SECURE_COOKIE` tidak diset | Didokumentasikan di `.env.example` + `deploy/README.md` |
+
+**Test baru (33):** `MediaUploadTest` (12), `RateLimitTest` (4),
+`TwoFactorRecoveryTest` (9), `TrustedProxiesTest` (6), plus 2 assertion baru di
+`SecurityHardeningTest`/`SecurityHeadersTest` (`script-src` non-local tanpa
+`'unsafe-inline'`; header CORP + `X-Permitted-Cross-Domain-Policies`).
+`phpunit.xml` menetapkan `TRUSTED_PROXIES=127.0.0.1` agar test perilaku proxy
+berjalan.
+
+**Verifikasi:** Pest **532 passed** (1.922 assertions, naik dari 499), Pint PASS,
+PHPStan [OK], ESLint PASS, Vite build PASS, axe 0 violation (38 URL), Lighthouse
+A11y 100 ×6 dengan 0 audit gagal.
+
+**Risiko residual yang dicatat:** CSP masih butuh `'unsafe-eval'` untuk Alpine.js;
+`img-src https:` sengaja dilonggarkan untuk media eksternal; 2FA opt-in per user
+(sesuai kriteria "configurable"); throttle memakai cache store (hilang saat cache
+dibersihkan); upload belum punya virus scan/EXIF check.
 
 ### Verification:
 ```bash
