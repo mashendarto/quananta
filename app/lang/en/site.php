@@ -127,6 +127,15 @@ return [
     'blog' => [
         'title' => 'Latest from the Blog',
         'subtitle' => 'Insights on structured financing, banking, and business growth.',
+        'featured' => 'Featured Article',
+        'all_posts' => 'All Articles',
+        'tags' => 'Topics',
+        'tag_title' => 'Topic: :tag',
+        'back_to_blog' => 'Back to blog',
+        'by_author' => 'By :name',
+        'published_on' => 'Published :date',
+        'related_posts' => 'Related Articles',
+        'rss' => 'RSS',
     ],
     'about' => [
         'title' => 'About Quananta',

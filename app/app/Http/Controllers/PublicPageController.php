@@ -15,8 +15,10 @@ use App\Models\TeamMember;
 use App\Services\Blocks\BlockRenderer;
 use App\Support\Translations;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class PublicPageController extends Controller
@@ -223,14 +225,90 @@ class PublicPageController extends Controller
     /**
      * Display the blog listing page.
      */
+    /**
+     * Display the blog listing page.
+     */
     public function blog(): View
+    {
+        $featuredPost = BlogPost::query()
+            ->published()
+            ->orderByDesc('published_at')
+            ->first();
+
+        $posts = BlogPost::query()
+            ->published()
+            ->when($featuredPost, fn ($query) => $query->whereKeyNot($featuredPost->getKey()))
+            ->orderByDesc('published_at')
+            ->paginate(9);
+
+        return view('public.blog', [
+            'posts' => $posts,
+            'featuredPost' => $featuredPost,
+            'tags' => $this->publishedTags(),
+        ]);
+    }
+
+    /**
+     * Display posts filtered by tag.
+     */
+    public function blogTag(string $tag): View
+    {
+        // ponytail: filter tag di memori; pindah ke jsonb + GIN index bila post > ribuan.
+        $posts = BlogPost::query()
+            ->published()
+            ->orderByDesc('published_at')
+            ->get()
+            ->filter(fn (BlogPost $post) => in_array($tag, $post->tags ?? [], true))
+            ->values();
+
+        $paginator = new LengthAwarePaginator(
+            $posts->forPage(Paginator::resolveCurrentPage(), 9)->values(),
+            $posts->count(),
+            9,
+            Paginator::resolveCurrentPage(),
+            ['path' => Paginator::resolveCurrentPath()]
+        );
+
+        return view('public.blog.tag', [
+            'tag' => $tag,
+            'posts' => $paginator,
+            'tags' => $this->publishedTags(),
+        ]);
+    }
+
+    /**
+     * Display the blog RSS feed.
+     */
+    public function blogRss(): Response
     {
         $posts = BlogPost::query()
             ->published()
-            ->orderBy('published_at', 'desc')
-            ->paginate(10);
+            ->orderByDesc('published_at')
+            ->limit(20)
+            ->get();
 
-        return view('public.blog', compact('posts'));
+        return response()
+            ->view('public.blog.rss', ['posts' => $posts])
+            ->header('Content-Type', 'application/rss+xml; charset=UTF-8');
+    }
+
+    /**
+     * Tag cloud from published posts.
+     *
+     * @return Collection<int, array{name: string, count: int}>
+     */
+    private function publishedTags(): Collection
+    {
+        return BlogPost::query()
+            ->published()
+            ->pluck('tags')
+            ->flatten()
+            ->filter(fn ($tag) => is_string($tag) && $tag !== '')
+            ->countBy()
+            ->sortDesc()
+            ->take(12)
+            ->map(fn (int $count, string $name) => ['name' => $name, 'count' => $count])
+            ->values();
     }
 
     /**
@@ -244,9 +322,22 @@ class PublicPageController extends Controller
 
         $renderedContent = app(BlockRenderer::class)->render(Translations::unwrap($post->getTranslations('content')) ?? []);
 
+        // ponytail: relasi dihitung di memori; ganti query jsonb bila volume membesar.
+        $postTags = $post->tags ?? [];
+
+        $relatedPosts = BlogPost::query()
+            ->published()
+            ->whereKeyNot($post->getKey())
+            ->orderByDesc('published_at')
+            ->limit(6)
+            ->get()
+            ->filter(fn (BlogPost $candidate) => array_intersect($postTags, $candidate->tags ?? []) !== [])
+            ->take(3);
+
         return view('public.blog.show', [
             'post' => $post,
             'renderedContent' => $renderedContent,
+            'relatedPosts' => $relatedPosts,
         ]);
     }
 

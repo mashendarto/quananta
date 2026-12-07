@@ -3,32 +3,110 @@
 @section('meta_title', __('site.blog.title'))
 @section('meta_description', __('site.blog.subtitle'))
 
+@push('head')
+    <link rel="alternate" type="application/rss+xml" title="{{ __('site.blog.title') }}" href="{{ localized_route('blog.rss') }}">
+@endpush
+
 @section('content')
-    <section class="py-16 bg-white dark:bg-gray-900">
+    {{-- HERO --}}
+    <section class="bg-primary py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">{{ __('site.blog.title') }}</h1>
-                <p class="text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{{ __('site.blog.subtitle') }}</p>
+            <div class="max-w-3xl">
+                <div class="w-16 h-1 bg-accent mb-6"></div>
+                <h1 class="font-heading text-4xl sm:text-5xl font-bold text-white mb-4">{{ __('site.blog.title') }}</h1>
+                <p class="text-slate-300 text-lg leading-relaxed">{{ __('site.blog.subtitle') }}</p>
+                <a href="{{ localized_route('blog.rss') }}" class="inline-block mt-4 text-sm text-accent hover:underline">
+                    {{ __('site.blog.rss') }}
+                </a>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                @forelse($posts as $post)
-                    @php($image = $post->getFirstMediaUrl('featured_image'))
-                    <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 hover:shadow-lg transition-shadow">
-                        @if($image)
-                            <img src="{{ $image }}" alt="{{ $post->title }}" class="w-full h-32 object-cover rounded-lg mb-4">
-                        @endif
-                        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">{{ $post->title }}</h2>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">{{ Str::limit($post->excerpt ?? '', 150) }}</p>
-                        <a href="{{ localized_route('blog.show', $post) }}" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">
-                            {{ __('site.common.read_more') }} →
-                        </a>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
+                <div class="lg:col-span-3">
+                    @if($featuredPost)
+                        @php($featuredImage = $featuredPost->getFirstMediaUrl('featured_image'))
+                        <article class="mb-12 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-800 border-t-4 border-accent">
+                            @if($featuredImage)
+                                <img src="{{ $featuredImage }}" alt="{{ $featuredPost->title }}" class="w-full h-64 object-cover" loading="lazy">
+                            @endif
+                            <div class="p-6 sm:p-8">
+                                <p class="text-xs font-semibold uppercase tracking-wide text-accent mb-2">{{ __('site.blog.featured') }}</p>
+                                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary dark:text-white mb-3">
+                                    <a href="{{ localized_route('blog.show', $featuredPost) }}" class="hover:underline">{{ $featuredPost->title }}</a>
+                                </h2>
+                                @if($featuredPost->excerpt)
+                                    <p class="text-slate-600 dark:text-slate-400 mb-4">{{ Str::limit($featuredPost->excerpt, 180) }}</p>
+                                @endif
+                                <div class="flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+                                    @if($featuredPost->published_at)
+                                        <span>{{ $featuredPost->published_at->format('d M Y') }}</span>
+                                    @endif
+                                    <a href="{{ localized_route('blog.show', $featuredPost) }}" class="font-semibold text-primary dark:text-accent hover:underline">
+                                        {{ __('site.common.read_more') }} →
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    @endif
+
+                    <h2 class="font-heading text-xl font-semibold text-primary dark:text-white mb-6">{{ __('site.blog.all_posts') }}</h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                        @forelse($posts as $post)
+                            @php($image = $post->getFirstMediaUrl('featured_image'))
+                            <article class="bg-slate-50 dark:bg-slate-800 rounded-xl overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
+                                @if($image)
+                                    <img src="{{ $image }}" alt="{{ $post->title }}" class="w-full h-40 object-cover" loading="lazy">
+                                @endif
+                                <div class="p-6 flex-1 flex flex-col">
+                                    <h3 class="font-heading text-lg font-semibold text-primary dark:text-white mb-2">{{ $post->title }}</h3>
+                                    @if($post->excerpt)
+                                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-4 flex-1">{{ Str::limit($post->excerpt, 120) }}</p>
+                                    @endif
+                                    <div class="flex items-center justify-between gap-3 text-sm text-slate-500 dark:text-slate-400">
+                                        @if($post->published_at)
+                                            <span>{{ $post->published_at->format('d M Y') }}</span>
+                                        @endif
+                                        <a href="{{ localized_route('blog.show', $post) }}" class="font-semibold text-primary dark:text-accent hover:underline">
+                                            {{ __('site.common.read_more') }} →
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        @empty
+                            <p class="text-slate-600 dark:text-slate-400 sm:col-span-2">{{ __('site.common.empty') }}</p>
+                        @endforelse
                     </div>
-                @empty
-                    <p class="text-center text-gray-600 dark:text-gray-400">{{ __('site.common.empty') }}</p>
-                @endforelse
-            </div>
-            <div class="mt-10">
-                {{ $posts->links() }}
+
+                    <div class="mt-10">
+                        {{ $posts->links() }}
+                    </div>
+                </div>
+
+                {{-- SIDEBAR --}}
+                <aside class="lg:col-span-1">
+                    <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-6 sticky top-28">
+                        <h2 class="font-heading text-lg font-semibold text-primary dark:text-white mb-4">{{ __('site.blog.tags') }}</h2>
+                        @if($tags->isNotEmpty())
+                            <ul class="space-y-2">
+                                @foreach($tags as $tag)
+                                    <li>
+                                        <a href="{{ localized_route('blog.tag', ['tag' => $tag['name']]) }}"
+                                           class="flex items-center justify-between gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-accent">
+                                            <span>{{ $tag['name'] }}</span>
+                                            <span class="text-xs text-slate-400">{{ $tag['count'] }}</span>
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @else
+                            <p class="text-sm text-slate-600 dark:text-slate-400">{{ __('site.common.empty') }}</p>
+                        @endif
+                    </div>
+                </aside>
             </div>
         </div>
     </section>

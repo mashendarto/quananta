@@ -5,6 +5,7 @@ use App\Models\CaseStudy;
 use App\Models\Page;
 use App\Models\Service;
 use App\Models\TeamMember;
+use App\Models\User;
 use Illuminate\Http\UploadedFile;
 
 // ============================================================================
@@ -265,6 +266,56 @@ test('individual blog post page returns 404 for draft', function () {
 
     $this->get(route('blog.show', $post))
         ->assertNotFound();
+});
+
+test('blog tag archive shows only matching posts', function () {
+    BlogPost::factory()->published()->create(['title' => 'Tagged Post T3', 'tags' => ['risk']]);
+    BlogPost::factory()->published()->create(['title' => 'Other Post T4', 'tags' => ['other']]);
+
+    $content = $this->get(route('blog.tag', ['tag' => 'risk']))->assertOk()->getContent();
+    [$main] = explode('<footer', $content);
+
+    expect($main)->toContain('Tagged Post T3')
+        ->not->toContain('Other Post T4');
+});
+
+test('blog post shows related posts by shared tag and author', function () {
+    $author = User::factory()->create(['name' => 'Author T5']);
+    $post = BlogPost::factory()->published()->create([
+        'title' => 'Main Post T6',
+        'tags' => ['risk', 'banking'],
+        'author_id' => $author->id,
+    ]);
+    BlogPost::factory()->published()->create(['title' => 'Related Post T7', 'tags' => ['risk']]);
+    BlogPost::factory()->published()->create(['title' => 'Unrelated Post T8', 'tags' => ['design']]);
+
+    $content = $this->get(route('blog.show', $post))->assertOk()->getContent();
+    [$main] = explode('<footer', $content);
+
+    expect($main)
+        ->toContain('Author T5')
+        ->toContain('Related Post T7')
+        ->not->toContain('Unrelated Post T8');
+});
+
+test('blog post exposes BlogPosting JSON-LD and share links', function () {
+    $post = BlogPost::factory()->published()->create(['title' => 'JSON-LD Post T9']);
+
+    $this->get(route('blog.show', $post))
+        ->assertOk()
+        ->assertSee('"@type":"BlogPosting"', false)
+        ->assertSee('JSON-LD Post T9')
+        ->assertSee('linkedin.com/sharing', false);
+});
+
+test('blog rss feed returns valid xml items', function () {
+    BlogPost::factory()->published()->create(['title' => 'RSS Post T10']);
+
+    $this->get(route('blog.rss'))
+        ->assertOk()
+        ->assertHeader('content-type', 'application/rss+xml; charset=UTF-8')
+        ->assertSee('<rss version="2.0"', false)
+        ->assertSee('RSS Post T10');
 });
 
 // ============================================================================

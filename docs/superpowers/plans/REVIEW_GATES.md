@@ -540,10 +540,10 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
 
 ---
 
-## GATE 2B (Task 2.7): Team Page 🟡 **READY FOR REVIEW**
+## GATE 2B (Task 2.7): Team Page ✅ **APPROVED**
 
 **Date**: 2026-12-07  
-**Approver**: [Pending]  
+**Approver**: Mas Hendarto (Stakeholder)  
 **Phase**: Phase 2 (Task 2.7)  
 **Blocker for**: Task 2.8 (Blog/Insights)
 
@@ -570,11 +570,66 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
 ```
 
 ### Demo Checklist:
-- [ ] `/team` dan `/en/team` render grid 4 kolom desktop
-- [ ] Klik "Lihat profil" membuka modal bio; tombol tutup dan Esc berfungsi
-- [ ] LinkedIn membuka tab baru
-- [ ] Anggota draft tidak tampil
-- [ ] Responsif 1/2/3/4 kolom
+- [x] `/team` dan `/en/team` render grid 4 kolom desktop
+- [x] Klik "Lihat profil" membuka modal bio; tombol tutup dan Esc berfungsi
+- [x] LinkedIn membuka tab baru
+- [x] Anggota draft tidak tampil
+- [x] Responsif 1/2/3/4 kolom
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | 2026-12-07 |
+| Approver | Mas Hendarto |
+| Decision | **APPROVED** |
+| Conditions | None. |
+| Notes | Disetujui via chat. Lanjut Task 2.8 (Blog/Insights). |
+
+---
+
+## GATE 2B (Task 2.8): Blog/Insights 🟡 **READY FOR REVIEW**
+
+**Date**: 2026-12-07  
+**Approver**: [Pending]  
+**Phase**: Phase 2 (Task 2.8)  
+**Blocker for**: Task 2.9 (Contact Page)
+
+### Required Criteria:
+- [x] **Listing**:
+  - Featured post (1 paling baru) dengan layout lebar.
+  - Grid post lain (9 per halaman) dengan pagination.
+  - Sidebar: Tag cloud (12 tag terpopuler), navigasi kategori (tag-based).
+- [x] **Detail**:
+  - Hero: Breadcrumb, title, author name (User), date (localized), share buttons (LinkedIn/X).
+  - Content: `$post->content` via `BlockRenderer` (mendukung block `text`).
+  - Sidebar: Terkait (shared tag/author), tag cloud.
+- [x] **Archives**:
+  - Tag archive (`/blog/tag/{tag}`): Filter post berdasarkan tag, paginasi.
+  - Category archive: Menggunakan tag archive sebagai pengganti (karena model tidak punya field kategori).
+- [x] **RSS Feed**: `/blog/rss.xml` menyajikan 20 post terbaru (application/rss+xml).
+- [x] **JSON-LD**: `BlogPosting` (headline, description, datePublished, author, image, url).
+- [x] **SEO**: Meta title/description dari post; fallback ke excerpt; OG/Canonical/Hreflang otomatis.
+- [x] **i18n**: Seluruh label navigasi/sidebar/share/feed (ID + EN).
+- [x] **Seeder demo bilingual**: `BlogPostContentSeeder` (4 post, tags, block `text` ID/EN).
+- [x] **Tests**: 419/419 green (1.289 assertions), +5 feature tests (tag archive, related logic, RSS, JSON-LD, pagination).
+
+### Verification Commands:
+```bash
+cd app && php artisan db:seed --class=BlogPostContentSeeder
+cd app && ./vendor/bin/pest --filter=PublicPageTest
+cd app && ./vendor/bin/pest
+cd app && ./vendor/bin/pint --test
+cd app && ./vendor/bin/phpstan analyse --memory-limit=1G
+```
+
+### Demo Checklist:
+- [ ] `/blog` dan `/en/blog` render (featured + grid + tags + pagination)
+- [ ] Klik post → detail (hero, content, author, related, share)
+- [ ] Klik tag di sidebar → arsip tag terfilter
+- [ ] `/blog/rss.xml` menampilkan XML valid
+- [ ] LinkedIn/X share links valid
+- [ ] JSON-LD `BlogPosting` valid (Rich Results Test)
+- [ ] Post draft → 404
 
 ### Approval Record:
 | Field | Value |

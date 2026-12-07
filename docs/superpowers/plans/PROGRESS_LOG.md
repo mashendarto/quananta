@@ -761,6 +761,36 @@ Konten service lain (pages, case studies, team, blog) juga belum tentu punya ter
 - Pint PASS, ESLint PASS, Vitest PASS, PHPStan 6 pre-existing.
 - Live: `/team` dan `/en/team` 200; 4 modal bio; foto dari Media Library; bio berganti bahasa.
 
+## 2026-12-07 - Gate 2B (Task 2.7) Approval Recorded
+
+**Session Type**: Documentation  
+**Tasks**: Gate 2B (Task 2.7) — Team Page  
+**Status**: ✅ APPROVED
+
+- **Gate 2B (Task 2.7)**: **APPROVED** oleh Mas Hendarto (2026-12-07). Lanjut Task 2.8 (Blog/Insights).
+
+---
+
+## 2026-12-07 - Task 2.8: Blog/Insights ✅
+
+**Session Type**: Implementation  
+**Tasks**: 2.8 — Blog/Insights  
+**Status**: ✅ DONE — READY FOR REVIEW
+
+### Completed Work:
+- **Listing** (`PublicPageController::blog()`): featured post terbaru (layout penuh) + grid post lain 9/halaman + sidebar tag cloud (top 12).
+- **Detail** (`showBlogPost()`): hero, breadcrumb, author, tanggal terlokalisasi, share links (LinkedIn/X), `BlockRenderer`, related posts (berdasarkan irisan tag).
+- **Archives** (`blogTag()`): `/blog/tag/{tag}` & `/en/blog/tag/{tag}` dengan paginasi. (Category archive dilewati sesuai skema `blog_posts`).
+- **RSS Feed** (`blogRss()`): `/blog/rss.xml` menghasilkan valid RSS 2.0 XML (`application/rss+xml`).
+- **SEO & Schema**: `BlogPosting` JSON-LD di detail; meta description fallback ke excerpt.
+- **i18n**: Tambah `site.blog.*` ID + EN (9 keys).
+- **Seeder**: `BlogPostContentSeeder` (4 post bilingual, tags, block `text`).
+
+### Test Results:
+- **419 passed, 0 failed (1.289 assertions)** — +4/5 test baru (`PublicPageTest`).
+- Pint PASS (`pint --test`), ESLint PASS, Vitest PASS, PHPStan 6 pre-existing.
+- Live: `/blog`, `/en/blog`, `/blog/tag/manajemen-risiko`, `/blog/blog-post-1`, `/blog/rss.xml` HTTP 200.
+
 ### Next:
-1. Stakeholder review Gate 2B (Task 2.7) — demo grid, modal, LinkedIn, ID/EN
-2. Setelah approve → Task 2.8 (Blog/Insights: listing, detail, kategori/tag, RSS, JSON-LD)
+1. Stakeholder review Gate 2B (Task 2.8) — demo `/blog`, `/en/blog`, tag archive, detail, RSS, JSON-LD.
+2. Setelah approve → Task 2.9 (Contact Page).

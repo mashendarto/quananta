@@ -34,6 +34,8 @@ $registerPublicRoutes = function () {
     Route::get('/case-studies', [PublicFrontendController::class, 'caseStudies'])->name('case-studies');
     Route::get('/case-studies/{caseStudy:slug}', [PublicFrontendController::class, 'showCaseStudy'])->name('case-studies.show');
     Route::get('/blog', [PublicFrontendController::class, 'blog'])->name('blog');
+    Route::get('/blog/tag/{tag}', [PublicFrontendController::class, 'blogTag'])->name('blog.tag');
+    Route::get('/blog/rss.xml', [PublicFrontendController::class, 'blogRss'])->name('blog.rss');
     Route::get('/blog/{post:slug}', [PublicFrontendController::class, 'showBlogPost'])->name('blog.show');
     Route::get('/contact', [PublicFrontendController::class, 'contact'])->name('contact');
     Route::post('/contact', [PublicFrontendController::class, 'storeContact'])->name('contact.store')->middleware('throttle:3,10');

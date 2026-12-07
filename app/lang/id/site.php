@@ -127,6 +127,15 @@ return [
     'blog' => [
         'title' => 'Terbaru dari Blog',
         'subtitle' => 'Wawasan tentang pembiayaan terstruktur, perbankan, dan pertumbuhan bisnis.',
+        'featured' => 'Artikel Unggulan',
+        'all_posts' => 'Semua Artikel',
+        'tags' => 'Topik',
+        'tag_title' => 'Topik: :tag',
+        'back_to_blog' => 'Kembali ke blog',
+        'by_author' => 'Oleh :name',
+        'published_on' => 'Dipublikasikan :date',
+        'related_posts' => 'Artikel Terkait',
+        'rss' => 'RSS',
     ],
     'about' => [
         'title' => 'Tentang Quananta',
