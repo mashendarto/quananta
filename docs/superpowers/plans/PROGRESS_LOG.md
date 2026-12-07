@@ -1090,3 +1090,74 @@ Dipulihkan → **PASSED**.
 - Cache headers `.htaccess`, image WebP, caching database + observer invalidation, Lighthouse baseline.
 
 ---
+
+## 2026-12-07 - Task 3.2 Tahap 2: Image Hints & Cache Headers
+
+**Session Type**: Performance  
+**Tasks**: Task 3.2 — lazy loading, CLS, cache headers  
+**Status**: ✅ DONE — 464 test pass, Pint PASS, PHPStan 0 error
+
+### 1. Image hints (CLS + prioritas)
+
+Audit 27 `<img>` menemukan 15 gambar publik. Yang **belum** punya dimensi eksplisit
+adalah sumber CLS; yang above-the-fold malah `loading="lazy"`.
+
+| Perubahan | File |
+|---|---|
+| `width`/`height` + `decoding="async"` pada semua gambar publik | `partials/header`, `partials/footer`, `public/{team,about,home,blog,case-studies}`, `public/blog/{archive,show}`, `public/case-studies/show`, `public/services/show` |
+| Logo header **eager** (above the fold), `width="1842" height="894"` (rasio asli SVG) | `partials/header.blade.php` |
+| Logo footer **lazy** | `partials/footer.blade.php` |
+| Gambar featured di `/blog` → **eager + `fetchpriority="high"`** (kandidat LCP halaman itu) | `public/blog.blade.php` |
+| Cover artikel → `fetchpriority="high"` + `width="1600" height="900"` (sebelumnya tinggi tidak terbatas = CLS nyata) | `public/blog/show.blade.php` |
+| `decoding="async"` pada blok gambar/galeri | `blocks/image`, `blocks/gallery` |
+
+**Catatan jujur:** `blocks/image` **tidak** diberi `width`/`height` karena URL dan rasio
+gambar berasal dari penulis konten dan tidak tersimpan di data blok. Memaksakan rasio
+akan memotong gambar. Sudah `loading="lazy"` sehingga tidak menjadi elemen LCP.
+
+*IntersectionObserver untuk background image* tidak dikerjakan: tidak ada satu pun
+`background-image` di view aktif (`welcome.blade.php` yang memuat CSS Tailwind inline
+adalah file mati tanpa route). Tidak ada yang bisa dioptimalkan.
+
+### 2. Cache headers
+
+`public/.htaccess` — blok `mod_headers` + `mod_expires` (urutan penting: rewrite dulu):
+
+| Aset | Cache-Control |
+|---|---|
+| Vite build ber-hash (`-[A-Za-z0-9_-]{8}.js|css`) | `public, max-age=31536000, immutable` |
+| `*.woff2` (font self-host) | `public, max-age=31536000, immutable` |
+| `svg/png/jpg/webp/gif/ico/avif` | `public, max-age=2592000` |
+| `php/html/xml/txt/json` | `no-cache, must-revalidate` |
+
+`app/deploy/nginx-cache-headers.conf.example` (**baru**) — template `location` setara
+untuk produksi Nginx (`/build/`, `/fonts/`, `/images/`, `/storage/`, `location /`),
+sekaligus mendokumentasikan kebijakan yang sama agar tidak hanya berlaku di Apache.
+
+### Test regresi (baru — `tests/Feature/Performance/AssetHintsTest.php`, 8 test)
+1. Semua gambar homepage punya `width` + `height`.
+2. Logo header eager (tidak lazy).
+3. Logo footer lazy.
+4. `/blog`: tepat satu gambar `fetchpriority="high"`, sisanya lazy.
+5. Cover artikel: `fetchpriority="high"` + dimensi.
+6. Foto tim lazy + berdimensi.
+7. `.htaccess`: immutable untuk aset ber-hash & woff2, `no-cache` untuk dokumen.
+8. Template Nginx mendokumentasikan kebijakan yang sama.
+
+### Bukti RED → GREEN
+Menghapus `width`/`height` dari gambar homepage sementara → test #1 **FAILED**.
+Dipulihkan → **PASSED** (63 assertions).
+
+### Verifikasi
+| Gate | Hasil |
+|---|---|
+| Pest | **464 passed** (1.499 assertions), 0 failed — naik dari 456 (+8) |
+| Pint | PASS |
+| PHPStan L5 | [OK] No errors |
+| ESLint | PASS |
+| Vite build | PASS (432 ms) |
+
+### Lanjutan
+- Image WebP (`registerMediaConversions`), caching database + observer invalidation, Lighthouse baseline.
+
+---
