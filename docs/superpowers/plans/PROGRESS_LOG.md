@@ -1714,9 +1714,10 @@ melompat ke konten, urutan fokus masuk akal, dialog tim mengembalikan fokus ke t
 pemicu, error form diumumkan, hierarki heading terbaca urut, landmark tidak ambigu,
 alt text dan ikon dekoratif diucapkan dengan benar.
 
-**Batas yang tetap dicatat:** satu pasangan AT + browser (VoiceOver + Safari). NVDA di
-Windows belum punya bukti; kriteria Gate 3 berbunyi "NVDA/VoiceOver" sehingga terpenuhi,
-tapi bukan berarti sama di Windows. Panduan + `npm run a11y:serve` tetap tersedia untuk itu.
+**Batas yang tetap dicatat:** satu pasangan AT + browser (VoiceOver + Safari), karena
+approver memakai MacBook dan NVDA bersifat Windows-only. Kriteria Gate 3 berbunyi
+"NVDA/VoiceOver" sehingga terpenuhi lewat screen reader natif platform. Panduan +
+`npm run a11y:serve` tetap tersedia bila suatu saat perlu pass di Windows.
 
 Admin panel tidak termasuk cakupan. Lighthouse a11y 100 + axe 0 tetap **bukan** bukti
 ramah pembaca layar dengan sendirinya — uji manual di atas yang menutup celah itu.
@@ -1748,7 +1749,8 @@ ramah pembaca layar dengan sendirinya — uji manual di atas yang menutup celah 
 ### Lanjutan
 - Task 3.4 Security.
 - Task 3.5 Analytics.
-- Opsional: pass NVDA di Windows (VoiceOver + Safari sudah lulus) memakai
-  `npm run a11y:serve` + `docs/a11y/manual-checklist-id.md`.
+- Opsional: pass NVDA di Windows memakai `npm run a11y:serve` +
+  `docs/a11y/manual-checklist-id.md` (tidak tersedia di lingkungan Mac approver;
+  VoiceOver sudah lulus).
 
 ---

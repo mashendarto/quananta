@@ -24,9 +24,10 @@ public pages — keyboard pass and screen-reader pass — with no findings (2026
 The per-check results table was dropped: the outcome is recorded in
 `docs/superpowers/plans/REVIEW_GATES.md`, and a 14-row form duplicated it.
 
-NVDA on Windows is still unverified. The gate criterion reads "NVDA/VoiceOver", so
-it is satisfied, but behaviour on Windows has no evidence behind it. The guide and
-`npm run a11y:serve` are kept for exactly that case — one command, no setup.
+NVDA was not run: it is Windows-only and the reviewer works on a MacBook, where
+VoiceOver is the native screen reader. The gate criterion reads "NVDA/VoiceOver",
+so it is satisfied by the platform-native tool; the guide and `npm run a11y:serve`
+are kept in case a Windows pass is ever needed.
 
 `serve` pins `APP_URL`/`ASSET_URL` to the served origin, because otherwise CSP
 `img-src 'self'` blanks out the images whose alt text you are testing.

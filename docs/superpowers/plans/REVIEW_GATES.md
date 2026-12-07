@@ -890,7 +890,7 @@ Tabel bukti per-uji dihapus dari panduan: hasilnya sudah dicatat di sini, dan ta
 | Keyboard manual (§4) | 10 halaman | Lulus — skip link, urutan fokus, penanda halaman aktif, tanpa trap, dialog tim, validasi form |
 | Screen reader manual (§5) | 10 halaman, VoiceOver + Safari | Lulus — bahasa dokumen, hierarki heading, landmark, alt text/ikon, language switcher, navigasi, error form, daftar |
 
-**Batas yang tetap dicatat:** uji manual memakai satu pasangan AT + browser (VoiceOver + Safari). NVDA di Windows dan VoiceOver + Firefox/Chrome tidak diuji; kriteria Gate 3 berbunyi "NVDA/VoiceOver" sehingga terpenuhi, tapi perilaku di Windows belum punya bukti. Panduan `docs/a11y/manual-checklist-id.md` + `npm run a11y:serve` tetap tersedia untuk itu.
+**Batas yang tetap dicatat:** uji manual memakai satu pasangan AT + browser (VoiceOver + Safari) karena approver memakai MacBook — NVDA bersifat Windows-only dan tidak tersedia di lingkungan itu. Kriteria Gate 3 berbunyi "NVDA/VoiceOver", sehingga terpenuhi lewat screen reader natif platform. Panduan `docs/a11y/manual-checklist-id.md` + `npm run a11y:serve` tetap tersedia bila suatu saat perlu pass di Windows.
 
 **Approval:** disetujui, 2026-12-07. Cakupan tetap situs publik; admin panel tidak pernah masuk cakupan.
 
