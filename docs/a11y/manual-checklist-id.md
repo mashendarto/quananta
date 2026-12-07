@@ -24,6 +24,11 @@ mengunci `APP_URL`/`ASSET_URL` ke origin yang sama — kalau tidak, CSP
 
 Hentikan dengan `Ctrl+C`.
 
+> **Catatan data lokal:** isi halaman (teks) asli, tapi gambar di database lokal
+> masih placeholder kecil. Untuk uji **alt text** itu cukup — yang diuji adalah
+> teks yang diumumkan, bukan kualitas gambarnya. Jangan menilai "gambar terlihat
+> pecah" sebagai temuan aksesibilitas.
+
 ### Halaman yang diuji
 
 | # | Halaman | URL |
@@ -148,6 +153,11 @@ dalam dialog saja (tidak bocor ke halaman di belakang), `Esc` menutupnya, dan
 fokus **kembali ke tombol "Lihat profil"** yang tadi ditekan.
 
 ### A6. Form kontak — validasi (halaman `/contact`)
+
+> **Penting:** rate limit form kontak adalah **3 submit per 10 menit**
+> (`throttle:3,10`). Kalau Anda mengulang uji ini lebih dari 3×, permintaan
+> berikutnya akan ditolak dengan 429 dan bukan pesan validasi. Tunggu 10 menit,
+> atau restart server (hitungannya di cache).
 
 1. Biarkan semua field kosong, tekan `Enter` di tombol **"Kirim Pesan"**.
 2. Perhatikan halaman setelah reload.
