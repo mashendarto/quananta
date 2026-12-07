@@ -44,8 +44,8 @@ class SecurityHeaders
 
         $csp = "default-src 'self'; "
             ."script-src {$scriptSrc}; "
-            ."style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-            ."font-src 'self' https://fonts.gstatic.com; "
+            ."style-src 'self' 'unsafe-inline'; "
+            ."font-src 'self'; "
             ."img-src 'self' data: https: blob:; "
             ."frame-src 'self' https://challenges.cloudflare.com https://*.openstreetmap.org; "
             ."connect-src 'self' https://challenges.cloudflare.com; "

@@ -36,9 +36,8 @@
     @stack('styles')
     @stack('head')
 
-    <!-- Brand typefaces: Merriweather (headings), Figtree (body) -->
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&family=merriweather:400,700&display=swap" rel="stylesheet">
+    <!-- Brand typefaces: Merriweather (headings), Figtree (body) — self-hosted -->
+    @include('partials.fonts')
 </head>
 <body class="h-full bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 antialiased">
 
