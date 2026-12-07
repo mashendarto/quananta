@@ -13,7 +13,7 @@
 # responses already carry a CSP from the SecurityHeaders middleware, and a
 # second CSP from Nginx is intersected by the browser — `default-src 'none'`
 # at server level would blank out every page. Keep the sandbox CSP inside
-# `location ^~ /storage/` only.
+# `location ^~ /storage/` only. Single-valued duplicates (nosniff) are safe.
 
 # Vite build output is content-hashed: safe to cache forever.
 location ^~ /build/ {
@@ -51,5 +51,10 @@ location ^~ /storage/ {
 # HTML and API responses must always revalidate so content edits appear at once.
 location / {
     add_header Cache-Control "no-cache, must-revalidate";
+    # Root-level static files (favicon.ico, stray .txt/.html) are served here,
+    # not by the ^~ locations above, so nosniff has to be repeated. On PHP
+    # responses this duplicates the middleware value, which is harmless for a
+    # single-valued header; CSP is what must never be duplicated.
+    add_header X-Content-Type-Options "nosniff" always;
     try_files $uri $uri/ /index.php?$query_string;
 }

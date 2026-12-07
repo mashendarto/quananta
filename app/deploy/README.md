@@ -107,24 +107,43 @@ the framework-level check is the one that produces the error message.
 PHP middleware can only add headers to responses that pass through PHP. Files
 under `public/` and `public/storage/` are served directly by Apache or Nginx, so
 `SecurityHeaders` never runs for them. That is why `nosniff` and the sandbox CSP
-for uploads live in the web-server configuration instead:
+for uploads live in the web-server configuration instead.
 
-- **Apache:** the rules are in `public/.htaccess`. They need Apache 2.4 with
-  `AllowOverride` covering `FileInfo` and `Headers`.
-- **Nginx:** the rules are part of `deploy/nginx-cache-headers.conf.example`;
-  include it inside the `server { }` block that serves `public/`.
+### Apache — pick one mode
 
-Verify against a real web server:
+- **`AllowOverride All`** (shared hosting): the rules already in
+  `public/.htaccess` apply. `AllowOverride` must cover `FileInfo` and `Headers`.
+- **`AllowOverride None`** (or config kept out of the docroot): include
+  `deploy/apache-static-headers.conf.example` inside the `<VirtualHost>`.
+  It carries the same cache and security rules using `<LocationMatch>`, which
+  also covers the `/storage/` symlink.
+
+Do not use both at once: the headers would be emitted twice.
+
+### Nginx
+
+Include `deploy/nginx-cache-headers.conf.example` inside the `server { }` block
+that serves `public/`. `nosniff` is set in all four static locations **and** in
+`location /`, because root-level static files such as `favicon.ico` are not
+served by the `^~` locations. The sandbox CSP is scoped to `/storage/` only.
+
+### Verify against the real host
+
+`deploy/verify-static-headers.sh` is the runtime proof:
 
 ```bash
-curl -sI https://<host>/build/manifest.json | grep -i x-content-type-options
-# x-content-type-options: nosniff
-
-curl -sI https://<host>/storage/<file>.jpg | grep -i content-security-policy
-# content-security-policy: default-src 'none'; sandbox
+deploy/verify-static-headers.sh https://<host> /storage/<file>.jpg
 ```
 
+It checks that a `/build/` asset, `favicon.ico`, and the given upload all send
+`nosniff`, that the upload also sends the sandbox CSP, and that the home page
+carries exactly one CSP header (a second one means a server-level CSP is being
+intersected with the middleware's and the site will be blank).
+
 `php artisan serve` uses PHP's built-in server and does **not** read
-`.htaccess`, so a curl against it proves nothing about these headers. The
-Laravel test `tests/Feature/Http/StaticAssetHeadersTest.php` only asserts the
-configuration files; it is not a runtime proof either.
+`.htaccess` or the Nginx configuration, so a curl against it proves nothing.
+The Laravel test `tests/Feature/Http/StaticAssetHeadersTest.php` only asserts
+the configuration files; it is not a runtime proof either.
+
+Headers are set with `always`, so error responses under `/storage/` are covered
+too — an error page is still a response from our origin.

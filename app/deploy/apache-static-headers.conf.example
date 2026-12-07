@@ -1,0 +1,65 @@
+# Apache server-level headers — Quananta (Task 3.2 cache + Task 3.4 residual A)
+#
+# Use this when the host sets `AllowOverride None` (public/.htaccess is then
+# ignored) or when you prefer to keep configuration out of the document root.
+# It is the server-config equivalent of public/.htaccess.
+#
+#     <VirtualHost *:443>
+#         DocumentRoot /var/www/quananta/public
+#         Include /etc/apache2/sites-available/quananta-headers.conf
+#     </VirtualHost>
+#
+# Requirements: Apache 2.4 with mod_headers (mod_expires optional).
+#
+# LocationMatch is used instead of <Directory> so the /storage/ symlink to
+# storage/app/public is covered too: <Directory> matches the resolved
+# filesystem path, which is outside the document root.
+#
+# Do not combine this file with `AllowOverride All`: the headers would then be
+# emitted twice. StaticAssetHeadersTest keeps the security directives in sync
+# with public/.htaccess.
+
+<IfModule mod_headers.c>
+    # Cache rules (mirror of public/.htaccess, Task 3.2).
+    <LocationMatch "-[A-Za-z0-9_-]{8}\.(?:js|css)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </LocationMatch>
+
+    <LocationMatch "\.woff2$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </LocationMatch>
+
+    <LocationMatch "\.(?:svg|png|jpe?g|webp|gif|ico|avif)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </LocationMatch>
+
+    <LocationMatch "\.(?:php|html?|xml|txt|json)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </LocationMatch>
+
+    # Security headers for static files (Task 3.4, residual risk A).
+    # Static files never pass through PHP, so the middleware does not run.
+    <LocationMatch "\.(?:js|css|json|xml|txt|html?|svg|png|jpe?g|webp|gif|ico|avif|woff2|pdf)$">
+        Header always set X-Content-Type-Options "nosniff"
+    </LocationMatch>
+
+    # Uploads are user-supplied bytes served from our own origin: sandbox them.
+    # "always" is deliberate, so an error response under /storage/ is covered
+    # too. Scoped to /storage/ so normal pages keep the middleware CSP.
+    <If "%{REQUEST_URI} =~ m#^/storage/#">
+        Header always set Content-Security-Policy "default-src 'none'; sandbox"
+    </If>
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/avif "access plus 1 month"
+</IfModule>
