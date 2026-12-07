@@ -96,25 +96,42 @@ class PublicPageController extends Controller
     {
         $services = Service::query()
             ->published()
-            ->orderBy('sort_order')
+            ->ordered()
             ->get();
 
+        // Home only renders three case studies and four team members; limiting in
+        // SQL avoids fetching rows the view immediately discards. Media is eager
+        // loaded so getFirstMediaUrl() does not trigger one query per record.
         $caseStudies = CaseStudy::query()
             ->published()
-            ->orderBy('sort_order')
+            ->ordered()
+            ->with('media')
+            ->limit(3)
             ->get();
 
         $teamMembers = TeamMember::query()
             ->published()
+            ->ordered()
+            ->with('media')
+            ->limit(4)
             ->get();
 
         $featuredPosts = BlogPost::query()
             ->published()
+            ->with('media')
             ->orderBy('published_at', 'desc')
             ->limit(3)
             ->get();
 
-        return view('public.home', compact('services', 'caseStudies', 'teamMembers', 'featuredPosts'));
+        return view('public.home', [
+            'services' => $services,
+            'caseStudies' => $caseStudies,
+            'teamMembers' => $teamMembers,
+            'featuredPosts' => $featuredPosts,
+            // Reuse the already-loaded services for the footer instead of
+            // running a second, near-identical query on every request.
+            'footerServices' => $services->take(3),
+        ]);
     }
 
     /**
@@ -132,7 +149,8 @@ class PublicPageController extends Controller
 
         $teamMembers = TeamMember::query()
             ->published()
-            ->orderBy('sort_order')
+            ->ordered()
+            ->with('media')
             ->limit(4)
             ->get();
 
@@ -152,8 +170,12 @@ class PublicPageController extends Controller
 
         $services = Service::query()
             ->published()
-            ->orderBy('sort_order')
+            ->ordered()
             ->get();
+
+        // Capture the footer subset before the in-memory search filter narrows
+        // the listing, so the footer always shows the first three services.
+        $footerServices = $services->take(3);
 
         if ($search !== '') {
             $needle = mb_strtolower($search);
@@ -169,6 +191,7 @@ class PublicPageController extends Controller
         return view('public.services', [
             'services' => $services,
             'search' => $search,
+            'footerServices' => $footerServices,
         ]);
     }
 
@@ -186,7 +209,8 @@ class PublicPageController extends Controller
         $relatedCaseStudies = CaseStudy::query()
             ->published()
             ->whereRelation('services', 'services.id', $service->id)
-            ->orderBy('sort_order')
+            ->ordered()
+            ->with('media')
             ->limit(3)
             ->get();
 
@@ -204,7 +228,8 @@ class PublicPageController extends Controller
     {
         $teamMembers = TeamMember::query()
             ->published()
-            ->orderBy('sort_order')
+            ->ordered()
+            ->with('media')
             ->get();
 
         return view('public.team', compact('teamMembers'));
@@ -220,13 +245,13 @@ class PublicPageController extends Controller
 
         $services = Service::query()
             ->published()
-            ->orderBy('sort_order')
+            ->ordered()
             ->get();
 
         $query = CaseStudy::query()
             ->published()
-            ->with('services')
-            ->orderBy('sort_order');
+            ->with(['services', 'media'])
+            ->ordered();
 
         if ($serviceFilter !== '') {
             $query->whereRelation('services', 'services.slug', $serviceFilter);
@@ -264,6 +289,7 @@ class PublicPageController extends Controller
             'services' => $services,
             'search' => $search,
             'serviceFilter' => $serviceFilter,
+            'footerServices' => $services->take(3),
         ]);
     }
 
@@ -295,11 +321,13 @@ class PublicPageController extends Controller
     {
         $featuredPost = BlogPost::query()
             ->published()
+            ->with('media')
             ->orderByDesc('published_at')
             ->first();
 
         $posts = BlogPost::query()
             ->published()
+            ->with('media')
             ->when($featuredPost, fn ($query) => $query->whereKeyNot($featuredPost->getKey()))
             ->orderByDesc('published_at')
             ->paginate(9);
@@ -319,6 +347,7 @@ class PublicPageController extends Controller
     {
         $posts = BlogPost::query()
             ->published()
+            ->with('media')
             ->orderByDesc('published_at')
             ->get()
             ->filter(fn (BlogPost $post) => in_array($tag, array_map(Str::slug(...), $post->tags ?? []), true))
@@ -341,6 +370,7 @@ class PublicPageController extends Controller
     {
         $posts = BlogPost::query()
             ->published()
+            ->with('media')
             ->orderByDesc('published_at')
             ->get()
             ->filter(fn (BlogPost $post) => filled($post->category) && Str::slug($post->category) === $category)
@@ -440,6 +470,7 @@ class PublicPageController extends Controller
 
         $relatedPosts = BlogPost::query()
             ->published()
+            ->with('media')
             ->whereKeyNot($post->getKey())
             ->orderByDesc('published_at')
             ->limit(6)
@@ -465,7 +496,10 @@ class PublicPageController extends Controller
             ->ordered()
             ->get();
 
-        return view('public.contact', compact('services'));
+        return view('public.contact', [
+            'services' => $services,
+            'footerServices' => $services->take(3),
+        ]);
     }
 
     /**
