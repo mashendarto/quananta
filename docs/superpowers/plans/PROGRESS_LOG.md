@@ -1617,3 +1617,108 @@ bukan berarti situs ramah pembaca layar.
 - Task 3.5 Analytics.
 
 ---
+
+## 2026-12-07 - Task 3.3: Accessibility audit & fixes
+
+**Session Type**: Accessibility
+**Tasks**: Task 3.3 — semantic HTML, kontras, focus, ARIA, label form, alt text, keyboard nav, screen reader
+**Status**: ✅ DONE (otomatis + manual-kode) — 38 halaman, **0 axe violation, 0 focus stop tanpa indikator**, 498 test pass
+
+### Kenapa harness baru, bukan hanya Lighthouse
+
+Lighthouse menjalankan axe, tapi hanya sebagian aturan dan melaporkan **skor**, bukan
+rule id + node. Ia juga tidak bisa menilai hal yang paling sering rusak di keyboard:
+apakah elemen yang menerima fokus benar-benar menampilkan indikator. Jadi dibuat
+`app/tools/a11y/` — axe-core penuh (semua aturan) **plus** Tab walk nyata: harness
+menekan Tab sampai 80 kali per halaman dan mencatat apakah fokus punya outline atau
+box-shadow.
+
+`color-contrast` sengaja dimatikan di axe: matematika warnanya berbeda dari Lighthouse
+di beberapa kasus gradient, dan kontras sudah dijaga dua kali (budget Lighthouse 100 +
+`ContrastAndHeadingTest` yang menghitung rasio dari token CSS). Menyalakannya lagi di
+sini hanya menambah false positive di hero gradient.
+
+### Defect yang ditemukan harness (dan diperbaiki)
+
+**1. Language switcher — dua bug sekaligus.**
+`aria-current="locale"` bukan token ARIA yang sah; assistive tech tidak membacanya.
+Diganti `"true"`. Lalu setelah diganti, harness menangkap `label-content-name-mismatch`
+(WCAG 2.5.3): teks terlihat "ID"/"EN" tidak termuat dalam `aria-label="Bahasa Indonesia"`.
+Nama aksesibel sekarang `"ID — Bahasa Indonesia"` / `"EN — English"`.
+
+**2. Navigasi tidak menandai halaman aktif.** Ditambahkan `aria-current="page"` di
+desktop **dan** mobile, dengan pola `match` (`services*`) supaya halaman detail
+(`/service/{slug}`) tetap menandai "Layanan". Label navigasi mobile yang tadinya
+hardcoded `"Mobile navigation"` sekarang memakai terjemahan.
+
+**3. Form kontak — error tidak pernah sampai ke pembaca layar.** Sebelumnya `<p>` error
+berdiri sendiri tanpa `id`, dan input tidak menunjuk ke sana. Sekarang tiap field punya
+`aria-describedby="<field>-error"` + `aria-invalid="true"`, plus ringkasan error
+`role="alert"` di atas form saat submit gagal. Tanda wajib `*` sekarang `aria-hidden`
+dengan teks sr-only "(wajib diisi)" — sebelumnya pembaca layar tidak pernah tahu field
+itu wajib.
+
+**4. Dialog profil tim.** Native `<dialog>` sudah menangani focus trap dan `Esc`, tapi
+belum punya nama aksesibel. Ditambahkan `aria-labelledby` ke heading nama +
+`aria-haspopup="dialog"` pada tombol pemicu.
+
+**5. Ikon dekoratif.** 5 dari 6 `<svg>` di halaman kontak tidak `aria-hidden`, jadi
+pembaca layar mengumumkannya sebagai grafik tanpa nama. Semua ikon dekoratif sekarang
+`aria-hidden="true"`.
+
+**6. Kontras focus ring (WCAG 1.4.11).** Ring emas `#D4A843` di latar putih hanya 2,1:1;
+indikator fokus butuh 3:1. Ring di latar terang diganti `accent-800` (5,38:1), mode
+gelap tetap `accent`. Komponen tombol memakai ring navy dengan offset putih.
+
+### Hasil ukur
+
+```
+0 axe violation(s), 0 focus stop(s) without indicator   (38 URL, ID + EN)
+```
+
+Lighthouse tetap: A11y **100** di 6 halaman, 0 audit gagal, LCP 1,96–2,12 s.
+
+### Test regresi — `FormAndNavAccessibilityTest.php` (7 test)
+
+Asosiasi error per field, ringkasan `role="alert"`, teks wajib sr-only, semua ikon kontak
+`aria-hidden`, label-in-name language switcher, `aria-current="page"` di kedua layout +
+halaman detail, dan skip link → `<main>`.
+
+`LanguageSwitcherTest` lama ternyata **mengunci bug**: ia meng-assert
+`aria-current="locale"`. Diperbarui ke `"true"`.
+
+**Bukti RED → GREEN:** `git stash` seluruh perubahan view → **6 test FAILED**; `git stash
+pop` → **7 passed**.
+
+### CI
+
+Job `a11y` baru: blocking (bukan `continue-on-error`) di setiap push/PR, karena axe
+deterministik — ia membaca DOM, bukan timing. Lighthouse tetap mingguan/non-blocking
+karena alasan sebaliknya.
+
+### Batas jujur
+
+Uji screen reader manual (VoiceOver/NVDA) **tidak bisa** dijalankan dari lingkungan ini.
+Checklist lengkapnya — keyboard-only dan screen reader, per halaman — ada di
+`docs/a11y/README.md` dan harus dieksekusi manusia sebelum Gate 3 ditandatangani.
+Admin panel tidak termasuk cakupan. Lighthouse a11y 100 + axe 0 **bukan** bukti situs
+ramah pembaca layar; itu hanya bukti tidak ada pelanggaran yang bisa dideteksi mesin.
+
+### Verifikasi
+| Gate | Hasil |
+|---|---|
+| axe-core (38 URL) | **0 violation** |
+| Tab walk (38 URL) | **0 focus stop tanpa indikator** |
+| Lighthouse (strict) | A11y **100** ×6, 0 audit gagal |
+| Pest | **498 passed** (1.785 assertions) — naik dari 491 (+7) |
+| Pint | PASS |
+| PHPStan L5 | [OK] No errors |
+| ESLint | PASS |
+| Vite build | PASS |
+
+### Lanjutan
+- Uji screen reader manual oleh manusia (checklist tersedia).
+- Task 3.4 Security.
+- Task 3.5 Analytics.
+
+---

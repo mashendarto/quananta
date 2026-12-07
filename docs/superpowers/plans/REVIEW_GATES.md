@@ -799,7 +799,7 @@ curl -s localhost:8000/robots.txt
 
 ---
 
-## GATE 3: SEO, Performance & Polish Complete 🟡 **IN PROGRESS** (3.1 ✅)
+## GATE 3: SEO, Performance & Polish Complete 🟡 **IN PROGRESS** (3.1 ✅, 3.2 ✅, 3.3 ✅)
 
 **Target Date**: 2026-01-22  
 **Phase**: Phase 3 (Tasks 3.1-3.5)  
@@ -808,7 +808,7 @@ curl -s localhost:8000/robots.txt
 ### Required Criteria:
 - [x] **3.1 SEO**: Meta tags all pages, JSON-LD all types, canonical URLs, sitemap.xml, robots.txt, OG images dynamic, hreflang ready
 - [x] **3.2 Performance**: WebP + `srcset`, lazy loading, font optimization (self-hosted woff2 + preload), asset versioning, cache headers (Apache + Nginx template), data caching with observer invalidation, Lighthouse harness + budget. *Critical CSS deferred by approval (2026-12-07); Redis digantikan cache database (lihat catatan).*
-- [ ] **3.3 Accessibility**: Semantic HTML audit, contrast WCAG AA, focus management, ARIA labels, form labels, alt text, keyboard nav all pages, screen reader test
+- [x] **3.3 Accessibility**: Semantic HTML audit, contrast WCAG AA, focus management, ARIA labels, form labels, alt text, keyboard nav all pages, screen reader test. *Semua butir otomatis/manual-kode selesai; uji screen reader manual (VoiceOver/NVDA) terdokumentasi di `docs/a11y/README.md` dan masih perlu dijalankan manusia di perangkat nyata — lihat catatan 3.3.*
 - [ ] **3.4 Security**: CSP headers (strict, nonce-based), security headers, CSRF all forms, rate limiting, input sanitization, file upload validation, admin 2FA config
 - [ ] **3.5 Analytics**: GA4 consent-aware, custom events (form_submit, cta_click, service_view, case_study_view), Sentry production, health check endpoint, uptime monitoring
 
@@ -845,9 +845,43 @@ Harness juga diperbaiki: mode `--strict` (aktif default via `budgets.json`) meng
 
 Perbaikan ini **tidak** menutup Task 3.3: keyboard nav, focus management, ARIA, alt text, dan uji screen reader belum disentuh.
 
+### Task 3.3 Evidence — 2026-12-07
+
+Harness baru `app/tools/a11y/` (axe-core 4.14.1 penuh + Tab walk nyata) menjalankan **38 URL dari `/sitemap.xml`** (ID + EN, listing, detail, dan catch-all CMS):
+
+```
+0 axe violation(s), 0 focus stop(s) without indicator
+```
+
+Laporan tersimpan di `docs/a11y/latest.{md,json}`.
+
+**Defect yang ditemukan dan diperbaiki:**
+
+| Temuan | Sebelum | Sesudah |
+|---|---|---|
+| `aria-current` pada language switcher | `"locale"` — bukan token ARIA yang sah, tidak dibaca AT | `"true"` |
+| `label-content-name-mismatch` pada language switcher (WCAG 2.5.3) | `aria-label="Bahasa Indonesia"`, teks terlihat "ID" tidak termuat | `aria-label="ID — Bahasa Indonesia"` |
+| Navigasi tidak menandai halaman aktif | tidak ada | `aria-current="page"` di desktop + mobile, termasuk halaman detail (`services*`) |
+| Label navigasi mobile | hardcoded `"Mobile navigation"` | `__('site.a11y.main_navigation')` |
+| Form kontak: error tidak terhubung ke field | `<p>` error lepas, tidak dibacakan | `aria-describedby` + `aria-invalid` + `id` per field |
+| Form kontak: kegagalan submit tidak diumumkan | tidak ada | ringkasan error `role="alert"` di atas form |
+| Form kontak: tanda wajib hanya visual | `*` tanpa teks | `*` `aria-hidden` + teks sr-only "(wajib diisi)" |
+| Dialog profil tim tanpa nama aksesibel | tidak ada | `aria-labelledby` ke heading nama + `aria-haspopup="dialog"` |
+| Ikon dekoratif di halaman kontak | 5 dari 6 `<svg>` tanpa `aria-hidden` | semua ikon dekoratif `aria-hidden="true"` |
+| Focus ring emas di latar terang | `#D4A843` = 2,1:1 (gagal WCAG 1.4.11 non-teks) | `accent-800` = 5,38:1 di terang, `accent` di mode gelap; tombol memakai ring navy |
+
+**Test regresi baru** — `tests/Feature/Accessibility/FormAndNavAccessibilityTest.php` (7 test): asosiasi error per field, ringkasan `role="alert"`, teks wajib sr-only, semua ikon kontak `aria-hidden`, label-in-name language switcher, `aria-current="page"` di kedua layout + halaman detail, skip link → `<main>`.
+
+`LanguageSwitcherTest` lama justru mengunci bug (`assertSee('aria-current="locale"')`); diperbarui ke `"true"`.
+
+**CI:** job `a11y` (blocking, bukan `continue-on-error`) menjalankan axe + Tab walk di setiap push/PR. Berbeda dari Lighthouse yang tetap mingguan/non-blocking karena axe deterministik (membaca DOM, bukan timing).
+
+**Batas jujur:** uji screen reader (VoiceOver/NVDA) tidak bisa dijalankan dari lingkungan ini. Checklist manual lengkap — keyboard-only dan screen reader — ada di `docs/a11y/README.md` dan **harus dieksekusi manusia** sebelum Gate 3 ditandatangani. Admin panel tidak termasuk cakupan harness maupun checklist ini.
+
 ### Verification:
 ```bash
-cd app && npm run build && npm run lighthouse      # LCP < 2.5s, CLS < 0.1, Perf > 90, A11y > 95
+cd app && npm run build && npm run lighthouse      # LCP < 2.5s, CLS < 0.1, Perf > 90, A11y 100, 0 audit gagal
+cd app && npm run a11y                             # axe-core penuh + Tab walk, 0 violation
 cd app && VIEW_COMPILED_PATH=$PWD/storage/framework/views ./vendor/bin/pest --configuration phpunit.xml
 ./vendor/bin/pest --filter=Security                # Security tests pass
 curl -I https://staging.domain.com                 # Security headers present

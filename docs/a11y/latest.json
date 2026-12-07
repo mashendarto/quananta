@@ -1,0 +1,238 @@
+{
+  "stamp": "2026-12-07T08:11:07Z",
+  "baseUrl": "http://127.0.0.1:60343",
+  "axe": "4.14.1",
+  "pagesAudited": 38,
+  "totalViolations": 0,
+  "totalUnreachable": 0,
+  "pages": [
+    {
+      "path": "/",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/en",
+      "violations": [],
+      "stops": 79,
+      "unreachable": []
+    },
+    {
+      "path": "/about",
+      "violations": [],
+      "stops": 76,
+      "unreachable": []
+    },
+    {
+      "path": "/en/about",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/team",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/team",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/contact",
+      "violations": [],
+      "stops": 74,
+      "unreachable": []
+    },
+    {
+      "path": "/en/contact",
+      "violations": [],
+      "stops": 67,
+      "unreachable": []
+    },
+    {
+      "path": "/services",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/services",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/service/structured-project-financing",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/service/structured-project-financing",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/service/bank-relationship-management",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/service/bank-relationship-management",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/service/credit-portfolio-advisory",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/service/credit-portfolio-advisory",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/service/bank-instruments-guarantees",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/service/bank-instruments-guarantees",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/service/international-trade-transactions",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/service/international-trade-transactions",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/case-studies",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/case-studies",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/case-studies/case-study-1",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/case-studies/case-study-1",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/case-studies/case-study-2",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/case-studies/case-study-2",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/case-studies/case-study-3",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/case-studies/case-study-3",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/blog",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/en/blog",
+      "violations": [],
+      "stops": 79,
+      "unreachable": []
+    },
+    {
+      "path": "/blog/menyusun-portofolio-kredit-tahan-siklus",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/blog/menyusun-portofolio-kredit-tahan-siklus",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/blog/restrukturisasi-utang-kapan-memulai",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/blog/restrukturisasi-utang-kapan-memulai",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/blog/lima-pertanyaan-sebelum-kredit-investasi",
+      "violations": [],
+      "stops": 77,
+      "unreachable": []
+    },
+    {
+      "path": "/en/blog/lima-pertanyaan-sebelum-kredit-investasi",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/blog/membaca-siklus-suku-bunga-pembiayaan",
+      "violations": [],
+      "stops": 78,
+      "unreachable": []
+    },
+    {
+      "path": "/en/blog/membaca-siklus-suku-bunga-pembiayaan",
+      "violations": [],
+      "stops": 79,
+      "unreachable": []
+    }
+  ]
+}
