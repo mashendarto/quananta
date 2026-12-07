@@ -1522,3 +1522,98 @@ tidak dijalankan otomatis di dev.
 - Catatan approval Task 3.1 di `REVIEW_GATES.md` masih placeholder.
 
 ---
+
+## 2026-12-07 - Task 3.2.1: Perbaikan temuan a11y dari baseline Lighthouse
+
+**Session Type**: Performance / Accessibility
+**Tasks**: Task 3.2.1 — menutup defect yang ditemukan tapi belum diperbaiki di Task 3.2
+**Status**: ✅ DONE — A11y 95/98/99 → **100 di 6 halaman**, 0 audit gagal, 491 test pass
+
+### Kenapa ada tahap ini
+
+Laporan Task 3.2 menulis "6/6 halaman di dalam budget, 0 violation". Itu benar, tapi
+menyesatkan: **budget lulus ≠ tidak ada audit gagal**. Ada dua defect nyata yang tidak
+diperbaiki dan tidak terlihat dari angka ringkasan.
+
+### Tiga defect yang diperbaiki
+
+**1. Kontras di `/` — `text-accent-700` (#927c0c) di atas slate-50 = 3,93:1.**
+Dipakai untuk label peran tim di home. Butuh 4,5:1 untuk teks normal.
+Diperbaiki dengan token baru `--color-accent-800: #7a6608` = **5,38:1** (5,63:1 di atas putih).
+
+**2. Kontras di `/blog` — label "FEATURED" `text-accent` (#D4A843) di atas slate-50 = 2,12:1.**
+Ini yang paling parah: bukan "sedikit di bawah standar", praktis tidak terbaca.
+Sekarang memakai `text-accent-800` yang sama.
+
+Token `--color-accent` **tidak** diubah: emas brand itu dipakai untuk border, fill, focus
+ring, dan teks mode gelap — semuanya sah. Yang salah hanya pemakaiannya sebagai teks di
+atas latar terang. Komentar di CSS menjelaskan aturan itu supaya tidak terulang.
+
+**3. `heading-order` gagal di keenam halaman — footer memakai `<h4>` setelah `<h2>`.**
+Lompat dua level. Karena heading terakhir setiap halaman adalah `h2`, footer diubah ke
+`<h3>` (valid: `h2`→`h3`), satu file, tiga tag.
+
+### Dua kesalahan proses yang saya perbaiki, bukan hanya gejalanya
+
+**Budget A11y saya pasang tepat di angka skor.** 95 = 95. Itu bukan pagar, itu deskripsi —
+skor 95 justru **dihasilkan oleh** defect kontras. Sekarang budget A11y = **100**.
+
+**Harness menganggap "di dalam budget" = sukses.** Audit gagal bisa bersembunyi di balik
+skor yang lolos. Ditambahkan:
+- `--strict` (aktif default lewat `budgets.json`): **audit gagal = run gagal**, bukan hanya
+  budget lewat.
+- Kolom **Failed audits** di tabel laporan, dan hitungannya juga dicetak di konsol tiap
+  halaman — terlihat bahkan saat run tidak strict.
+- `latest.json` menyimpan `strictFailures`.
+
+### Hasil ukur (strict, median 3 run)
+
+| Halaman | Perf | A11y | BP | SEO | Audit gagal |
+|---|---:|---:|---:|---:|---:|
+| `/` | 99 | **100** | 100 | 100 | 0 |
+| `/services` | 99 | **100** | 100 | 100 | 0 |
+| `/blog` | 98 | **100** | 100 | 100 | 0 |
+| `/case-studies` | 98 | **100** | 100 | 100 | 0 |
+| `/team` | 99 | **100** | 100 | 100 | 0 |
+| `/about` | 99 | **100** | 100 | 100 | 0 |
+
+LCP tetap 1,96–2,12 s, CLS ~0,000. Tidak ada regresi performa dari perubahan warna
+(token CSS, bukan gambar/script).
+
+### Test regresi — `tests/Feature/Accessibility/ContrastAndHeadingTest.php` (4 test)
+
+1. Token emas untuk teks memenuhi 4,5:1 terhadap slate-50 **dan** putih. Rasio dihitung
+   dari nilai token di CSS, bukan dari string hex — jadi mengganti shade tetap boleh
+   selama hasilnya terbaca.
+2. `text-accent-700` tidak boleh muncul lagi di view mana pun (token itu 3,93:1).
+3. **Tidak ada halaman publik yang melompati level heading** — 10 URL (6 listing + 3
+   detail + contact), dialog/template dikeluarkan karena tidak dirender (sama seperti axe).
+4. Footer memakai `h3`, bukan `h4`.
+
+**Bukti RED → GREEN:** `git checkout` pada footer + dua view dan menghapus token
+`accent-800` → **4 test FAILED**; harness juga keluar dengan **exit 1** dan melaporkan
+`accessibility 98 > 100` di 5 halaman + `heading-order` di 6 halaman. Dipulihkan →
+**4 passed**, harness exit 0.
+
+### Verifikasi
+| Gate | Hasil |
+|---|---|
+| Lighthouse (strict) | 6/6 dalam budget, **0 audit gagal**, A11y 100 |
+| Pest | **491 passed** (1.742 assertions) — naik dari 487 (+4) |
+| Pint | PASS |
+| PHPStan L5 | [OK] No errors |
+| ESLint | PASS |
+| Vite build | PASS (304 ms) |
+
+### Batas yang tetap jujur
+
+Ini **bukan** Task 3.3. Yang belum diperiksa sama sekali: keyboard navigation, focus
+management/visible focus, ARIA pada komponen interaktif, alt text di luar yang sudah ada,
+dan uji screen reader. A11y 100 dari Lighthouse hanya berarti audit otomatis lulus —
+bukan berarti situs ramah pembaca layar.
+
+### Lanjutan
+- Task 3.3 Accessibility (audit manual: keyboard, focus, ARIA, screen reader).
+- Task 3.5 Analytics.
+
+---

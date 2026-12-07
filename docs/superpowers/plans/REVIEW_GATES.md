@@ -814,23 +814,36 @@ curl -s localhost:8000/robots.txt
 
 ### Task 3.2 Evidence — 2026-12-07
 
-Baseline lokal (`npm run lighthouse`, 3 run median, mobile 412×823, simulated throttling, build produksi):
+Baseline lokal (`npm run lighthouse`, strict, 3 run median, mobile 412×823, simulated throttling, build produksi):
 
 | Page | Perf | A11y | BP | SEO | LCP | CLS | TBT | Weight |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | 99 | 95 | 100 | 100 | 1967 ms | 0.000 | 0 ms | 165 kB |
-| `/services` | 99 | 98 | 100 | 100 | 1977 ms | 0.000 | 0 ms | 162 kB |
-| `/blog` | 98 | 95 | 100 | 100 | 2115 ms | 0.000 | 0 ms | 181 kB |
-| `/case-studies` | 99 | 99 | 100 | 100 | 1969 ms | 0.000 | 0 ms | 164 kB |
-| `/team` | 99 | 98 | 100 | 100 | 2029 ms | 0.000 | 0 ms | 165 kB |
-| `/about` | 99 | 98 | 100 | 100 | 1962 ms | 0.000 | 0 ms | 165 kB |
+| `/` | 99 | 100 | 100 | 100 | 1968 ms | 0.000 | 0 ms | 165 kB |
+| `/services` | 99 | 100 | 100 | 100 | 1973 ms | 0.000 | 0 ms | 162 kB |
+| `/blog` | 98 | 100 | 100 | 100 | 2116 ms | 0.000 | 0 ms | 181 kB |
+| `/case-studies` | 98 | 100 | 100 | 100 | 2057 ms | 0.000 | 0 ms | 164 kB |
+| `/team` | 99 | 100 | 100 | 100 | 1955 ms | 0.000 | 0 ms | 165 kB |
+| `/about` | 99 | 100 | 100 | 100 | 1957 ms | 0.000 | 0 ms | 165 kB |
 
-Semua di dalam budget (`docs/perf/latest.md`). Target Gate 3: **LCP < 2.5s ✅, CLS < 0.1 ✅, Performance > 90 ✅, A11y > 95 ✅** (skor A11y 95 di `/` dan `/blog` berasal dari temuan kontras warna yang memang milik Task 3.3).
+Semua di dalam budget **dan 0 audit gagal** (`docs/perf/latest.md`, mode strict). Target Gate 3: **LCP < 2.5s ✅, CLS < 0.1 ✅, Performance > 90 ✅, A11y 100 ✅**.
 
 **Deviasi yang perlu dicatat:**
 1. **Cache store = database, bukan Redis.** Tidak ada layanan Redis di lingkungan lokal/produksi saat ini. `CACHE_STORE` adalah env tunggal, jadi pindah ke Redis cukup mengubah `.env` + memasang ekstensi — kode cache tidak berubah.
-2. **Critical CSS ditunda** (disetujui 2026-12-07). LCP sudah 1,96–2,12 s dengan CSS render-blocking; menginline critical CSS akan menambah kompleksitas build untuk perbaikan yang belum dibutuhkan.
-3. **A11y 95 adalah lantai, bukan target akhir.** Temuan `color-contrast` dan `heading-order` masih terbuka dan menjadi lingkup Task 3.3.
+2. **Critical CSS ditunda** (disetujui 2026-12-07). LCP sudah ~1,96 s dengan CSS render-blocking; menginline critical CSS akan menambah kompleksitas build untuk perbaikan yang belum dibutuhkan.
+
+### Task 3.2.1 — Perbaikan temuan a11y (2026-12-07)
+
+Baseline awal Task 3.2 menampilkan `0 violation` padahal masih ada audit gagal. Dua defect nyata ditemukan dan diperbaiki:
+
+| Temuan | Sebelum | Sesudah |
+|---|---|---|
+| `color-contrast` `/` — eyebrow `text-accent-700` di atas slate-50 | 3,93:1 | token `--color-accent-800` = **5,38:1** |
+| `color-contrast` `/blog` — label "FEATURED" `text-accent` di atas slate-50 | 2,12:1 | **5,38:1** |
+| `heading-order` 6 halaman — footer `h2` → `h4` | lompat 2 level | footer `h3`, urut |
+
+Harness juga diperbaiki: mode `--strict` (aktif default via `budgets.json`) menggagalkan run kalau ada audit gagal, dan tabel laporan kini punya kolom **Failed audits** sehingga angka itu tidak bisa lagi tersembunyi di balik budget yang lulus. Budget A11y dinaikkan 95 → **100**.
+
+Perbaikan ini **tidak** menutup Task 3.3: keyboard nav, focus management, ARIA, alt text, dan uji screen reader belum disentuh.
 
 ### Verification:
 ```bash

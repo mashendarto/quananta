@@ -1,33 +1,34 @@
 # Lighthouse baseline
 
-Run: 2026-12-07T07:40:30Z
+Run: 2026-12-07T07:52:52Z
 
 | | |
 |---|---|
-| Base URL | `http://127.0.0.1:55598` |
+| Base URL | `http://127.0.0.1:56774` |
 | Lighthouse | 13.0.1 |
 | Chrome | auto-detected |
 | Node | v26.13.1 |
 | Runs per page | 3 (median) |
 | Throttling | simulated mobile (412×823, 4x CPU) |
+| Mode | strict (budget **and** every audit must pass) |
 
 ## Scores
 
-| Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | 99 | 95 | 100 | 100 | 1967 ms | 0.000 | 0 ms | 165 kB | 10 |
-| `/services` | 99 | 98 | 100 | 100 | 1977 ms | 0.000 | 0 ms | 162 kB | 10 |
-| `/blog` | 98 | 95 | 100 | 100 | 2115 ms | 0.000 | 0 ms | 181 kB | 13 |
-| `/case-studies` | 99 | 99 | 100 | 100 | 1969 ms | 0.000 | 0 ms | 164 kB | 13 |
-| `/team` | 99 | 98 | 100 | 100 | 2029 ms | 0.000 | 0 ms | 165 kB | 14 |
-| `/about` | 99 | 98 | 100 | 100 | 1962 ms | 0.000 | 0 ms | 165 kB | 14 |
+| Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests | Failed audits |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `/` | 99 | 100 | 100 | 100 | 1968 ms | 0.000 | 0 ms | 165 kB | 10 | — |
+| `/services` | 99 | 100 | 100 | 100 | 1973 ms | 0.000 | 0 ms | 162 kB | 10 | — |
+| `/blog` | 98 | 100 | 100 | 100 | 2116 ms | 0.000 | 0 ms | 181 kB | 13 | — |
+| `/case-studies` | 98 | 100 | 100 | 100 | 2057 ms | 0.000 | 0 ms | 164 kB | 13 | — |
+| `/team` | 99 | 100 | 100 | 100 | 1955 ms | 0.000 | 0 ms | 165 kB | 14 | — |
+| `/about` | 99 | 100 | 100 | 100 | 1957 ms | 0.000 | 0 ms | 165 kB | 14 | — |
 
 ## Budgets
 
 | Metric | Limit |
 |---|---:|
 | performance | 95 |
-| accessibility | 95 |
+| accessibility | 100 |
 | best-practices | 100 |
 | seo | 100 |
 | first-contentful-paint | 2000 ms |
@@ -36,7 +37,7 @@ Run: 2026-12-07T07:40:30Z
 | cumulative-layout-shift | 0.050 |
 | total-byte-weight | 244 kB |
 
-**Result: every page is inside budget.**
+**Result: every page is inside budget and every audit passes.**
 
 ## LCP element
 
@@ -51,19 +52,11 @@ Run: 2026-12-07T07:40:30Z
 
 ## Failed audits
 
-- `/`
-  - `color-contrast`
-  - `heading-order`
-- `/services`
-  - `heading-order`
-- `/blog`
-  - `color-contrast`
-  - `heading-order`
-- `/case-studies`
-  - `heading-order`
-- `/team`
-  - `heading-order`
-- `/about`
-  - `heading-order`
+- `/` — none
+- `/services` — none
+- `/blog` — none
+- `/case-studies` — none
+- `/team` — none
+- `/about` — none
 
 Raw JSON for this run: `docs/perf/latest.json`.

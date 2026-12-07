@@ -34,9 +34,14 @@ Useful flags:
 | Flag | Effect |
 |---|---|
 | `--runs=N` | Samples per page (default 3, median reported). |
+| `--strict` | Fail on any failed audit, not only on a budget breach. |
 | `--no-server` | Audit an already running instance instead of booting one. |
 | `--base-url=URL` | With `--no-server`, which origin to audit. |
 | `--relax=0.1` | Widen every time budget by 10% for a noisy machine. |
+
+`budgets.json` sets `"strict": true`, so `npm run lighthouse` is strict by
+default; `--no-strict` is not supported — pass `--relax` instead if a machine is
+too noisy.
 
 `PERF_BASE_URL` does the same as `--base-url`, which is how you point the harness
 at staging:
@@ -79,16 +84,23 @@ harness throws instead. `NO_NAVSTART` / `NO_DOCUMENT_REQUEST` are the exception:
 those are Chrome trace races rather than facts about the page, so a sample is
 retried up to three times before the run fails.
 
+**A passing budget is not a passing page.** The first version of this harness
+only failed on budget breaches, and that hid two real accessibility defects: the
+a11y score was 95 against a 95 floor, so the run was green while a contrast check
+was failing in every report. Strict mode closes that hole — any failed audit
+fails the run — and the scores table gained a "Failed audits" column so the count
+is visible even in a non-strict run.
+
 ## Budgets
 
 | Metric | Budget | Baseline | Why this number |
 |---|---:|---:|---|
 | performance | 95 | 98–99 | Headroom below a perfect score, tight enough to catch a real regression. |
-| accessibility | 95 | 95–99 | Pinned at today's measured floor. `/` and `/blog` sit at 95 because of a colour-contrast finding that belongs to Task 3.3; this budget is the guard that it does not get worse before then. |
+| accessibility | 100 | 100 | Any drop means an audit that passed now fails, which is what 95 hid: the score was 95 *because* a contrast check failed. |
 | best-practices | 100 | 100 | Anything less is a console error or a security warning; there is no acceptable "almost". |
 | seo | 100 | 100 | Same: a drop means a broken meta tag or crawlability issue. |
 | first-contentful-paint | 2000 ms | ~1660 ms | Above the measured value, below the 2754 ms this site scored before the CSP/font fix. |
-| largest-contentful-paint | 2500 ms | 1960–2190 ms | The standard "good" Core Web Vitals threshold. The pre-fix baseline was 3429 ms. |
+| largest-contentful-paint | 2500 ms | 1955–2116 ms | The standard "good" Core Web Vitals threshold. The pre-fix baseline was 3429 ms. |
 | total-blocking-time | 200 ms | 0 ms | The standard lab threshold. The site ships no blocking script, so any number above zero is worth a look. |
 | cumulative-layout-shift | 0.05 | ~0.000 | Half the standard 0.1 threshold, because the layout is already stable and reserved image dimensions should keep it that way. |
 | total-byte-weight | 250 kB | 162–181 kB | Catches the specific regression WebP was added to prevent: serving one 1357 kB original JPEG blows past it immediately. |
@@ -98,7 +110,9 @@ weakening the rest.
 
 ## Reading the report
 
-- **Scores** — Lighthouse category scores, plus the metrics and page weight.
+- **Scores** — Lighthouse category scores, plus the metrics, page weight, and the
+  number of failed audits. That last column exists because a page can clear every
+  budget while an audit still fails.
 - **Violations** — only present when something is over budget.
 - **LCP element** — which node the LCP is about. This is the difference between
   "LCP regressed" and "the hero image on `/blog` regressed"; it is the first
