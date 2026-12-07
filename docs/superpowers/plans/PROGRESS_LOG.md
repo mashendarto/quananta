@@ -962,3 +962,58 @@ Dampak sebelum fix: menghapus blog post/studi kasus/anggota tim **yang punya med
 - Perubahan 3.4 masih **belum di-commit**.
 
 ---
+
+## 2026-12-07 - Task 3.2 P0: Self-host Fonts + Fix CSP Font Regression
+
+**Session Type**: Performance / Security Fix  
+**Tasks**: Task 3.2 (P0) — font optimization & CSP correctness  
+**Status**: ✅ DONE — 450 test pass, Pint PASS, PHPStan 0 error
+
+### Masalah (regresi fungsional dari Task 3.4)
+CSP yang dipasang di `9475065` hanya mengizinkan `fonts.googleapis.com` /
+`fonts.gstatic.com`, sedangkan layout memuat stylesheet dari **`fonts.bunny.net`**.
+Di browser sungguhan stylesheet font **diblokir CSP** → Figtree & Merriweather tidak
+pernah termuat, situs jatuh ke font sistem. Test lama tidak menangkapnya karena tidak
+menjalankan browser.
+
+Bug kedua: `font-bold` (700) dipakai 32× di luar `font-heading`, tetapi Figtree 700
+tidak pernah dimuat → browser melakukan synthetic bold (kualitas render buruk).
+
+### Perbaikan
+**Self-host 6 file woff2 (latin subset)** di `public/fonts/`:
+Figtree 400/500/600/700, Merriweather 400/700 (total ≈ 144 kB, 6 request same-origin).
+
+- `resources/css/app.css` — 6 blok `@font-face` dengan `font-display: swap`,
+  `font-weight` eksplisit, `unicode-range` latin. Figtree 700 baru → menutup synthetic bold.
+- `resources/views/partials/fonts.blade.php` (**baru**) — preload 2 face above-the-fold:
+  Merriweather 700 (H1 = elemen LCP) + Figtree 400 (body), `crossorigin`.
+- `resources/views/publiclayouts/app.blade.php` — hapus `preconnect` + stylesheet
+  `fonts.bunny.net`, ganti `@include('partials.fonts')`.
+- `app/Http/Middleware/SecurityHeaders.php` — `style-src` tanpa `fonts.googleapis.com`,
+  `font-src 'self'` saja. Tidak ada lagi origin font pihak ketiga.
+
+### Bukti
+- Verifikasi runtime (`app()->handle('/')`): `status=200`, `fonts.bunny.net` refs = **0**,
+  preload font hadir, `font-src 'self'`.
+- Build: `app-*.css` 74.21 kB → 12.51 kB gzip, memuat 6 URL `/fonts/*.woff2`.
+
+### Test regresi (baru — `tests/Feature/Public/FontLoadingTest.php`, 9 test)
+1. Halaman publik tidak memuat origin font pihak ketiga, dan memuat preload 2 face kritis.
+2. CSP: `font-src 'self'`, tanpa google/bunny.
+3. Setiap file font yang dideklarasikan ada dan ber-magic `wOF2` (dataset 6 file).
+4. `app.css` memuat `@font-face` Figtree + Merriweather, `font-display: swap`,
+   `font-weight: 700`, dan `unicode-range`.
+
+### Verifikasi
+| Gate | Hasil |
+|---|---|
+| Pest | **450 passed** (1.434 assertions), 0 failed — naik dari 441 (+9) |
+| Pint | PASS |
+| PHPStan L5 | [OK] No errors |
+| Vite build | PASS (444 ms) |
+
+### Lanjutan (belum dikerjakan)
+- Query optimization (N+1 media + footer ganda) — target homepage ≤ 8 query.
+- Cache headers `.htaccess`, image WebP, caching database, Lighthouse baseline.
+
+---
