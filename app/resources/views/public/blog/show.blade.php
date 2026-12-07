@@ -2,7 +2,7 @@
 
 @section('meta_title', $post->seo_title)
 @section('meta_description', $post->seo_description)
-@if($post->getFirstMediaUrl('featured_image'))
+@if($post->hasMedia('featured_image'))
     @section('og_image', $post->getFirstMediaUrl('featured_image'))
 @endif
 
@@ -56,10 +56,12 @@
     </section>
 
     {{-- COVER --}}
-    @php($image = $post->getFirstMediaUrl('featured_image'))
+    @php($image = $post->firstMediaUrl('featured_image', 'hero'))
+    @php($coverSrcset = $post->mediaSrcset('featured_image', ['card' => 800, 'hero' => 1600]))
     @if($image)
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8">
             <img src="{{ $image }}" alt="{{ $post->title }}"
+                 @if($coverSrcset) srcset="{{ $coverSrcset }}" sizes="(min-width: 896px) 896px, 100vw" @endif
                  width="1600" height="900" fetchpriority="high" decoding="async"
                  class="w-full h-auto rounded-xl shadow-lg">
         </div>
@@ -123,7 +125,7 @@
                 <h2 class="font-heading text-2xl font-bold text-primary dark:text-white mb-8">{{ __('site.blog.related_posts') }}</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     @foreach($relatedPosts as $related)
-                        @php($relatedImage = $related->getFirstMediaUrl('featured_image'))
+                        @php($relatedImage = $related->firstMediaUrl('featured_image', 'card'))
                         <article class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
                             @if($relatedImage)
                                 <img src="{{ $relatedImage }}" alt="{{ $related->title }}" class="w-full h-40 object-cover" loading="lazy">

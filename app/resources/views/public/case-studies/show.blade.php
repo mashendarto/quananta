@@ -2,7 +2,7 @@
 
 @section('meta_title', $caseStudy->seo_title)
 @section('meta_description', $caseStudy->seo_description)
-@if($caseStudy->getFirstMediaUrl('featured_image'))
+@if($caseStudy->hasMedia('featured_image'))
     @section('og_image', $caseStudy->getFirstMediaUrl('featured_image'))
 @endif
 
@@ -104,7 +104,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     @foreach($gallery as $media)
-                        <img src="{{ $media->getUrl() }}"
+                        <img src="{{ $media->getAvailableUrl(['card']) }}"
                              alt="{{ $media->getCustomProperty('alt', $caseStudy->title) }}"
                              width="800" height="560" loading="lazy" decoding="async"
                              class="w-full h-56 object-cover rounded-xl">

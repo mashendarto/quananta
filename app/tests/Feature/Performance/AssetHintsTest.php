@@ -107,8 +107,10 @@ test('the blog post cover is prioritized', function () {
 
     $images = imgTags($this->get(route('blog.show', $post))->assertOk()->getContent());
 
+    // The cover src is a WebP conversion, so match on the priority hint rather
+    // than the original file name.
     $cover = collect($images)->first(
-        fn (string $img) => str_contains($img, 'cover.jpg') || str_contains($img, 'featured_image')
+        fn (string $img) => str_contains($img, 'fetchpriority="high"')
     );
 
     expect($cover)->not->toBeNull()

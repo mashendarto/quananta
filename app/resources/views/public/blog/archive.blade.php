@@ -19,7 +19,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 @forelse($posts as $post)
-                    @php($image = $post->getFirstMediaUrl('featured_image'))
+                    @php($image = $post->firstMediaUrl('featured_image', 'card'))
                     <article class="bg-slate-50 dark:bg-slate-800 rounded-xl overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
                         @if($image)
                             <img src="{{ $image }}" alt="{{ $post->title }}"

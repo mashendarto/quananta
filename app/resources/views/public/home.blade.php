@@ -199,7 +199,7 @@
         @if($caseStudies->isNotEmpty())
             <x-public.grid cols="3" gap="lg">
                 @foreach($caseStudies->take(3) as $caseStudy)
-                    @php($caseImage = $caseStudy->getFirstMediaUrl('featured_image'))
+                    @php($caseImage = $caseStudy->firstMediaUrl('featured_image', 'card'))
                     <x-public.card class="flex flex-col">
                         @if($caseImage)
                             <div class="-m-6 mb-4 overflow-hidden rounded-t-xl">
@@ -243,7 +243,7 @@
 
         <x-public.grid cols="4" gap="lg">
             @foreach($teamMembers->take(4) as $member)
-                @php($memberPhoto = $member->getFirstMediaUrl('photo'))
+                @php($memberPhoto = $member->firstMediaUrl('photo', 'avatar'))
                 <div class="text-center">
                     @if($memberPhoto)
                         <div class="mx-auto h-32 w-32 rounded-full overflow-hidden border-4 border-white dark:border-slate-700 shadow-md mb-4">
@@ -287,7 +287,7 @@
             <x-public.grid cols="3" gap="lg">
                 @foreach($featuredPosts as $post)
                     <x-public.card class="flex flex-col">
-                        @php($postImage = $post->getFirstMediaUrl('featured_image'))
+                        @php($postImage = $post->firstMediaUrl('featured_image', 'card'))
                         @if($postImage)
                             <div class="-m-6 mb-4 overflow-hidden rounded-t-xl">
                                 <img src="{{ $postImage }}" alt="{{ $post->title }}"

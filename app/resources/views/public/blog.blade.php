@@ -27,10 +27,12 @@
             <div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
                 <div class="lg:col-span-3">
                     @if($featuredPost)
-                        @php($featuredImage = $featuredPost->getFirstMediaUrl('featured_image'))
+                        @php($featuredImage = $featuredPost->firstMediaUrl('featured_image', 'hero'))
+                        @php($featuredSrcset = $featuredPost->mediaSrcset('featured_image', ['card' => 800, 'hero' => 1600]))
                         <article class="mb-12 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-800 border-t-4 border-accent">
                             @if($featuredImage)
                                 <img src="{{ $featuredImage }}" alt="{{ $featuredPost->title }}"
+                                     @if($featuredSrcset) srcset="{{ $featuredSrcset }}" sizes="(min-width: 1280px) 1280px, 100vw" @endif
                                      width="1200" height="600" fetchpriority="high" decoding="async"
                                      class="w-full h-64 object-cover">
                             @endif
@@ -58,7 +60,7 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
                         @forelse($posts as $post)
-                            @php($image = $post->getFirstMediaUrl('featured_image'))
+                            @php($image = $post->firstMediaUrl('featured_image', 'card'))
                             <article class="bg-slate-50 dark:bg-slate-800 rounded-xl overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
                                 @if($image)
                                     <img src="{{ $image }}" alt="{{ $post->title }}"

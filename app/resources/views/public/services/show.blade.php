@@ -77,7 +77,7 @@
                 <h2 class="font-heading text-2xl font-bold text-primary dark:text-white mb-8">{{ __('site.services.related_cases') }}</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     @foreach($relatedCaseStudies as $caseStudy)
-                        @php($image = $caseStudy->getFirstMediaUrl('featured_image'))
+                        @php($image = $caseStudy->firstMediaUrl('featured_image', 'card'))
                         <div class="bg-white dark:bg-slate-800 rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
                             @if($image)
                                 <img src="{{ $image }}" alt="{{ $caseStudy->title }}"

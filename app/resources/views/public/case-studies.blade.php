@@ -50,7 +50,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @forelse($caseStudies as $caseStudy)
-                    @php($image = $caseStudy->getFirstMediaUrl('featured_image'))
+                    @php($image = $caseStudy->firstMediaUrl('featured_image', 'card'))
                     <div class="bg-slate-50 dark:bg-slate-800 rounded-xl overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
                         @if($image)
                             <img src="{{ $image }}" alt="{{ $caseStudy->title }}"

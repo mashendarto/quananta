@@ -6,20 +6,23 @@ use App\Enums\Status;
 use App\Models\Concerns\HasContentStatus;
 use App\Models\Concerns\HasOrdering;
 use App\Models\Concerns\HasTranslatable;
+use App\Models\Concerns\ResolvesMediaUrls;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
+use Spatie\Image\Enums\Constraint;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 
 class CaseStudy extends Model implements HasMedia
 {
-    use HasContentStatus, HasFactory, HasOrdering, HasSlug, HasTranslatable, InteractsWithMedia, LogsActivity;
+    use HasContentStatus, HasFactory, HasOrdering, HasSlug, HasTranslatable, InteractsWithMedia, LogsActivity, ResolvesMediaUrls;
 
     public $translatable = ['title', 'description', 'results', 'meta_title', 'meta_description'];
 
@@ -84,6 +87,23 @@ class CaseStudy extends Model implements HasMedia
 
         $this->addMediaCollection('gallery')
             ->acceptsMimeTypes(['image/jpeg', 'image/png', 'image/webp']);
+    }
+
+    public function registerMediaConversions(?Media $media = null): void
+    {
+        $this->addMediaConversion('card')
+            ->performOnCollections('featured_image', 'gallery')
+            ->nonQueued()
+            ->width(800, [Constraint::PreserveAspectRatio, Constraint::DoNotUpsize])
+            ->format('webp')
+            ->quality(82);
+
+        $this->addMediaConversion('hero')
+            ->performOnCollections('featured_image')
+            ->nonQueued()
+            ->width(1600, [Constraint::PreserveAspectRatio, Constraint::DoNotUpsize])
+            ->format('webp')
+            ->quality(82);
     }
 
     public function getRouteKeyName(): string

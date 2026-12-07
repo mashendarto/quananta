@@ -111,7 +111,7 @@ test('team page renders media photo and linkedin in a new tab', function () {
     ]);
     $member->addMedia(UploadedFile::fake()->image('photo.jpg'))->toMediaCollection('photo');
 
-    $photoUrl = $member->getFirstMediaUrl('photo');
+    $photoUrl = $member->firstMediaUrl('photo', 'avatar');
 
     expect($photoUrl)->not->toBe('');
 

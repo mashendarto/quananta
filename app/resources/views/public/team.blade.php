@@ -24,7 +24,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
                 @forelse($teamMembers as $member)
-                    @php($photo = $member->getFirstMediaUrl('photo'))
+                    @php($photo = $member->firstMediaUrl('photo', 'avatar'))
                     <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-6 text-center border-t-4 border-accent flex flex-col">
                         @if($photo)
                             <img src="{{ $photo }}" alt="{{ $member->name }}"
