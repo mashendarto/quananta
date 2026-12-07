@@ -40,7 +40,6 @@ $registerPublicRoutes = function () {
     Route::get('/blog/{post:slug}', [PublicFrontendController::class, 'showBlogPost'])->name('blog.show');
     Route::get('/contact', [PublicFrontendController::class, 'contact'])->name('contact');
     Route::post('/contact', [PublicFrontendController::class, 'storeContact'])->name('contact.store')->middleware('throttle:3,10');
-    Route::put('/contact/{contactSubmission}', [PublicFrontendController::class, 'updateContactSubmission'])->name('contact.update');
 
     // Dynamic Page Route (catch-all — harus terakhir agar tidak membayangi route lain)
     Route::get('/{slug}', [PublicFrontendController::class, 'show'])

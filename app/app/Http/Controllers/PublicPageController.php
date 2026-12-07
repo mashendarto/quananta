@@ -19,7 +19,10 @@ use Illuminate\Http\Response;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class PublicPageController extends Controller
@@ -395,7 +398,12 @@ class PublicPageController extends Controller
      */
     public function contact(): View
     {
-        return view('public.contact');
+        $services = Service::query()
+            ->published()
+            ->ordered()
+            ->get();
+
+        return view('public.contact', compact('services'));
     }
 
     /**
@@ -417,39 +425,67 @@ class PublicPageController extends Controller
     }
 
     /**
-     * Handle contact form submission via AJAX (no create route).
+     * Handle contact form submission.
      */
     public function storeContact(ContactSubmissionRequest $request)
     {
+        // Honeypot: bots fill the hidden "website" field. Pretend success, store nothing.
+        if (filled($request->input('website'))) {
+            return $this->contactSuccess($request);
+        }
+
+        if ($this->turnstileConfigured() && ! $this->turnstilePasses($request)) {
+            throw ValidationException::withMessages([
+                'cf-turnstile-response' => __('site.contact.validation.captcha'),
+            ]);
+        }
+
         $submission = ContactSubmission::create([
             'name' => $request->name,
             'email' => $request->email,
+            'phone' => $request->input('phone'),
+            'company' => $request->input('company'),
+            'service_interest' => $request->input('service_interest'),
             'message' => $request->message,
+            'source_page' => url()->previous(),
             'status' => LeadStatus::NEW->value,
         ]);
 
-        // Send notification email to admin
-        \Mail::to(config('mail.from.address'))->send(new ContactSubmissionReceived($submission));
+        Mail::to(config('mail.from.address'))->send(new ContactSubmissionReceived($submission));
 
-        return redirect()->to(localized_route('contact'))
-            ->with('success', 'Terima kasih! Pesan Anda telah dikirim.');
+        return $this->contactSuccess($request);
     }
 
-    /**
-     * Handle contact form submission via AJAX (no create route).
-     */
-    public function updateContactSubmission(Request $request, ContactSubmission $contactSubmission)
+    private function contactSuccess(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'phone' => 'nullable|string|max:20',
-            'subject' => 'required|string|max:255',
-            'message' => 'required|string|min:10',
-        ]);
+        $message = __('site.contact.sent');
 
-        $contactSubmission->update($validated);
+        if ($request->expectsJson()) {
+            return response()->json(['success' => true, 'message' => $message]);
+        }
 
-        return response()->json(['success' => true]);
+        return redirect()->to(localized_route('contact'))->with('success', $message);
+    }
+
+    private function turnstileConfigured(): bool
+    {
+        return filled(config('services.turnstile.secret_key')) && filled(config('services.turnstile.site_key'));
+    }
+
+    private function turnstilePasses(Request $request): bool
+    {
+        $token = (string) $request->input('cf-turnstile-response', '');
+
+        if ($token === '') {
+            return false;
+        }
+
+        return (bool) Http::asForm()
+            ->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                'secret' => config('services.turnstile.secret_key'),
+                'response' => $token,
+                'remoteip' => $request->ip(),
+            ])
+            ->json('success');
     }
 }

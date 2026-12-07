@@ -643,6 +643,60 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G
 
 ---
 
+## GATE 2B (Task 2.9): Contact Page 🟡 **READY FOR REVIEW**
+
+**Date**: 2026-12-07  
+**Approver**: [Pending]  
+**Phase**: Phase 2 (Task 2.9)  
+**Blocker for**: Gate 2 (Public Website Complete)
+
+### Required Criteria:
+- [x] **Form Fields**: Name, Email, Phone (optional), Company (optional), Service Interest (Select from dynamic DB list), Message.
+- [x] **Security**: 
+  - Honeypot: Hidden `website` field to block simple bots.
+  - Rate Limit: `throttle:3,10` on store route.
+  - Turnstile: Cloudflare Turnstile support (conditional rendering if site_key present; server-side verification if secret_key present).
+  - CSRF: Standard protection.
+- [x] **User Experience**:
+  - Success Toast: Alpine.js fixed bottom-right toast with auto-dismiss (6s) and manual close.
+  - Error Handling: Inline validation messages, preserved old input.
+- [x] **Content**:
+  - Contact Info: Address (lang-driven), Email, Phone, Office Hours.
+  - Map: Interactive OpenStreetMap iframe (lazy loading).
+- [x] **SEO & Schema**:
+  - JSON-LD: `ContactPage` with `Organization` details (name, email, phone, address).
+  - i18n: Fully translatable labels, placeholders, and validation messages (ID + EN).
+- [x] **Safety**: Unused/insecure public PUT route `contact.update` removed.
+- [x] **Tests**: 424/424 green (1.318 assertions), +4 feature tests (honeypot, field persistence, JSON-LD, localized validation).
+
+### Verification Commands:
+```bash
+cd app && ./vendor/bin/pest --filter=ContactSubmissionTest
+cd app && ./vendor/bin/pest
+cd app && ./vendor/bin/pint --test
+cd app && ./vendor/bin/phpstan analyse --memory-limit=1G
+```
+
+### Demo Checklist:
+- [ ] `/contact` dan `/en/contact` render (form + info + map)
+- [ ] Isi form + Submit → Muncul toast hijau (sukses), input kosong, data tersimpan di DB.
+- [ ] Kosongkan Nama → Pesan error muncul di bawah field (bahasa sesuai locale).
+- [ ] Isi field `website` (honeypot) + Submit → Redirect sukses tapi tidak ada data baru di DB.
+- [ ] View Source: JSON-LD `ContactPage` valid.
+- [ ] Peta OpenStreetMap tampil.
+- [ ] Dropdown layanan berisi layanan aktif dari database.
+
+### Approval Record:
+| Field | Value |
+|-------|-------|
+| Date | [YYYY-MM-DD] |
+| Approver | [Name] |
+| Decision | [APPROVED / REJECTED / CONDITIONAL] |
+| Conditions | |
+| Notes | |
+
+---
+
 ## GATE 2: Public Website Complete 🔴 **NOT STARTED**
 
 **Target Date**: 2026-01-08  

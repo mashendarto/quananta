@@ -41,6 +41,62 @@ test('contact message must be at least 10 characters', function () {
     $response->assertSessionHasErrors(['message']);
 });
 
+test('honeypot blocks submission but pretends success', function () {
+    $response = $this->from(route('contact'))->post(route('contact.store'), [
+        'name' => 'Bot',
+        'email' => 'bot@example.com',
+        'message' => 'Spam message',
+        'website' => 'http://spam.com',
+    ]);
+
+    $response->assertRedirect(route('contact'));
+    $response->assertSessionHas('success');
+    expect(ContactSubmission::where('email', 'bot@example.com')->count())->toBe(0);
+});
+
+test('it persists all contact fields including source page', function () {
+    $response = $this->from(route('services'))->post(route('contact.store'), [
+        'name' => 'Real User',
+        'email' => 'user@example.com',
+        'phone' => '0812345678',
+        'company' => 'Acme Corp',
+        'service_interest' => 'Project Financing',
+        'message' => 'I need funding for my factory.',
+    ]);
+
+    $response->assertRedirect(route('contact'));
+    $submission = ContactSubmission::where('email', 'user@example.com')->first();
+    expect($submission)->not->toBeNull();
+    expect($submission->phone)->toBe('0812345678');
+    expect($submission->company)->toBe('Acme Corp');
+    expect($submission->service_interest)->toBe('Project Financing');
+    expect($submission->source_page)->toContain('services');
+});
+
+test('contact page exposes ContactPage JSON-LD and form fields', function () {
+    $response = $this->get(route('contact'))->assertOk();
+
+    $response->assertSee('"@type":"ContactPage"', false)
+        ->assertSee('info@quananta.com')
+        ->assertSee('name="name"', false)
+        ->assertSee('name="website"', false)
+        ->assertSee('name="service_interest"', false);
+});
+
+test('contact validation is localized', function () {
+    $response = $this->post('/en/contact', [
+        'name' => '',
+        'email' => 'bad',
+        'message' => '',
+    ]);
+
+    $response->assertSessionHasErrors([
+        'name' => 'Name is required.',
+        'email' => 'Invalid email format.',
+        'message' => 'Message is required.',
+    ]);
+});
+
 test('contact submission is stored with NEW status', function () {
     $submission = ContactSubmission::create([
         'name' => 'Jane Doe',

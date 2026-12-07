@@ -3,65 +3,239 @@
 @section('meta_title', __('site.contact.title'))
 @section('meta_description', __('site.contact.subtitle'))
 
+@push('head')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'ContactPage',
+            'name' => __('site.contact.title'),
+            'description' => __('site.contact.subtitle'),
+            'url' => localized_route('contact'),
+            'mainEntity' => [
+                '@type' => 'Organization',
+                'name' => config('app.name', 'Quananta'),
+                'email' => 'info@quananta.com',
+                'telephone' => '+62 21 1234 5678',
+                'address' => [
+                    '@type' => 'PostalAddress',
+                    'addressLocality' => __('site.contact.address_value'),
+                    'addressCountry' => 'ID',
+                ],
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
+    </script>
+
+    @if(config('services.turnstile.site_key'))
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    @endif
+@endpush
+
 @section('content')
-    <section class="py-16 bg-white dark:bg-gray-900">
+    <section class="bg-primary py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+                {{ __('site.contact.title') }}
+            </h1>
+            <p class="text-slate-300 max-w-2xl mx-auto text-base sm:text-lg">
+                {{ __('site.contact.subtitle') }}
+            </p>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white dark:bg-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-12">
-                <h1 class="text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">{{ __('site.contact.title') }}</h1>
-                <p class="text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{{ __('site.contact.subtitle') }}</p>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <div>
-                    <form id="contact-form" class="space-y-6">
-                        <div>
-                            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('site.contact.name') }}</label>
-                            <input type="text" id="name" name="name" required class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-500 dark:focus:ring-blue-400">
-                        </div>
-                        <div>
-                            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('site.contact.email') }}</label>
-                            <input type="email" id="email" name="email" required class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-500 dark:focus:ring-blue-400">
-                        </div>
-                        <div>
-                            <label for="phone" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('site.contact.phone') }}</label>
-                            <input type="tel" id="phone" name="phone" class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-500 dark:focus:ring-blue-400">
-                        </div>
-                        <div>
-                            <label for="subject" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('site.contact.subject') }}</label>
-                            <input type="text" id="subject" name="subject" required class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-500 dark:focus:ring-blue-400">
-                        </div>
-                        <div>
-                            <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ __('site.contact.message') }}</label>
-                            <textarea id="message" name="message" rows="4" required class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-600 focus:border-blue-500 focus:ring-blue-500 dark:focus:ring-blue-400"></textarea>
-                        </div>
+
+            {{-- SUCCESS TOAST --}}
+            @if (session('success'))
+                <div x-data="{ open: true }" x-show="open" x-init="setTimeout(() => open = false, 6000)"
+                     x-transition.opacity
+                     class="fixed bottom-6 right-6 z-50 max-w-sm w-full p-4 rounded-xl bg-emerald-600 text-white shadow-2xl flex items-start gap-3"
+                     role="status" aria-live="polite">
+                    <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <p class="text-sm font-medium flex-1">{{ session('success') }}</p>
+                    <button type="button" @click="open = false"
+                            class="text-white/80 hover:text-white" aria-label="{{ __('site.contact.close') }}">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            @endif
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                {{-- FORM --}}
+                <div class="bg-slate-50 dark:bg-slate-800/60 p-8 rounded-2xl border border-slate-200 dark:border-slate-700">
+                    <form action="{{ localized_route('contact.store') }}" method="POST" class="space-y-6" id="contact-form">
                         @csrf
-                        <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
-                            {{ __('site.contact.send') }}
-                        </button>
+
+                        {{-- HONEYPOT (hidden from users, bots fill this) --}}
+                        <div class="hidden" aria-hidden="true">
+                            <label for="website">Website</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                                {{ __('site.contact.name') }} <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="name" name="name" value="{{ old('name') }}" required
+                                   class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-accent">
+                            @error('name')
+                                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                                    {{ __('site.contact.email') }} <span class="text-red-500">*</span>
+                                </label>
+                                <input type="email" id="email" name="email" value="{{ old('email') }}" required
+                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-accent">
+                                @error('email')
+                                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                                    {{ __('site.contact.phone_optional') }}
+                                </label>
+                                <input type="tel" id="phone" name="phone" value="{{ old('phone') }}"
+                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-accent">
+                                @error('phone')
+                                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="company" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                                    {{ __('site.contact.company_optional') }}
+                                </label>
+                                <input type="text" id="company" name="company" value="{{ old('company') }}"
+                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-accent">
+                                @error('company')
+                                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label for="service_interest" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                                    {{ __('site.contact.service_interest') }}
+                                </label>
+                                <select id="service_interest" name="service_interest"
+                                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-accent">
+                                    <option value="">{{ __('site.contact.service_placeholder') }}</option>
+                                    @foreach($services ?? [] as $service)
+                                        <option value="{{ $service->title }}" {{ old('service_interest') === $service->title ? 'selected' : '' }}>
+                                            {{ $service->title }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('service_interest')
+                                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                                {{ __('site.contact.message') }} <span class="text-red-500">*</span>
+                            </label>
+                            <textarea id="message" name="message" rows="5" required
+                                      class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-accent"
+                                      placeholder="{{ __('site.contact.message_placeholder') }}">{{ old('message') }}</textarea>
+                            @error('message')
+                                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        @if(config('services.turnstile.site_key'))
+                            <div class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}"></div>
+                            @error('cf-turnstile-response')
+                                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                            @enderror
+                        @endif
+
+                        <div>
+                            <button type="submit"
+                                    class="w-full bg-accent hover:bg-accent/90 text-primary font-semibold py-3 px-6 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2">
+                                {{ __('site.contact.send') }}
+                            </button>
+                        </div>
                     </form>
                 </div>
-                <div class="space-y-6">
-                    <div>
-                        <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">{{ __('site.contact.info_title') }}</h2>
-                        <div class="space-y-4 text-gray-600 dark:text-gray-400">
-                            <div class="flex items-center">
-                                <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l4 4 4-4 4 4 4-4v10H3z"></path>
-                                </svg>
-                                <span>{{ __('site.contact.address') }}</span>
-                            </div>
-                            <div class="flex items-center">
-                                <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 00.87.752h5.94a1 1 0 00.87-.752l1.498-4.493A1 1 0 0115.72 3h3.28a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"></path>
-                                </svg>
-                                <span>info@quananta.com</span>
-                            </div>
-                            <div class="flex items-center">
-                                <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 00.87.752h5.94a1 1 0 00.87-.752l1.498-4.493A1 1 0 0115.72 3h3.28a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"></path>
-                                </svg>
-                                <span>+62 21 1234 5678</span>
-                            </div>
-                        </div>
+
+                {{-- INFO & MAP --}}
+                <div class="space-y-8">
+                    <div class="bg-slate-50 dark:bg-slate-800/60 p-8 rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <h2 class="font-heading text-xl font-bold text-primary dark:text-white mb-6">
+                            {{ __('site.contact.info_title') }}
+                        </h2>
+
+                        <ul class="space-y-6 text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-primary dark:text-white">{{ __('site.contact.address') }}</p>
+                                    <p class="text-sm mt-0.5">{{ __('site.contact.address_value') }}</p>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-primary dark:text-white">Email</p>
+                                    <a href="mailto:info@quananta.com" class="text-sm mt-0.5 hover:text-accent transition-colors">info@quananta.com</a>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 00.87.752h5.94a1 1 0 00.87-.752l1.498-4.493A1 1 0 0115.72 3h3.28a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-primary dark:text-white">{{ __('site.contact.phone') }}</p>
+                                    <a href="tel:+622112345678" class="text-sm mt-0.5 hover:text-accent transition-colors">+62 21 1234 5678</a>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-primary dark:text-white">{{ __('site.contact.hours') }}</p>
+                                    <p class="text-sm mt-0.5">{{ __('site.contact.hours_value') }}</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    {{-- MAP --}}
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 h-64 shadow-sm">
+                        <iframe title="{{ __('site.contact.map_title') }}"
+                                src="https://www.openstreetmap.org/export/embed.html?bbox=106.815,-6.225,106.835,-6.205&amp;layer=mapnik"
+                                class="w-full h-full border-0"
+                                loading="lazy">
+                        </iframe>
                     </div>
                 </div>
             </div>
@@ -69,33 +243,8 @@
     </section>
 @endsection
 
-@push('scripts')
-<script>
-document.getElementById('contact-form')?.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const form = e.target;
-    const formData = new FormData(form);
-
-    try {
-        const response = await fetch('{{ localized_route("contact.store") }}', {
-            method: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                'Accept': 'application/json',
-            },
-            body: formData
-        });
-
-        if (response.ok) {
-            alert(@json(__('site.contact.sent')));
-            form.reset();
-        } else {
-            const data = await response.json();
-            alert(data.message || @json(__('site.contact.failed')));
-        }
-    } catch (error) {
-        alert(@json(__('site.contact.failed')));
-    }
-});
-</script>
-@endpush
+@if(config('services.turnstile.site_key'))
+    @push('head')
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    @endpush
+@endif

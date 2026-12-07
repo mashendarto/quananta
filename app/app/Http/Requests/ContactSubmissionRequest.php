@@ -16,18 +16,22 @@ class ContactSubmissionRequest extends FormRequest
         return [
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
+            'phone' => 'nullable|string|max:30',
+            'company' => 'nullable|string|max:255',
+            'service_interest' => 'nullable|string|max:255',
             'message' => 'required|string|min:10|max:5000',
+            'website' => 'nullable|string|max:255',
         ];
     }
 
     public function messages(): array
     {
         return [
-            'name.required' => 'Nama harus diisi',
-            'email.required' => 'Email harus diisi',
-            'email.email' => 'Format email tidak valid',
-            'message.required' => 'Pesan harus diisi',
-            'message.min' => 'Pesan minimal 10 karakter',
+            'name.required' => __('site.contact.validation.name_required'),
+            'email.required' => __('site.contact.validation.email_required'),
+            'email.email' => __('site.contact.validation.email_invalid'),
+            'message.required' => __('site.contact.validation.message_required'),
+            'message.min' => __('site.contact.validation.message_min'),
         ];
     }
 }

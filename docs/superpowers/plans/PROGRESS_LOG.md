@@ -801,3 +801,32 @@ Konten service lain (pages, case studies, team, blog) juga belum tentu punya ter
 - **Gate 2B (Task 2.8)**: **APPROVED** oleh Mas Hendarto (2026-12-07) setelah polish kategori bilingual, arsip kategori, share X, dan slug SEO-friendly. Lanjut Task 2.9 (Contact Page).
 
 ---
+
+## 2026-12-07 - Task 2.9: Contact Page ✅
+
+**Session Type**: Implementation  
+**Tasks**: 2.9 — Contact Page  
+**Status**: ✅ DONE — READY FOR REVIEW
+
+### Completed Work:
+- **Security & Anti-Spam**:
+  - Honeypot field (`website`) implemented in `ContactSubmissionRequest` and controller (silent pretend success).
+  - Cloudflare Turnstile integration (optional via `TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` in `.env`).
+  - Public insecure route `contact.update` removed.
+- **Form & UX**:
+  - Extended fields: `phone`, `company`, `service_interest` (dynamic dropdown from published services).
+  - Floating Success Toast: Alpine.js implementation in `contact.blade.php` (bottom-right, auto-dismiss 6s).
+  - Inline error messages for all fields.
+- **Content & Info**:
+  - Contact details side-bar with Address, Email, Phone, Hours (bilingual).
+  - Map: Interactive OpenStreetMap iframe.
+- **SEO & Schema**:
+  - JSON-LD: `ContactPage` + `Organization`.
+  - i18n: Added validation section to `site.php` (12 new keys ID+EN).
+- **Tests**: 424 passed, 0 failed. Verified honeypot, field persistence, JSON-LD, and localized errors.
+
+### Next:
+1. Stakeholder review Gate 2B (Task 2.9) — demo form, toast, honeypot, i18n, map.
+2. Final Review Gate 2 (All public pages).
+
+---
