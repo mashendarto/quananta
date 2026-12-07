@@ -25,11 +25,13 @@ class BlogPostContentSeeder extends Seeder
             return;
         }
 
+        BlogPost::query()->whereIn('slug', ['blog-post-1', 'blog-post-2', 'blog-post-3', 'blog-post-4'])->delete();
+
         $block = fn (string $text) => [['type' => 'text', 'data' => ['text' => $text]]];
 
         $posts = [
             [
-                'slug' => 'blog-post-1',
+                'slug' => 'membaca-siklus-suku-bunga-pembiayaan',
                 'title' => ['id' => 'Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan', 'en' => 'Reading Interest Rate Cycles for Financing Decisions'],
                 'excerpt' => [
                     'id' => 'Bagaimana pergerakan suku bunga memengaruhi tenor, biaya, dan struktur pembiayaan proyek.',
@@ -39,10 +41,11 @@ class BlogPostContentSeeder extends Seeder
                     'id' => $block('Suku bunga bukan sekadar angka di berita. Bagi manajer keuangan, arah siklus menentukan kapan tenor panjang layak dikunci dan kapan struktur mengambang lebih efisien.'),
                     'en' => $block('Interest rates are not just headlines. For finance managers, the direction of the cycle determines when to lock long tenors and when floating structures are more efficient.'),
                 ],
+                'category' => ['id' => 'Pembiayaan Korporasi', 'en' => 'Corporate Financing'],
                 'tags' => ['pembiayaan', 'suku-bunga', 'manajemen-risiko'],
             ],
             [
-                'slug' => 'blog-post-2',
+                'slug' => 'lima-pertanyaan-sebelum-kredit-investasi',
                 'title' => ['id' => 'Lima Pertanyaan Sebelum Mengajukan Kredit Investasi', 'en' => 'Five Questions Before Applying for Investment Credit'],
                 'excerpt' => [
                     'id' => 'Daftar periksa praktis agar pengajuan kredit investasi lolos analisis bank tanpa revisi berulang.',
@@ -52,10 +55,11 @@ class BlogPostContentSeeder extends Seeder
                     'id' => $block('Bank menilai lebih dari proyeksi laba. Kualitas laporan keuangan, kejelasan penggunaan dana, dan kesiapan agunan sama pentingnya dengan cerita pertumbuhan.'),
                     'en' => $block('Banks assess more than profit projections. Financial statement quality, clarity of fund usage, and collateral readiness matter as much as the growth story.'),
                 ],
+                'category' => ['id' => 'Perbankan & Kredit', 'en' => 'Banking & Credit'],
                 'tags' => ['pembiayaan', 'perbankan'],
             ],
             [
-                'slug' => 'blog-post-3',
+                'slug' => 'restrukturisasi-utang-kapan-memulai',
                 'title' => ['id' => 'Restrukturisasi Utang: Kapan dan Bagaimana Memulainya', 'en' => 'Debt Restructuring: When and How to Start'],
                 'excerpt' => [
                     'id' => 'Sinyal awal tekanan arus kas dan langkah restrukturisasi yang menjaga kepercayaan kreditur.',
@@ -65,10 +69,11 @@ class BlogPostContentSeeder extends Seeder
                     'id' => $block('Restrukturisasi yang berhasil dimulai jauh sebelum kovenan dilanggar. Transparansi arus kas dan komunikasi dini dengan kreditur menentukan ruang negosiasi.'),
                     'en' => $block('Successful restructuring starts long before a covenant breach. Cash flow transparency and early creditor communication determine negotiating room.'),
                 ],
+                'category' => ['id' => 'Restrukturisasi', 'en' => 'Restructuring'],
                 'tags' => ['restrukturisasi', 'manajemen-risiko'],
             ],
             [
-                'slug' => 'blog-post-4',
+                'slug' => 'menyusun-portofolio-kredit-tahan-siklus',
                 'title' => ['id' => 'Menyusun Portofolio Kredit yang Tahan Siklus', 'en' => 'Building a Credit Portfolio That Withstands Cycles'],
                 'excerpt' => [
                     'id' => 'Diversifikasi sektor, batas konsentrasi, dan uji stres sederhana untuk portofolio kredit yang lebih tahan guncangan.',
@@ -78,6 +83,7 @@ class BlogPostContentSeeder extends Seeder
                     'id' => $block('Portofolio yang sehat bukan yang bebas risiko, melainkan yang risikonya dipahami dan dibatasi. Batas konsentrasi per sektor adalah pertahanan pertama.'),
                     'en' => $block('A healthy portfolio is not risk-free; it is one whose risks are understood and bounded. Sector concentration limits are the first line of defense.'),
                 ],
+                'category' => ['id' => 'Manajemen Risiko', 'en' => 'Risk Management'],
                 'tags' => ['portofolio', 'manajemen-risiko'],
             ],
         ];

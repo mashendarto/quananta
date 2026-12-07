@@ -88,23 +88,41 @@
 
                 {{-- SIDEBAR --}}
                 <aside class="lg:col-span-1">
-                    <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-6 sticky top-28">
-                        <h2 class="font-heading text-lg font-semibold text-primary dark:text-white mb-4">{{ __('site.blog.tags') }}</h2>
-                        @if($tags->isNotEmpty())
-                            <ul class="space-y-2">
-                                @foreach($tags as $tag)
-                                    <li>
-                                        <a href="{{ localized_route('blog.tag', ['tag' => $tag['name']]) }}"
-                                           class="flex items-center justify-between gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-accent">
-                                            <span>{{ $tag['name'] }}</span>
-                                            <span class="text-xs text-slate-400">{{ $tag['count'] }}</span>
-                                        </a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        @else
-                            <p class="text-sm text-slate-600 dark:text-slate-400">{{ __('site.common.empty') }}</p>
+                    <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-6 sticky top-28 space-y-8">
+                        @if($categories->isNotEmpty())
+                            <div>
+                                <h2 class="font-heading text-lg font-semibold text-primary dark:text-white mb-4">{{ __('site.blog.categories') }}</h2>
+                                <ul class="space-y-2">
+                                    @foreach($categories as $category)
+                                        <li>
+                                            <a href="{{ localized_route('blog.category', ['category' => $category['slug']]) }}"
+                                               class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-accent">
+                                                {{ $category['label'] }}
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
                         @endif
+
+                        <div>
+                            <h2 class="font-heading text-lg font-semibold text-primary dark:text-white mb-4">{{ __('site.blog.tags') }}</h2>
+                            @if($tags->isNotEmpty())
+                                <ul class="space-y-2">
+                                    @foreach($tags as $tag)
+                                        <li>
+                                            <a href="{{ localized_route('blog.tag', ['tag' => $tag['slug']]) }}"
+                                               class="flex items-center justify-between gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-accent">
+                                                <span>{{ $tag['name'] }}</span>
+                                                <span class="text-xs text-slate-400">{{ $tag['count'] }}</span>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @else
+                                <p class="text-sm text-slate-600 dark:text-slate-400">{{ __('site.common.empty') }}</p>
+                            @endif
+                        </div>
                     </div>
                 </aside>
             </div>

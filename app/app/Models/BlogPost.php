@@ -20,7 +20,7 @@ class BlogPost extends Model implements HasMedia
 {
     use HasContentStatus, HasFactory, HasOrdering, HasSlug, HasTranslatable, InteractsWithMedia, LogsActivity;
 
-    public $translatable = ['title', 'excerpt', 'content', 'meta_title', 'meta_description'];
+    public $translatable = ['title', 'excerpt', 'content', 'category', 'meta_title', 'meta_description'];
 
     protected $fillable = [
         'title',
@@ -28,6 +28,7 @@ class BlogPost extends Model implements HasMedia
         'excerpt',
         'content',
         'tags',
+        'category',
         'meta_title',
         'meta_description',
         'og_image',

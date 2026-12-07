@@ -1,6 +1,6 @@
 @extends('publiclayouts.app')
 
-@section('meta_title', __('site.blog.tag_title', ['tag' => $tag]))
+@section('meta_title', $heading)
 @section('meta_description', __('site.blog.subtitle'))
 
 @section('content')
@@ -10,7 +10,7 @@
                 ← {{ __('site.blog.back_to_blog') }}
             </a>
             <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-6">
-                {{ __('site.blog.tag_title', ['tag' => $tag]) }}
+                {{ $heading }}
             </h1>
         </div>
     </section>
@@ -48,17 +48,35 @@
                 {{ $posts->links() }}
             </div>
 
-            @if($tags->isNotEmpty())
-                <div class="mt-12 border-t border-slate-200 dark:border-slate-700 pt-8">
-                    <h2 class="font-heading text-lg font-semibold text-primary dark:text-white mb-4">{{ __('site.blog.tags') }}</h2>
-                    <div class="flex flex-wrap gap-2">
-                        @foreach($tags as $topic)
-                            <a href="{{ localized_route('blog.tag', ['tag' => $topic['name']]) }}"
-                               class="px-3 py-1 rounded-full text-sm {{ $topic['name'] === $tag ? 'bg-primary text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-accent' }}">
-                                #{{ $topic['name'] }}
-                            </a>
-                        @endforeach
-                    </div>
+            @if($categories->isNotEmpty() || $tags->isNotEmpty())
+                <div class="mt-12 border-t border-slate-200 dark:border-slate-700 pt-8 space-y-6">
+                    @if($categories->isNotEmpty())
+                        <div>
+                            <h2 class="font-heading text-lg font-semibold text-primary dark:text-white mb-4">{{ __('site.blog.categories') }}</h2>
+                            <div class="flex flex-wrap gap-2">
+                                @foreach($categories as $category)
+                                    <a href="{{ localized_route('blog.category', ['category' => $category['slug']]) }}"
+                                       class="px-3 py-1 rounded-full text-sm {{ $category['slug'] === $activeCategory ? 'bg-primary text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-accent' }}">
+                                        {{ $category['label'] }}
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
+                    @if($tags->isNotEmpty())
+                        <div>
+                            <h2 class="font-heading text-lg font-semibold text-primary dark:text-white mb-4">{{ __('site.blog.tags') }}</h2>
+                            <div class="flex flex-wrap gap-2">
+                                @foreach($tags as $topic)
+                                    <a href="{{ localized_route('blog.tag', ['tag' => $topic['slug']]) }}"
+                                       class="px-3 py-1 rounded-full text-sm {{ $topic['slug'] === $activeTag ? 'bg-primary text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-accent' }}">
+                                        #{{ $topic['name'] }}
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                 </div>
             @endif
         </div>

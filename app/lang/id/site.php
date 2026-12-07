@@ -131,6 +131,8 @@ return [
         'all_posts' => 'Semua Artikel',
         'tags' => 'Topik',
         'tag_title' => 'Topik: :tag',
+        'categories' => 'Kategori',
+        'category_title' => 'Kategori: :category',
         'back_to_blog' => 'Kembali ke blog',
         'by_author' => 'Oleh :name',
         'published_on' => 'Dipublikasikan :date',

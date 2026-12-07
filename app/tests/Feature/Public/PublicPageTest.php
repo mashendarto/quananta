@@ -279,6 +279,30 @@ test('blog tag archive shows only matching posts', function () {
         ->not->toContain('Other Post T4');
 });
 
+test('blog category archive shows only matching posts', function () {
+    BlogPost::factory()->published()->create([
+        'title' => 'Category Post T3b',
+        'category' => ['id' => 'Manajemen Risiko', 'en' => 'Risk Management'],
+    ]);
+    BlogPost::factory()->published()->create([
+        'title' => 'Other Category Post T4b',
+        'category' => ['id' => 'Perbankan & Kredit', 'en' => 'Banking & Credit'],
+    ]);
+
+    $content = $this->get(route('blog.category', ['category' => 'manajemen-risiko']))->assertOk()->getContent();
+    [$main] = explode('<footer', $content);
+
+    expect($main)->toContain('Category Post T3b')
+        ->not->toContain('Other Category Post T4b');
+
+    $english = $this->get('/en/blog/kategori/risk-management')->assertOk()->getContent();
+    [$englishMain] = explode('<footer', $english);
+
+    expect($englishMain)->toContain('Category Post T3b')
+        ->not->toContain('Other Category Post T4b')
+        ->toContain('Category: Risk Management');
+});
+
 test('blog post shows related posts by shared tag and author', function () {
     $author = User::factory()->create(['name' => 'Author T5']);
     $post = BlogPost::factory()->published()->create([
@@ -305,7 +329,8 @@ test('blog post exposes BlogPosting JSON-LD and share links', function () {
         ->assertOk()
         ->assertSee('"@type":"BlogPosting"', false)
         ->assertSee('JSON-LD Post T9')
-        ->assertSee('linkedin.com/sharing', false);
+        ->assertSee('linkedin.com/sharing', false)
+        ->assertSee('x.com/intent/post', false);
 });
 
 test('blog rss feed returns valid xml items', function () {

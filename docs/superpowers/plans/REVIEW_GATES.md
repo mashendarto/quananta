@@ -598,20 +598,20 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G  # 6 pre-existing
 - [x] **Listing**:
   - Featured post (1 paling baru) dengan layout lebar.
   - Grid post lain (9 per halaman) dengan pagination.
-  - Sidebar: Tag cloud (12 tag terpopuler), navigasi kategori (tag-based).
+  - Sidebar: Kategori (dinamis dari field translatable `category`), Tag cloud (12 tag terpopuler).
 - [x] **Detail**:
-  - Hero: Breadcrumb, title, author name (User), date (localized), share buttons (LinkedIn/X).
+  - Hero: Breadcrumb, title, author name (User), date (localized), share buttons (LinkedIn / X via `x.com/intent/post`).
   - Content: `$post->content` via `BlockRenderer` (mendukung block `text`).
-  - Sidebar: Terkait (shared tag/author), tag cloud.
+  - Sidebar/Footer: Terkait (shared tag), kategori, tags.
 - [x] **Archives**:
   - Tag archive (`/blog/tag/{tag}`): Filter post berdasarkan tag, paginasi.
-  - Category archive: Menggunakan tag archive sebagai pengganti (karena model tidak punya field kategori).
+  - Category archive (`/blog/kategori/{category}`): Filter post berdasarkan kategori bilingual, paginasi.
 - [x] **RSS Feed**: `/blog/rss.xml` menyajikan 20 post terbaru (application/rss+xml).
 - [x] **JSON-LD**: `BlogPosting` (headline, description, datePublished, author, image, url).
 - [x] **SEO**: Meta title/description dari post; fallback ke excerpt; OG/Canonical/Hreflang otomatis.
 - [x] **i18n**: Seluruh label navigasi/sidebar/share/feed (ID + EN).
-- [x] **Seeder demo bilingual**: `BlogPostContentSeeder` (4 post, tags, block `text` ID/EN).
-- [x] **Tests**: 419/419 green (1.289 assertions), +5 feature tests (tag archive, related logic, RSS, JSON-LD, pagination).
+- [x] **Seeder demo bilingual**: `BlogPostContentSeeder` (4 post, slug SEO-friendly, kategori, tags, block `text` ID/EN).
+- [x] **Tests**: 420/420 green (1.297 assertions), +6 feature tests (tag & category archive, related logic, RSS, JSON-LD, pagination).
 
 ### Verification Commands:
 ```bash
@@ -623,11 +623,12 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G
 ```
 
 ### Demo Checklist:
-- [ ] `/blog` dan `/en/blog` render (featured + grid + tags + pagination)
+- [ ] `/blog` dan `/en/blog` render (featured + grid + kategori + tags + pagination)
 - [ ] Klik post → detail (hero, content, author, related, share)
+- [ ] Klik kategori di sidebar → arsip kategori terfilter (slug berubah per bahasa)
 - [ ] Klik tag di sidebar → arsip tag terfilter
 - [ ] `/blog/rss.xml` menampilkan XML valid
-- [ ] LinkedIn/X share links valid
+- [ ] LinkedIn/X share links valid (`x.com/intent/post`)
 - [ ] JSON-LD `BlogPosting` valid (Rich Results Test)
 - [ ] Post draft → 404
 

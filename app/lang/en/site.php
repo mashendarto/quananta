@@ -131,6 +131,8 @@ return [
         'all_posts' => 'All Articles',
         'tags' => 'Topics',
         'tag_title' => 'Topic: :tag',
+        'categories' => 'Categories',
+        'category_title' => 'Category: :category',
         'back_to_blog' => 'Back to blog',
         'by_author' => 'By :name',
         'published_on' => 'Published :date',

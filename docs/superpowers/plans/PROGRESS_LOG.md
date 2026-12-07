@@ -778,18 +778,19 @@ Konten service lain (pages, case studies, team, blog) juga belum tentu punya ter
 **Status**: ✅ DONE — READY FOR REVIEW
 
 ### Completed Work:
-- **Listing** (`PublicPageController::blog()`): featured post terbaru (layout penuh) + grid post lain 9/halaman + sidebar tag cloud (top 12).
-- **Detail** (`showBlogPost()`): hero, breadcrumb, author, tanggal terlokalisasi, share links (LinkedIn/X), `BlockRenderer`, related posts (berdasarkan irisan tag).
-- **Archives** (`blogTag()`): `/blog/tag/{tag}` & `/en/blog/tag/{tag}` dengan paginasi. (Category archive dilewati sesuai skema `blog_posts`).
-- **RSS Feed** (`blogRss()`): `/blog/rss.xml` menghasilkan valid RSS 2.0 XML (`application/rss+xml`).
+- **Migration & Schema**: Kolom `category` (JSON translatable) ditambahkan ke `blog_posts`.
+- **Listing & Sidebar** (`PublicPageController::blog()`): featured post + grid 9/halaman + sidebar kategori dinamis & tag cloud.
+- **Detail** (`showBlogPost()`): hero, breadcrumb, author, tanggal terlokalisasi, share (`x.com/intent/post`), `BlockRenderer`, related posts.
+- **Archives** (`blogCategory()` & `blogTag()`): arsip `/blog/kategori/{category}` dan `/blog/tag/{tag}` bilingual dengan paginasi.
+- **RSS Feed** (`blogRss()`): `/blog/rss.xml` valid RSS 2.0 (`application/rss+xml`).
 - **SEO & Schema**: `BlogPosting` JSON-LD di detail; meta description fallback ke excerpt.
-- **i18n**: Tambah `site.blog.*` ID + EN (9 keys).
-- **Seeder**: `BlogPostContentSeeder` (4 post bilingual, tags, block `text`).
+- **i18n**: Tambah `site.blog.*` ID + EN (kategori + tag).
+- **Seeder**: `BlogPostContentSeeder` dengan slug SEO-friendly, kategori bilingual, tags, block `text`.
 
 ### Test Results:
-- **419 passed, 0 failed (1.289 assertions)** — +4/5 test baru (`PublicPageTest`).
+- **420 passed, 0 failed (1.297 assertions)** — +6 test baru (`PublicPageTest`).
 - Pint PASS (`pint --test`), ESLint PASS, Vitest PASS, PHPStan 6 pre-existing.
-- Live: `/blog`, `/en/blog`, `/blog/tag/manajemen-risiko`, `/blog/blog-post-1`, `/blog/rss.xml` HTTP 200.
+- Live: `/blog`, `/en/blog`, `/blog/kategori/pembiayaan-korporasi`, `/en/blog/kategori/corporate-financing`, `/blog/tag/manajemen-risiko`, `/blog/membaca-siklus-suku-bunga-pembiayaan`, `/blog/rss.xml` HTTP 200.
 
 ### Next:
 1. Stakeholder review Gate 2B (Task 2.8) — demo `/blog`, `/en/blog`, tag archive, detail, RSS, JSON-LD.

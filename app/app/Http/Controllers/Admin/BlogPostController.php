@@ -33,6 +33,7 @@ class BlogPostController extends Controller
             'content' => 'nullable|array',
             'tags' => 'nullable|array',
             'tags.*' => 'string|max:100',
+            'category' => 'nullable|string|max:255',
             'status' => ['nullable', Rule::enum(Status::class)],
             'published_at' => 'nullable|date|before_or_now',
         ]);
@@ -66,6 +67,7 @@ class BlogPostController extends Controller
             'content' => 'nullable|array',
             'tags' => 'nullable|array',
             'tags.*' => 'string|max:100',
+            'category' => 'nullable|string|max:255',
             'status' => ['nullable', Rule::enum(Status::class)],
             'published_at' => 'nullable|date|before_or_now',
         ]);

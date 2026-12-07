@@ -19,6 +19,7 @@ use Illuminate\Http\Response;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class PublicPageController extends Controller
@@ -225,9 +226,6 @@ class PublicPageController extends Controller
     /**
      * Display the blog listing page.
      */
-    /**
-     * Display the blog listing page.
-     */
     public function blog(): View
     {
         $featuredPost = BlogPost::query()
@@ -245,6 +243,7 @@ class PublicPageController extends Controller
             'posts' => $posts,
             'featuredPost' => $featuredPost,
             'tags' => $this->publishedTags(),
+            'categories' => $this->publishedCategories(),
         ]);
     }
 
@@ -253,26 +252,44 @@ class PublicPageController extends Controller
      */
     public function blogTag(string $tag): View
     {
-        // ponytail: filter tag di memori; pindah ke jsonb + GIN index bila post > ribuan.
         $posts = BlogPost::query()
             ->published()
             ->orderByDesc('published_at')
             ->get()
-            ->filter(fn (BlogPost $post) => in_array($tag, $post->tags ?? [], true))
+            ->filter(fn (BlogPost $post) => in_array($tag, array_map(Str::slug(...), $post->tags ?? []), true))
             ->values();
 
-        $paginator = new LengthAwarePaginator(
-            $posts->forPage(Paginator::resolveCurrentPage(), 9)->values(),
-            $posts->count(),
-            9,
-            Paginator::resolveCurrentPage(),
-            ['path' => Paginator::resolveCurrentPath()]
-        );
-
-        return view('public.blog.tag', [
-            'tag' => $tag,
-            'posts' => $paginator,
+        return view('public.blog.archive', [
+            'heading' => __('site.blog.tag_title', ['tag' => $tag]),
+            'posts' => $this->paginatePosts($posts),
             'tags' => $this->publishedTags(),
+            'categories' => $this->publishedCategories(),
+            'activeTag' => $tag,
+            'activeCategory' => null,
+        ]);
+    }
+
+    /**
+     * Display posts filtered by category.
+     */
+    public function blogCategory(string $category): View
+    {
+        $posts = BlogPost::query()
+            ->published()
+            ->orderByDesc('published_at')
+            ->get()
+            ->filter(fn (BlogPost $post) => filled($post->category) && Str::slug($post->category) === $category)
+            ->values();
+
+        $label = $this->publishedCategories()->firstWhere('slug', $category)['label'] ?? $category;
+
+        return view('public.blog.archive', [
+            'heading' => __('site.blog.category_title', ['category' => $label]),
+            'posts' => $this->paginatePosts($posts),
+            'tags' => $this->publishedTags(),
+            'categories' => $this->publishedCategories(),
+            'activeTag' => null,
+            'activeCategory' => $category,
         ]);
     }
 
@@ -295,7 +312,7 @@ class PublicPageController extends Controller
     /**
      * Tag cloud from published posts.
      *
-     * @return Collection<int, array{name: string, count: int}>
+     * @return Collection<int, array{name: string, slug: string, count: int}>
      */
     private function publishedTags(): Collection
     {
@@ -307,8 +324,39 @@ class PublicPageController extends Controller
             ->countBy()
             ->sortDesc()
             ->take(12)
-            ->map(fn (int $count, string $name) => ['name' => $name, 'count' => $count])
+            ->map(fn (int $count, string $name) => ['name' => $name, 'slug' => Str::slug($name), 'count' => $count])
             ->values();
+    }
+
+    /**
+     * Categories from published posts, keyed by locale-aware slug.
+     *
+     * @return Collection<int, array{label: string, slug: string}>
+     */
+    private function publishedCategories(): Collection
+    {
+        return BlogPost::query()
+            ->published()
+            ->pluck('category')
+            ->filter(fn ($category) => filled($category))
+            ->map(fn (string $label) => ['label' => $label, 'slug' => Str::slug($label)])
+            ->unique('slug')
+            ->sortBy('label')
+            ->values();
+    }
+
+    /**
+     * @param  Collection<int, BlogPost>  $posts
+     */
+    private function paginatePosts(Collection $posts): LengthAwarePaginator
+    {
+        return new LengthAwarePaginator(
+            $posts->forPage(Paginator::resolveCurrentPage(), 9)->values(),
+            $posts->count(),
+            9,
+            Paginator::resolveCurrentPage(),
+            ['path' => Paginator::resolveCurrentPath()]
+        );
     }
 
     /**
@@ -338,6 +386,7 @@ class PublicPageController extends Controller
             'post' => $post,
             'renderedContent' => $renderedContent,
             'relatedPosts' => $relatedPosts,
+            'categories' => $this->publishedCategories(),
         ]);
     }
 

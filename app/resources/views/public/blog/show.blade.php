@@ -72,7 +72,7 @@
             @if(! empty($post->tags))
                 <div class="mt-10 flex flex-wrap gap-2">
                     @foreach($post->tags as $tag)
-                        <a href="{{ localized_route('blog.tag', ['tag' => $tag]) }}"
+                        <a href="{{ localized_route('blog.tag', ['tag' => Str::slug($tag)]) }}"
                            class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-sm text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-accent">
                             #{{ $tag }}
                         </a>
@@ -85,7 +85,7 @@
                 <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ urlencode(url()->current()) }}"
                    target="_blank" rel="noopener noreferrer" aria-label="{{ __('site.services.share_linkedin') }}"
                    class="text-sm font-semibold text-primary dark:text-accent hover:underline">LinkedIn</a>
-                <a href="https://twitter.com/intent/tweet?url={{ urlencode(url()->current()) }}&text={{ urlencode($post->title) }}"
+                <a href="https://x.com/intent/post?url={{ urlencode(url()->current()) }}&text={{ urlencode($post->title) }}"
                    target="_blank" rel="noopener noreferrer" aria-label="{{ __('site.services.share_x') }}"
                    class="text-sm font-semibold text-primary dark:text-accent hover:underline">X</a>
             </div>
