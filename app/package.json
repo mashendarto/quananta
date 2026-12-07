@@ -11,7 +11,9 @@
         "lint:fix": "eslint resources/js --ext .js,.vue --fix",
         "format": "prettier --write resources/js resources/css",
         "format:check": "prettier --check resources/js resources/css",
-        "ci": "npm run lint && npm run format:check && npm run test:coverage"
+        "ci": "npm run lint && npm run format:check && npm run test:coverage",
+        "lighthouse:setup": "npm ci --prefix tools/perf",
+        "lighthouse": "node tools/perf/run.mjs"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",

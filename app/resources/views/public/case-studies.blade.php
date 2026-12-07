@@ -53,8 +53,13 @@
                     @php($image = $caseStudy->firstMediaUrl('featured_image', 'card'))
                     <div class="bg-slate-50 dark:bg-slate-800 rounded-xl overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
                         @if($image)
+                            {{-- The first card sits in the first viewport on most phones, so it
+                                 is the LCP element; lazy loading it delayed LCP by a full
+                                 round trip (Lighthouse lcp-discovery-insight). --}}
                             <img src="{{ $image }}" alt="{{ $caseStudy->title }}"
-                                 width="800" height="400" loading="lazy" decoding="async"
+                                 width="800" height="400"
+                                 @if($loop->first) fetchpriority="high" @else loading="lazy" @endif
+                                 decoding="async"
                                  class="w-full h-40 object-cover">
                         @endif
                         <div class="p-6 flex-1 flex flex-col">

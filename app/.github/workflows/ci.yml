@@ -5,6 +5,13 @@ on:
         branches: [main, develop]
     pull_request:
         branches: [main, develop]
+    # Lighthouse is a weekly signal, not a per-commit gate: a shared CI runner
+    # under simulated throttling is noisy enough that gating merges on it would
+    # produce false failures. The job below is continue-on-error for the same
+    # reason, and this schedule keeps it from being forgotten entirely.
+    schedule:
+        - cron: '0 3 * * 1'
+    workflow_dispatch:
 
 jobs:
     frontend:
@@ -141,3 +148,76 @@ jobs:
 
             - name: Build production assets
               run: npm run build
+    lighthouse:
+        name: Lighthouse Baseline (non-blocking)
+        runs-on: ubuntu-latest
+        # Reporting job, not a merge gate. Performance numbers from a shared
+        # runner swing on noise, so a red run here means "look at the report",
+        # never "the branch is broken".
+        continue-on-error: true
+        defaults:
+            run:
+                working-directory: ./app
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.3'
+                  extensions: mbstring, pdo_sqlite, intl, bcmath, gd
+                  tools: composer:v2
+
+            - name: Cache Composer packages
+              uses: actions/cache@v4
+              with:
+                  path: vendor
+                  key: composer-${{ runner.os }}-${{ hashFiles('**/composer.lock') }}
+                  restore-keys: composer-${{ runner.os }}-
+
+            - name: Install Composer dependencies
+              run: composer install --prefer-dist --no-progress --no-interaction
+
+            - name: Prepare environment
+              run: |
+                  cp .env.example .env
+                  php artisan key:generate
+                  touch database/database.sqlite
+                  php artisan migrate --force
+
+            - name: Seed demo content and placeholder images
+              run: |
+                  php artisan db:seed --class=LocalAdminSeeder --force
+                  php artisan db:seed --class=ServiceContentSeeder --force
+                  php artisan db:seed --class=CaseStudyContentSeeder --force
+                  php artisan db:seed --class=BlogPostContentSeeder --force
+                  php artisan db:seed --class=TeamMemberContentSeeder --force
+                  php artisan storage:link
+                  php tools/perf/seed-media.php --yes
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: '20'
+                  cache: 'npm'
+                  cache-dependency-path: app/package-lock.json
+
+            - name: Build production assets
+              run: npm ci && npm run build
+
+            - name: Install Lighthouse harness
+              run: npm ci --prefix tools/perf
+
+            - name: Run Lighthouse
+              run: node tools/perf/run.mjs --runs=1
+
+            - name: Upload report
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: lighthouse-report
+                  path: |
+                      docs/perf/latest.md
+                      docs/perf/latest.json
+                  retention-days: 30

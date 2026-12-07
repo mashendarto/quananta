@@ -134,6 +134,24 @@ test('team photos are lazy and dimensioned', function () {
     }
 });
 
+test('the first case study card is prioritized and the rest are lazy', function () {
+    seedImages();
+
+    $images = collect(imgTags($this->get(route('case-studies'))->assertOk()->getContent()))
+        ->reject(fn (string $img) => str_contains($img, 'logo-primary.svg'));
+
+    // The first card sits in the first viewport on a phone and is the LCP
+    // element; lazy loading it cost a full round trip in the Lighthouse run.
+    $prioritized = $images->filter(fn (string $img) => str_contains($img, 'fetchpriority="high"'));
+
+    expect($prioritized)->toHaveCount(1)
+        ->and($prioritized->first())->not->toContain('loading="lazy"');
+
+    foreach ($images->reject(fn (string $img) => str_contains($img, 'fetchpriority="high"')) as $image) {
+        expect($image)->toContain('loading="lazy"');
+    }
+});
+
 test('apache config caches hashed assets and fonts immutably', function () {
     $htaccess = file_get_contents(public_path('.htaccess'));
 
