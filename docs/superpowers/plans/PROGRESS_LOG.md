@@ -1283,3 +1283,124 @@ Menonaktifkan registrasi observer sementara → 3 test invalidasi **FAILED**
 - Image WebP (`registerMediaConversions`), Lighthouse baseline.
 
 ---
+
+## 2026-12-07 - Task 3.2 Tahap 3: WebP Conversions
+
+**Session Type**: Performance  
+**Tasks**: Task 3.2 — konversi gambar WebP + srcset  
+**Status**: ✅ DONE — 486 test pass, Pint PASS, PHPStan 0 error
+
+### Konversi yang didaftarkan
+
+| Model | Koleksi | Konversi | Lebar | Format |
+|---|---|---|---|---|
+| BlogPost | `featured_image` | `card` / `hero` | 800 / 1600 | webp q82 |
+| CaseStudy | `featured_image` | `card` / `hero` | 800 / 1600 | webp q82 |
+| CaseStudy | `gallery` | `card` | 800 | webp q82 |
+| TeamMember | `photo` | `avatar` | 256 | webp q82 |
+
+`avatar` 256px dipilih karena foto tim dirender 96–128 CSS px → 2x untuk layar retina.
+Semua konversi `nonQueued()`: file dibuat saat upload, tidak butuh queue worker
+(`QUEUE_CONNECTION=database` tapi tidak ada jaminan worker jalan di produksi).
+
+### Tiga masalah yang ditemukan saat implementasi
+
+**1. `getFirstMediaUrl($collection, $conversion)` TIDAK punya fallback.**
+Ia mengembalikan path konversi walaupun file-nya belum pernah dibuat → browser dapat
+**404**, bukan gambar asli. Karena itu semua view memakai trait baru
+`App\Models\Concerns\ResolvesMediaUrls`:
+
+- `firstMediaUrl($collection, ...$conversions)` → `Media::getAvailableUrl()`, yang mengecek
+  `generated_conversions` dulu lalu jatuh ke file asli.
+- `mediaSrcset($collection, [conversion => width])` → string srcset.
+
+**2. Konversi menaikkan ukuran file gambar kecil (upscaling).**
+Regenerasi pertama: placeholder 300×200 706 B menjadi `card` 1440 B dan `hero` 4450 B —
+**lebih besar** dari aslinya, karena dinaikkan ke 800/1600. Diperbaiki dengan
+`->width($px, [Constraint::PreserveAspectRatio, Constraint::DoNotUpsize])`. Hasil ulang:
+300×200 → `card`/`hero` tetap 300×200, 514 B (turun dari 706 B).
+
+**3. `Conversion` memakai `@mixin ImageDriver`** sehingga PHPStan mengira hasil
+`->width()` bertipe `ImageDriver` dan menolak `->nonQueued()`. Urutan chain diubah jadi
+`performOnCollections() → nonQueued() → width() → format() → quality()` — semantiknya sama,
+tapi tipe tetap `Conversion` sampai method real terakhir.
+
+### srcset
+
+Dua gambar cover (featured `/blog` dan cover artikel) memakai `srcset` 800w/1600w +
+`sizes`, karena keduanya full-width (hingga 1280px) sementara layar ponsel hanya ~400px.
+
+`mediaSrcset()` mengembalikan string kosong kalau **ada** konversi yang belum dibuat.
+Alasannya: ladder setengah jadi lebih buruk daripada tidak ada — kalau hanya file 800px
+yang ada tapi `srcset` mengiklankannya untuk slot 1280px, browser tidak punya kandidat
+lebih besar dan hasilnya buram. Tanpa `srcset`, `src` (yang sudah fallback-safe) yang dipakai.
+
+### Yang sengaja TIDAK dikonversi
+
+- **`og:image` dan JSON-LD image** tetap memakai file asli. Sebagian scraper sosial masih
+  menolak WebP, dan gambar berbagi tidak dibatasi ukuran bandwidth halaman.
+- **Blok gambar penulis** (`blocks/image`) tidak punya data rasio, jadi tidak dikonversi.
+
+### Hasil ukuran (benchmark sintetis, foto 2400×1600 kualitas JPEG 90)
+
+| Rendisi | Ukuran | vs asli |
+|---|---|---|
+| JPEG asli 2400×1600 q90 | 1.357,6 kB | — |
+| `hero` webp 1600w q82 | 233,8 kB | **−83%** |
+| `card` webp 800w q82 | 68,5 kB | **−95%** |
+
+**Catatan jujur:** media di DB lokal hanya placeholder 300×200 706 B, jadi angka di DB lokal
+tidak bermakna (justru lebih kecil dari konversinya sebelum DoNotUpsize). Angka di atas
+dihasilkan dari gambar sintetis berukuran realistis dengan pipeline yang sama.
+
+### Bukti runtime (DB lokal setelah `media-library:regenerate`)
+
+```
+/team        → /storage/9/conversions/tm1-avatar.webp
+/            → /storage/6/conversions/cs1-card.webp
+/case-studies→ /storage/6/conversions/cs1-card.webp
+/about       → /storage/9/conversions/tm1-avatar.webp
+```
+
+### Test regresi (baru — `tests/Feature/Performance/MediaConversionTest.php`, 11 test)
+1. Upload foto tim → konversi `avatar` ada, **magic bytes** `RIFF`/`WEBP` (bukan JPEG yang
+   salah nama), tanpa worker.
+2. Cover blog → `card` dan `hero` ada, keduanya WebP, lebar 800 dan 1600.
+3. Konversi tidak pernah memperbesar gambar yang lebih kecil.
+4. Halaman `/team` menunjuk ke avatar WebP.
+5. `/blog` menunjuk ke `card` WebP (post lama, bukan featured).
+6. Konversi hilang → jatuh ke file asli (disimulasikan `markAsConversionNotGenerated`).
+7. Model tanpa media → string kosong, tidak melempar exception.
+8. `og:image` tetap format asli.
+9. Galeri case study memakai `card`.
+10. Cover blog memuat `srcset` 800w + 1600w dan `sizes`.
+11. `srcset` kosong saat ladder tidak lengkap.
+
+### Bukti RED → GREEN
+Menghapus registrasi konversi `avatar` sementara → 2 test **FAILED** (konversi tidak ada,
+halaman tidak menampilkan URL WebP). Dipulihkan → **PASSED**.
+
+### Verifikasi
+| Gate | Hasil |
+|---|---|
+| Pest | **486 passed** (1.570 assertions), 0 failed — naik dari 475 (+11) |
+| Pint | PASS |
+| PHPStan L5 | [OK] No errors |
+| ESLint | PASS |
+| Vite build | PASS (322 ms) |
+
+### Langkah deploy (baru — `app/deploy/README.md`)
+`php artisan media-library:regenerate` **wajib** dijalankan sekali setelah deploy, karena
+media lama diupload sebelum konversi didaftarkan. Tanpa itu halaman tetap jalan (fallback ke
+asli), tapi gambar lama tetap seukuran aslinya.
+
+### Temuan data lokal (bukan bug kode)
+Tiga baris `media` milik BlogPost (id 13–15) adalah **orphan** — post pemiliknya sudah
+terhapus saat reseed, jadi `/blog` lokal tidak menampilkan gambar sama sekali. Perlu
+pembersihan data lokal terpisah; tidak memengaruhi kode maupun test (test memakai
+`Storage::fake`).
+
+### Lanjutan
+- Lighthouse baseline + script (`docs/perf/`).
+
+---
