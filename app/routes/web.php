@@ -46,6 +46,10 @@ $registerPublicRoutes = function () {
         ->name('pages.show');
 };
 
+// Sitemap & Robots (Outside locale groups)
+Route::get('/sitemap.xml', [PublicFrontendController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [PublicFrontendController::class, 'robots'])->name('robots');
+
 // Grup EN — /en/...
 Route::prefix('en')
     ->name('en.')

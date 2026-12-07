@@ -868,3 +868,29 @@ Konten service lain (pages, case studies, team, blog) juga belum tentu punya ter
 2. Move to Phase 3 (SEO, Performance & Polish).
 
 ---
+
+## 2026-12-07 - Task 3.1: SEO Implementation 🟡 READY FOR REVIEW
+
+**Session Type**: Implementation  
+**Tasks**: 3.1 — SEO (Phase 3)  
+**Status**: 🟡 DONE — READY FOR REVIEW
+
+### Completed Work:
+- **Sitemap** (`PublicPageController::sitemap()`): `/sitemap.xml` dinamis, 38 URL unik (ID+EN), `lastmod`/`changefreq`/`priority`, plus `xhtml:link` hreflang per URL. Draft/arsip dikecualikan.
+- **Robots** (`PublicPageController::robots()`): `/robots.txt` via route (file statis dihapus) — `Disallow: /admin`, `Sitemap:` absolut mengikuti `APP_URL`.
+- **Layout meta**: title + suffix brand, description fallback i18n, OG lengkap + `og:locale`/`og:locale:alternate`, `og:image` default 1200×630 + `twitter:image`.
+- **OG image**: `public/images/og-default.png` (brand navy/gold, 1200×630) sebagai fallback; detail konten memakai media `featured_image` bila ada.
+- **JSON-LD**: `Organization` + `WebSite` (`@graph`) di home; `BreadcrumbList` via komponen `<x-seo.breadcrumbs>` di detail service/case study/blog; schema lama (`Service`, `ItemList`, `Article`, `BlogPosting`, `ContactPage`) tetap.
+- **Canonical/hreflang**: canonical per URL + hreflang id/en; URL schema mengikuti locale aktif via `localized_route()`.
+- **i18n**: key baru `site.meta.default_description` (ID + EN).
+
+### Test Results:
+- **430 passed, 0 failed (1.351 assertions)** — +6 test `tests/Feature/Public/SeoTest.php`.
+- Pint PASS, ESLint PASS, Vite build PASS (256ms).
+- PHPStan: 6 error pre-existing (set sama, tidak ada baru).
+- Live: `/sitemap.xml` 200 (XML valid via xmllint, 38 loc, 76 xhtml:link), `/robots.txt` 200; 20 route publik ID+EN 200.
+
+### Next:
+1. Stakeholder review Task 3.1 → lalu Task 3.2 (Performance).
+
+---

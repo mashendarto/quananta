@@ -5,22 +5,27 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="@yield('meta_description', 'Financial consulting firm') ">
-    <title>@yield('meta_title', config('app.name', 'Quananta'))</title>
+    <meta name="description" content="@yield('meta_description', __('site.meta.default_description'))">
+    <title>@yield('meta_title', config('app.name', 'Quananta')) — {{ config('app.name', 'Quananta') }}</title>
 
     {{-- Open Graph / Twitter Card for social sharing --}}
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:site_name" content="{{ config('app.name', 'Quananta') }}">
-    <meta property="og:locale" content="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <meta property="og:locale" content="{{ app()->getLocale() === 'en' ? 'en_US' : 'id_ID' }}">
+    @foreach(config('app.supported_locales', ['id', 'en']) as $altLocale)
+        @continue($altLocale === app()->getLocale())
+        <meta property="og:locale:alternate" content="{{ $altLocale === 'en' ? 'en_US' : 'id_ID' }}">
+    @endforeach
     <meta property="og:title" content="@yield('meta_title', config('app.name', 'Quananta'))">
-    <meta property="og:description" content="@yield('meta_description', 'Financial consulting firm')">
+    <meta property="og:description" content="@yield('meta_description', __('site.meta.default_description'))">
     <meta property="og:url" content="{{ url()->current() }}">
-    @hasSection('og_image')
-        <meta property="og:image" content="@yield('og_image')">
-    @endif
+    <meta property="og:image" content="@yield('og_image', url('/images/og-default.png'))">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('meta_title', config('app.name', 'Quananta'))">
-    <meta name="twitter:description" content="@yield('meta_description', 'Financial consulting firm')">
+    <meta name="twitter:description" content="@yield('meta_description', __('site.meta.default_description'))">
+    <meta name="twitter:image" content="@yield('og_image', url('/images/og-default.png'))">
 
     {{-- Canonical + hreflang alternates for bilingual SEO --}}
     <link rel="canonical" href="{{ url()->current() }}">

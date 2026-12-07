@@ -34,6 +34,10 @@ return [
         'main_navigation' => 'Navigasi utama',
     ],
 
+    'meta' => [
+        'default_description' => 'Mitra konsultansi keuangan strategis untuk pembiayaan proyek, manajemen relasi bank, dan advisory portofolio kredit.',
+    ],
+
     'cta' => [
         'contact_us' => 'Hubungi Kami',
         'learn_more' => 'Pelajari Lebih Lanjut',

@@ -2,6 +2,15 @@
 
 @section('meta_title', $caseStudy->seo_title)
 @section('meta_description', $caseStudy->seo_description)
+@if($caseStudy->getFirstMediaUrl('featured_image'))
+    @section('og_image', $caseStudy->getFirstMediaUrl('featured_image'))
+@endif
+
+<x-seo.breadcrumbs :items="[
+    ['name' => __('site.nav.home'), 'url' => localized_route('home')],
+    ['name' => __('site.nav.case-studies'), 'url' => localized_route('case-studies')],
+    ['name' => $caseStudy->title, 'url' => localized_route('case-studies.show', $caseStudy)],
+]" />
 
 @push('head')
     <script type="application/ld+json">

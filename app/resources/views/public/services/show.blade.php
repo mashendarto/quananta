@@ -3,6 +3,12 @@
 @section('meta_title', $service->seo_title)
 @section('meta_description', $service->seo_description)
 
+<x-seo.breadcrumbs :items="[
+    ['name' => __('site.nav.home'), 'url' => localized_route('home')],
+    ['name' => __('site.nav.services'), 'url' => localized_route('services')],
+    ['name' => $service->title, 'url' => localized_route('services.show', $service)],
+]" />
+
 @push('head')
     <script type="application/ld+json">
         {!! json_encode([

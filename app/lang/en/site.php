@@ -34,6 +34,10 @@ return [
         'main_navigation' => 'Main navigation',
     ],
 
+    'meta' => [
+        'default_description' => 'Strategic financial consulting partner for project financing, bank relationship management, and credit portfolio advisory.',
+    ],
+
     'cta' => [
         'contact_us' => 'Contact Us',
         'learn_more' => 'Learn More',

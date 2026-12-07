@@ -2,6 +2,15 @@
 
 @section('meta_title', $post->seo_title)
 @section('meta_description', $post->seo_description)
+@if($post->getFirstMediaUrl('featured_image'))
+    @section('og_image', $post->getFirstMediaUrl('featured_image'))
+@endif
+
+<x-seo.breadcrumbs :items="[
+    ['name' => __('site.nav.home'), 'url' => localized_route('home')],
+    ['name' => __('site.nav.blog'), 'url' => localized_route('blog')],
+    ['name' => $post->title, 'url' => localized_route('blog.show', $post)],
+]" />
 
 @push('head')
     <script type="application/ld+json">

@@ -1,5 +1,46 @@
 @extends('publiclayouts.app')
 
+@section('meta_title', __('site.hero.headline'))
+@section('meta_description', __('site.meta.default_description'))
+
+@push('head')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Organization',
+                    '@id' => url('/').'#organization',
+                    'name' => config('app.name', 'Quananta'),
+                    'url' => localized_route('home'),
+                    'logo' => url('/images/logo-primary.svg'),
+                    'description' => __('site.meta.default_description'),
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'addressLocality' => __('site.contact.address_value'),
+                        'addressCountry' => 'ID',
+                    ],
+                    'contactPoint' => [
+                        '@type' => 'ContactPoint',
+                        'contactType' => 'sales',
+                        'email' => 'info@quananta.com',
+                        'telephone' => '+62-21-1234-5678',
+                        'availableLanguage' => ['id', 'en'],
+                    ],
+                ],
+                [
+                    '@type' => 'WebSite',
+                    '@id' => url('/').'#website',
+                    'url' => localized_route('home'),
+                    'name' => config('app.name', 'Quananta'),
+                    'inLanguage' => app()->getLocale(),
+                    'publisher' => ['@id' => url('/').'#organization'],
+                ],
+            ],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
+    </script>
+@endpush
+
 @section('content')
     {{-- ===================================================================== --}}
     {{-- HERO — Credibility-first, split layout, metrics & trust signals      --}}

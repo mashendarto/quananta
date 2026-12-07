@@ -28,6 +28,68 @@ use Illuminate\View\View;
 class PublicPageController extends Controller
 {
     /**
+     * XML sitemap covering both locales with hreflang alternates.
+     */
+    public function sitemap(): Response
+    {
+        $locales = config('app.supported_locales', ['id', 'en']);
+        $entries = collect();
+
+        $add = function (string $name, array $params = [], ?string $lastmod = null, string $priority = '0.6') use ($entries, $locales): void {
+            $entries->push([
+                'urls' => collect($locales)->mapWithKeys(
+                    fn (string $locale) => [$locale => localized_route($name, $params, $locale)]
+                )->all(),
+                'lastmod' => $lastmod,
+                'priority' => $priority,
+            ]);
+        };
+
+        $add('home', [], null, '1.0');
+        $add('about', [], null, '0.8');
+        $add('team', [], null, '0.7');
+        $add('contact', [], null, '0.8');
+        $add('services', [], null, '0.9');
+
+        foreach (Service::query()->published()->orderBy('sort_order')->get() as $service) {
+            $add('services.show', [$service], $service->updated_at?->toDateString(), '0.8');
+        }
+
+        $add('case-studies', [], null, '0.8');
+
+        foreach (CaseStudy::query()->published()->get() as $caseStudy) {
+            $add('case-studies.show', [$caseStudy], $caseStudy->updated_at?->toDateString(), '0.7');
+        }
+
+        $add('blog', [], null, '0.9');
+
+        foreach (BlogPost::query()->published()->get() as $post) {
+            $add('blog.show', [$post], $post->updated_at?->toDateString(), '0.7');
+        }
+
+        return response()
+            ->view('public.sitemap', ['entries' => $entries])
+            ->header('Content-Type', 'application/xml; charset=UTF-8');
+    }
+
+    /**
+     * Robots.txt with absolute sitemap reference.
+     */
+    public function robots(): Response
+    {
+        $lines = [
+            'User-agent: *',
+            'Disallow: /admin',
+            'Disallow: /admin/',
+            'Allow: /',
+            '',
+            'Sitemap: '.url('/sitemap.xml'),
+        ];
+
+        return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
+    }
+
+    /**
      * Display the home page.
      */
     public function home(): View

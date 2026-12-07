@@ -374,7 +374,7 @@ test('service page has SEO metadata', function () {
 
     $this->get(route('services.show', $service))
         ->assertOk()
-        ->assertSee('<title>Custom Meta Title</title>', false);
+        ->assertSee('<title>Custom Meta Title — '.config('app.name').'</title>', false);
 });
 
 test('blog post page has SEO metadata', function () {
@@ -386,7 +386,7 @@ test('blog post page has SEO metadata', function () {
 
     $this->get(route('blog.show', $post))
         ->assertOk()
-        ->assertSee('<title>Blog Meta Title</title>', false);
+        ->assertSee('<title>Blog Meta Title — '.config('app.name').'</title>', false);
 });
 
 // ============================================================================
