@@ -13,6 +13,7 @@ use App\Models\Page;
 use App\Models\Service;
 use App\Models\TeamMember;
 use App\Services\Blocks\BlockRenderer;
+use App\Support\ContentCache;
 use App\Support\Translations;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -92,86 +93,84 @@ class PublicPageController extends Controller
     /**
      * Display the home page.
      */
-    public function home(): View
+    public function home(ContentCache $cache): View
     {
-        $services = Service::query()
-            ->published()
-            ->ordered()
-            ->get();
+        $data = $cache->remember('home', fn () => [
+            'services' => Service::query()
+                ->published()
+                ->ordered()
+                ->get(),
+            // Home only renders three case studies and four team members; limiting
+            // in SQL avoids fetching rows the view immediately discards. Media is
+            // eager loaded so getFirstMediaUrl() does not trigger one query per record.
+            'caseStudies' => CaseStudy::query()
+                ->published()
+                ->ordered()
+                ->with('media')
+                ->limit(3)
+                ->get(),
+            'teamMembers' => TeamMember::query()
+                ->published()
+                ->ordered()
+                ->with('media')
+                ->limit(4)
+                ->get(),
+            'featuredPosts' => BlogPost::query()
+                ->published()
+                ->with('media')
+                ->orderBy('published_at', 'desc')
+                ->limit(3)
+                ->get(),
+        ]);
 
-        // Home only renders three case studies and four team members; limiting in
-        // SQL avoids fetching rows the view immediately discards. Media is eager
-        // loaded so getFirstMediaUrl() does not trigger one query per record.
-        $caseStudies = CaseStudy::query()
-            ->published()
-            ->ordered()
-            ->with('media')
-            ->limit(3)
-            ->get();
-
-        $teamMembers = TeamMember::query()
-            ->published()
-            ->ordered()
-            ->with('media')
-            ->limit(4)
-            ->get();
-
-        $featuredPosts = BlogPost::query()
-            ->published()
-            ->with('media')
-            ->orderBy('published_at', 'desc')
-            ->limit(3)
-            ->get();
-
-        return view('public.home', [
-            'services' => $services,
-            'caseStudies' => $caseStudies,
-            'teamMembers' => $teamMembers,
-            'featuredPosts' => $featuredPosts,
+        return view('public.home', $data + [
             // Reuse the already-loaded services for the footer instead of
             // running a second, near-identical query on every request.
-            'footerServices' => $services->take(3),
+            'footerServices' => $data['services']->take(3),
         ]);
     }
 
     /**
      * Display the about page.
      */
-    public function about(): View
+    public function about(ContentCache $cache): View
     {
-        // Try to find a page with slug 'about'
-        $page = Page::query()
-            ->published()
-            ->where('slug', 'about')
-            ->first();
+        $data = $cache->remember('about', fn () => [
+            // Try to find a page with slug 'about'
+            'page' => Page::query()
+                ->published()
+                ->where('slug', 'about')
+                ->first(),
+            'teamMembers' => TeamMember::query()
+                ->published()
+                ->ordered()
+                ->with('media')
+                ->limit(4)
+                ->get(),
+        ]);
 
-        $renderedContent = $page ? app(BlockRenderer::class)->render($page->contentBlocks()) : '';
-
-        $teamMembers = TeamMember::query()
-            ->published()
-            ->ordered()
-            ->with('media')
-            ->limit(4)
-            ->get();
+        $renderedContent = $data['page']
+            ? app(BlockRenderer::class)->render($data['page']->contentBlocks())
+            : '';
 
         return view('public.about', [
-            'page' => $page,
+            'page' => $data['page'],
             'renderedContent' => $renderedContent,
-            'teamMembers' => $teamMembers,
+            'teamMembers' => $data['teamMembers'],
         ]);
     }
 
     /**
      * Display the services listing page.
      */
-    public function services(Request $request): View
+    public function services(Request $request, ContentCache $cache): View
     {
         $search = trim((string) $request->query('q', ''));
 
-        $services = Service::query()
+        $services = $cache->remember('services', fn () => Service::query()
             ->published()
             ->ordered()
-            ->get();
+            ->get());
 
         // Capture the footer subset before the in-memory search filter narrows
         // the listing, so the footer always shows the first three services.
@@ -224,13 +223,13 @@ class PublicPageController extends Controller
     /**
      * Display the team page.
      */
-    public function team(): View
+    public function team(ContentCache $cache): View
     {
-        $teamMembers = TeamMember::query()
+        $teamMembers = $cache->remember('team', fn () => TeamMember::query()
             ->published()
             ->ordered()
             ->with('media')
-            ->get();
+            ->get());
 
         return view('public.team', compact('teamMembers'));
     }
@@ -238,26 +237,30 @@ class PublicPageController extends Controller
     /**
      * Display the case studies listing page.
      */
-    public function caseStudies(Request $request): View
+    public function caseStudies(Request $request, ContentCache $cache): View
     {
         $search = trim((string) $request->query('q', ''));
         $serviceFilter = trim((string) $request->query('service', ''));
 
-        $services = Service::query()
+        $services = $cache->remember('services', fn () => Service::query()
             ->published()
             ->ordered()
-            ->get();
+            ->get());
 
-        $query = CaseStudy::query()
+        // Cache the full published set with its relations, then filter in memory.
+        // The alternative (a cached paginator) would bake the request's page and
+        // query string into the entry and serve the wrong links to other requests.
+        $caseStudies = $cache->remember('case-studies', fn () => CaseStudy::query()
             ->published()
             ->with(['services', 'media'])
-            ->ordered();
+            ->ordered()
+            ->get());
 
         if ($serviceFilter !== '') {
-            $query->whereRelation('services', 'services.slug', $serviceFilter);
+            $caseStudies = $caseStudies
+                ->filter(fn (CaseStudy $caseStudy) => $caseStudy->services->contains('slug', $serviceFilter))
+                ->values();
         }
-
-        $caseStudies = $query->get();
 
         if ($search !== '') {
             $needle = mb_strtolower($search);
@@ -317,26 +320,30 @@ class PublicPageController extends Controller
     /**
      * Display the blog listing page.
      */
-    public function blog(): View
+    public function blog(ContentCache $cache): View
     {
-        $featuredPost = BlogPost::query()
-            ->published()
-            ->with('media')
-            ->orderByDesc('published_at')
-            ->first();
-
-        $posts = BlogPost::query()
-            ->published()
-            ->with('media')
-            ->when($featuredPost, fn ($query) => $query->whereKeyNot($featuredPost->getKey()))
-            ->orderByDesc('published_at')
-            ->paginate(9);
-
-        return view('public.blog', [
-            'posts' => $posts,
-            'featuredPost' => $featuredPost,
+        $data = $cache->remember('blog', fn () => [
+            'posts' => BlogPost::query()
+                ->published()
+                ->with('media')
+                ->orderByDesc('published_at')
+                ->get(),
             'tags' => $this->publishedTags(),
             'categories' => $this->publishedCategories(),
+        ]);
+
+        // The newest post is featured and excluded from the paginated list, the
+        // same split the previous query did in SQL.
+        $featuredPost = $data['posts']->first();
+        $remaining = $featuredPost
+            ? $data['posts']->slice(1)->values()
+            : $data['posts']->values();
+
+        return view('public.blog', [
+            'posts' => $this->paginatePosts($remaining),
+            'featuredPost' => $featuredPost,
+            'tags' => $data['tags'],
+            'categories' => $data['categories'],
         ]);
     }
 
@@ -489,12 +496,12 @@ class PublicPageController extends Controller
     /**
      * Display the contact page.
      */
-    public function contact(): View
+    public function contact(ContentCache $cache): View
     {
-        $services = Service::query()
+        $services = $cache->remember('services', fn () => Service::query()
             ->published()
             ->ordered()
-            ->get();
+            ->get());
 
         return view('public.contact', [
             'services' => $services,
