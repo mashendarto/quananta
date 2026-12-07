@@ -55,6 +55,25 @@
     <FilesMatch "\.(?:php|html?|xml|txt|json)$">
         Header set Cache-Control "no-cache, must-revalidate"
     </FilesMatch>
+
+    # -----------------------------------------------------------------------
+    # Security headers for static files (Task 3.4, residual risk A)
+    #
+    # Static files never pass through PHP, so the SecurityHeaders middleware
+    # does not run for them. Without nosniff a polyglot upload can be sniffed
+    # as HTML. Nginx equivalent: deploy/nginx-cache-headers.conf.example.
+    # -----------------------------------------------------------------------
+    <FilesMatch "\.(?:js|css|json|xml|txt|html?|svg|png|jpe?g|webp|gif|ico|avif|woff2|pdf)$">
+        Header always set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+
+    # Uploads are user-supplied bytes served from our own origin. Sandbox them:
+    # even if a file were interpreted as HTML, it cannot run script or load
+    # anything. Scoped to /storage/ so normal pages keep the middleware CSP.
+    # Requires Apache 2.4 with AllowOverride covering FileInfo and Headers.
+    <If "%{REQUEST_URI} =~ m#^/storage/#">
+        Header always set Content-Security-Policy "default-src 'none'; sandbox"
+    </If>
 </IfModule>
 
 <IfModule mod_expires.c>

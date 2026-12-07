@@ -101,3 +101,30 @@ Admin image uploads are validated server-side, not only in the form:
 
 PHP's own `upload_max_filesize` and `post_max_size` should be at least 6 MB so
 the framework-level check is the one that produces the error message.
+
+## 6. Headers on static files (Task 3.4)
+
+PHP middleware can only add headers to responses that pass through PHP. Files
+under `public/` and `public/storage/` are served directly by Apache or Nginx, so
+`SecurityHeaders` never runs for them. That is why `nosniff` and the sandbox CSP
+for uploads live in the web-server configuration instead:
+
+- **Apache:** the rules are in `public/.htaccess`. They need Apache 2.4 with
+  `AllowOverride` covering `FileInfo` and `Headers`.
+- **Nginx:** the rules are part of `deploy/nginx-cache-headers.conf.example`;
+  include it inside the `server { }` block that serves `public/`.
+
+Verify against a real web server:
+
+```bash
+curl -sI https://<host>/build/manifest.json | grep -i x-content-type-options
+# x-content-type-options: nosniff
+
+curl -sI https://<host>/storage/<file>.jpg | grep -i content-security-policy
+# content-security-policy: default-src 'none'; sandbox
+```
+
+`php artisan serve` uses PHP's built-in server and does **not** read
+`.htaccess`, so a curl against it proves nothing about these headers. The
+Laravel test `tests/Feature/Http/StaticAssetHeadersTest.php` only asserts the
+configuration files; it is not a runtime proof either.
