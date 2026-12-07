@@ -894,3 +894,71 @@ Konten service lain (pages, case studies, team, blog) juga belum tentu punya ter
 1. Stakeholder review Task 3.1 → lalu Task 3.2 (Performance).
 
 ---
+
+## 2026-12-07 - Fix Quality Gate: Pint + 6 PHPStan Errors (Media & View)
+
+**Session Type**: Bug Fix / Quality Gate  
+**Tasks**: Task 3.4 (quality), admin services show view  
+**Status**: ✅ DONE — Pint PASS, PHPStan 0 error
+
+### Temuan yang diperbaiki
+
+**1. Pint FAIL — `tests/Feature/Http/SecurityHardeningTest.php`**
+Tiga fixer: `ordered_imports`, `fully_qualified_strict_types`, `single_quote`.
+- `use App\Models\ContactSubmission;` ditambahkan (sebelumnya FQCN inline di body test).
+- `"default-src *"` → `'default-src *'`.
+- Body test memakai `ContactSubmission::query()`.
+
+**2. PHPStan L5 — 6 error → 0 error**
+
+| File | Error | Perbaikan |
+|---|---|---|
+| `BlogPostController:85` | `clearMediaCollections()` undefined | → `clearMediaCollection()` |
+| `CaseStudyController:102` | idem (`featured_image`) | → `clearMediaCollection()` |
+| `CaseStudyController:105` | idem (`gallery`) | → `clearMediaCollection()` |
+| `TeamMemberController:77` | idem (`photo`) | → `clearMediaCollection()` |
+| `PageController:57` | `?? []` pada nilai non-nullable | dihapus (`contentBlocks()` selalu `array`) |
+| `ServiceController:43` | view `admin.services.show` tidak ada | view dibuat + `renderedContent` dari `BlockRenderer` |
+
+**Bug nyata media**: `InteractsWithMedia` (spatie/laravel-medialibrary 11.23.15) hanya menyediakan `clearMediaCollection()`. Nama lama melempar `BadMethodCallException` — dibuktikan via tinker:
+
+```
+BadMethodCallException: Call to undefined method App\Models\BlogPost::clearMediaCollections()
+```
+
+Dampak sebelum fix: menghapus blog post/studi kasus/anggota tim **yang punya media** → HTTP 500. Tanpa media, blok `if (hasMedia(...))` tidak tereksekusi sehingga bug tersembunyi.
+
+**Bug nyata view**: `GET /admin/services/{id}` → "View [admin.services.show] not found" (500). Route `show` terdaftar oleh `Route::resource` tetapi tidak punya view dan tidak tertaut dari index.
+
+### Perubahan File
+- `app/Http/Controllers/Admin/{BlogPost,CaseStudy,TeamMember}Controller.php` — nama method media.
+- `app/Http/Controllers/Admin/PageController.php` — hapus `?? []`.
+- `app/Http/Controllers/Admin/ServiceController.php` — `show()` mengirim `renderedContent`.
+- `resources/views/admin/services/show.blade.php` — **baru**: ringkasan, blok konten, studi kasus terkait, info, SEO, aksi Edit/Hapus.
+- `resources/views/admin/services/index.blade.php` — tautan "Detail".
+- `tests/Feature/Http/SecurityHardeningTest.php` — format Pint.
+- Test regresi baru (4):
+  - `ServiceCrudTest` — show page merender blok konten.
+  - `BlogPostCrudTest` — hapus post ber-`featured_image`, media ikut terhapus.
+  - `CaseStudyCrudTest` — hapus studi kasus ber-`featured_image` + `gallery` (3 media).
+  - `TeamMemberCrudTest` — hapus anggota ber-`photo`, media ikut terhapus.
+
+### Bukti RED → GREEN
+- RED: mengembalikan `clearMediaCollections()` sementara → `admin can delete a blog post that has a featured image` **failed** (500, bukan redirect).
+- GREEN: setelah fix → test lulus.
+
+### Hasil Verifikasi
+| Gate | Hasil |
+|---|---|
+| Pest | **441 passed** (1.405 assertions), 0 failed — naik dari 437 (+4 test) |
+| Pint | **PASS** |
+| PHPStan L5 | **[OK] No errors** (dari 6 error) |
+| ESLint | PASS |
+| Vitest | PASS (1/1) |
+| Vite build | PASS (296 ms) |
+
+### Sisa Task 3.4
+- File upload validation belum bisa diuji: belum ada handler upload di form admin (temuan terpisah, backlog admin media).
+- Perubahan 3.4 masih **belum di-commit**.
+
+---
