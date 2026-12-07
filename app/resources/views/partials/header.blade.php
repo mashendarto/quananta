@@ -21,7 +21,8 @@ $navItems = [
 
             <!-- Logo -->
             <a href="{{ localized_route('home') }}" class="flex min-w-0 items-center py-2 focus:outline-none focus:ring-2 focus:ring-accent rounded-lg">
-                <img src="{{ asset('images/logo-primary.svg') }}" alt="{{ config('app.name') }}" class="h-16 w-auto max-h-16">
+                <img src="{{ asset('images/logo-primary.svg') }}" alt="{{ config('app.name') }}"
+                     width="1842" height="894" decoding="async" class="h-16 w-auto max-h-16">
             </a>
 
             <!-- Desktop Navigation -->

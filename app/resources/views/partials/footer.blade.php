@@ -6,7 +6,8 @@
             <!-- Brand -->
             <div>
                 <a href="{{ localized_route('home') }}" class="flex items-center mb-6 focus:outline-none focus:ring-2 focus:ring-accent rounded-lg">
-                    <img src="{{ asset('images/logo-primary.svg') }}" alt="{{ config('app.name') }}" class="h-12 w-auto max-h-12">
+                    <img src="{{ asset('images/logo-primary.svg') }}" alt="{{ config('app.name') }}"
+                         width="1842" height="894" loading="lazy" decoding="async" class="h-12 w-auto max-h-12">
                 </a>
                 <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
                     {{ __('site.footer.tagline') }}

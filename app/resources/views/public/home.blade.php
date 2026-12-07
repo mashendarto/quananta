@@ -204,7 +204,8 @@
                         @if($caseImage)
                             <div class="-m-6 mb-4 overflow-hidden rounded-t-xl">
                                 <img src="{{ $caseImage }}" alt="{{ $caseStudy->title }}"
-                                     class="w-full h-48 object-cover" loading="lazy">
+                                     width="800" height="384" loading="lazy" decoding="async"
+                                     class="w-full h-48 object-cover">
                             </div>
                         @endif
                         <div class="flex-1 flex flex-col">
@@ -247,7 +248,8 @@
                     @if($memberPhoto)
                         <div class="mx-auto h-32 w-32 rounded-full overflow-hidden border-4 border-white dark:border-slate-700 shadow-md mb-4">
                             <img src="{{ $memberPhoto }}" alt="{{ $member->name }}"
-                                 class="h-full w-full object-cover" loading="lazy">
+                                 width="128" height="128" loading="lazy" decoding="async"
+                                 class="h-full w-full object-cover">
                         </div>
                     @else
                         <div class="mx-auto h-32 w-32 rounded-full bg-primary/10 dark:bg-primary-900/40 flex items-center justify-center mb-4">
@@ -289,7 +291,8 @@
                         @if($postImage)
                             <div class="-m-6 mb-4 overflow-hidden rounded-t-xl">
                                 <img src="{{ $postImage }}" alt="{{ $post->title }}"
-                                     class="w-full h-48 object-cover" loading="lazy">
+                                     width="800" height="384" loading="lazy" decoding="async"
+                                     class="w-full h-48 object-cover">
                             </div>
                         @endif
                         <div class="flex-1 flex flex-col">

@@ -1,0 +1,39 @@
+# Nginx cache headers — Quananta (Task 3.2)
+#
+# Template for the production server block. Include it inside the `server { }`
+# that serves the app's `public/` directory, before the `location /` PHP block:
+#
+#     include /etc/nginx/snippets/quananta-cache.conf;
+#
+# Mirrors public/.htaccess (which only applies when Apache serves assets).
+
+# Vite build output is content-hashed: safe to cache forever.
+location ^~ /build/ {
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+}
+
+# Self-hosted woff2 typefaces (public/fonts/).
+location ^~ /fonts/ {
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+}
+
+# Brand images, favicon, default Open Graph image (public/images/).
+location ^~ /images/ {
+    add_header Cache-Control "public, max-age=2592000";
+    try_files $uri =404;
+}
+
+# Media Library uploads served through the public storage symlink.
+# Uploads are not content-hashed, so keep the window short and revalidate.
+location ^~ /storage/ {
+    add_header Cache-Control "public, max-age=604800";
+    try_files $uri =404;
+}
+
+# HTML and API responses must always revalidate so content edits appear at once.
+location / {
+    add_header Cache-Control "no-cache, must-revalidate";
+    try_files $uri $uri/ /index.php?$query_string;
+}

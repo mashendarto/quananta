@@ -106,7 +106,8 @@
                     @foreach($gallery as $media)
                         <img src="{{ $media->getUrl() }}"
                              alt="{{ $media->getCustomProperty('alt', $caseStudy->title) }}"
-                             class="w-full h-56 object-cover rounded-xl" loading="lazy">
+                             width="800" height="560" loading="lazy" decoding="async"
+                             class="w-full h-56 object-cover rounded-xl">
                     @endforeach
                 </div>
             </div>

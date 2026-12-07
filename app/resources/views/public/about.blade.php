@@ -74,7 +74,9 @@
                     @php($photo = $member->getFirstMediaUrl('photo'))
                     <div class="text-center">
                         @if($photo)
-                            <img src="{{ $photo }}" alt="{{ $member->name }}" class="w-24 h-24 rounded-full object-cover mx-auto mb-4">
+                            <img src="{{ $photo }}" alt="{{ $member->name }}"
+                                 width="96" height="96" loading="lazy" decoding="async"
+                                 class="w-24 h-24 rounded-full object-cover mx-auto mb-4">
                         @else
                             <div class="w-24 h-24 rounded-full bg-slate-200 dark:bg-slate-700 mx-auto mb-4 flex items-center justify-center">
                                 <span class="font-heading text-2xl font-bold text-slate-400">{{ substr($member->name, 0, 1) }}</span>

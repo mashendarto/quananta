@@ -59,7 +59,9 @@
     @php($image = $post->getFirstMediaUrl('featured_image'))
     @if($image)
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8">
-            <img src="{{ $image }}" alt="{{ $post->title }}" class="w-full rounded-xl shadow-lg">
+            <img src="{{ $image }}" alt="{{ $post->title }}"
+                 width="1600" height="900" fetchpriority="high" decoding="async"
+                 class="w-full h-auto rounded-xl shadow-lg">
         </div>
     @endif
 

@@ -30,7 +30,9 @@
                         @php($featuredImage = $featuredPost->getFirstMediaUrl('featured_image'))
                         <article class="mb-12 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-800 border-t-4 border-accent">
                             @if($featuredImage)
-                                <img src="{{ $featuredImage }}" alt="{{ $featuredPost->title }}" class="w-full h-64 object-cover" loading="lazy">
+                                <img src="{{ $featuredImage }}" alt="{{ $featuredPost->title }}"
+                                     width="1200" height="600" fetchpriority="high" decoding="async"
+                                     class="w-full h-64 object-cover">
                             @endif
                             <div class="p-6 sm:p-8">
                                 <p class="text-xs font-semibold uppercase tracking-wide text-accent mb-2">{{ __('site.blog.featured') }}</p>
@@ -59,7 +61,9 @@
                             @php($image = $post->getFirstMediaUrl('featured_image'))
                             <article class="bg-slate-50 dark:bg-slate-800 rounded-xl overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
                                 @if($image)
-                                    <img src="{{ $image }}" alt="{{ $post->title }}" class="w-full h-40 object-cover" loading="lazy">
+                                    <img src="{{ $image }}" alt="{{ $post->title }}"
+                                         width="800" height="400" loading="lazy" decoding="async"
+                                         class="w-full h-40 object-cover">
                                 @endif
                                 <div class="p-6 flex-1 flex flex-col">
                                     <h3 class="font-heading text-lg font-semibold text-primary dark:text-white mb-2">{{ $post->title }}</h3>

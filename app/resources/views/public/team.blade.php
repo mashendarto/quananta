@@ -28,7 +28,8 @@
                     <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-6 text-center border-t-4 border-accent flex flex-col">
                         @if($photo)
                             <img src="{{ $photo }}" alt="{{ $member->name }}"
-                                 class="w-28 h-28 rounded-full object-cover mx-auto mb-4" loading="lazy">
+                                 width="112" height="112" loading="lazy" decoding="async"
+                                 class="w-28 h-28 rounded-full object-cover mx-auto mb-4">
                         @else
                             <div class="w-28 h-28 rounded-full bg-slate-200 dark:bg-slate-700 mx-auto mb-4 flex items-center justify-center">
                                 <span class="font-heading text-3xl font-bold text-slate-400">{{ mb_substr($member->name, 0, 1) }}</span>

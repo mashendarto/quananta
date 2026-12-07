@@ -53,7 +53,9 @@
                     @php($image = $caseStudy->getFirstMediaUrl('featured_image'))
                     <div class="bg-slate-50 dark:bg-slate-800 rounded-xl overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
                         @if($image)
-                            <img src="{{ $image }}" alt="{{ $caseStudy->title }}" class="w-full h-40 object-cover" loading="lazy">
+                            <img src="{{ $image }}" alt="{{ $caseStudy->title }}"
+                                 width="800" height="400" loading="lazy" decoding="async"
+                                 class="w-full h-40 object-cover">
                         @endif
                         <div class="p-6 flex-1 flex flex-col">
                             <h2 class="font-heading text-xl font-semibold text-primary dark:text-white mb-2">{{ $caseStudy->title }}</h2>

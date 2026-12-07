@@ -7,7 +7,7 @@
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
         @forelse ($items ?? [] as $item)
             <figure>
-                <img src="{{ $item['url'] ?? '' }}" alt="{{ $item['alt'] ?? '' }}" class="w-full aspect-[4/3] rounded-lg object-cover" loading="lazy">
+                <img src="{{ $item['url'] ?? '' }}" alt="{{ $item['alt'] ?? '' }}" decoding="async" class="w-full aspect-[4/3] rounded-lg object-cover" loading="lazy">
 
                 @if (filled($item['caption'] ?? ''))
                     <figcaption class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ $item['caption'] }}</figcaption>
