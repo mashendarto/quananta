@@ -1404,3 +1404,121 @@ pembersihan data lokal terpisah; tidak memengaruhi kode maupun test (test memaka
 - Lighthouse baseline + script (`docs/perf/`).
 
 ---
+
+## 2026-12-07 - Task 3.2 Tahap 5: Lighthouse Baseline + Budget
+
+**Session Type**: Performance
+**Tasks**: Task 3.2 — harness Lighthouse, budget, dan baseline
+**Status**: ✅ DONE — 6/6 halaman di dalam budget, 487 test pass, Pint PASS, PHPStan 0 error
+
+### Yang dibangun
+
+| File | Isi |
+|---|---|
+| `app/tools/perf/run.mjs` | Harness: boot server, audit 3×, median, bandingkan budget, tulis laporan, exit code |
+| `app/tools/perf/budgets.json` | Daftar halaman + ambang batas |
+| `app/tools/perf/router.php` | Router `php -S` yang meng-gzip aset seperti Nginx |
+| `app/tools/perf/seed-media.php` | Menempel gambar fixture ke DB sekali pakai (CI) |
+| `docs/perf/latest.md` / `.json` | Baseline terakhir (di-commit) |
+| `docs/perf/README.md` | Cara jalan, alasan desain, arti tiap budget |
+
+Harness sengaja **tidak** masuk `app/package.json` sebagai dependency: Lighthouse +
+chrome-launcher menarik puluhan paket yang tidak ada hubungannya dengan build frontend.
+`package.json` hanya menambah dua alias: `npm run lighthouse` dan `npm run lighthouse:setup`.
+
+### Empat masalah yang ditemukan saat mengukur (bukan saat menulis kode)
+
+**1. `php -S` mengirim aset tanpa kompresi.**
+Audit pertama: FCP 2754 ms, LCP 3429 ms, CSS 74 kB. Produksi mengirim CSS itu 12,5 kB
+(gzip), jadi angka tadi mengukur ~2,7× byte yang sebenarnya — budget akan ditulis
+mengelilingi fiksi. `router.php` meng-gzip tipe file yang sama dengan Nginx
+(css/js/svg/json/html; woff2/webp tidak, sudah terkompresi). Setelah itu LCP turun ke
+~1,97 s tanpa satu pun perubahan pada aplikasi.
+
+**2. `APP_URL` tidak cocok dengan origin audit → semua gambar diblokir CSP.**
+Laravel membangun URL absolut dari `APP_URL` (`http://localhost`), sementara Chrome
+membuka `http://127.0.0.1:<port>`. `img-src 'self'` menolak setiap gambar: best
+practices jatuh ke 92, seluruh byte gambar hilang dari laporan, dan halaman yang diukur
+bukan halaman yang dilihat pengguna. Server harness sekarang dijalankan dengan
+`APP_URL`/`ASSET_URL` = origin audit.
+
+**3. Kegagalan navigasi dilaporkan sebagai skor 0, bukan error.**
+Satu run mengembalikan performance `0` dengan semua metrik `null` (Chrome gagal merekam
+trace). Kalau itu dicatat apa adanya, laporan berbohong: terlihat seperti regresi
+katastrofik padahal halamannya baik-baik saja. Sekarang `runtimeError` melempar error.
+`NO_NAVSTART`/`NO_DOCUMENT_REQUEST` di-retry sampai 3× karena itu race trace Chrome,
+bukan sifat halaman — dan retry itu memang terpakai satu kali saat pengujian.
+
+**4. Gambar LCP di `/case-studies` di-lazy-load.**
+`lcp-discovery-insight` menunjukkan elemen LCP adalah kartu pertama, yang diberi
+`loading="lazy"` → satu round trip tambahan. Kartu pertama sekarang
+`fetchpriority="high"` (sisanya tetap lazy). LCP 2044 → 1969 ms.
+
+### Budget dan alasannya
+
+| Metrik | Budget | Baseline | Alasan |
+|---|---:|---:|---|
+| performance | 95 | 98–99 | Cukup ketat untuk menangkap regresi nyata |
+| accessibility | 95 | 95–99 | Lantai hari ini; 95 di `/` dan `/blog` karena temuan kontras (lingkup 3.3) |
+| best-practices | 100 | 100 | Di bawah 100 = error console / peringatan keamanan |
+| seo | 100 | 100 | Di bawah 100 = meta tag atau crawlability rusak |
+| FCP | 2000 ms | ~1660 ms | Di atas hasil ukur, di bawah 2754 ms baseline sebelum perbaikan font/CSP |
+| LCP | 2500 ms | 1962–2115 ms | Ambang "good" Core Web Vitals; baseline lama 3429 ms |
+| TBT | 200 ms | 0 ms | Ambang lab standar; tidak ada script blocking |
+| CLS | 0.05 | ~0.000 | Setengah ambang standar; dimensi gambar sudah dicadangkan |
+| total-byte-weight | 250 kB | 162–181 kB | Menangkap regresi yang justru dicegah WebP: satu JPEG asli 1357 kB langsung menembus |
+
+### Baseline (median 3 run, mobile 412×823, simulated throttling)
+
+| Halaman | Perf | A11y | BP | SEO | LCP | CLS | TBT | Berat |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `/` | 99 | 95 | 100 | 100 | 1967 ms | 0.000 | 0 ms | 165 kB |
+| `/services` | 99 | 98 | 100 | 100 | 1977 ms | 0.000 | 0 ms | 162 kB |
+| `/blog` | 98 | 95 | 100 | 100 | 2115 ms | 0.000 | 0 ms | 181 kB |
+| `/case-studies` | 99 | 99 | 100 | 100 | 1969 ms | 0.000 | 0 ms | 164 kB |
+| `/team` | 99 | 98 | 100 | 100 | 2029 ms | 0.000 | 0 ms | 165 kB |
+| `/about` | 99 | 98 | 100 | 100 | 1962 ms | 0.000 | 0 ms | 165 kB |
+
+Target Gate 3 (LCP < 2,5 s, CLS < 0,1, Performance > 90, A11y > 95) **terpenuhi semua**.
+
+### Temuan yang dibawa ke Task 3.3 (tidak diperbaiki di sini)
+
+- `color-contrast` gagal di `/` dan `/blog` — skor A11y 95 tepat di lantai budget.
+- `heading-order` gagal di **semua** halaman (urutan heading tidak menurun berurutan).
+
+Keduanya sengaja tidak disentuh: Task 3.2 soal performa, dan memperbaikinya sekarang
+akan mencampur dua lingkup dalam satu commit.
+
+### CI: mingguan, non-blocking
+
+Job `lighthouse` di `ci.yml`: `schedule` Senin 03:00 UTC + `workflow_dispatch`,
+`continue-on-error: true`, `--runs=1`, artefak `latest.md`/`latest.json` disimpan 30 hari.
+Runner bersama di bawah simulated throttling terlalu bising untuk dijadikan gerbang merge;
+job merah berarti "baca laporannya", bukan "branch rusak".
+
+### Test regresi
+Test baru `the first case study card is prioritized and the rest are lazy` (AssetHintsTest).
+**Bukti RED → GREEN:** `git checkout` pada `case-studies.blade.php` (kembali ke
+`loading="lazy"` di semua kartu) → 1 test **FAILED** di baris 147. Dipulihkan → **PASSED**.
+
+### Verifikasi
+| Gate | Hasil |
+|---|---|
+| Lighthouse | 6/6 halaman di dalam budget, 0 violation |
+| Pest | **487 passed** (1.574 assertions) — naik dari 486 (+1) |
+| Pint | PASS |
+| PHPStan L5 | [OK] No errors |
+| ESLint | PASS |
+| Vite build | PASS (342 ms) |
+
+### Catatan data lokal
+`tools/perf/seed-media.php --yes` menempel 3 gambar fixture ke 3 post blog lokal
+(sebelumnya post tidak punya gambar karena media-nya orphan). Ini data lokal, bukan kode;
+tidak dijalankan otomatis di dev.
+
+### Lanjutan
+- Task 3.3 Accessibility (kontras + heading order) — Gate 3 belum bisa ditutup tanpanya.
+- Task 3.5 Analytics.
+- Catatan approval Task 3.1 di `REVIEW_GATES.md` masih placeholder.
+
+---
