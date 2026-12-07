@@ -74,7 +74,7 @@ class TeamMemberController extends Controller
     {
         // Delete photo media if exists
         if ($teamMember->hasMedia('photo')) {
-            $teamMember->clearMediaCollections('photo');
+            $teamMember->clearMediaCollection('photo');
         }
 
         $teamMember->delete();

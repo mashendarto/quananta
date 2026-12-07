@@ -52,6 +52,10 @@
                                 </span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 text-center">
+                                <a href="{{ route('admin.services.show', $service) }}"
+                                   class="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200 mr-4">
+                                    Detail
+                                </a>
                                 <a href="{{ route('admin.services.edit', $service) }}"
                                    class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 mr-4">
                                     Edit

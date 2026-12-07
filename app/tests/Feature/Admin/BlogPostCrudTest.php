@@ -4,6 +4,8 @@ use App\Enums\Status;
 use App\Models\BlogPost;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
@@ -84,6 +86,23 @@ test('admin can delete blog post', function () {
         ->assertRedirect(route('admin.blog-posts.index'));
 
     $this->assertDatabaseMissing('blog_posts', ['id' => $blogPost->id]);
+});
+
+test('admin can delete a blog post that has a featured image', function () {
+    Storage::fake('public');
+
+    $blogPost = BlogPost::factory()->create();
+    $blogPost->addMedia(UploadedFile::fake()->image('cover.jpg'))
+        ->toMediaCollection('featured_image');
+
+    $mediaId = $blogPost->getFirstMedia('featured_image')->id;
+
+    $this->actingAs($this->admin)
+        ->delete(route('admin.blog-posts.destroy', $blogPost))
+        ->assertRedirect(route('admin.blog-posts.index'));
+
+    $this->assertDatabaseMissing('blog_posts', ['id' => $blogPost->id]);
+    $this->assertDatabaseMissing('media', ['id' => $mediaId]);
 });
 
 test('blog post validation requires title', function () {

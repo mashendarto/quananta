@@ -4,6 +4,8 @@ use App\Enums\Status;
 use App\Models\TeamMember;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
@@ -83,6 +85,23 @@ test('admin can delete team member', function () {
         ->assertRedirect(route('admin.team-members.index'));
 
     $this->assertDatabaseMissing('team_members', ['id' => $teamMember->id]);
+});
+
+test('admin can delete a team member that has a photo', function () {
+    Storage::fake('public');
+
+    $teamMember = TeamMember::factory()->create();
+    $teamMember->addMedia(UploadedFile::fake()->image('budi.jpg'))
+        ->toMediaCollection('photo');
+
+    $mediaId = $teamMember->getFirstMedia('photo')->id;
+
+    $this->actingAs($this->admin)
+        ->delete(route('admin.team-members.destroy', $teamMember))
+        ->assertRedirect(route('admin.team-members.index'));
+
+    $this->assertDatabaseMissing('team_members', ['id' => $teamMember->id]);
+    $this->assertDatabaseMissing('media', ['id' => $mediaId]);
 });
 
 test('team member validation requires name', function () {

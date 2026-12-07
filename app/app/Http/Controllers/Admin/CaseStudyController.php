@@ -99,10 +99,10 @@ class CaseStudyController extends Controller
     {
         // Delete media if exists
         if ($caseStudy->hasMedia('featured_image')) {
-            $caseStudy->clearMediaCollections('featured_image');
+            $caseStudy->clearMediaCollection('featured_image');
         }
         if ($caseStudy->hasMedia('gallery')) {
-            $caseStudy->clearMediaCollections('gallery');
+            $caseStudy->clearMediaCollection('gallery');
         }
 
         $caseStudy->delete();

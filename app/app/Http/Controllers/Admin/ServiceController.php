@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Service;
+use App\Services\Blocks\BlockRenderer;
 use Illuminate\Http\Request;
 
 class ServiceController extends Controller
@@ -40,7 +41,9 @@ class ServiceController extends Controller
 
     public function show(Service $service)
     {
-        return view('admin.services.show', compact('service'));
+        $renderedContent = app(BlockRenderer::class)->render($service->full_content ?? []);
+
+        return view('admin.services.show', compact('service', 'renderedContent'));
     }
 
     public function edit(Service $service)

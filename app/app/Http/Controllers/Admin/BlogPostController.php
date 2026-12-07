@@ -82,7 +82,7 @@ class BlogPostController extends Controller
     {
         // Delete featured image media if exists
         if ($blogPost->hasMedia('featured_image')) {
-            $blogPost->clearMediaCollections('featured_image');
+            $blogPost->clearMediaCollection('featured_image');
         }
 
         $blogPost->delete();

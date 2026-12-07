@@ -5,6 +5,8 @@ use App\Models\CaseStudy;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
@@ -99,6 +101,30 @@ test('admin can delete case study', function () {
         ->assertRedirect(route('admin.case-studies.index'));
 
     $this->assertDatabaseMissing('case_studies', ['id' => $caseStudy->id]);
+});
+
+test('admin can delete a case study that has featured and gallery media', function () {
+    Storage::fake('public');
+
+    $caseStudy = CaseStudy::factory()->create();
+    $caseStudy->addMedia(UploadedFile::fake()->image('utama.jpg'))
+        ->toMediaCollection('featured_image');
+    $caseStudy->addMedia(UploadedFile::fake()->image('galeri-1.jpg'))
+        ->toMediaCollection('gallery');
+    $caseStudy->addMedia(UploadedFile::fake()->image('galeri-2.jpg'))
+        ->toMediaCollection('gallery');
+
+    $mediaIds = $caseStudy->media()->pluck('id')->all();
+
+    $this->actingAs($this->admin)
+        ->delete(route('admin.case-studies.destroy', $caseStudy))
+        ->assertRedirect(route('admin.case-studies.index'));
+
+    $this->assertDatabaseMissing('case_studies', ['id' => $caseStudy->id]);
+
+    foreach ($mediaIds as $mediaId) {
+        $this->assertDatabaseMissing('media', ['id' => $mediaId]);
+    }
 });
 
 test('case study validation requires title', function () {
