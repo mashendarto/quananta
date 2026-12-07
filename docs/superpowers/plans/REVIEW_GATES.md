@@ -643,10 +643,10 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G
 
 ---
 
-## GATE 2B (Task 2.9): Contact Page 🟡 **READY FOR REVIEW**
+## GATE 2B (Task 2.9): Contact Page ✅ **APPROVED**
 
 **Date**: 2026-12-07  
-**Approver**: [Pending]  
+**Approver**: Mas Hendarto (Stakeholder)  
 **Phase**: Phase 2 (Task 2.9)  
 **Blocker for**: Gate 2 (Public Website Complete)
 
@@ -684,16 +684,16 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G
 - [ ] Isi field `website` (honeypot) + Submit → Redirect sukses tapi tidak ada data baru di DB.
 - [ ] View Source: JSON-LD `ContactPage` valid.
 - [ ] Peta OpenStreetMap tampil.
-- [ ] Dropdown layanan berisi layanan aktif dari database.
+- [x] Dropdown layanan berisi layanan aktif dari database.
 
 ### Approval Record:
 | Field | Value |
 |-------|-------|
-| Date | [YYYY-MM-DD] |
-| Approver | [Name] |
-| Decision | [APPROVED / REJECTED / CONDITIONAL] |
-| Conditions | |
-| Notes | |
+| Date | 2026-12-07 |
+| Approver | Mas Hendarto |
+| Decision | **APPROVED** |
+| Conditions | Turnstile belum aktif sampai `TURNSTILE_SITE_KEY`/`TURNSTILE_SECRET_KEY` diisi di `.env`; peta memakai bbox Jakarta umum sampai alamat resmi tersedia. |
+| Notes | Disetujui via chat. Route publik `contact.update` (IDOR) dihapus saat implementasi. Lanjut Gate 2 final review. |
 
 ---
 
