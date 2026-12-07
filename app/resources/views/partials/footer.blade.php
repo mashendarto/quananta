@@ -16,7 +16,7 @@
 
             <!-- Layanan -->
             <div>
-                <h4 class="font-semibold text-slate-900 dark:text-white mb-4 text-sm tracking-wide uppercase">{{ __('site.footer.layanan') }}</h4>
+                <h3 class="font-semibold text-slate-900 dark:text-white mb-4 text-sm tracking-wide uppercase">{{ __('site.footer.layanan') }}</h3>
                 <ul class="space-y-2">
                     <li><a href="{{ localized_route('services') }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">{{ __('site.nav.services') }}</a></li>
                     @foreach($footerServices as $footerService)
@@ -27,7 +27,7 @@
 
             <!-- Perusahaan -->
             <div>
-                <h4 class="font-semibold text-slate-900 dark:text-white mb-4 text-sm tracking-wide uppercase">{{ __('site.footer.perusahaan') }}</h4>
+                <h3 class="font-semibold text-slate-900 dark:text-white mb-4 text-sm tracking-wide uppercase">{{ __('site.footer.perusahaan') }}</h3>
                 <ul class="space-y-2">
                     <li><a href="{{ localized_route('about') }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">{{ __('site.nav.about') }}</a></li>
                     <li><a href="{{ localized_route('team') }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">{{ __('site.nav.team') }}</a></li>
@@ -38,7 +38,7 @@
 
             <!-- Kontak -->
             <div>
-                <h4 class="font-semibold text-slate-900 dark:text-white mb-4 text-sm tracking-wide uppercase">{{ __('site.footer.kontak') }}</h4>
+                <h3 class="font-semibold text-slate-900 dark:text-white mb-4 text-sm tracking-wide uppercase">{{ __('site.footer.kontak') }}</h3>
                 <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
                     <li>Email: info@quananta.com</li>
                     <li>Phone: +62 21 1234 5678</li>

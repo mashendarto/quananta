@@ -91,6 +91,11 @@
     --color-accent-500: #D4A843;
     --color-accent-600: #b58900;
     --color-accent-700: #927c0c;
+    /* Text-only gold. accent-700 is 3.93:1 on slate-50 and accent itself is
+       2.12:1, both below the 4.5:1 WCAG AA floor for normal text; this is
+       5.38:1 on slate-50 and 5.63:1 on white. Use it for gold *text* on light
+       backgrounds and keep --color-accent for borders, fills and dark-mode text. */
+    --color-accent-800: #7a6608;
     --color-emerald-brand: #059669;
 
     /* Motion token duration */

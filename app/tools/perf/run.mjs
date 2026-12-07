@@ -43,6 +43,12 @@ const config = JSON.parse(
 
 const runs = Number(flag('runs', config.runs ?? 3));
 const relax = Number(flag('relax', 0));
+
+// Without this, a page can pass every budget while individual audits still fail:
+// an accessibility score of 95 sits comfortably above a 95 floor even though it
+// is 95 *because* a contrast check failed. --strict treats any failed audit as a
+// failure, which is what "the page is accessible" actually means.
+const strict = bool('strict') || config.strict === true;
 const useServer = !bool('no-server');
 const baseUrl = process.env.PERF_BASE_URL ?? flag('base-url', 'http://127.0.0.1');
 const outDir = resolve(repoRoot, 'docs/perf');
@@ -296,7 +302,7 @@ const fmt = (value, unit) => {
     return String(Math.round(value));
 };
 
-function toMarkdown({ stamp, environment, pages, violations }) {
+function toMarkdown({ stamp, environment, pages, violations, strictFailures }) {
     const lines = [
         '# Lighthouse baseline',
         '',
@@ -310,11 +316,12 @@ function toMarkdown({ stamp, environment, pages, violations }) {
         `| Node | ${environment.node} |`,
         `| Runs per page | ${environment.runs} (median) |`,
         `| Throttling | simulated mobile (412×823, 4x CPU) |`,
+        `| Mode | ${environment.strict ? 'strict (budget **and** every audit must pass)' : 'budget only'} |`,
         '',
         '## Scores',
         '',
-        '| Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests |',
-        '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
+        '| Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests | Failed audits |',
+        '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
     ];
 
     for (const page of pages) {
@@ -324,7 +331,8 @@ function toMarkdown({ stamp, environment, pages, violations }) {
                 `${fmt(page.metrics['largest-contentful-paint'], 'ms')} | ` +
                 `${fmt(page.metrics['cumulative-layout-shift'], 'ratio')} | ` +
                 `${fmt(page.metrics['total-blocking-time'], 'ms')} | ` +
-                `${fmt(page.metrics['total-byte-weight'], 'bytes')} | ${page.requests} |`
+                `${fmt(page.metrics['total-byte-weight'], 'bytes')} | ${page.requests} | ` +
+                `${page.failures.length || '—'} |`
         );
     }
 
@@ -335,14 +343,29 @@ function toMarkdown({ stamp, environment, pages, violations }) {
         lines.push(`| ${key} | ${fmt(limit, unitFor(key))} |`);
     }
 
-    if (violations.length === 0) {
-        lines.push('', '**Result: every page is inside budget.**');
+    if (violations.length === 0 && (!environment.strict || strictFailures.length === 0)) {
+        lines.push(
+            '',
+            `**Result: every page is inside budget${environment.strict ? ' and every audit passes' : ''}.**`
+        );
     } else {
-        lines.push('', '## Violations', '');
-        for (const item of violations) {
+        if (violations.length > 0) {
+            lines.push('', '## Violations', '');
+            for (const item of violations) {
+                lines.push(
+                    `- \`${item.path}\` — **${item.metric}** ${fmt(item.actual, item.unit)} ` +
+                        `(limit ${fmt(item.limit, item.unit)})`
+                );
+            }
+        }
+
+        if (environment.strict && strictFailures.length > 0) {
             lines.push(
-                `- \`${item.path}\` — **${item.metric}** ${fmt(item.actual, item.unit)} ` +
-                    `(limit ${fmt(item.limit, item.unit)})`
+                '',
+                '## Result: failed audits',
+                '',
+                `Strict mode treats a failed audit as a failure even when its score clears the budget. ` +
+                    `${strictFailures.length} page(s) still fail.`
             );
         }
     }
@@ -451,12 +474,19 @@ try {
         pages.push(page);
         violations.push(...compare(path, page).map((item) => ({ ...item, path })));
 
-        const status = violations.some((item) => item.path === path) ? 'FAIL' : 'ok';
+        const failed = violations.some((item) => item.path === path) || (strict && page.failures.length > 0);
+        const status = failed ? 'FAIL' : 'ok';
+
+        // The failed-audit count is printed even when it does not fail the run:
+        // hiding it behind a passing budget is exactly how a contrast failure
+        // stayed invisible through a green report.
         console.log(
             `${status.padEnd(5)} ${path.padEnd(14)} perf ${String(page.scores.performance).padStart(3)} ` +
+                `a11y ${String(page.scores.accessibility).padStart(3)} ` +
                 `lcp ${fmt(page.metrics['largest-contentful-paint'], 'ms').padStart(8)} ` +
                 `cls ${fmt(page.metrics['cumulative-layout-shift'], 'ratio')} ` +
-                `tbt ${fmt(page.metrics['total-blocking-time'], 'ms').padStart(7)}`
+                `tbt ${fmt(page.metrics['total-blocking-time'], 'ms').padStart(7)} ` +
+                `audits ${page.failures.length}`
         );
     }
 } finally {
@@ -477,11 +507,14 @@ const environment = {
     node: process.version,
     runs,
     relax,
+    strict,
 };
 
 mkdirSync(outDir, { recursive: true });
 
-const report = { stamp, environment, budgets: config.budgets, pages, violations };
+const strictFailures = pages.filter((page) => page.failures.length > 0);
+
+const report = { stamp, environment, budgets: config.budgets, pages, violations, strictFailures };
 
 writeFileSync(resolve(outDir, 'latest.json'), `${JSON.stringify(report, null, 2)}\n`);
 writeFileSync(resolve(outDir, 'latest.md'), toMarkdown(report));
@@ -493,5 +526,15 @@ if (violations.length > 0) {
     for (const item of violations) {
         console.error(`  ${item.path} ${item.metric} ${fmt(item.actual, item.unit)} > ${fmt(item.limit, item.unit)}`);
     }
+}
+
+if (strictFailures.length > 0) {
+    console.error(`\n${strictFailures.length} page(s) with failed audits:`);
+    for (const page of strictFailures) {
+        console.error(`  ${page.path}: ${page.failures.map((item) => item.id).join(', ')}`);
+    }
+}
+
+if (violations.length > 0 || strictFailures.length > 0) {
     process.exit(1);
 }

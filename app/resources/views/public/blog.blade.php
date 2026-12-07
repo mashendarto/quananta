@@ -37,7 +37,7 @@
                                      class="w-full h-64 object-cover">
                             @endif
                             <div class="p-6 sm:p-8">
-                                <p class="text-xs font-semibold uppercase tracking-wide text-accent mb-2">{{ __('site.blog.featured') }}</p>
+                                <p class="text-xs font-semibold uppercase tracking-wide text-accent-800 dark:text-accent mb-2">{{ __('site.blog.featured') }}</p>
                                 <h2 class="font-heading text-2xl sm:text-3xl font-bold text-primary dark:text-white mb-3">
                                     <a href="{{ localized_route('blog.show', $featuredPost) }}" class="hover:underline">{{ $featuredPost->title }}</a>
                                 </h2>

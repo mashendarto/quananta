@@ -1,9 +1,10 @@
 {
     "pages": ["/", "/services", "/blog", "/case-studies", "/team", "/about"],
     "runs": 3,
+    "strict": true,
     "budgets": {
         "performance": 95,
-        "accessibility": 95,
+        "accessibility": 100,
         "best-practices": 100,
         "seo": 100,
         "first-contentful-paint": 2000,

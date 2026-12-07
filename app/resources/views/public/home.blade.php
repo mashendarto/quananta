@@ -261,7 +261,7 @@
                     <h3 class="font-heading text-lg font-semibold text-primary dark:text-white">
                         {{ $member->name }}
                     </h3>
-                    <p class="text-sm text-accent-700 dark:text-accent font-medium">
+                    <p class="text-sm text-accent-800 dark:text-accent font-medium">
                         {{ $member->role }}
                     </p>
                 </div>
