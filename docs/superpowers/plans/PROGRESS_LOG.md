@@ -1161,3 +1161,125 @@ Dipulihkan → **PASSED** (63 assertions).
 - Image WebP (`registerMediaConversions`), caching database + observer invalidation, Lighthouse baseline.
 
 ---
+
+## 2026-12-07 - Task 3.2 Tahap 4: Caching Database + Invalidasi
+
+**Session Type**: Performance  
+**Tasks**: Task 3.2 — caching query data + observer invalidation  
+**Status**: ✅ DONE — 475 test pass, Pint PASS, PHPStan 0 error
+
+### Keputusan desain: cache **data**, bukan HTML
+
+HTML tidak di-cache karena setiap respons memuat **nonce CSP**, **token CSRF**, dan state
+session. Meng-cache HTML berarti membocorkan nonce/token antar pengunjung. Yang di-cache
+adalah hasil query Eloquent — model bersifat *locale-agnostic* (Spatie Translatable
+menerjemahkan saat atribut diakses), jadi satu koleksi bisa melayani dua bahasa.
+
+**Kunci cache tetap memuat locale** (`content:{locale}:v{version}:{name}`). Alasannya:
+sebagian nilai sudah menjadi string saat masuk cache — `pluck('tags')` dan daftar kategori
+menerapkan locale aktif — sehingga kunci tanpa locale akan menyajikan label Indonesia ke
+pengunjung Inggris. Ada test khusus untuk ini.
+
+### Invalidasi: satu penghitung versi global
+
+`App\Support\ContentCache`:
+- `version()` — membaca `content:version` dari cache (default 1).
+- `bump()` — `cache()->forever()` (bukan `put()`) supaya penghitung tidak pernah kedaluwarsa
+  dan fragmen versi lama tidak bisa muncul lagi.
+- `remember($name, $cb)` — kunci `content:{locale}:v{n}:{name}`, TTL 900 detik.
+
+`App\Observers\ContentCacheObserver` di-daemon pada **Service, CaseStudy, BlogPost,
+TeamMember, Page, dan Media**. Satu edit memengaruhi beberapa halaman sekaligus (home,
+listing, footer, blok terkait), jadi penghitung global lebih aman daripada penghitung
+per-resource yang bisa melewatkan kunci. TTL 15 menit hanya jaring pengaman.
+
+**Media ikut di-observe** karena menambah/mengganti gambar mengubah hasil
+`getFirstMediaUrl()` tanpa menyentuh model pemiliknya — kasus yang mudah terlewat.
+
+Audit mass-update: semua penulisan admin memakai instance model (`$model->update()`,
+`$model->delete()`, `$page->save()`), tidak ada `Model::where(...)->update()` yang melewati
+event. Jadi tidak ada celah invalidasi.
+
+### Perubahan controller
+
+| Halaman | Yang di-cache |
+|---|---|
+| `/` | `home` (services + 3 case study + 4 tim + 3 post) |
+| `/services` | `services` (daftar penuh; filter `?q=` dilakukan in-memory setelahnya) |
+| `/blog` | `blog` (semua post + tags + kategori; featured + paginasi dihitung in-memory) |
+| `/case-studies` | `services` + `case-studies` (filter service/pencarian in-memory) |
+| `/team` | `team` |
+| `/about` | `about` (halaman + 4 tim) |
+| `/contact` | `services` saja — **HTML form tidak di-cache**, jadi CSRF aman |
+
+**Paginator sengaja tidak di-cache.** Paginator menyimpan nomor halaman dan query string
+request ke dalam objeknya; meng-cache-nya akan menyajikan tautan halaman yang salah ke
+request lain. Yang di-cache adalah koleksi penuh, lalu `forPage()` dijalankan per request.
+
+`FooterComposer` sekarang membaca entri `services` yang sama dari cache (bukan query
+sendiri), sehingga footer di halaman yang tidak memuat services tetap 0 query saat hangat.
+
+### Hasil terukur (cache database, skrip `cacheproof.php`)
+
+| Halaman | Cold (miss) | Warm (hit) | Query konten saat warm |
+|---|---|---|---|
+| `/` | 13 | **4** | **0** |
+| `/services` | 6 | **4** | **0** |
+| `/blog` | 11 | **6** | **0** |
+| `/case-studies` | 10 | **6** | **0** |
+| `/team` | 9 | **6** | **0** |
+| `/about` | 10 | **6** | **0** |
+| `/contact` | 4 | **4** | **0** |
+
+Empat query sisa pada request hangat: baca session, baca `content:version`, baca 1–2 fragmen
+cache, tulis session. **Nol query konten.** Cold request menambah 2–3 query cache
+(baca versi + tulis fragmen).
+
+Contoh nyata isi request hangat `/`:
+```
+select * from "sessions" where "id" = ? limit 1
+select * from "cache" where "key" in (?)
+select * from "cache" where "key" in (?)
+update "sessions" set "payload" = ?, ...
+```
+
+### Test regresi (baru — `tests/Feature/Performance/CacheTest.php`, 11 test)
+1. Request `/` kedua dilayani cache (0 query konten).
+2. Request `/services` kedua dilayani cache.
+3. Request `/team` kedua dilayani cache **termasuk footer** (composer membaca cache).
+4. Service baru → homepage langsung menampilkan.
+5. Ubah judul service → listing langsung berubah, judul lama hilang.
+6. Hapus post → hilang dari listing.
+7. Publikasikan draft → muncul di request berikutnya.
+8. Tambah media ke anggota tim → URL gambar muncul di request berikutnya.
+9. Entri terpisah per locale (kategori `Manajemen Risiko` vs `Risk Management`).
+10. Penghitung versi naik setiap ada perubahan konten.
+11. Kunci versi tidak pernah kedaluwarsa.
+
+### Bukti RED → GREEN
+Menonaktifkan registrasi observer sementara → 3 test invalidasi **FAILED**
+(service baru, judul berubah, post terhapus). Dipulihkan → **PASSED**.
+
+### Verifikasi
+| Gate | Hasil |
+|---|---|
+| Pest | **475 passed** (1.538 assertions), 0 failed — naik dari 464 (+11) |
+| Pint | PASS |
+| PHPStan L5 | [OK] No errors |
+| ESLint | PASS |
+| Vite build | PASS (300 ms) |
+
+### Catatan / batasan yang disadari
+- Pembacaan `content:version` menambah **1 query per request**. Saya **tidak** memoize-nya
+  per request: instance `ContentCache` bukan singleton, dan memo di proses panjang
+  (queue/Octane) bisa membuat versi basi selamanya. Satu query ini harga dari invalidasi
+  yang benar.
+- Cache menyimpan koleksi penuh per resource. Untuk skala situs ini (puluhan record) tidak
+  masalah; kalau konten tumbuh ribuan, perlu cache per halaman.
+- Deploy yang mengosongkan cache akan mengembalikan versi ke 1 — aman, karena fragmen lama
+  ikut terhapus di store yang sama.
+
+### Lanjutan
+- Image WebP (`registerMediaConversions`), Lighthouse baseline.
+
+---
