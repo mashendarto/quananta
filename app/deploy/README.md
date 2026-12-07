@@ -1,4 +1,4 @@
-# Deploy notes — assets and media (Task 3.2)
+# Deploy notes — assets, media, and security (Tasks 3.2 and 3.4)
 
 Two steps are easy to forget and both fail silently in the browser.
 
@@ -44,3 +44,60 @@ php artisan cache:clear
 
 Content edits invalidate the cache on their own, but a deploy that changes how
 a fragment is built should not serve the old shape until the TTL expires.
+
+## 5. Security environment variables (Task 3.4)
+
+These are off by default and each one is silently degraded if omitted.
+
+### Behind a reverse proxy: `TRUSTED_PROXIES`
+
+If TLS terminates at Cloudflare, Nginx, or a load balancer, PHP receives plain
+HTTP. Without `TRUSTED_PROXIES`, Laravel ignores `X-Forwarded-Proto`, so
+`$request->secure()` is false and **HSTS is never sent**. Set it to the proxy
+addresses (never to `*` on a host reachable directly):
+
+```dotenv
+# Comma-separated IPs or CIDRs
+TRUSTED_PROXIES=10.0.0.0/8,172.16.0.0/12
+
+# Or, when the app is only reachable through the proxy:
+TRUSTED_PROXIES=*
+```
+
+The forwarded headers honoured are `X-Forwarded-For`, `-Host`, `-Port`, and
+`-Proto`. `X-Forwarded-For` is what rate limiting keys on, so a wrong value
+either lumps all users into one bucket or lets a client spoof its address.
+
+### HTTPS-only cookies: `SESSION_SECURE_COOKIE`
+
+Set `SESSION_SECURE_COOKIE=true` in production. Leaving it unset lets the
+session cookie travel over plain HTTP, which defeats the point of HSTS.
+
+```dotenv
+SESSION_SECURE_COOKIE=true
+SESSION_SAME_SITE=lax
+SESSION_ENCRYPT=true   # optional; encrypts the cookie payload server-side
+```
+
+### Keep Telescope off: `TELESCOPE_ENABLED`
+
+Telescope records request payloads, including form bodies and headers. It is
+disabled by default (`TELESCOPE_ENABLED=false` in `.env.example`). If it must
+run in production, fill the `viewTelescope` gate's email allowlist in
+`TelescopeServiceProvider` first: the list ships empty, which grants nobody
+access — not everybody.
+
+### Uploads
+
+Admin image uploads are validated server-side, not only in the form:
+
+| Check | Value |
+|---|---|
+| MIME types | `image/jpeg`, `image/png`, `image/webp` (SVG excluded: stored XSS) |
+| Extensions | `.jpg`, `.jpeg`, `.png`, `.webp` |
+| Size | max 5 MB |
+| Dimensions | 200×200 to 4000×4000 px |
+| Target | allowlisted content model + collection |
+
+PHP's own `upload_max_filesize` and `post_max_size` should be at least 6 MB so
+the framework-level check is the one that produces the error message.

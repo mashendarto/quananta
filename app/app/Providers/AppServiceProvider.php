@@ -9,9 +9,13 @@ use App\Models\Service;
 use App\Models\TeamMember;
 use App\Observers\ContentCacheObserver;
 use App\View\Composers\FooterComposer;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class AppServiceProvider extends ServiceProvider
@@ -29,6 +33,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        $this->configureRateLimiting();
+
         // Footer service links are shared from a composer instead of a query
         // inside the Blade template (one query per request, not per render).
         View::composer('partials.footer', FooterComposer::class);
@@ -46,5 +52,29 @@ class AppServiceProvider extends ServiceProvider
         Validator::replacer('before_or_now', function ($message, $attribute, $rule, $parameters) {
             return str_replace(':attribute', $attribute, 'Tanggal :attribute tidak boleh di masa depan.');
         });
+    }
+
+    /**
+     * Named rate limiters.
+     *
+     * `public` is a blunt instrument against scraping and floods: generous
+     * enough that a shared office NAT or a crawler never trips it, strict
+     * enough that a single host cannot enumerate the site at will.
+     *
+     * `login` has two buckets. The per-IP one stops one host from hammering
+     * the form. The per-email one is the one that matters: keyed by email
+     * alone, it survives a botnet rotating addresses, which is the only way a
+     * password guess at one account stays cheap. The trade-off is a deliberate
+     * one — an attacker can lock a known email out for a minute at a time, and
+     * a one-minute lockout is cheaper than a guessed password.
+     */
+    protected function configureRateLimiting(): void
+    {
+        RateLimiter::for('public', fn (Request $request) => Limit::perMinute(300)->by($request->ip()));
+
+        RateLimiter::for('login', fn (Request $request) => [
+            Limit::perMinute(20)->by('ip:'.$request->ip()),
+            Limit::perMinute(5)->by('email:'.Str::lower((string) $request->input('email'))),
+        ]);
     }
 }

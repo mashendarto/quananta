@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\CaseStudyController;
 use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\SecurityController;
 use App\Http\Controllers\Admin\ServiceController;
@@ -48,17 +49,17 @@ $registerPublicRoutes = function () {
 };
 
 // Sitemap & Robots (Outside locale groups)
-Route::get('/sitemap.xml', [PublicFrontendController::class, 'sitemap'])->name('sitemap');
-Route::get('/robots.txt', [PublicFrontendController::class, 'robots'])->name('robots');
+Route::get('/sitemap.xml', [PublicFrontendController::class, 'sitemap'])->name('sitemap')->middleware('throttle:public');
+Route::get('/robots.txt', [PublicFrontendController::class, 'robots'])->name('robots')->middleware('throttle:public');
 
 // Grup EN — /en/...
 Route::prefix('en')
     ->name('en.')
-    ->middleware('setlocale:en')
+    ->middleware(['setlocale:en', 'throttle:public'])
     ->group($registerPublicRoutes);
 
 // Grup ID — tanpa prefix (locale bawaan)
-Route::middleware('setlocale')
+Route::middleware(['setlocale', 'throttle:public'])
     ->group($registerPublicRoutes);
 
 // Admin routes (authenticated and authorized)
@@ -82,6 +83,15 @@ Route::prefix('admin')
             ->name('security.2fa.confirm');
         Route::post('/security/two-factor/disable', [SecurityController::class, 'disable'])
             ->name('security.2fa.disable');
+        Route::post('/security/recovery-codes', [SecurityController::class, 'regenerateRecoveryCodes'])
+            ->name('security.recovery-codes.regenerate');
+
+        // Media uploads (validated, allowlisted target + collection)
+        Route::post('/media', [MediaController::class, 'store'])
+            ->name('media.store')
+            ->middleware('throttle:30,1');
+        Route::delete('/media/{media}', [MediaController::class, 'destroy'])
+            ->name('media.destroy');
 
         // Pages
         Route::resource('pages', PageController::class)
@@ -128,7 +138,7 @@ Route::prefix('admin')
 
         Route::post('/login', [AuthController::class, 'authenticate'])
             ->name('login')
-            ->middleware('throttle:5,1');
+            ->middleware('throttle:login');
 
         // Two-factor challenge (user is logged out until the code verifies)
         Route::get('/two-factor-challenge', [AuthController::class, 'showChallenge'])

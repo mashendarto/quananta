@@ -112,4 +112,10 @@
             </div>
         </form>
     </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow max-w-4xl mt-6 p-6">
+        <x-admin.media-field :model="$teamMember" target="team-member" collection="photo"
+                             label="Foto Profil"
+                             hint="JPEG, PNG, atau WebP. Maksimal 5 MB. Rasio potret (mis. 400×500) paling pas." />
+    </div>
 </x-admin-layout>

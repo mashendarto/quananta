@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Support\Totp;
+use App\Support\TwoFactor;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 
 class SecurityController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $user = auth()->user();
 
@@ -20,10 +23,11 @@ class SecurityController extends Controller
             'otpauthUri' => $user->two_factor_secret && $user->two_factor_confirmed_at === null
                 ? Totp::uri(config('app.name', 'Quananta'), $user->email, $user->two_factor_secret)
                 : null,
+            'recoveryCodesRemaining' => count($user->two_factor_recovery_codes ?? []),
         ]);
     }
 
-    public function enable(Request $request)
+    public function enable(Request $request): RedirectResponse
     {
         $user = auth()->user();
 
@@ -34,12 +38,14 @@ class SecurityController extends Controller
         $user->forceFill([
             'two_factor_secret' => Totp::generateSecret(),
             'two_factor_confirmed_at' => null,
+            'two_factor_last_used_step' => null,
+            'two_factor_recovery_codes' => null,
         ])->save();
 
         return back();
     }
 
-    public function confirm(Request $request)
+    public function confirm(Request $request): RedirectResponse
     {
         $request->validate(['code' => ['required', 'string', 'max:10']]);
         $user = auth()->user();
@@ -48,24 +54,63 @@ class SecurityController extends Controller
             return back();
         }
 
-        if (! Totp::verify((string) $user->two_factor_secret, $request->string('code')->toString())) {
+        $step = Totp::verifyStep((string) $user->two_factor_secret, $request->string('code')->toString());
+
+        if ($step === null) {
             throw ValidationException::withMessages(['code' => 'Kode tidak valid. Coba lagi.']);
         }
 
-        $user->forceFill(['two_factor_confirmed_at' => now()])->save();
+        $plainCodes = TwoFactor::generateRecoveryCodes();
 
-        return back()->with('status', 'Two-factor berhasil diaktifkan.');
+        $user->forceFill([
+            'two_factor_confirmed_at' => now(),
+            // The setup code is spent the moment it is accepted; otherwise
+            // whoever saw it could replay it at the login challenge.
+            'two_factor_last_used_step' => $step,
+            'two_factor_recovery_codes' => TwoFactor::hashRecoveryCodes($plainCodes),
+        ])->save();
+
+        // Flashed, so the plaintext exists for exactly one rendered page.
+        return back()
+            ->with('status', 'Two-factor berhasil diaktifkan.')
+            ->with('recovery_codes', $plainCodes);
     }
 
-    public function disable(Request $request)
+    public function disable(Request $request): RedirectResponse
     {
         $request->validate(['password' => ['required', 'current_password']]);
 
         auth()->user()->forceFill([
             'two_factor_secret' => null,
             'two_factor_confirmed_at' => null,
+            'two_factor_last_used_step' => null,
+            'two_factor_recovery_codes' => null,
         ])->save();
 
         return back()->with('status', 'Two-factor dinonaktifkan.');
+    }
+
+    /**
+     * Replace the recovery code set. Requires the password because the old
+     * codes are the only way back in if the authenticator is lost — a hijacked
+     * session must not be able to invalidate them silently.
+     */
+    public function regenerateRecoveryCodes(Request $request): RedirectResponse
+    {
+        $request->validate(['password' => ['required', 'current_password']]);
+
+        $user = auth()->user();
+
+        abort_unless($user->hasTwoFactorEnabled(), 403);
+
+        $plainCodes = TwoFactor::generateRecoveryCodes();
+
+        $user->forceFill([
+            'two_factor_recovery_codes' => TwoFactor::hashRecoveryCodes($plainCodes),
+        ])->save();
+
+        return back()
+            ->with('status', 'Recovery code baru dibuat. Kode lama tidak berlaku lagi.')
+            ->with('recovery_codes', $plainCodes);
     }
 }

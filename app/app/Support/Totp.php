@@ -31,21 +31,33 @@ class Totp
      */
     public static function verify(string $secret, string $code): bool
     {
+        return self::verifyStep($secret, $code) !== null;
+    }
+
+    /**
+     * Verify a code and return the time step it matched, or null.
+     *
+     * Callers that care about replay need the step, not just a boolean: a code
+     * stays valid for the whole 30s window, so accepting it twice is possible
+     * unless the last accepted step is remembered.
+     */
+    public static function verifyStep(string $secret, string $code): ?int
+    {
         $code = preg_replace('/\D/', '', $code) ?? '';
 
         if (strlen($code) !== 6) {
-            return false;
+            return null;
         }
 
         $counter = intdiv(time(), 30);
 
         foreach ([-1, 0, 1] as $offset) {
             if (hash_equals(self::code($secret, $counter + $offset), $code)) {
-                return true;
+                return $counter + $offset;
             }
         }
 
-        return false;
+        return null;
     }
 
     /** Current valid code — used by tests and local debugging only. */

@@ -11,6 +11,23 @@
             </div>
         @endif
 
+        @if (session('recovery_codes'))
+            <div class="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 dark:border-amber-700 dark:bg-amber-950/40">
+                <p class="text-sm font-semibold text-amber-900 dark:text-amber-100">
+                    Simpan kode pemulihan ini sekarang.
+                </p>
+                <p class="mt-1 text-sm text-amber-800 dark:text-amber-200">
+                    Setiap kode hanya bisa dipakai sekali, dan halaman ini tidak akan menampilkannya lagi.
+                    Simpan di tempat aman (password manager), bukan di komputer yang sama.
+                </p>
+                <ul class="mt-3 grid grid-cols-2 gap-2 font-mono text-sm text-amber-900 dark:text-amber-100">
+                    @foreach (session('recovery_codes') as $code)
+                        <li class="rounded bg-white/70 px-2 py-1 dark:bg-gray-900/60">{{ $code }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 space-y-6">
             <div class="flex items-start justify-between gap-6">
                 <div>
@@ -69,6 +86,32 @@
             @endif
 
             @if ($enabled)
+                <div class="border-t border-gray-200 pt-6 dark:border-gray-700">
+                    <h3 class="text-sm font-semibold text-gray-900 dark:text-white">Kode pemulihan</h3>
+                    <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                        Tersisa <span class="font-semibold">{{ $recoveryCodesRemaining }}</span> dari 8 kode.
+                        Gunakan salah satunya jika perangkat authenticator hilang.
+                    </p>
+
+                    <form method="POST" action="{{ route('admin.security.recovery-codes.regenerate') }}" class="mt-3 flex items-end gap-3">
+                        @csrf
+                        <div>
+                            <label for="recovery-password" class="block text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400">Konfirmasi password</label>
+                            <input id="recovery-password" name="password" type="password" autocomplete="current-password"
+                                   class="mt-1 w-64 rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                            @error('password')
+                                <p class="mt-1 text-xs text-red-600 dark:text-red-400">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <button type="submit" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700">
+                            Buat kode baru
+                        </button>
+                    </form>
+                    <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                        Membuat kode baru akan membatalkan semua kode lama.
+                    </p>
+                </div>
+
                 <form method="POST" action="{{ route('admin.security.2fa.disable') }}" class="flex items-end gap-3 border-t border-gray-200 pt-6 dark:border-gray-700">
                     @csrf
                     <div>

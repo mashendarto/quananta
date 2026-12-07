@@ -148,4 +148,64 @@
             </div>
         </form>
     </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow max-w-4xl mt-6 p-6 space-y-6">
+        <x-admin.media-field :model="$caseStudy" target="case-study" collection="featured_image"
+                             label="Gambar Utama (Featured Image)" />
+
+        @if ($caseStudy)
+            <div>
+                <span class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Galeri</span>
+
+                @php($gallery = $caseStudy->getMedia('gallery'))
+
+                @if ($gallery->isNotEmpty())
+                    <div class="flex flex-wrap gap-3 mb-3">
+                        @foreach ($gallery as $item)
+                            <div class="relative">
+                                <img src="{{ $item->getUrl() }}" alt=""
+                                     class="h-24 w-24 rounded-lg object-cover border border-gray-200 dark:border-gray-700">
+                                <form action="{{ route('admin.media.destroy', $item) }}" method="POST"
+                                      onsubmit="return confirm('Hapus gambar ini?')"
+                                      class="absolute -top-2 -right-2">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" aria-label="Hapus gambar galeri"
+                                            class="h-6 w-6 rounded-full bg-red-600 text-white text-xs leading-none hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+                                        &times;
+                                    </button>
+                                </form>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+
+                <form action="{{ route('admin.media.store') }}" method="POST" enctype="multipart/form-data"
+                      class="flex flex-wrap items-end gap-3">
+                    @csrf
+                    <input type="hidden" name="target" value="case-study">
+                    <input type="hidden" name="target_id" value="{{ $caseStudy->getKey() }}">
+                    <input type="hidden" name="collection" value="gallery">
+
+                    <div class="flex-1 min-w-56">
+                        <label for="file-case-study-gallery" class="block text-sm text-gray-600 dark:text-gray-400 mb-1">
+                            Tambah ke galeri
+                        </label>
+                        <input type="file" id="file-case-study-gallery" name="file" required
+                               accept="image/jpeg,image/png,image/webp"
+                               class="block w-full text-sm text-gray-700 dark:text-gray-300 file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 file:cursor-pointer">
+                    </div>
+
+                    <button type="submit"
+                            class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-colors">
+                        Unggah
+                    </button>
+                </form>
+
+                <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                    JPEG, PNG, atau WebP. Maksimal 5 MB, 200–4000 piksel per sisi.
+                </p>
+            </div>
+        @endif
+    </div>
 </x-admin-layout>

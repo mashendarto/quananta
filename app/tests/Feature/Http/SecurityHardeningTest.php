@@ -41,6 +41,20 @@ test('nonces differ between requests', function () {
     expect($a[1])->not->toBe($b[1]);
 });
 
+test('script-src requires the nonce outside the local environment', function () {
+    // The dev server needs 'unsafe-inline'; production must not. If this ever
+    // leaks into the non-local branch, inline script becomes executable and the
+    // nonce stops being a boundary.
+    $csp = $this->get('/')->headers->get('Content-Security-Policy');
+
+    preg_match('/script-src ([^;]+);/', $csp, $match);
+
+    expect($match[1])
+        ->toContain("'nonce-")
+        ->not->toContain("'unsafe-inline'")
+        ->not->toContain('*');
+});
+
 test('two-factor setup requires a valid TOTP code before it activates', function () {
     $user = User::factory()->create(['password' => Hash::make('secret-pass')])->assignRole('admin');
 

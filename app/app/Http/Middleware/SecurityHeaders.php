@@ -30,6 +30,10 @@ class SecurityHeaders
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
         $response->headers->set('X-XSS-Protection', '0');
         $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
+        // Nothing on this site is meant to be embedded or fetched cross-origin,
+        // so state that explicitly instead of leaving it to browser defaults.
+        $response->headers->set('Cross-Origin-Resource-Policy', 'same-origin');
+        $response->headers->set('X-Permitted-Cross-Domain-Policies', 'none');
 
         if ($request->secure()) {
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');

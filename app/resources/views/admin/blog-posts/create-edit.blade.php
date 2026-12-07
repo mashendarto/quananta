@@ -126,4 +126,9 @@
             </div>
         </form>
     </div>
+
+    <div class="bg-white dark:bg-gray-800 rounded-lg shadow max-w-4xl mt-6 p-6">
+        <x-admin.media-field :model="$blogPost" target="blog-post" collection="featured_image"
+                             label="Gambar Utama (Featured Image)" />
+    </div>
 </x-admin-layout>

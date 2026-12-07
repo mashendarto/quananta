@@ -5,7 +5,7 @@
         <div>
             <h2 class="mt-6 text-center text-3xl font-bold text-gray-900">Verifikasi Dua Faktor</h2>
             <p class="mt-2 text-center text-sm text-gray-600">
-                Masukkan kode 6 digit dari aplikasi authenticator Anda.
+                Masukkan kode 6 digit dari aplikasi authenticator Anda, atau salah satu kode pemulihan.
             </p>
         </div>
 
@@ -18,13 +18,12 @@
                     id="code"
                     name="code"
                     type="text"
-                    inputmode="numeric"
                     autocomplete="one-time-code"
-                    maxlength="6"
+                    maxlength="11"
                     required
                     autofocus
                     class="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                    placeholder="123456"
+                    placeholder="123456 atau ABCDE-FGHIJ"
                 />
                 @error('code')
                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>

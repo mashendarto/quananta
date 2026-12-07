@@ -40,5 +40,8 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
+        <!-- The test client connects from 127.0.0.1, which lets the proxy tests
+             send X-Forwarded-Proto and be believed. -->
+        <env name="TRUSTED_PROXIES" value="127.0.0.1"/>
     </php>
 </phpunit>
