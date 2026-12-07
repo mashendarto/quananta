@@ -37,6 +37,7 @@ return [
         'language_en' => 'English',
         'required' => 'required',
         'error_summary' => 'The form could not be sent. Please check the following:',
+        'main_navigation_mobile' => 'Main navigation (mobile)',
     ],
 
     'meta' => [

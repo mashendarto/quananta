@@ -37,6 +37,7 @@ return [
         'language_en' => 'English',
         'required' => 'wajib diisi',
         'error_summary' => 'Formulir belum bisa dikirim. Periksa isian berikut:',
+        'main_navigation_mobile' => 'Navigasi utama (seluler)',
     ],
 
     'meta' => [

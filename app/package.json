@@ -15,7 +15,8 @@
         "lighthouse:setup": "npm ci --prefix tools/perf",
         "lighthouse": "node tools/perf/run.mjs",
         "a11y:setup": "npm ci --prefix tools/a11y",
-        "a11y": "node tools/a11y/run.mjs"
+        "a11y": "node tools/a11y/run.mjs",
+        "a11y:serve": "bash tools/a11y/serve.sh"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",

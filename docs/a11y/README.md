@@ -6,10 +6,23 @@ checklist that no automated tool can replace.
 ```
 npm run a11y:setup   # once, installs axe-core + puppeteer-core in tools/a11y
 npm run a11y         # builds nothing — run `npm run build` first
+npm run a11y:serve   # boots the site at http://127.0.0.1:8123 for the manual pass
 ```
 
 The harness boots `php -S` with the same gzip router as the Lighthouse harness,
 reads every URL from `/sitemap.xml`, and writes `docs/a11y/latest.{md,json}`.
+
+## Manual screen-reader pass
+
+The automated pass cannot hear what a screen reader says. The Indonesian
+step-by-step checklist — VoiceOver and NVDA commands, expected heading outlines
+per page, expected landmark order, form-error steps, and a results table to
+paste into the approval record — is in
+[`manual-checklist-id.md`](./manual-checklist-id.md).
+
+Run it against `npm run a11y:serve`; the script pins `APP_URL`/`ASSET_URL` to
+the served origin so CSP does not blank out the images you are testing alt text
+on.
 
 ## What it checks
 
@@ -68,7 +81,8 @@ Use VoiceOver (macOS, `Cmd+F5`) or NVDA (Windows). Check:
 - The page announces one `h1`, then `h2`/`h3` in order. The footer sections are
   `h3`, not `h4`.
 - Landmarks are announced: `banner` (header), `main`, `navigation`, `contentinfo`
-  (footer).
+  (footer). The two navigation landmarks have distinct names — "Main navigation"
+  and "Main navigation (mobile)" — so the landmark list is unambiguous.
 - Images announce their alt text; decorative icons announce nothing.
 - The language switcher announces "ID — Bahasa Indonesia" / "EN — English", not
   just "ID".

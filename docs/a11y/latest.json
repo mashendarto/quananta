@@ -1,6 +1,6 @@
 {
-  "stamp": "2026-12-07T08:11:07Z",
-  "baseUrl": "http://127.0.0.1:60343",
+  "stamp": "2026-12-07T08:40:13Z",
+  "baseUrl": "http://127.0.0.1:61534",
   "axe": "4.14.1",
   "pagesAudited": 38,
   "totalViolations": 0,
@@ -45,13 +45,13 @@
     {
       "path": "/contact",
       "violations": [],
-      "stops": 74,
+      "stops": 73,
       "unreachable": []
     },
     {
       "path": "/en/contact",
       "violations": [],
-      "stops": 67,
+      "stops": 68,
       "unreachable": []
     },
     {

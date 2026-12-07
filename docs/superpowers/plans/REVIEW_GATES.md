@@ -862,7 +862,7 @@ Laporan tersimpan di `docs/a11y/latest.{md,json}`.
 | `aria-current` pada language switcher | `"locale"` — bukan token ARIA yang sah, tidak dibaca AT | `"true"` |
 | `label-content-name-mismatch` pada language switcher (WCAG 2.5.3) | `aria-label="Bahasa Indonesia"`, teks terlihat "ID" tidak termuat | `aria-label="ID — Bahasa Indonesia"` |
 | Navigasi tidak menandai halaman aktif | tidak ada | `aria-current="page"` di desktop + mobile, termasuk halaman detail (`services*`) |
-| Label navigasi mobile | hardcoded `"Mobile navigation"` | `__('site.a11y.main_navigation')` |
+| Label navigasi mobile | hardcoded `"Mobile navigation"` | `__('site.a11y.main_navigation')`, lalu dipisah menjadi "Navigasi utama (seluler)" karena dua landmark bernama sama membingungkan daftar landmark |
 | Form kontak: error tidak terhubung ke field | `<p>` error lepas, tidak dibacakan | `aria-describedby` + `aria-invalid` + `id` per field |
 | Form kontak: kegagalan submit tidak diumumkan | tidak ada | ringkasan error `role="alert"` di atas form |
 | Form kontak: tanda wajib hanya visual | `*` tanpa teks | `*` `aria-hidden` + teks sr-only "(wajib diisi)" |
@@ -876,7 +876,11 @@ Laporan tersimpan di `docs/a11y/latest.{md,json}`.
 
 **CI:** job `a11y` (blocking, bukan `continue-on-error`) menjalankan axe + Tab walk di setiap push/PR. Berbeda dari Lighthouse yang tetap mingguan/non-blocking karena axe deterministik (membaca DOM, bukan timing).
 
-**Batas jujur:** uji screen reader (VoiceOver/NVDA) tidak bisa dijalankan dari lingkungan ini. Checklist manual lengkap — keyboard-only dan screen reader — ada di `docs/a11y/README.md` dan **harus dieksekusi manusia** sebelum Gate 3 ditandatangani. Admin panel tidak termasuk cakupan harness maupun checklist ini.
+**Batas jujur:** uji screen reader (VoiceOver/NVDA) tidak bisa dijalankan dari lingkungan ini. Checklist manual lengkap — keyboard-only dan screen reader — ada di `docs/a11y/manual-checklist-id.md` dan **harus dieksekusi manusia** sebelum Gate 3 ditandatangani. Situs bisa dinyalakan dengan `npm run a11y:serve` (`http://127.0.0.1:8123`, build produksi, `APP_URL` dikunci ke origin yang sama agar CSP tidak memblokir gambar). Admin panel tidak termasuk cakupan harness maupun checklist ini.
+
+### Task 3.3 — Status approval
+
+Menunggu uji manual. Tabel bukti ada di `docs/a11y/manual-checklist-id.md` §6; hasilnya ditempel ke *Approval Record* Gate 3 sebagai kondisi approval.
 
 ### Verification:
 ```bash

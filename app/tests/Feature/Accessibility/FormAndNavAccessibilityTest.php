@@ -106,6 +106,20 @@ test('navigation marks the current page for both layouts', function () {
     expect($detail)->toContain('aria-current="page"');
 });
 
+test('the two navigation landmarks have distinct names', function () {
+    $html = $this->get(route('home'))->assertOk()->getContent();
+
+    // Two <nav> elements with the same accessible name make "navigate to
+    // navigation" ambiguous in a screen reader's landmark list, so the mobile
+    // one is named separately.
+    preg_match_all('/<nav\b[^>]*aria-label="([^"]+)"/', $html, $matches);
+
+    expect($matches[1])->toHaveCount(2)
+        ->and(array_unique($matches[1]))->toHaveCount(2)
+        ->and($matches[1])->toContain(__('site.a11y.main_navigation'))
+        ->and($matches[1])->toContain(__('site.a11y.main_navigation_mobile'));
+});
+
 test('the skip link targets the main landmark', function () {
     $html = $this->get(route('home'))->assertOk()->getContent();
 

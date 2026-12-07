@@ -1704,13 +1704,25 @@ Checklist lengkapnya — keyboard-only dan screen reader, per halaman — ada di
 Admin panel tidak termasuk cakupan. Lighthouse a11y 100 + axe 0 **bukan** bukti situs
 ramah pembaca layar; itu hanya bukti tidak ada pelanggaran yang bisa dideteksi mesin.
 
+### Akses uji manual
+
+- `npm run a11y:serve` → `http://127.0.0.1:8123` dengan build produksi + router gzip,
+  `APP_URL`/`ASSET_URL` dikunci ke origin yang sama supaya CSP tidak memblokir gambar
+  saat menguji alt text.
+- `docs/a11y/manual-checklist-id.md` — panduan berbahasa Indonesia: perintah VoiceOver
+  dan NVDA, outline heading yang diharapkan per halaman, urutan landmark, langkah uji
+  error form, serta tabel hasil untuk ditempel ke *Approval Record*.
+- Menemukan satu defect lagi saat menyiapkan uji ini: dua landmark `<nav>` memakai nama
+  aksesibel yang sama ("Navigasi utama"), sehingga daftar landmark membingungkan. Nav
+  mobile sekarang bernama "Navigasi utama (seluler)"; dijaga test baru.
+
 ### Verifikasi
 | Gate | Hasil |
 |---|---|
 | axe-core (38 URL) | **0 violation** |
 | Tab walk (38 URL) | **0 focus stop tanpa indikator** |
 | Lighthouse (strict) | A11y **100** ×6, 0 audit gagal |
-| Pest | **498 passed** (1.785 assertions) — naik dari 491 (+7) |
+| Pest | **499 passed** (1.790 assertions) — naik dari 491 (+8) |
 | Pint | PASS |
 | PHPStan L5 | [OK] No errors |
 | ESLint | PASS |
