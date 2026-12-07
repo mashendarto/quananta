@@ -24,6 +24,17 @@ class ContactSubmissionRequest extends FormRequest
         ];
     }
 
+    /**
+     * Strip markup from free-text lead fields (defense in depth; output is
+     * already escaped by Blade). Contact details never legitimately need tags.
+     */
+    protected function prepareForValidation(): void
+    {
+        $this->merge(collect($this->only(['name', 'phone', 'company', 'message']))
+            ->map(fn ($value) => is_string($value) ? trim(strip_tags($value)) : $value)
+            ->all());
+    }
+
     public function messages(): array
     {
         return [

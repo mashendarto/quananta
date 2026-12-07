@@ -4,18 +4,24 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\View;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Adds baseline security headers to every response.
+ * Baseline security headers for every response.
  *
- * Content-Security-Policy is intentionally deferred to the hardening phase
- * (Task 3.4) where it can be tuned per page with nonce support.
+ * Content-Security-Policy uses a per-request nonce for inline scripts
+ * (JSON-LD blocks). Alpine.js needs 'unsafe-eval' because it evaluates
+ * x-* attribute expressions with the Function constructor.
  */
 class SecurityHeaders
 {
     public function handle(Request $request, Closure $next): Response
     {
+        $nonce = base64_encode(random_bytes(16));
+        $request->attributes->set('csp_nonce', $nonce);
+        View::share('cspNonce', $nonce);
+
         $response = $next($request);
 
         $response->headers->set('X-Content-Type-Options', 'nosniff');
@@ -23,6 +29,32 @@ class SecurityHeaders
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
         $response->headers->set('X-XSS-Protection', '0');
+        $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
+
+        if ($request->secure()) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+        }
+
+        $scriptSrc = "'self' 'nonce-{$nonce}' 'unsafe-eval' https://challenges.cloudflare.com";
+
+        // Vite dev server serves modules from another origin; allow it locally only.
+        if (app()->environment('local')) {
+            $scriptSrc .= " http://localhost:5173 http://127.0.0.1:5173 'unsafe-inline'";
+        }
+
+        $csp = "default-src 'self'; "
+            ."script-src {$scriptSrc}; "
+            ."style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            ."font-src 'self' https://fonts.gstatic.com; "
+            ."img-src 'self' data: https: blob:; "
+            ."frame-src 'self' https://challenges.cloudflare.com https://*.openstreetmap.org; "
+            ."connect-src 'self' https://challenges.cloudflare.com; "
+            ."base-uri 'self'; "
+            ."form-action 'self'; "
+            ."object-src 'none'; "
+            ."frame-ancestors 'none'";
+
+        $response->headers->set('Content-Security-Policy', $csp);
 
         return $response;
     }

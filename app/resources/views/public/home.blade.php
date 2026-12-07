@@ -4,7 +4,7 @@
 @section('meta_description', __('site.meta.default_description'))
 
 @push('head')
-    <script type="application/ld+json">
+    <script type="application/ld+json" nonce="{{ $cspNonce }}">
         {!! json_encode([
             '@context' => 'https://schema.org',
             '@graph' => [

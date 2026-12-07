@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CaseStudyController;
 use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PageController;
+use App\Http\Controllers\Admin\SecurityController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\PublicPageController as PublicFrontendController;
@@ -72,6 +73,16 @@ Route::prefix('admin')
         Route::get('/profile', fn () => view('admin.profile'))
             ->name('profile.edit');
 
+        // Security (Task 3.4) — two-factor authentication management
+        Route::get('/security', [SecurityController::class, 'index'])
+            ->name('security.index');
+        Route::post('/security/two-factor/enable', [SecurityController::class, 'enable'])
+            ->name('security.2fa.enable');
+        Route::post('/security/two-factor/confirm', [SecurityController::class, 'confirm'])
+            ->name('security.2fa.confirm');
+        Route::post('/security/two-factor/disable', [SecurityController::class, 'disable'])
+            ->name('security.2fa.disable');
+
         // Pages
         Route::resource('pages', PageController::class)
             ->names('pages');
@@ -117,5 +128,12 @@ Route::prefix('admin')
 
         Route::post('/login', [AuthController::class, 'authenticate'])
             ->name('login')
+            ->middleware('throttle:5,1');
+
+        // Two-factor challenge (user is logged out until the code verifies)
+        Route::get('/two-factor-challenge', [AuthController::class, 'showChallenge'])
+            ->name('two-factor.challenge');
+        Route::post('/two-factor-challenge', [AuthController::class, 'verifyChallenge'])
+            ->name('two-factor.verify')
             ->middleware('throttle:5,1');
     });
