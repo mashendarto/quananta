@@ -1017,3 +1017,76 @@ Figtree 400/500/600/700, Merriweather 400/700 (total ≈ 144 kB, 6 request same-
 - Cache headers `.htaccess`, image WebP, caching database, Lighthouse baseline.
 
 ---
+
+## 2026-12-07 - Task 3.2 Tahap 1: Query Optimization (N+1 Media + Footer)
+
+**Session Type**: Performance  
+**Tasks**: Task 3.2 — query optimization  
+**Status**: ✅ DONE — 456 test pass, Pint PASS, PHPStan 0 error
+
+### Masalah (terukur, bukan asumsi)
+Pengukuran `DB::listen` pada DB lokal (5 service, 3 case study, 4 tim, 4 post, 10 media):
+
+| Halaman | Sebelum | Media query | Sesudah | Media query |
+|---|---|---|---|---|
+| `/` | 18 | 10 | **10** | **3** |
+| `/services` | 5 | 0 | **3** | 0 |
+| `/blog` | 13 | — | **10** | 2 |
+| `/case-studies` | 10 | — | **6** | 1 |
+| `/team` | 9 | — | **5** | 1 |
+| `/about` | 10 | — | **6** | 1 |
+| `/contact` | 5 | 0 | **3** | 0 |
+
+Angka dev menyertakan 2 query session (driver `database`); di test (driver `array`)
+homepage hanya **7 query konten**. Penyebab:
+1. **N+1 media** — `getFirstMediaUrl()` memicu satu query `media` per record (10 query di home).
+2. **Footer query ganda** — `partials/footer.blade.php` menjalankan query `services` sendiri di setiap halaman, menduplikasi data controller.
+3. **Over-fetching** — `home()` mengambil semua case study/tim padahal view hanya menampilkan 3/4.
+
+### Perbaikan
+- `PublicPageController` — `->with('media')` pada semua listing yang memakai `getFirstMediaUrl`
+  (home: case study/tim/post; about; team; case-studies; blog + pagination; blog tag/kategori;
+  related posts; related case studies di service detail).
+- `->limit(3)` / `->limit(4)` di `home()` (case study, tim) — sesuai jumlah yang dirender.
+- Ganti `orderBy('sort_order')` → scope `ordered()` (konsisten, satu sumber urutan).
+- **`App\View\Composers\FooterComposer`** (baru) — footer memakai `footerServices`; controller yang
+  sudah memuat services mengoper `$services->take(3)` (home, services, case-studies, contact),
+  halaman lain memakai `once()` sehingga tetap 1 query per request.
+- `partials/footer.blade.php` — hapus query inline.
+- `AppServiceProvider` — registrasi `View::composer('partials/footer', FooterComposer::class)`.
+
+### Catatan desain
+- Footer services di halaman `/services` diambil **sebelum** filter pencarian in-memory,
+  agar footer tetap menampilkan 3 layanan meski listing difilter.
+- Reuse eksplisit (`footerServices`) dipilih daripada menebak dari `$services` yang ada,
+  supaya tidak implicit dan tidak salah ambil data terfilter.
+
+### Test regresi (baru — `tests/Feature/Performance/QueryCountTest.php`, 6 test)
+1. Homepage query count ≤ 8.
+2. Homepage media query ≤ 3 (satu batch per tipe model, bukan per baris) — dengan 6 case study.
+3. `/team` dengan 6 anggota bermedia → tepat **1** query media.
+4. Footer tidak menghasilkan query `services` kedua di homepage.
+5. `/services` memakai satu query `services` untuk halaman + footer.
+6. Footer tetap merender tautan layanan di halaman yang tidak memuat services (`/team`).
+
+### Bukti RED → GREEN
+Menghapus `->with('media')` dari `team()` sementara → test #3 **FAILED** (6 query media, bukan 1).
+Dipulihkan → **PASSED**.
+
+### Verifikasi
+| Gate | Hasil |
+|---|---|
+| Pest | **456 passed** (1.448 assertions), 0 failed — naik dari 450 (+6) |
+| Pint | PASS |
+| PHPStan L5 | [OK] No errors |
+| ESLint | PASS |
+
+### Temuan di luar scope (dicatat, tidak diubah)
+- `admin/partials/sidebar.blade.php` menjalankan `ContactSubmission::where(...)->count()`
+  di setiap halaman admin; `admin/dashboard.blade.php` memanggil `Model::count()` langsung di view.
+  Ini perf admin, bukan Task 3.2 (publik) — kandidat perbaikan terpisah.
+
+### Lanjutan
+- Cache headers `.htaccess`, image WebP, caching database + observer invalidation, Lighthouse baseline.
+
+---
