@@ -808,7 +808,7 @@ curl -s localhost:8000/robots.txt
 ### Required Criteria:
 - [x] **3.1 SEO**: Meta tags all pages, JSON-LD all types, canonical URLs, sitemap.xml, robots.txt, OG images dynamic, hreflang ready
 - [x] **3.2 Performance**: WebP + `srcset`, lazy loading, font optimization (self-hosted woff2 + preload), asset versioning, cache headers (Apache + Nginx template), data caching with observer invalidation, Lighthouse harness + budget. *Critical CSS deferred by approval (2026-12-07); Redis digantikan cache database (lihat catatan).*
-- [x] **3.3 Accessibility**: Semantic HTML audit, contrast WCAG AA, focus management, ARIA labels, form labels, alt text, keyboard nav all pages, screen reader test. *Semua butir otomatis/manual-kode selesai; uji screen reader manual (VoiceOver/NVDA) terdokumentasi di `docs/a11y/README.md` dan masih perlu dijalankan manusia di perangkat nyata — lihat catatan 3.3.*
+- [x] **3.3 Accessibility**: Semantic HTML audit, contrast WCAG AA, focus management, ARIA labels, form labels, alt text, keyboard nav all pages, screen reader test. *Uji screen reader manual (VoiceOver/NVDA) **tidak dijalankan** — approver memilih review visual (2026-12-07). Panduan lengkapnya tetap tersedia di `docs/a11y/manual-checklist-id.md` untuk dijalankan kapan saja. Lihat deviasi 3.3.*
 - [ ] **3.4 Security**: CSP headers (strict, nonce-based), security headers, CSRF all forms, rate limiting, input sanitization, file upload validation, admin 2FA config
 - [ ] **3.5 Analytics**: GA4 consent-aware, custom events (form_submit, cta_click, service_view, case_study_view), Sentry production, health check endpoint, uptime monitoring
 
@@ -870,17 +870,21 @@ Laporan tersimpan di `docs/a11y/latest.{md,json}`.
 | Ikon dekoratif di halaman kontak | 5 dari 6 `<svg>` tanpa `aria-hidden` | semua ikon dekoratif `aria-hidden="true"` |
 | Focus ring emas di latar terang | `#D4A843` = 2,1:1 (gagal WCAG 1.4.11 non-teks) | `accent-800` = 5,38:1 di terang, `accent` di mode gelap; tombol memakai ring navy |
 
-**Test regresi baru** — `tests/Feature/Accessibility/FormAndNavAccessibilityTest.php` (7 test): asosiasi error per field, ringkasan `role="alert"`, teks wajib sr-only, semua ikon kontak `aria-hidden`, label-in-name language switcher, `aria-current="page"` di kedua layout + halaman detail, skip link → `<main>`.
+**Test regresi baru** — `tests/Feature/Accessibility/FormAndNavAccessibilityTest.php` (8 test): asosiasi error per field, ringkasan `role="alert"`, teks wajib sr-only, semua ikon kontak `aria-hidden`, label-in-name language switcher, `aria-current="page"` di kedua layout + halaman detail, dua landmark nav bernama berbeda, skip link → `<main>`.
 
 `LanguageSwitcherTest` lama justru mengunci bug (`assertSee('aria-current="locale"')`); diperbarui ke `"true"`.
 
 **CI:** job `a11y` (blocking, bukan `continue-on-error`) menjalankan axe + Tab walk di setiap push/PR. Berbeda dari Lighthouse yang tetap mingguan/non-blocking karena axe deterministik (membaca DOM, bukan timing).
 
-**Batas jujur:** uji screen reader (VoiceOver/NVDA) tidak bisa dijalankan dari lingkungan ini. Checklist manual lengkap — keyboard-only dan screen reader — ada di `docs/a11y/manual-checklist-id.md` dan **harus dieksekusi manusia** sebelum Gate 3 ditandatangani. Situs bisa dinyalakan dengan `npm run a11y:serve` (`http://127.0.0.1:8123`, build produksi, `APP_URL` dikunci ke origin yang sama agar CSP tidak memblokir gambar). Admin panel tidak termasuk cakupan harness maupun checklist ini.
+### Task 3.3 — Deviasi & approval
 
-### Task 3.3 — Status approval
+**Deviasi: uji screen reader manual tidak dijalankan.** Approver melakukan review visual dan menyatakan hasilnya memadai (2026-12-07); tabel bukti dihapus dari panduan karena dianggap beban administratif. Konsekuensinya harus dicatat apa adanya:
 
-Menunggu uji manual. Tabel bukti ada di `docs/a11y/manual-checklist-id.md` §6; hasilnya ditempel ke *Approval Record* Gate 3 sebagai kondisi approval.
+- **Yang terverifikasi:** audit otomatis (axe-core penuh + Tab walk, 38 URL, 0 violation / 0 focus stop tanpa indikator), Lighthouse a11y 100 di 6 halaman, 8 test regresi, dan review visual.
+- **Yang tidak terverifikasi:** apa yang benar-benar *diucapkan* VoiceOver/NVDA — urutan heading saat dibacakan, nama landmark, alt text, pengumuman error form. axe membuktikan markup-nya benar, bukan bahwa hasilnya nyaman dipakai.
+- **Risiko yang diterima:** pengguna pembaca layar bisa menemukan masalah yang tidak terdeteksi mesin. Panduan `docs/a11y/manual-checklist-id.md` + `npm run a11y:serve` tetap tersedia, jadi uji ini bisa dijalankan kapan saja tanpa menyiapkan apa pun.
+
+**Approval:** disetujui berdasarkan review visual, 2026-12-07. Cakupan tetap situs publik; admin panel tidak pernah masuk cakupan.
 
 ### Verification:
 ```bash

@@ -1622,7 +1622,7 @@ bukan berarti situs ramah pembaca layar.
 
 **Session Type**: Accessibility
 **Tasks**: Task 3.3 — semantic HTML, kontras, focus, ARIA, label form, alt text, keyboard nav, screen reader
-**Status**: ✅ DONE (otomatis + manual-kode) — 38 halaman, **0 axe violation, 0 focus stop tanpa indikator**, 498 test pass
+**Status**: ✅ DONE (approval via review visual) — 38 halaman, **0 axe violation, 0 focus stop tanpa indikator**, 499 test pass. Uji screen reader manual tidak dijalankan (lihat *Batas jujur*).
 
 ### Kenapa harness baru, bukan hanya Lighthouse
 
@@ -1698,9 +1698,14 @@ karena alasan sebaliknya.
 
 ### Batas jujur
 
-Uji screen reader manual (VoiceOver/NVDA) **tidak bisa** dijalankan dari lingkungan ini.
-Checklist lengkapnya — keyboard-only dan screen reader, per halaman — ada di
-`docs/a11y/README.md` dan harus dieksekusi manusia sebelum Gate 3 ditandatangani.
+Uji screen reader manual (VoiceOver/NVDA) **tidak dijalankan**. Approver memilih
+review visual saja dan menyatakan hasilnya memadai (2026-12-07), jadi tabel bukti
+dihapus dari panduan. Yang terverifikasi adalah audit otomatis (axe penuh + Tab
+walk, 38 URL, 0 violation) ditambah review visual; yang **tidak** terverifikasi
+adalah apa yang benar-benar diucapkan pembaca layar. axe membuktikan markup-nya
+benar, bukan bahwa hasilnya nyaman dipakai. Panduan dan server uji tetap tersedia
+supaya uji itu bisa dijalankan kapan saja tanpa persiapan.
+
 Admin panel tidak termasuk cakupan. Lighthouse a11y 100 + axe 0 **bukan** bukti situs
 ramah pembaca layar; itu hanya bukti tidak ada pelanggaran yang bisa dideteksi mesin.
 
@@ -1709,9 +1714,9 @@ ramah pembaca layar; itu hanya bukti tidak ada pelanggaran yang bisa dideteksi m
 - `npm run a11y:serve` → `http://127.0.0.1:8123` dengan build produksi + router gzip,
   `APP_URL`/`ASSET_URL` dikunci ke origin yang sama supaya CSP tidak memblokir gambar
   saat menguji alt text.
-- `docs/a11y/manual-checklist-id.md` — panduan berbahasa Indonesia: perintah VoiceOver
-  dan NVDA, outline heading yang diharapkan per halaman, urutan landmark, langkah uji
-  error form, serta tabel hasil untuk ditempel ke *Approval Record*.
+- `docs/a11y/manual-checklist-id.md` — panduan referensi berbahasa Indonesia: perintah
+  VoiceOver dan NVDA, outline heading yang diharapkan per halaman, urutan landmark,
+  langkah uji error form. Bukan formulir tanda tangan.
 - Menemukan satu defect lagi saat menyiapkan uji ini: dua landmark `<nav>` memakai nama
   aksesibel yang sama ("Navigasi utama"), sehingga daftar landmark membingungkan. Nav
   mobile sekarang bernama "Navigasi utama (seluler)"; dijaga test baru.
@@ -1729,8 +1734,8 @@ ramah pembaca layar; itu hanya bukti tidak ada pelanggaran yang bisa dideteksi m
 | Vite build | PASS |
 
 ### Lanjutan
-- Uji screen reader manual oleh manusia (checklist tersedia).
 - Task 3.4 Security.
 - Task 3.5 Analytics.
+- Opsional: uji screen reader manual memakai `npm run a11y:serve` + `docs/a11y/manual-checklist-id.md` (tidak dijadikan syarat approval).
 
 ---

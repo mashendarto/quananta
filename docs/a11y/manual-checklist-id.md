@@ -1,10 +1,16 @@
 # Uji screen reader manual — Task 3.3
 
-Checklist ini adalah bagian yang **tidak bisa** diotomasi. axe-core dan Lighthouse
-sudah 0 violation, tapi keduanya tidak tahu apa yang benar-benar *diucapkan*
-pembaca layar. Hanya manusia yang bisa menilai itu.
+Panduan referensi untuk bagian yang **tidak bisa** diotomasi. axe-core dan
+Lighthouse sudah 0 violation, tapi keduanya tidak tahu apa yang benar-benar
+*diucapkan* pembaca layar.
+
+Dokumen ini bukan formulir tanda tangan. Approval Task 3.3 diberikan berdasarkan
+**review visual**; panduan ini disimpan supaya uji keyboard dan screen reader
+masih bisa dijalankan kapan saja — misalnya sebelum rilis besar atau setelah
+komponen interaktif berubah.
 
 Perkiraan waktu: **35–45 menit** untuk satu pass penuh (VoiceOver atau NVDA).
+Bagian 4 (keyboard saja) bisa selesai dalam ~10 menit kalau waktu terbatas.
 
 ---
 
@@ -296,41 +302,7 @@ item ("list, 5 items"). Kalau diumumkan sebagai teks biasa, itu temuan.
 
 ---
 
-## 6. Format bukti untuk approval
-
-Isi tabel ini dan tempel ke `REVIEW_GATES.md` di bagian *Approval Record*
-sebagai kondisi approval. Satu baris per uji.
-
-| Uji | Halaman | Hasil | Catatan |
-|---|---|---|---|
-| A1 Skip link | semua | ☐ Lulus ☐ Gagal | |
-| A2 Urutan fokus header | semua | ☐ Lulus ☐ Gagal | |
-| A3 Penanda halaman aktif | semua | ☐ Lulus ☐ Gagal | |
-| A4 Tanpa keyboard trap | semua | ☐ Lulus ☐ Gagal | |
-| A5 Dialog tim | `/team` | ☐ Lulus ☐ Gagal | |
-| A6 Validasi form | `/contact` | ☐ Lulus ☐ Gagal | |
-| B1 Bahasa dokumen | 1, 11 | ☐ Lulus ☐ Gagal | |
-| B2 Hierarki heading | 1, 2, 3, 6, 8, 10 | ☐ Lulus ☐ Gagal | |
-| B3 Landmark | 1, 2, 3, 8, 10 | ☐ Lulus ☐ Gagal | |
-| B4 Gambar & ikon | 1, 6, 8, 10 | ☐ Lulus ☐ Gagal | |
-| B5 Language switcher | 1 | ☐ Lulus ☐ Gagal | |
-| B6 Navigasi | 1, 2 | ☐ Lulus ☐ Gagal | |
-| B7 Form: required + error | `/contact` | ☐ Lulus ☐ Gagal | |
-| B8 Daftar | 1, 2 | ☐ Lulus ☐ Gagal | |
-
-**Lingkungan uji** (isi sebelum mulai):
-
-| | |
-|---|---|
-| Tanggal | |
-| OS | |
-| Screen reader + versi | |
-| Browser + versi | |
-| Penguji | |
-
----
-
-## 7. Kalau ada temuan
+## 6. Kalau ada temuan
 
 Jangan perbaiki sendiri dulu. Catat tiga hal ini dan laporkan:
 
@@ -345,11 +317,11 @@ diperbaiki — supaya tidak kembali diam-diam.
 
 ---
 
-## 8. Batas cakupan
+## 7. Batas cakupan
 
-- **Admin panel tidak termasuk.** Checklist ini hanya situs publik.
+- **Admin panel tidak termasuk.** Panduan ini hanya situs publik.
 - **Widget pihak ketiga** (Cloudflare Turnstile, iframe OpenStreetMap) hanya
   dicek apakah masih bisa dioperasikan dengan keyboard — isinya bukan milik kita.
 - Lighthouse a11y 100 + axe 0 berarti *tidak ada pelanggaran yang bisa
-  dideteksi mesin*. Hasil uji ini yang menentukan apakah situs benar-benar
-  ramah pembaca layar.
+  dideteksi mesin*. Uji B (screen reader) adalah satu-satunya cara mengetahui apa
+  yang benar-benar diucapkan pembaca layar.
