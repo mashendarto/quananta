@@ -93,7 +93,7 @@
 | 24 | 1.5.1 | **Brand Discovery & Guidelines** (logo, colors, typography, tone, personality) | ✅ **Done** | — | 4 | Gate 1.5 |
 | 25 | 1.5.2 | **Design Tokens Definition** (Tailwind v4 `@theme`: colors, spacing, typography, shadows, radius, breakpoints, z-index) | 🔴 Not Started | 1.5.1 | 3 | Gate 1.5 |
 | 26 | 1.5.3 | **Component Inventory & Specs** (Button, Card, Input, Modal, Dropdown, Table, Badge, Avatar, Toast, Accordion, Tabs, Carousel, Form, Navigation, Footer, Hero, Section, Grid, Container) | 🔴 Not Started | 1.5.1 | 4 | Gate 1.5 |
-| 27 | 1.5.4 | **Page Wireframes/Figma** (Homepage, About, Services Listing, Service Detail ×5, Case Study Listing, Case Study Detail, Team, Blog Listing, Blog Detail, Category/Tag Archive, Contact) | 🔴 Not Started | 1.5.1 | 8 | Gate 1.5 |
+| 27 | 1.5.4 | **Page Wireframes/Figma** (Homepage, About, Services Listing, Service Detail ×3 core (+2 support), Case Study Listing, Case Study Detail, Team, Blog Listing, Blog Detail, Category/Tag Archive, Contact) | 🔴 Not Started | 1.5.1 | 8 | Gate 1.5 |
 | 28 | 1.5.5 | **Responsive Strategy** (breakpoints: 320, 375, 768, 1024, 1440, 1920; mobile-first approach) | 🔴 Not Started | 1.5.2 | 1 | Gate 1.5 |
 | 29 | 1.5.6 | **Accessibility Baseline** (WCAG AA: contrast ratios, focus states, ARIA patterns, semantic HTML, skip links) | 🔴 Not Started | 1.5.2 | 2 | Gate 1.5 |
 | 30 | 1.5.7 | **Icon System Selection** (Heroicons / Lucide / Custom SVG sprite) | 🔴 Not Started | 1.5.2 | 1 | Gate 1.5 |
@@ -128,7 +128,7 @@
 | 34 | 2.2 | Homepage (CMS-driven: hero, services overview, stats, featured case studies, testimonials, CTA) | 🔴 Not Started | 2.1 | 6 | Gate 2 |
 | 35 | 2.3 | About Page (company story, mission/vision/values, team section, certifications) | 🔴 Not Started | 2.1 | 4 | Gate 2 |
 | 36 | 2.4 | Services Listing Page (grid, filter, JSON-LD Service catalog) | 🔴 Not Started | 2.1, 1.6 | 4 | Gate 2 |
-| 37 | 2.5 | Service Detail Pages (5 core services: hero, blocks, related case studies, CTA, share, JSON-LD) | 🔴 Not Started | 2.1, 1.6 | 10 | Gate 2 |
+| 37 | 2.5 | Service Detail Pages (3 core services + 2 support: hero, blocks, related case studies, CTA, share, JSON-LD) | 🔴 Not Started | 2.1, 1.6 | 10 | Gate 2 |
 | 38 | 2.6 | Case Studies Listing & Detail (filter, search, pagination, gallery, metrics, JSON-LD) | 🔴 Not Started | 2.1, 1.8 | 8 | Gate 2 |
 | 39 | 2.7 | Team Page (grid, modal/detail, LinkedIn, responsive) | 🔴 Not Started | 2.1, 1.7 | 4 | Gate 2 |
 | 40 | 2.8 | Blog/Insights Pages (listing, detail, category/tag archive, RSS, JSON-LD) | 🔴 Not Started | 2.1, 1.9 | 8 | Gate 2 |

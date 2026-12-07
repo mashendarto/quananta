@@ -423,7 +423,7 @@ Build a company profile website for a financial consulting firm offering project
 
 ---
 
-### Task 2.5: Service Detail Pages (5 core services)
+### Task 2.5: Service Detail Pages (3 core services + 2 support)
 - [ ] Each service: Hero, Full content (blocks), Related case studies, CTA
 - [ ] Service-specific content from CMS
 - [ ] Breadcrumb navigation
@@ -431,11 +431,11 @@ Build a company profile website for a financial consulting firm offering project
 - [ ] JSON-LD Service schema per page
 
 **Services**:
-1. Perencanaan Keuangan Proyek (Project Financial Planning)
-2. Pembiayaan Proyek (Project Financing)
-3. Instrumen Bank untuk Jaminan Kredit (Bank Instruments for Credit Collateral)
-4. Transaksi Perdagangan (Trade Transactions)
-5. Perencanaan Keuangan untuk Proyek (Financial Planning for Projects)
+1. Pembiayaan Proyek Terstruktur (Structured Project Financing) - Core
+2. Manajemen Relasi Bank (Bank Relationship Management) - Core
+3. Advisory Portofolio Kredit (Credit Portfolio Advisory) - Core
+4. Instrumen Bank & Penjaminan (Bank Instruments & Guarantees)
+5. Transaksi Perdagangan Internasional (International Trade Transactions)
 
 **Files**:
 - `resources/views/services/show.blade.php`

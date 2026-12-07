@@ -50,14 +50,31 @@ class ServiceContentSeeder extends Seeder
                     'en' => 'Portfolio evaluation, restructuring, and credit capacity optimization.',
                 ],
             ],
+            [
+                'slug' => 'bank-instruments-guarantees',
+                'title' => ['id' => 'Instrumen Bank & Penjaminan', 'en' => 'Bank Instruments & Guarantees'],
+                'short_description' => [
+                    'id' => 'Fasilitasi LC, SBLC, dan bank garansi untuk mendukung transaksi bisnis.',
+                    'en' => 'Facilitating LC, SBLC, and bank guarantees to support business transactions.',
+                ],
+            ],
+            [
+                'slug' => 'international-trade-transactions',
+                'title' => ['id' => 'Transaksi Perdagangan Internasional', 'en' => 'International Trade Transactions'],
+                'short_description' => [
+                    'id' => 'Struktur pembiayaan ekspor-impor dan mitigasi risiko perdagangan global.',
+                    'en' => 'Export-import financing structures and global trade risk mitigation.',
+                ],
+            ],
         ];
 
-        foreach ($services as $attributes) {
+        foreach ($services as $index => $attributes) {
             Service::query()->updateOrCreate(
                 ['slug' => $attributes['slug']],
                 [
                     ...$attributes,
                     'status' => Status::ACTIVE,
+                    'sort_order' => $index + 1,
                     'published_at' => now(),
                     'author_id' => $authorId,
                 ]

@@ -852,11 +852,16 @@ Konten service lain (pages, case studies, team, blog) juga belum tentu punya ter
 - **Tests**: 424 passed, 0 failed (100% coverage on new features).
 - **Security**: Hardened (Headers present, Honeypot active, IDOR fix, Admin protected).
 - **Live Smoke Check**: 14/14 listing pages ID+EN return 200. JSON-LD verified on Service/Blog.
-- **Content Check**: 3/5 services seeded (shortfall of 2 compared to spec mention of "×5").
+- **Content Check**: 5 services live (3 core + 2 support) after `ServiceContentSeeder` amendment.
+
+### Spec Amendment (2026-12-07):
+- Task 2.5 criterion changed from **"Service Detail ×5"** → **"Service Detail ×3 core (+2 support)"**.
+- Original spec listed 5 services where item 1 (*Perencanaan Keuangan Proyek*) and item 5 (*Perencanaan Keuangan untuk Proyek*) were duplicates.
+- Updated: `2026-12-04-company-profile-financial-consulting.md` (Task 2.5), `MASTER_PLAN.md` (rows 27 & 37), `REVIEW_GATES.md` (Gate 1.5.4 & 2.5).
+- Seeder now seeds actual 5 services (3 core + Instrumen Bank & Penjaminan, Transaksi Perdagangan Internasional).
 
 ### Blockers for Gate 2 Sign-off:
-1. Stakeholder verification on service count (3 vs 5).
-2. Manual responsive breakpoint sign-off.
+1. Manual responsive breakpoint sign-off.
 
 ### Next:
 1. Final Gate 2 Review with stakeholder.

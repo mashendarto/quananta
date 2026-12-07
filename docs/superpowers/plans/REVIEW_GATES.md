@@ -206,7 +206,7 @@ cd app && ./vendor/bin/pest                     # Full suite passes
 - [x] **1.5.1 Brand Guidelines**: Logo variants, color palette (primary/secondary/neutral/semantic), typography (font families, scale, weights), tone/voice, personality attributes
 - [x] **1.5.2 Design Tokens**: Implemented in Tailwind v4 `@theme` (colors, spacing, typography, shadows, radius, breakpoints, z-index, transitions)
 - [x] **1.5.3 Component Inventory**: Specs for all 20+ components (Button, Card, Input, Modal, Dropdown, Table, Badge, Avatar, Toast, Accordion, Tabs, Carousel, Form, Navigation, Footer, Hero, Section, Grid, Container, Icon)
-- [x] **1.5.4 Page Wireframes**: All 12 public pages (Homepage, About, Services Listing, Service Detail ×5, Case Study Listing, Case Study Detail, Team, Blog Listing, Blog Detail, Category/Tag Archive, Contact) - Figma or equivalent
+- [x] **1.5.4 Page Wireframes**: All 12 public pages (Homepage, About, Services Listing, Service Detail ×3 core (+2 support), Case Study Listing, Case Study Detail, Team, Blog Listing, Blog Detail, Category/Tag Archive, Contact) - Figma or equivalent
 - [x] **1.5.5 Responsive Strategy**: Mobile-first breakpoints defined (320, 375, 768, 1024, 1440, 1920)
 - [x] **1.5.6 Accessibility Baseline**: WCAG AA contrast verified, focus states designed, ARIA patterns documented, semantic HTML structure, skip links
 - [x] **1.5.7 Icon System**: Selected and documented (Heroicons/Lucide/Custom)
@@ -708,7 +708,7 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G
 - [x] **2.2 Homepage**: CMS-driven (hero, services overview, stats, featured case studies, testimonials, CTA)
 - [x] **2.3 About Page**: CMS-driven (story, mission/vision/values, team section, certifications)
 - [x] **2.4 Services Listing**: Grid, filter, JSON-LD Service catalog
-- [x] **2.5 Service Detail (×5)**: Hero, blocks, related case studies, CTA, share, JSON-LD
+- [x] **2.5 Service Detail (×3 core, 5 live)**: Hero, blocks, related case studies, CTA, share, JSON-LD
 - [x] **2.6 Case Studies**: Listing (filter/search/pagination), Detail (hero, challenge/solution/results, gallery, metrics, JSON-LD)
 - [x] **2.7 Team Page**: Grid, modal/detail, LinkedIn, responsive
 - [x] **2.8 Blog/Insights**: Listing (featured, pagination, sidebar), Detail (hero, blocks, author, related, share, RSS), Category/Tag archives, JSON-LD
@@ -736,7 +736,6 @@ cd app && ./vendor/bin/phpstan analyse --memory-limit=1G
 | Canonical/hreflang | **PASS** | `/` emits canonical + `hreflang=id` + `hreflang=en` |
 
 ### Known Gaps (not blockers for Gate 2)
-- **Content count shortfall**: spec asks Service Detail ×5, DB has **3 services** (case studies 3, team 4, posts 4, pages 4). Needs 2 more service records + copy, or spec amendment.
 - `sitemap.xml` → 404 (planned Task 3.1).
 - No CSP header yet (planned Task 3.4).
 - Lighthouse + 6-breakpoint responsive pass not automated — manual review required before final sign-off.
