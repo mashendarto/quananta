@@ -140,10 +140,12 @@ Route::prefix('admin')
             ->name('login')
             ->middleware('throttle:login');
 
-        // Two-factor challenge (user is logged out until the code verifies)
+        // Two-factor challenge (user is logged out until the code verifies).
+        // Throttled per pending account, not per address: see the `two-factor`
+        // limiter in AppServiceProvider.
         Route::get('/two-factor-challenge', [AuthController::class, 'showChallenge'])
             ->name('two-factor.challenge');
         Route::post('/two-factor-challenge', [AuthController::class, 'verifyChallenge'])
             ->name('two-factor.verify')
-            ->middleware('throttle:5,1');
+            ->middleware('throttle:two-factor');
     });

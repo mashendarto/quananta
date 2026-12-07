@@ -67,6 +67,15 @@ class AppServiceProvider extends ServiceProvider
      * password guess at one account stays cheap. The trade-off is a deliberate
      * one — an attacker can lock a known email out for a minute at a time, and
      * a one-minute lockout is cheaper than a guessed password.
+     *
+     * `two-factor` is keyed on the account that is mid-challenge, not on the
+     * address. Once a password has leaked, the 6-digit code is the only thing
+     * left; 1,000 rotating addresses at 5 guesses each would otherwise get
+     * roughly a 0.75% chance per 30-second window and break through within
+     * hours. Keying on `login.2fa.id` makes address rotation buy nothing.
+     * `StartSession` runs before route middleware (middleware priority), so the
+     * session is already readable here — the rotation test proves it rather
+     * than trusting it.
      */
     protected function configureRateLimiting(): void
     {
@@ -76,5 +85,13 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(20)->by('ip:'.$request->ip()),
             Limit::perMinute(5)->by('email:'.Str::lower((string) $request->input('email'))),
         ]);
+
+        RateLimiter::for('two-factor', function (Request $request) {
+            $userId = $request->session()->get('login.2fa.id');
+
+            // No pending challenge means there is no account to key on; fall
+            // back to the address so the endpoint is still bounded.
+            return Limit::perMinute(5)->by($userId ? '2fa-user:'.$userId : '2fa-ip:'.$request->ip());
+        });
     }
 }
