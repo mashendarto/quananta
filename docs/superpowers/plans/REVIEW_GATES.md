@@ -808,7 +808,7 @@ curl -s localhost:8000/robots.txt
 ### Required Criteria:
 - [x] **3.1 SEO**: Meta tags all pages, JSON-LD all types, canonical URLs, sitemap.xml, robots.txt, OG images dynamic, hreflang ready
 - [x] **3.2 Performance**: WebP + `srcset`, lazy loading, font optimization (self-hosted woff2 + preload), asset versioning, cache headers (Apache + Nginx template), data caching with observer invalidation, Lighthouse harness + budget. *Critical CSS deferred by approval (2026-12-07); Redis digantikan cache database (lihat catatan).*
-- [x] **3.3 Accessibility**: Semantic HTML audit, contrast WCAG AA, focus management, ARIA labels, form labels, alt text, keyboard nav all pages, screen reader test. *Uji screen reader manual (VoiceOver/NVDA) **tidak dijalankan** — approver memilih review visual (2026-12-07). Panduan lengkapnya tetap tersedia di `docs/a11y/manual-checklist-id.md` untuk dijalankan kapan saja. Lihat deviasi 3.3.*
+- [x] **3.3 Accessibility**: Semantic HTML audit, contrast WCAG AA, focus management, ARIA labels, form labels, alt text, keyboard nav all pages, screen reader test. *Uji screen reader manual dijalankan approver dengan VoiceOver + Safari di 10 halaman, tanpa temuan (2026-12-07).*
 - [ ] **3.4 Security**: CSP headers (strict, nonce-based), security headers, CSRF all forms, rate limiting, input sanitization, file upload validation, admin 2FA config
 - [ ] **3.5 Analytics**: GA4 consent-aware, custom events (form_submit, cta_click, service_view, case_study_view), Sentry production, health check endpoint, uptime monitoring
 
@@ -876,15 +876,23 @@ Laporan tersimpan di `docs/a11y/latest.{md,json}`.
 
 **CI:** job `a11y` (blocking, bukan `continue-on-error`) menjalankan axe + Tab walk di setiap push/PR. Berbeda dari Lighthouse yang tetap mingguan/non-blocking karena axe deterministik (membaca DOM, bukan timing).
 
-### Task 3.3 — Deviasi & approval
+### Task 3.3 — Uji manual & approval
 
-**Deviasi: uji screen reader manual tidak dijalankan.** Approver melakukan review visual dan menyatakan hasilnya memadai (2026-12-07); tabel bukti dihapus dari panduan karena dianggap beban administratif. Konsekuensinya harus dicatat apa adanya:
+**Uji manual dijalankan dan lulus.** Approver menjalankan pass penuh — §4 (keyboard saja) dan §5 (screen reader) — pada **semua 10 halaman**, dengan **VoiceOver + Safari** di macOS, **tanpa temuan** (2026-12-07). Review visual juga dilakukan dan hasilnya memadai.
 
-- **Yang terverifikasi:** audit otomatis (axe-core penuh + Tab walk, 38 URL, 0 violation / 0 focus stop tanpa indikator), Lighthouse a11y 100 di 6 halaman, 8 test regresi, dan review visual.
-- **Yang tidak terverifikasi:** apa yang benar-benar *diucapkan* VoiceOver/NVDA — urutan heading saat dibacakan, nama landmark, alt text, pengumuman error form. axe membuktikan markup-nya benar, bukan bahwa hasilnya nyaman dipakai.
-- **Risiko yang diterima:** pengguna pembaca layar bisa menemukan masalah yang tidak terdeteksi mesin. Panduan `docs/a11y/manual-checklist-id.md` + `npm run a11y:serve` tetap tersedia, jadi uji ini bisa dijalankan kapan saja tanpa menyiapkan apa pun.
+Tabel bukti per-uji dihapus dari panduan: hasilnya sudah dicatat di sini, dan tabel 14 baris itu hanya duplikasi administratif.
 
-**Approval:** disetujui berdasarkan review visual, 2026-12-07. Cakupan tetap situs publik; admin panel tidak pernah masuk cakupan.
+| Lapis verifikasi | Cakupan | Hasil |
+|---|---|---|
+| axe-core penuh + Tab walk | 38 URL (ID + EN) | 0 violation, 0 focus stop tanpa indikator |
+| Lighthouse a11y (strict) | 6 halaman | 100 ×6, 0 audit gagal |
+| Test regresi | 8 test | PASS |
+| Keyboard manual (§4) | 10 halaman | Lulus — skip link, urutan fokus, penanda halaman aktif, tanpa trap, dialog tim, validasi form |
+| Screen reader manual (§5) | 10 halaman, VoiceOver + Safari | Lulus — bahasa dokumen, hierarki heading, landmark, alt text/ikon, language switcher, navigasi, error form, daftar |
+
+**Batas yang tetap dicatat:** uji manual memakai satu pasangan AT + browser (VoiceOver + Safari). NVDA di Windows dan VoiceOver + Firefox/Chrome tidak diuji; kriteria Gate 3 berbunyi "NVDA/VoiceOver" sehingga terpenuhi, tapi perilaku di Windows belum punya bukti. Panduan `docs/a11y/manual-checklist-id.md` + `npm run a11y:serve` tetap tersedia untuk itu.
+
+**Approval:** disetujui, 2026-12-07. Cakupan tetap situs publik; admin panel tidak pernah masuk cakupan.
 
 ### Verification:
 ```bash

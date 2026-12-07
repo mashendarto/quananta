@@ -19,11 +19,14 @@ step-by-step guide — VoiceOver and NVDA commands, expected heading outlines pe
 page, expected landmark order, tab order, dialog focus return, form-error steps —
 is in [`manual-checklist-id.md`](./manual-checklist-id.md).
 
-**Status:** Task 3.3 was approved on visual review (2026-12-07); the
-screen-reader pass was not run, so what a screen reader actually announces is
-unverified. The guide and `npm run a11y:serve` are kept so the test can be run at
-any time without setup — useful before a major release or after changing an
-interactive component.
+**Status:** run and passed. Task 3.3 was verified with VoiceOver + Safari on all ten
+public pages — keyboard pass and screen-reader pass — with no findings (2026-12-07).
+The per-check results table was dropped: the outcome is recorded in
+`docs/superpowers/plans/REVIEW_GATES.md`, and a 14-row form duplicated it.
+
+NVDA on Windows is still unverified. The gate criterion reads "NVDA/VoiceOver", so
+it is satisfied, but behaviour on Windows has no evidence behind it. The guide and
+`npm run a11y:serve` are kept for exactly that case — one command, no setup.
 
 `serve` pins `APP_URL`/`ASSET_URL` to the served origin, because otherwise CSP
 `img-src 'self'` blanks out the images whose alt text you are testing.

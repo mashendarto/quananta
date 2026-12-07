@@ -1622,7 +1622,7 @@ bukan berarti situs ramah pembaca layar.
 
 **Session Type**: Accessibility
 **Tasks**: Task 3.3 — semantic HTML, kontras, focus, ARIA, label form, alt text, keyboard nav, screen reader
-**Status**: ✅ DONE (approval via review visual) — 38 halaman, **0 axe violation, 0 focus stop tanpa indikator**, 499 test pass. Uji screen reader manual tidak dijalankan (lihat *Batas jujur*).
+**Status**: ✅ DONE & APPROVED — 38 halaman, **0 axe violation, 0 focus stop tanpa indikator**, 499 test pass, uji manual VoiceOver + Safari di 10 halaman **tanpa temuan**.
 
 ### Kenapa harness baru, bukan hanya Lighthouse
 
@@ -1696,20 +1696,32 @@ Job `a11y` baru: blocking (bukan `continue-on-error`) di setiap push/PR, karena 
 deterministik — ia membaca DOM, bukan timing. Lighthouse tetap mingguan/non-blocking
 karena alasan sebaliknya.
 
-### Batas jujur
+### Uji manual — dijalankan, lulus
 
-Uji screen reader manual (VoiceOver/NVDA) **tidak dijalankan**. Approver memilih
-review visual saja dan menyatakan hasilnya memadai (2026-12-07), jadi tabel bukti
-dihapus dari panduan. Yang terverifikasi adalah audit otomatis (axe penuh + Tab
-walk, 38 URL, 0 violation) ditambah review visual; yang **tidak** terverifikasi
-adalah apa yang benar-benar diucapkan pembaca layar. axe membuktikan markup-nya
-benar, bukan bahwa hasilnya nyaman dipakai. Panduan dan server uji tetap tersedia
-supaya uji itu bisa dijalankan kapan saja tanpa persiapan.
+Approver menjalankan pass penuh **§4 (keyboard) + §5 (screen reader)** di **10 halaman**,
+dengan **VoiceOver + Safari** di macOS, **tanpa temuan** (2026-12-07).
 
-Admin panel tidak termasuk cakupan. Lighthouse a11y 100 + axe 0 **bukan** bukti situs
-ramah pembaca layar; itu hanya bukti tidak ada pelanggaran yang bisa dideteksi mesin.
+| Lapis | Cakupan | Hasil |
+|---|---|---|
+| axe-core penuh + Tab walk | 38 URL | 0 violation, 0 focus stop tanpa indikator |
+| Lighthouse a11y (strict) | 6 halaman | 100 ×6, 0 audit gagal |
+| Test regresi | 8 test | PASS |
+| Keyboard manual (§4) | 10 halaman | Lulus |
+| Screen reader manual (§5) | 10 halaman, VoiceOver + Safari | Lulus |
 
-### Akses uji manual
+Yang diuji manual mencakup hal yang tidak bisa dibuktikan mesin: skip link benar-benar
+melompat ke konten, urutan fokus masuk akal, dialog tim mengembalikan fokus ke tombol
+pemicu, error form diumumkan, hierarki heading terbaca urut, landmark tidak ambigu,
+alt text dan ikon dekoratif diucapkan dengan benar.
+
+**Batas yang tetap dicatat:** satu pasangan AT + browser (VoiceOver + Safari). NVDA di
+Windows belum punya bukti; kriteria Gate 3 berbunyi "NVDA/VoiceOver" sehingga terpenuhi,
+tapi bukan berarti sama di Windows. Panduan + `npm run a11y:serve` tetap tersedia untuk itu.
+
+Admin panel tidak termasuk cakupan. Lighthouse a11y 100 + axe 0 tetap **bukan** bukti
+ramah pembaca layar dengan sendirinya — uji manual di atas yang menutup celah itu.
+
+### Akses uji manual (untuk pengujian berikutnya)
 
 - `npm run a11y:serve` → `http://127.0.0.1:8123` dengan build produksi + router gzip,
   `APP_URL`/`ASSET_URL` dikunci ke origin yang sama supaya CSP tidak memblokir gambar
@@ -1736,6 +1748,7 @@ ramah pembaca layar; itu hanya bukti tidak ada pelanggaran yang bisa dideteksi m
 ### Lanjutan
 - Task 3.4 Security.
 - Task 3.5 Analytics.
-- Opsional: uji screen reader manual memakai `npm run a11y:serve` + `docs/a11y/manual-checklist-id.md` (tidak dijadikan syarat approval).
+- Opsional: pass NVDA di Windows (VoiceOver + Safari sudah lulus) memakai
+  `npm run a11y:serve` + `docs/a11y/manual-checklist-id.md`.
 
 ---

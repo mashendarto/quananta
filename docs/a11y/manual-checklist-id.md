@@ -4,10 +4,11 @@ Panduan referensi untuk bagian yang **tidak bisa** diotomasi. axe-core dan
 Lighthouse sudah 0 violation, tapi keduanya tidak tahu apa yang benar-benar
 *diucapkan* pembaca layar.
 
-Dokumen ini bukan formulir tanda tangan. Approval Task 3.3 diberikan berdasarkan
-**review visual**; panduan ini disimpan supaya uji keyboard dan screen reader
-masih bisa dijalankan kapan saja — misalnya sebelum rilis besar atau setelah
-komponen interaktif berubah.
+Dokumen ini bukan formulir tanda tangan. Uji manual Task 3.3 sudah dijalankan
+dengan VoiceOver + Safari di 10 halaman tanpa temuan (2026-12-07), dan tabel hasil
+per-uji dihapus karena hanya menduplikasi catatan di `REVIEW_GATES.md`. Panduan ini
+disimpan sebagai referensi: jalankan lagi sebelum rilis besar, setelah komponen
+interaktif berubah, atau untuk pass NVDA di Windows yang belum diuji.
 
 Perkiraan waktu: **35–45 menit** untuk satu pass penuh (VoiceOver atau NVDA).
 Bagian 4 (keyboard saja) bisa selesai dalam ~10 menit kalau waktu terbatas.
