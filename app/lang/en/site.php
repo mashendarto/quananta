@@ -32,6 +32,11 @@ return [
     'a11y' => [
         'skip_to_content' => 'Skip to main content',
         'main_navigation' => 'Main navigation',
+        'language_switcher' => 'Language switcher',
+        'language_id' => 'Bahasa Indonesia',
+        'language_en' => 'English',
+        'required' => 'required',
+        'error_summary' => 'The form could not be sent. Please check the following:',
     ],
 
     'meta' => [

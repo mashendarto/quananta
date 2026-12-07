@@ -41,7 +41,7 @@
                         <label for="service-search" class="sr-only">{{ __('site.services.search_placeholder') }}</label>
                         <input type="search" id="service-search" name="q" value="{{ $search }}"
                                placeholder="{{ __('site.services.search_placeholder') }}"
-                               class="w-full rounded-lg border-slate-300 dark:border-slate-600 dark:bg-slate-800 focus:border-accent focus:ring-accent">
+                               class="w-full rounded-lg border-slate-300 dark:border-slate-600 dark:bg-slate-800 focus:border-accent-800 focus:ring-2 focus:ring-accent-800 dark:focus:border-accent dark:focus:ring-accent">
                     </div>
                     <button type="submit" class="bg-primary text-white px-5 py-2 rounded-lg hover:bg-primary-600 transition">
                         {{ __('site.services.search_button') }}

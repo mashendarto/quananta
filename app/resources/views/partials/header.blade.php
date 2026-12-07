@@ -1,13 +1,16 @@
 {{-- Header partial — Public Layout (Task 2.1) --}}
 @php
+// `match` is a route-name pattern, not a route name: a detail page
+// (blog.show, services.show, case-studies.show) still belongs to its listing in
+// the navigation, so the current-page marker has to follow the parent.
 $navItems = [
-    ['route' => 'home', 'label_id' => 'site.nav.home', 'aria_label' => 'Home'],
-    ['route' => 'about', 'label_id' => 'site.nav.about', 'aria_label' => 'About'],
-    ['route' => 'services', 'label_id' => 'site.nav.services', 'aria_label' => 'Services'],
-    ['route' => 'team', 'label_id' => 'site.nav.team', 'aria_label' => 'Team'],
-    ['route' => 'case-studies', 'label_id' => 'site.nav.case-studies', 'aria_label' => 'Case Studies'],
-    ['route' => 'blog', 'label_id' => 'site.nav.blog', 'aria_label' => 'Blog'],
-    ['route' => 'contact', 'label_id' => 'site.nav.contact', 'aria_label' => 'Contact'],
+    ['route' => 'home', 'label_id' => 'site.nav.home', 'match' => 'home'],
+    ['route' => 'about', 'label_id' => 'site.nav.about', 'match' => 'about'],
+    ['route' => 'services', 'label_id' => 'site.nav.services', 'match' => 'services*'],
+    ['route' => 'team', 'label_id' => 'site.nav.team', 'match' => 'team'],
+    ['route' => 'case-studies', 'label_id' => 'site.nav.case-studies', 'match' => 'case-studies*'],
+    ['route' => 'blog', 'label_id' => 'site.nav.blog', 'match' => 'blog*'],
+    ['route' => 'contact', 'label_id' => 'site.nav.contact', 'match' => 'contact*'],
 ];
 @endphp
 
@@ -20,7 +23,7 @@ $navItems = [
         <div class="flex justify-between items-center gap-2 h-24">
 
             <!-- Logo -->
-            <a href="{{ localized_route('home') }}" class="flex min-w-0 items-center py-2 focus:outline-none focus:ring-2 focus:ring-accent rounded-lg">
+            <a href="{{ localized_route('home') }}" class="flex min-w-0 items-center py-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 dark:focus-visible:ring-accent">
                 <img src="{{ asset('images/logo-primary.svg') }}" alt="{{ config('app.name') }}"
                      width="1842" height="894" decoding="async" class="h-16 w-auto max-h-16">
             </a>
@@ -34,7 +37,7 @@ $navItems = [
 
                 <button type="button" x-ref="menuToggle"
                         @click="mobileMenuOpen = !mobileMenuOpen"
-                        class="inline-flex h-11 w-11 shrink-0 items-center justify-center lg:hidden text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 focus:outline-none focus:ring-2 focus:ring-accent rounded-lg"
+                        class="inline-flex h-11 w-11 shrink-0 items-center justify-center lg:hidden text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 dark:focus-visible:ring-accent rounded-lg"
                         aria-label="{{ __('site.nav.menu') }}" aria-controls="mobile-navigation"
                         aria-expanded="false" :aria-expanded="mobileMenuOpen.toString()">
                     <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
@@ -49,9 +52,15 @@ $navItems = [
 
     <!-- Mobile Navigation -->
     <div id="mobile-navigation" x-cloak x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2" class="lg:hidden absolute inset-x-0 top-full bg-white dark:bg-gray-800 z-40 border-b border-gray-200 dark:border-gray-700 max-h-[calc(100dvh-6rem)] overflow-y-auto">
-        <nav class="px-2 pt-2 pb-3 space-y-1" aria-label="Mobile navigation">
+        <nav class="px-2 pt-2 pb-3 space-y-1" aria-label="{{ __('site.a11y.main_navigation') }}">
             @foreach($navItems as $item)
-                <a href="{{ localized_route($item['route']) }}" class="block px-3 py-2 text-base text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary-400 rounded-md hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                @php($isCurrent = request()->routeIs($item['match']))
+                <a href="{{ localized_route($item['route']) }}"
+                   @if($isCurrent) aria-current="page" @endif
+                   class="block rounded-md px-3 py-2 text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 dark:focus-visible:ring-accent
+                          {{ $isCurrent
+                              ? 'bg-slate-100 font-semibold text-primary dark:bg-slate-700 dark:text-primary-400'
+                              : 'text-gray-700 hover:bg-slate-50 hover:text-primary dark:text-gray-300 dark:hover:bg-slate-700 dark:hover:text-primary-400' }}">
                     {{ __($item['label_id']) }}
                 </a>
             @endforeach

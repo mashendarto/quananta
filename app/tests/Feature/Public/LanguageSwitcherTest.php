@@ -42,9 +42,11 @@ test('switcher preserves route parameters on detail pages', function () {
 });
 
 test('switcher marks current locale as active', function () {
+    // aria-current only accepts page/step/location/date/time/true/false. The
+    // old value here was "locale", which no assistive tech understands.
     $this->get('/about')
         ->assertOk()
-        ->assertSee('aria-current="locale"', false);
+        ->assertSee('aria-current="true"', false);
 });
 
 test('switcher is present on cms catch-all pages', function () {

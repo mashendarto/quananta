@@ -32,6 +32,11 @@ return [
     'a11y' => [
         'skip_to_content' => 'Langsung ke konten utama',
         'main_navigation' => 'Navigasi utama',
+        'language_switcher' => 'Pemilih bahasa',
+        'language_id' => 'Bahasa Indonesia',
+        'language_en' => 'English',
+        'required' => 'wajib diisi',
+        'error_summary' => 'Formulir belum bisa dikirim. Periksa isian berikut:',
     ],
 
     'meta' => [

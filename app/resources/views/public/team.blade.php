@@ -42,13 +42,14 @@
                             @if(filled($member->bio))
                                 <button type="button"
                                         @click="$refs['member-{{ $member->id }}'].showModal()"
-                                        class="text-sm font-semibold text-primary dark:text-accent hover:underline">
+                                        aria-haspopup="dialog"
+                                        class="rounded text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 dark:text-accent dark:focus-visible:ring-accent">
                                     {{ __('site.team.view_profile') }}
                                 </button>
                             @endif
                             @if($member->linkedin_url)
                                 <a href="{{ $member->linkedin_url }}" target="_blank" rel="noopener noreferrer"
-                                   class="text-sm text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-accent">
+                                   class="rounded text-sm text-slate-600 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 dark:text-slate-400 dark:hover:text-accent dark:focus-visible:ring-accent">
                                     LinkedIn
                                 </a>
                             @endif
@@ -57,21 +58,22 @@
 
                     @if(filled($member->bio))
                         <dialog x-ref="member-{{ $member->id }}"
+                                aria-labelledby="member-{{ $member->id }}-name"
                                 class="rounded-xl p-0 max-w-lg w-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 backdrop:bg-slate-900/60">
                             <div class="p-6">
                                 <div class="flex items-start justify-between gap-4 mb-4">
                                     <div>
-                                        <h2 class="font-heading text-xl font-bold text-primary dark:text-white">{{ $member->name }}</h2>
+                                        <h2 id="member-{{ $member->id }}-name" class="font-heading text-xl font-bold text-primary dark:text-white">{{ $member->name }}</h2>
                                         <p class="text-sm text-slate-600 dark:text-slate-400">{{ $member->role }}</p>
                                     </div>
                                     <button type="button" @click="$refs['member-{{ $member->id }}'].close()"
                                             aria-label="{{ __('site.team.close') }}"
-                                            class="text-2xl leading-none text-slate-400 hover:text-primary dark:hover:text-white">&times;</button>
+                                            class="rounded text-2xl leading-none text-slate-400 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 dark:hover:text-white dark:focus-visible:ring-accent">&times;</button>
                                 </div>
                                 <p class="leading-relaxed mb-4">{{ $member->bio }}</p>
                                 @if($member->linkedin_url)
                                     <a href="{{ $member->linkedin_url }}" target="_blank" rel="noopener noreferrer"
-                                       class="text-sm font-semibold text-primary dark:text-accent hover:underline">
+                                       class="rounded text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 dark:text-accent dark:focus-visible:ring-accent">
                                         LinkedIn →
                                     </a>
                                 @endif
@@ -90,7 +92,7 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 class="font-heading text-2xl font-bold text-primary dark:text-white mb-3">{{ __('site.cta-band.heading') }}</h2>
             <p class="text-slate-600 dark:text-slate-400 mb-6">{{ __('site.cta-band.subheadline') }}</p>
-            <a href="{{ localized_route('contact') }}" class="inline-block bg-primary text-white font-semibold px-6 py-3 rounded-lg hover:bg-primary-600 transition">
+            <a href="{{ localized_route('contact') }}" class="inline-block rounded-lg bg-primary px-6 py-3 font-semibold text-white transition hover:bg-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 focus-visible:ring-offset-2 dark:focus-visible:ring-accent">
                 {{ __('site.cta-band.button') }}
             </a>
         </div>

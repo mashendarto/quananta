@@ -17,12 +17,12 @@
                         <label for="case-search" class="sr-only">{{ __('site.case-studies.search_placeholder') }}</label>
                         <input type="search" id="case-search" name="q" value="{{ $search }}"
                                placeholder="{{ __('site.case-studies.search_placeholder') }}"
-                               class="w-full rounded-lg border-slate-300 dark:border-slate-600 dark:bg-slate-800 focus:border-accent focus:ring-accent">
+                               class="w-full rounded-lg border-slate-300 dark:border-slate-600 dark:bg-slate-800 focus:border-accent-800 focus:ring-2 focus:ring-accent-800 dark:focus:border-accent dark:focus:ring-accent">
                     </div>
                     <div>
                         <label for="case-service" class="sr-only">{{ __('site.case-studies.service_filter') }}</label>
                         <select id="case-service" name="service"
-                                class="w-full rounded-lg border-slate-300 dark:border-slate-600 dark:bg-slate-800 focus:border-accent focus:ring-accent">
+                                class="w-full rounded-lg border-slate-300 dark:border-slate-600 dark:bg-slate-800 focus:border-accent-800 focus:ring-2 focus:ring-accent-800 dark:focus:border-accent dark:focus:ring-accent">
                             <option value="">{{ __('site.case-studies.all_services') }}</option>
                             @foreach($services as $serviceOption)
                                 <option value="{{ $serviceOption->slug }}" @selected($serviceFilter === $serviceOption->slug)>

@@ -51,13 +51,13 @@
                      x-transition.opacity
                      class="fixed bottom-6 right-6 z-50 max-w-sm w-full p-4 rounded-xl bg-emerald-600 text-white shadow-2xl flex items-start gap-3"
                      role="status" aria-live="polite">
-                    <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                     </svg>
                     <p class="text-sm font-medium flex-1">{{ session('success') }}</p>
                     <button type="button" @click="open = false"
-                            class="text-white/80 hover:text-white" aria-label="{{ __('site.contact.close') }}">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="rounded text-white/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white" aria-label="{{ __('site.contact.close') }}">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
                     </button>
@@ -70,6 +70,23 @@
                     <form action="{{ localized_route('contact.store') }}" method="POST" class="space-y-6" id="contact-form">
                         @csrf
 
+                        {{-- ERROR SUMMARY --}}
+                        {{-- Screen reader users land on the first field only if they know the
+                             submit failed; role="alert" announces the list immediately. --}}
+                        @if ($errors->any())
+                            <div role="alert"
+                                 class="rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-900/50 dark:bg-red-950/40">
+                                <p class="text-sm font-semibold text-red-800 dark:text-red-300">
+                                    {{ __('site.a11y.error_summary') }}
+                                </p>
+                                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-red-700 dark:text-red-300">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
                         {{-- HONEYPOT (hidden from users, bots fill this) --}}
                         <div class="hidden" aria-hidden="true">
                             <label for="website">Website</label>
@@ -78,24 +95,30 @@
 
                         <div>
                             <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-                                {{ __('site.contact.name') }} <span class="text-red-500">*</span>
+                                {{ __('site.contact.name') }}
+                                <span class="text-red-500" aria-hidden="true">*</span>
+                                <span class="sr-only">({{ __('site.a11y.required') }})</span>
                             </label>
                             <input type="text" id="name" name="name" value="{{ old('name') }}" required
-                                   class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-accent">
+                                   @error('name') aria-invalid="true" aria-describedby="name-error" @enderror
+                                   class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent-800 focus:border-accent-800 dark:focus:ring-accent dark:focus:border-accent">
                             @error('name')
-                                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                <p id="name-error" class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
                             @enderror
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             <div>
                                 <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-                                    {{ __('site.contact.email') }} <span class="text-red-500">*</span>
+                                    {{ __('site.contact.email') }}
+                                    <span class="text-red-500" aria-hidden="true">*</span>
+                                    <span class="sr-only">({{ __('site.a11y.required') }})</span>
                                 </label>
                                 <input type="email" id="email" name="email" value="{{ old('email') }}" required
-                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-accent">
+                                       @error('email') aria-invalid="true" aria-describedby="email-error" @enderror
+                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent-800 focus:border-accent-800 dark:focus:ring-accent dark:focus:border-accent">
                                 @error('email')
-                                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                    <p id="email-error" class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
                                 @enderror
                             </div>
 
@@ -104,9 +127,10 @@
                                     {{ __('site.contact.phone_optional') }}
                                 </label>
                                 <input type="tel" id="phone" name="phone" value="{{ old('phone') }}"
-                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-accent">
+                                       @error('phone') aria-invalid="true" aria-describedby="phone-error" @enderror
+                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent-800 focus:border-accent-800 dark:focus:ring-accent dark:focus:border-accent">
                                 @error('phone')
-                                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                    <p id="phone-error" class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
                                 @enderror
                             </div>
                         </div>
@@ -117,9 +141,10 @@
                                     {{ __('site.contact.company_optional') }}
                                 </label>
                                 <input type="text" id="company" name="company" value="{{ old('company') }}"
-                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-accent">
+                                       @error('company') aria-invalid="true" aria-describedby="company-error" @enderror
+                                       class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent-800 focus:border-accent-800 dark:focus:ring-accent dark:focus:border-accent">
                                 @error('company')
-                                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                    <p id="company-error" class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
                                 @enderror
                             </div>
 
@@ -128,7 +153,8 @@
                                     {{ __('site.contact.service_interest') }}
                                 </label>
                                 <select id="service_interest" name="service_interest"
-                                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-accent">
+                                        @error('service_interest') aria-invalid="true" aria-describedby="service_interest-error" @enderror
+                                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent-800 focus:border-accent-800 dark:focus:ring-accent dark:focus:border-accent">
                                     <option value="">{{ __('site.contact.service_placeholder') }}</option>
                                     @foreach($services ?? [] as $service)
                                         <option value="{{ $service->title }}" {{ old('service_interest') === $service->title ? 'selected' : '' }}>
@@ -137,20 +163,23 @@
                                     @endforeach
                                 </select>
                                 @error('service_interest')
-                                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                    <p id="service_interest-error" class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
                                 @enderror
                             </div>
                         </div>
 
                         <div>
                             <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-                                {{ __('site.contact.message') }} <span class="text-red-500">*</span>
+                                {{ __('site.contact.message') }}
+                                <span class="text-red-500" aria-hidden="true">*</span>
+                                <span class="sr-only">({{ __('site.a11y.required') }})</span>
                             </label>
                             <textarea id="message" name="message" rows="5" required
-                                      class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent focus:border-accent"
+                                      @error('message') aria-invalid="true" aria-describedby="message-error" @enderror
+                                      class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white focus:ring-2 focus:ring-accent-800 focus:border-accent-800 dark:focus:ring-accent dark:focus:border-accent"
                                       placeholder="{{ __('site.contact.message_placeholder') }}">{{ old('message') }}</textarea>
                             @error('message')
-                                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                <p id="message-error" class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
                             @enderror
                         </div>
 
@@ -163,7 +192,7 @@
 
                         <div>
                             <button type="submit"
-                                    class="w-full bg-accent hover:bg-accent/90 text-primary font-semibold py-3 px-6 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2">
+                                    class="w-full bg-accent hover:bg-accent/90 text-primary font-semibold py-3 px-6 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 focus-visible:ring-offset-2">
                                 {{ __('site.contact.send') }}
                             </button>
                         </div>
@@ -180,7 +209,7 @@
                         <ul class="space-y-6 text-slate-600 dark:text-slate-300">
                             <li class="flex items-start gap-4">
                                 <div class="w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                     </svg>
@@ -193,7 +222,7 @@
 
                             <li class="flex items-start gap-4">
                                 <div class="w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                                     </svg>
                                 </div>
@@ -205,7 +234,7 @@
 
                             <li class="flex items-start gap-4">
                                 <div class="w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 00.87.752h5.94a1 1 0 00.87-.752l1.498-4.493A1 1 0 0115.72 3h3.28a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"></path>
                                     </svg>
                                 </div>
@@ -217,7 +246,7 @@
 
                             <li class="flex items-start gap-4">
                                 <div class="w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center shrink-0 mt-0.5">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                     </svg>
                                 </div>

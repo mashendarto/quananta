@@ -10,12 +10,12 @@
     $baseClasses = 'inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
 
     $variants = [
-        'primary' => 'bg-primary text-white hover:bg-primary-700 focus-visible:ring-accent',
-        'secondary' => 'bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 focus-visible:ring-slate-400',
-        'accent' => 'bg-accent text-primary hover:bg-accent-400 focus-visible:ring-accent',
-        'emerald' => 'bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-500',
-        'outline' => 'border-2 border-primary text-primary hover:bg-primary/10 dark:border-slate-600 dark:text-white dark:hover:bg-white/10 focus-visible:ring-accent',
-        'ghost' => 'text-primary hover:bg-primary/5 dark:text-accent dark:hover:bg-white/5 focus-visible:ring-accent',
+        'primary' => 'bg-primary text-white hover:bg-primary-700 focus-visible:ring-primary dark:focus-visible:ring-accent',
+        'secondary' => 'bg-slate-100 text-slate-900 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 focus-visible:ring-primary dark:focus-visible:ring-accent',
+        'accent' => 'bg-accent text-primary hover:bg-accent-400 focus-visible:ring-primary dark:focus-visible:ring-accent',
+        'emerald' => 'bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-primary dark:focus-visible:ring-accent',
+        'outline' => 'border-2 border-primary text-primary hover:bg-primary/10 dark:border-slate-600 dark:text-white dark:hover:bg-white/10 focus-visible:ring-primary dark:focus-visible:ring-accent',
+        'ghost' => 'text-primary hover:bg-primary/5 dark:text-accent dark:hover:bg-white/5 focus-visible:ring-primary dark:focus-visible:ring-accent',
     ];
 
     $sizes = [

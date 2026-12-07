@@ -13,7 +13,9 @@
         "format:check": "prettier --check resources/js resources/css",
         "ci": "npm run lint && npm run format:check && npm run test:coverage",
         "lighthouse:setup": "npm ci --prefix tools/perf",
-        "lighthouse": "node tools/perf/run.mjs"
+        "lighthouse": "node tools/perf/run.mjs",
+        "a11y:setup": "npm ci --prefix tools/a11y",
+        "a11y": "node tools/a11y/run.mjs"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
