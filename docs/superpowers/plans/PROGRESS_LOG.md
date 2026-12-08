@@ -2275,3 +2275,34 @@ penyusun blok, tidak terkait trait.)
 ### Commit
 
 `refactor: remove dead ordering methods and unused page controller`
+
+---
+
+## 2026-12-08 - Task 4.1 approved + sinkronisasi dokumen
+
+**Tasks**: approval Task 4.1, koreksi klaim CI a11y, sinkronisasi MASTER_PLAN
+**Status**: selesai
+
+### Approval
+
+Mas Hendarto menyatakan Task 4.1 **APPROVED** (2026-12-08). Commit yang disetujui:
+`133fe6c` (`test: complete test suite`) dan `f73f854`
+(`refactor: remove dead ordering methods and unused page controller`).
+Catatan: kedua commit sudah ada di branch; repo belum punya remote, jadi belum
+di-push.
+
+### Koreksi dokumen
+
+- `REVIEW_GATES.md` Task 3.3 sebelumnya mengklaim ada job CI `a11y` yang
+  blocking. Faktanya `.github/workflows/ci.yml` hanya berisi job `php`
+  (Pint, PHPStan, Pest) dan `js` (ESLint, Vitest, build) — tidak ada job a11y,
+  dan workflow belum pernah jalan karena repo belum punya remote. Klaim
+  diganti dengan kondisi sebenarnya + saran menambah job sebelum deploy.
+- `MASTER_PLAN.md` status basi: Phase 3 dan Phase 4 tertulis "NOT STARTED",
+  overall 75%. Diperbarui: Phase 3 **COMPLETE** (Gate 3 approved), Phase 4
+  **IN PROGRESS** (4.1 approved, 4.2 berjalan, 4.4–4.5 ditunda atas keputusan
+  stakeholder 2026-12-08), overall ~90%.
+
+### Lanjutan
+
+Task 4.2 cross-browser & device.

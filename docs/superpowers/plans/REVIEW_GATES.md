@@ -874,7 +874,7 @@ Laporan tersimpan di `docs/a11y/latest.{md,json}`.
 
 `LanguageSwitcherTest` lama justru mengunci bug (`assertSee('aria-current="locale"')`); diperbarui ke `"true"`.
 
-**CI:** job `a11y` (blocking, bukan `continue-on-error`) menjalankan axe + Tab walk di setiap push/PR. Berbeda dari Lighthouse yang tetap mingguan/non-blocking karena axe deterministik (membaca DOM, bukan timing).
+**CI:** belum ada job a11y. `.github/workflows/ci.yml` saat ini hanya menjalankan Pint, PHPStan, Pest, ESLint, Vitest, dan Vite build. Harness axe + Tab walk (`npm run a11y`) masih dijalankan lokal; repo juga belum punya remote sehingga workflow belum pernah dieksekusi. Menambah job a11y yang blocking tetap disarankan sebelum deploy, karena axe deterministik (membaca DOM, bukan timing).
 
 ### Task 3.3 — Uji manual & approval
 
@@ -978,7 +978,7 @@ curl -I https://staging.domain.com                 # Security headers present
 **Final Gate**
 
 ### Required Criteria:
-- [x] **4.1 Test Suite**: Unit > 80% coverage, Feature all CRUD/Auth/Forms, Browser critical flows (Homepage→Service→Contact, Admin login→Create→Publish→View, Blog→Read→Share), no flaky tests. *Coverage 93,1% → 94,8% setelah dead code dihapus (PHP 8.4 + Xdebug; PHP 8.6 belum didukung driver). Pest Browser + Playwright, 3 flow, suite 581 test dijalankan dua kali tanpa flaky.*
+- [x] **4.1 Test Suite**: Unit > 80% coverage, Feature all CRUD/Auth/Forms, Browser critical flows (Homepage→Service→Contact, Admin login→Create→Publish→View, Blog→Read→Share), no flaky tests. *Coverage 93,1% → 94,8% setelah dead code dihapus (PHP 8.4 + Xdebug; PHP 8.6 belum didukung driver). Pest Browser + Playwright, 3 flow, suite 581 test dijalankan dua kali tanpa flaky. **Approved 2026-12-08, Mas Hendarto.***
 - [ ] **4.2 Cross-Browser**: Chrome/Firefox/Safari/Edge (latest 2), iOS Safari/Chrome Android, all 6 viewports, forms/nav/modals/carousels tested
 - [ ] **4.3 Content**: All Indonesian copy populated, images optimized, SEO fields filled, all forms tested end-to-end
 - [ ] **4.4 Staging**: Deployed, SSL, env vars, migrations run, admin seeded, perf test, security scan (OWASP ZAP)

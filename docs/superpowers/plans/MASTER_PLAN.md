@@ -17,11 +17,11 @@
 | Phase 1: Admin CMS | ✅ **COMPLETE** | 100% (Gates 1A, 1B, 1C, 2A) | 2026-12-18 |
 | Phase 1.5: Design System & Wireframes | ✅ **COMPLETE** | 100% | 2026-12-11 |
 | Phase 2: Public Website | ✅ **COMPLETE** | 100% (Gate 2 approved) | 2026-01-08 |
-| Phase 3: SEO, Performance & Polish | 🔴 **NOT STARTED** | 0% | 2026-01-22 |
-| Phase 4: Testing, QA & Deploy | 🔴 **NOT STARTED** | 0% | 2026-01-29 |
+| Phase 3: SEO, Performance & Polish | ✅ **COMPLETE** | 100% (Gate 3 approved 2026-12-08) | 2026-01-22 |
+| Phase 4: Testing, QA & Deploy | 🟡 **IN PROGRESS** | 4.1 approved; 4.2 berjalan; 4.4–4.5 ditunda | 2026-01-29 |
 
-**Overall Progress**: ~75%  
-**Estimated Completion**: 2026-01-29 (27-36 working days from start)
+**Overall Progress**: ~90% (kode + QA lokal; deploy belum)  
+**Estimated Completion**: 2026-01-29 (27-36 working days from start; tanggal deploy menunggu keputusan hosting)
 
 ---
 
@@ -144,11 +144,11 @@
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 42 | 3.1 | SEO Implementation (meta tags, JSON-LD, canonical, sitemap.xml per locale, robots.txt, OG images, hreflang ID↔EN) | 🔴 Not Started | Gate 2 | 6 | Gate 3 |
-| 43 | 3.2 | Performance Optimization (image optimization, lazy loading, critical CSS, font optimization, asset versioning, cache headers, Redis caching) | 🔴 Not Started | Gate 2 | 8 | Gate 3 |
-| 44 | 3.3 | Accessibility Audit & Fixes (semantic HTML, contrast, focus management, ARIA, form labels, alt text, keyboard nav, screen reader) | 🔴 Not Started | Gate 2, 1.5.6 | 6 | Gate 3 |
-| 45 | 3.4 | Security Hardening (CSP headers, security headers, CSRF, rate limiting, input sanitization, file upload validation, admin 2FA) | 🔴 Not Started | Gate 2 | 4 | Gate 3 |
-| 46 | 3.5 | Analytics & Monitoring (GA4 consent-aware, custom events, Sentry, health check, uptime monitoring) | 🔴 Not Started | Gate 2 | 3 | Gate 3 |
+| 42 | 3.1 | SEO Implementation (meta tags, JSON-LD, canonical, sitemap.xml per locale, robots.txt, OG images, hreflang ID↔EN) | ✅ Done | Gate 2 | 6 | Gate 3 |
+| 43 | 3.2 | Performance Optimization (image optimization, lazy loading, critical CSS, font optimization, asset versioning, cache headers, Redis caching) | ✅ Done | Gate 2 | 8 | Gate 3 |
+| 44 | 3.3 | Accessibility Audit & Fixes (semantic HTML, contrast, focus management, ARIA, form labels, alt text, keyboard nav, screen reader) | ✅ Done | Gate 2, 1.5.6 | 6 | Gate 3 |
+| 45 | 3.4 | Security Hardening (CSP headers, security headers, CSRF, rate limiting, input sanitization, file upload validation, admin 2FA) | ✅ Done | Gate 2 | 4 | Gate 3 |
+| 46 | 3.5 | Analytics & Monitoring (GA4 consent-aware, custom events, Sentry, health check, uptime monitoring) | ✅ Done | Gate 2 | 3 | Gate 3 |
 
 > **Gate 3 Criteria**: Lighthouse CI passes (LCP < 2.5s, CLS < 0.1), axe-core > 95, security headers present, GA4 events firing, Sentry capturing errors.
 
@@ -160,11 +160,11 @@
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 47 | 4.1 | Test Suite Completion (unit 80%+, feature all CRUD, browser tests critical flows) | 🔴 Not Started | Gate 3 | 8 | Gate 4 |
-| 48 | 4.2 | Cross-Browser & Device Testing (Chrome, Firefox, Safari, Edge; iOS Safari, Chrome Android; viewports 320-1920) | 🔴 Not Started | 4.1 | 4 | Gate 4 |
-| 49 | 4.3 | Content Population & Review (ID + EN copy, images, SEO fields, form testing) | 🔴 Not Started | Gate 3 | 6 | Gate 4 |
-| 50 | 4.4 | Staging Deployment & Verification (SSL, env vars, migrations, seed admin, perf test, security scan) | 🔴 Not Started | 4.3 | 4 | Gate 4 |
-| 51 | 4.5 | Production Deployment (DNS cutover, health verify, Sentry monitor, GSC sitemap, uptime monitoring, handover) | 🔴 Not Started | 4.4 | 3 | **PROJECT COMPLETE** |
+| 47 | 4.1 | Test Suite Completion (unit 80%+, feature all CRUD, browser tests critical flows) | ✅ Done (approved 2026-12-08) | Gate 3 | 8 | Gate 4 |
+| 48 | 4.2 | Cross-Browser & Device Testing (Chrome, Firefox, Safari, Edge; iOS Safari, Chrome Android; viewports 320-1920) | 🟡 In progress | 4.1 | 4 | Gate 4 |
+| 49 | 4.3 | Content Population & Review (ID + EN copy, images, SEO fields, form testing) | ⏸️ Pending | Gate 3 | 6 | Gate 4 |
+| 50 | 4.4 | Staging Deployment & Verification (SSL, env vars, migrations, seed admin, perf test, security scan) | ⏸️ Ditunda (2026-12-08) | 4.3 | 4 | Gate 4 |
+| 51 | 4.5 | Production Deployment (DNS cutover, health verify, Sentry monitor, GSC sitemap, uptime monitoring, handover) | ⏸️ Ditunda (2026-12-08) | 4.4 | 3 | **PROJECT COMPLETE** |
 
 > **Gate 4 / Project Complete Criteria**: All tests pass, staging verified, production deployed, monitoring active, documentation handed over.
 
