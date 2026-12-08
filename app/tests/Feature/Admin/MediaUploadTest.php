@@ -78,7 +78,12 @@ test('svg is rejected even though it is a valid image format', function () {
 test('a php script renamed to .png is rejected', function () {
     // The extension says image; the bytes say otherwise. `mimetypes` checks the
     // detected type, so this must fail even though the name looks harmless.
-    $script = UploadedFile::fake()->createWithContent('shell.png', '<?php system($_GET["c"]); ?>');
+    //
+    // The payload is deliberately inert. A working one-liner (`system(...)`)
+    // makes Defender quarantine the fixture's temp file on every run and raise
+    // a Trojan:PHP/WebShell alert for what is only a test fixture. Only the PHP
+    // open tag and the non-image bytes matter here, so keep it harmless.
+    $script = UploadedFile::fake()->createWithContent('shell.png', '<?php echo "This is not an image"; ?>');
 
     $this->actingAs($this->admin)
         ->post(route('admin.media.store'), uploadPayload($this->blogPost->id, ['file' => $script]))
