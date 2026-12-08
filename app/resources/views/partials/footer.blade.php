@@ -42,7 +42,7 @@
                 <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
                     <li>Email: info@quananta.com</li>
                     <li>Phone: +62 21 1234 5678</li>
-                    <li><a href="{{ localized_route('contact') }}" class="text-primary hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{{ __('site.nav.contact') }}</a></li>
+                    <li><a href="{{ localized_route('contact') }}" class="text-primary dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{{ __('site.nav.contact') }}</a></li>
                 </ul>
             </div>
 
