@@ -29,6 +29,28 @@ Tes regresi login dapat dijalankan tanpa mengubah database pengembangan:
 DB_CONNECTION=sqlite DB_DATABASE=:memory: DB_URL='' ./vendor/bin/pest tests/Feature/Admin/LocalAdminSeederTest.php tests/Feature/Admin/AuthTest.php tests/Feature/Admin/MiddlewareTest.php tests/Feature/Admin/AdminLayoutTest.php
 ```
 
+## Testing
+
+Seluruh suite (unit, feature, browser):
+
+```sh
+VIEW_COMPILED_PATH=$PWD/storage/framework/views ./vendor/bin/pest
+```
+
+Browser test memakai Pest Browser + Playwright:
+
+```sh
+npm install playwright && npx playwright install chromium
+./vendor/bin/pest tests/Browser
+```
+
+Coverage butuh driver `pcov` atau Xdebug; tanpa driver PHPUnit berhenti
+dengan "No code coverage driver is available". Batas minimum 80%:
+
+```sh
+./vendor/bin/pest --coverage --min=80
+```
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

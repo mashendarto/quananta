@@ -2136,3 +2136,97 @@ uptime monitoring, Telescope local/staging saja
 
 - Review Task 3.5. Setelah disetujui, lanjut ke Gate 3 (3.1–3.5 selesai) atau
   Task 4.x sesuai arahan.
+
+---
+
+## 2026-12-08 - Gate 3 approval + Task 4.1: Test Suite Completion
+
+**Tasks**: tutup Gate 3 (3.1–3.5), lengkapi coverage + browser test
+**Status**: selesai, menunggu review
+
+### Gate 3
+
+Approver menyatakan review Task 3.5 selesai tanpa temuan serius. Gate 3
+ditandai **APPROVED** di `REVIEW_GATES.md` (tanggal 2026-12-08, approver Mas
+Hendarto), dengan catatan bukti dan batas bukti Task 3.5. Commit `7218982`
+belum di-push.
+
+### Coverage
+
+Target: > 80%. Hasil: **93,1%**.
+
+Driver: Xdebug 3.5.3 dibangun untuk PHP 8.4 (`/opt/homebrew/opt/php@8.4`).
+PHP 8.6 yang dipakai sehari-hari belum didukung Xdebug 3.5.3 (`< 8.6.0`) dan
+pcov 1.0.12 gagal kompilasi (`INI_BOOL`/`INI_INT` sudah dihapus). Tanpa driver,
+Pest berhenti dengan "No code coverage driver is available". Perintah lengkap
+ada di README bagian Testing.
+
+File terendah:
+
+| File | Coverage | Catatan |
+|---|---:|---|
+| `Http/Controllers/PageController` | 0% | Tidak dirutekan; duplikat lama dari `Admin\PageController`/`PublicPageController`. Kandidat dihapus, belum disentuh. |
+| `Support/helpers` | 70% | Helper global; sebagian hanya dipakai di view. |
+| `Repositories/BaseRepository` | 71,7% | Jalur pagination/edge case belum tersentuh. |
+| `Models/Concerns/HasOrdering` | rendah | Hanya `ordered()` + `getNextSortOrder()` yang diuji; lihat temuan di bawah. |
+
+Tidak ada Policies di aplikasi ini. Otorisasi memakai middleware `admin` +
+role Spatie; tidak ada policy yang perlu diuji atau dibuat hanya demi angka.
+
+### Browser test
+
+Paket: `pestphp/pest-plugin-browser ^5.3` + `playwright 1.65.2`
+(Chromium headless). Server HTTP berjalan in-process (Amp), memakai database
+test yang sama, sehingga `RefreshDatabase` tetap berlaku.
+
+Tiga flow di `tests/Browser/CriticalFlowsTest.php`:
+
+1. Homepage → klik nav Layanan → klik kartu layanan → klik CTA → isi form
+   kontak → submit → pesan sukses + baris `contact_submissions`.
+2. Login admin → buat halaman (`status=active`) → lihat di halaman publik
+   `/halaman-browser`.
+3. Blog listing → buka post → tautan share LinkedIn dan X ada dan membawa
+   `url=`/`text=`.
+
+Ketiganya juga memeriksa tidak ada JavaScript error di halaman awal.
+
+### Temuan di luar scope (tidak diperbaiki)
+
+- `Models/Concerns/HasOrdering::moveUp()` dan `moveDown()` **rusak**:
+  `protected int $sort_order = 0` di trait membuat `$this->sort_order` di dalam
+  scope kelas selalu 0, bukan atribut Eloquent. Tidak ada pemanggil di kode
+  maupun view, jadi belum berdampak. Scope `ordered()` dan
+  `getNextSortOrder()` benar dan sudah diuji.
+- `Http/Controllers/PageController` tidak dipakai (0%) — dead code.
+- `phpunit.xml` sebelumnya tidak punya testsuite `Browser`; ditambahkan.
+
+### Test baru
+
+- `tests/Browser/CriticalFlowsTest.php` (3 test, 30 assertions).
+- `tests/Feature/Models/ConcernsTest.php` (2 test, 11 assertions): scope status
+  draft/published/archived + predicate, scope `ordered()` +
+  `getNextSortOrder()`.
+- `tests/Pest.php`: `RefreshDatabase` diperluas ke `Browser`.
+- `.gitignore`: `tests/Browser/Screenshots`, `tests/Browser/Traces`.
+
+### Verifikasi
+
+- Pest penuh: **581 passed** (2194 assertions) — dijalankan **dua kali**,
+  hasil sama, 0 failed/tidak ada flaky.
+- Browser saja: 3 passed (30 assertions).
+- Coverage: **93,1%**, `--min=80` lulus.
+- Pint, PHPStan, ESLint, Vite build: dijalankan ulang setelah perubahan.
+- Visual regression tidak dikerjakan (opsional di plan).
+
+### Batas bukti
+
+- Coverage diukur di PHP 8.4 + Xdebug lokal, bukan di CI. CI perlu memasang
+  `pcov` (PHP 8.4) atau Xdebug agar target yang sama bisa diverifikasi.
+- Browser test hanya Chromium headless di mesin ini. Firefox/Safari dan
+  viewport perangkat adalah lingkup Task 4.2.
+- Playwright tidak dijalankan di CI pada task ini.
+
+### Lanjutan
+
+- Review Task 4.1. Setelah disetujui, lanjut Task 4.2 (cross-browser & device)
+  atau sesuai arahan.

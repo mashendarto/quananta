@@ -709,9 +709,9 @@ Build a company profile website for a financial consulting firm offering project
 ## Phase 4: Testing, QA & Deploy (Week 4)
 
 ### Task 4.1: Test Suite Completion
-- [ ] Unit tests: Models, Services, Policies (target 80%+)
-- [ ] Feature tests: All CRUD, Auth, Form submissions
-- [ ] Browser tests (Pest + Playwright): Critical user flows
+- [x] Unit tests: Models, Services, Policies (target 80%+)
+- [x] Feature tests: All CRUD, Auth, Form submissions
+- [x] Browser tests (Pest + Playwright): Critical user flows
   - Homepage → Service → Contact
   - Admin login → Create page → Publish → View public
   - Blog listing → Read post → Share
@@ -723,11 +723,28 @@ Build a company profile website for a financial consulting firm offering project
 - `tests/Browser/**`
 
 **Tests**:
-- [ ] `./vendor/bin/pest --coverage` > 80%
-- [ ] All browser tests pass
-- [ ] No flaky tests
+- [x] `./vendor/bin/pest --coverage` > 80%
+- [x] All browser tests pass
+- [x] No flaky tests
 
 **Commit**: `test: complete test suite`
+
+**Catatan implementasi (2026-12-08):**
+- Coverage diukur dengan PHP 8.4 + Xdebug 3.5.3 (PHP 8.6 belum didukung Xdebug
+  maupun pcov). Total **93,1%**; file terendah: `Http/Controllers/PageController`
+  0% (tidak dipakai, kandidat dihapus), `Support/helpers` 70%,
+  `Repositories/BaseRepository` 71,7%. Tidak ada Policies di aplikasi ini —
+  otorisasi memakai middleware `admin` + role Spatie, jadi tidak ada yang perlu
+  diuji sebagai policy.
+- Browser test memakai `pestphp/pest-plugin-browser` + Playwright (Chromium).
+  Server HTTP-nya berjalan in-process (Amp), jadi database test yang sama
+  dipakai dan `RefreshDatabase` tetap berlaku.
+- `HasOrdering::moveUp()`/`moveDown()` tidak punya pemanggil dan **rusak**:
+  trait mendeklarasikan `protected int $sort_order = 0`, sehingga di dalam
+  scope kelas `$this->sort_order` selalu 0, bukan atribut Eloquent. Scope
+  `ordered()` dan `getNextSortOrder()` benar dan sudah diuji. Tidak diubah
+  karena di luar Task 4.1; dicatat sebagai temuan.
+- Visual regression tidak dikerjakan (opsional).
 
 ---
 
