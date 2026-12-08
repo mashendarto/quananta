@@ -2349,3 +2349,14 @@ README mencatat cara manual untuk Pest.
 - "Latest 2 versions" tidak bisa direproduksi lokal — versi mengikuti Playwright.
 - Carousel tidak ada di UI saat ini; yang diuji menu, dialog, dan form.
 - Server uji adalah `php -S` + fixture gzip, bukan web server produksi.
+
+---
+
+## 2026-12-08 - Task 4.2 approved
+
+Mas Hendarto menyatakan Task 4.2 **APPROVED** (2026-12-08). Commit
+`571a382` (`test: cross-browser and viewport verification`). Bukti dan batas
+bukti tercatat di entri sebelumnya dan di `REVIEW_GATES.md` Gate 4.
+
+Lanjutan: penjelasan lingkup Task 4.3–4.5; 4.4/4.5 tetap ditunda sampai
+keputusan hosting/domain.

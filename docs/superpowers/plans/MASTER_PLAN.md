@@ -161,7 +161,7 @@
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
 | 47 | 4.1 | Test Suite Completion (unit 80%+, feature all CRUD, browser tests critical flows) | ✅ Done (approved 2026-12-08) | Gate 3 | 8 | Gate 4 |
-| 48 | 4.2 | Cross-Browser & Device Testing (Chrome, Firefox, Safari, Edge; iOS Safari, Chrome Android; viewports 320-1920) | ✅ Done (2026-12-08) | 4.1 | 4 | Gate 4 |
+| 48 | 4.2 | Cross-Browser & Device Testing (Chrome, Firefox, Safari, Edge; iOS Safari, Chrome Android; viewports 320-1920) | ✅ Done + approved (2026-12-08) | 4.1 | 4 | Gate 4 |
 | 49 | 4.3 | Content Population & Review (ID + EN copy, images, SEO fields, form testing) | ⏸️ Pending | Gate 3 | 6 | Gate 4 |
 | 50 | 4.4 | Staging Deployment & Verification (SSL, env vars, migrations, seed admin, perf test, security scan) | ⏸️ Ditunda (2026-12-08) | 4.3 | 4 | Gate 4 |
 | 51 | 4.5 | Production Deployment (DNS cutover, health verify, Sentry monitor, GSC sitemap, uptime monitoring, handover) | ⏸️ Ditunda (2026-12-08) | 4.4 | 3 | **PROJECT COMPLETE** |
