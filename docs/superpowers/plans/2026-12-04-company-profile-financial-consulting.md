@@ -753,14 +753,30 @@ Build a company profile website for a financial consulting firm offering project
 ---
 
 ### Task 4.2: Cross-Browser & Device Testing
-- [ ] Chrome, Firefox, Safari, Edge (latest 2)
-- [ ] Mobile: iOS Safari, Chrome Android
-- [ ] Viewports: 320, 375, 768, 1024, 1440, 1920
-- [ ] Test: forms, navigation, modals, carousels
+- [x] Chrome, Firefox, Safari, Edge (latest 2) — *level engine: Chromium (Chrome/Edge), Firefox, WebKit (Safari). Versi vendor tertentu dan Edge asli tidak dijalankan.*
+- [x] Mobile: iOS Safari, Chrome Android — *emulasi engine + viewport; perangkat fisik tidak dipakai.*
+- [x] Viewports: 320, 375, 768, 1024, 1440, 1920
+- [x] Test: forms, navigation, modals, carousels — *carousel tidak ada di UI; yang diuji menu mobile, dialog profil tim, dan validitas form kontak.*
 
-**Tools**: BrowserStack or local device lab
+**Tools**: BrowserStack or local device lab → **Playwright lokal + Pest Browser**
 
-**Deliverable**: Testing checklist with screenshots
+**Deliverable**: Testing checklist with screenshots → `docs/qa/cross-browser-latest.md` + `docs/qa/screenshots/`
+
+**Catatan implementasi (2026-12-08):**
+- Tiga flow kritis Task 4.1 dijalankan ulang per engine lewat
+  `./vendor/bin/pest tests/Browser --browser chrome|firefox|safari`: 3 passed
+  (30 assertions) di masing-masing Chromium, Firefox, dan WebKit.
+- Harness `tools/qa/cross-browser.mjs` (`npm run qa:cross-browser`) memuat 8
+  halaman × 6 viewport × 3 engine = **144 page load**, plus interaksi di 375 px.
+  Cek per halaman: status HTTP, console error, uncaught JS error, overflow
+  horizontal, satu `<main>` + satu `<h1>` (halaman publik), gambar rusak, dan
+  kontrol header responsif. Hasil: **0 failure**.
+- Temuan: tidak ada bug lintas engine pada UI saat ini. Satu-satunya masalah
+  adalah lingkungan: Firefox di macOS ini butuh `CFFIXED_USER_HOME` karena
+  `~/Library` tidak writable; harness menanganinya otomatis.
+- Batas: yang diuji adalah build Playwright, bukan biner vendor. BrowserStack
+  tidak dipakai (tidak ada akun), jadi "latest 2 versions" dan perangkat iOS
+  fisik belum diverifikasi.
 
 ---
 

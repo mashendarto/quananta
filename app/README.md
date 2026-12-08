@@ -40,8 +40,25 @@ VIEW_COMPILED_PATH=$PWD/storage/framework/views ./vendor/bin/pest
 Browser test memakai Pest Browser + Playwright:
 
 ```sh
-npm install playwright && npx playwright install chromium
-./vendor/bin/pest tests/Browser
+npm install playwright && npx playwright install chromium firefox webkit
+./vendor/bin/pest tests/Browser                 # Chromium (default)
+./vendor/bin/pest tests/Browser --browser firefox
+./vendor/bin/pest tests/Browser --browser safari  # WebKit
+```
+
+Cakupan lintas browser + viewport 320–1920 (butuh aset build):
+
+```sh
+npm run build && npm run qa:cross-browser
+```
+
+Laporan: `docs/qa/cross-browser-latest.md` + screenshot di
+`docs/qa/screenshots/`. Di macOS ini Firefox butuh `CFFIXED_USER_HOME` yang
+writable; harness mengaturnya otomatis. Jika menjalankan Pest `--browser
+firefox` langsung, set sendiri:
+
+```sh
+CFFIXED_USER_HOME=$(mktemp -d) ./vendor/bin/pest tests/Browser --browser firefox
 ```
 
 Coverage butuh driver `pcov` atau Xdebug; tanpa driver PHPUnit berhenti

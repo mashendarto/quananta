@@ -2306,3 +2306,46 @@ di-push.
 ### Lanjutan
 
 Task 4.2 cross-browser & device.
+
+---
+
+## 2026-12-08 - Task 4.2: Cross-browser & device testing
+
+**Tasks**: uji lintas engine + viewport, interaksi dasar
+**Status**: selesai, menunggu review
+
+### Eksekusi
+
+1. **Flow kritis per engine** — tiga flow Task 4.1 dijalankan ulang:
+   `./vendor/bin/pest tests/Browser --browser chrome|firefox|safari`
+   → **3 passed (30 assertions) per engine** (Chromium, Firefox, WebKit).
+2. **Matriks viewport** — harness baru `app/tools/qa/cross-browser.mjs`
+   (`npm run qa:cross-browser`):
+   - 3 engine × 6 viewport (320, 375, 768, 1024, 1440, 1920) × 8 halaman
+     (`/`, `/about`, `/services`, `/blog`, `/case-studies`, `/team`,
+     `/contact`, `/admin/login`) = **144 page load**.
+   - Cek per halaman: status HTTP, console error, uncaught JS error, overflow
+     horizontal, satu `<main>` + satu `<h1>` (publik), gambar rusak, kontrol
+     header responsif (menu < 1024 px, nav desktop >= 1024 px).
+   - Interaksi di 375 px per engine: menu mobile buka/tutup, dialog profil tim
+     buka, form kontak valid saat diisi + field wajib tetap ada.
+   - Hasil: **0 failure**.
+   - Screenshot: homepage 375 & 1440 px per engine + dialog tim 375 px,
+     di `docs/qa/screenshots/` (JPEG).
+3. Laporan: `docs/qa/cross-browser-latest.md` + `.json`.
+
+### Temuan
+
+Tidak ada bug UI lintas engine. Satu masalah lingkungan: Firefox di macOS ini
+gagal membuat profil karena `~/Library` tidak writable; solusinya
+`CFFIXED_USER_HOME` ke direktori writable. Harness menangani otomatis dan
+README mencatat cara manual untuk Pest.
+
+### Batas bukti
+
+- Yang diuji adalah build Playwright: Chromium mewakili Chrome/Edge, WebKit
+  mewakili Safari. Biner vendor, Edge asli, dan perangkat fisik iOS/Android
+  tidak dipakai; BrowserStack tidak tersedia.
+- "Latest 2 versions" tidak bisa direproduksi lokal — versi mengikuti Playwright.
+- Carousel tidak ada di UI saat ini; yang diuji menu, dialog, dan form.
+- Server uji adalah `php -S` + fixture gzip, bukan web server produksi.
