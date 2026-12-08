@@ -86,15 +86,15 @@
                 {{-- Right: Metrics panel (3 KPI cards) --}}
                 <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
                     <div class="rounded-xl border border-white/10 bg-white/5 backdrop-blur p-6 text-center lg:text-left">
-                        <p class="font-heading text-3xl lg:text-4xl font-bold text-accent">Rp 2T+</p>
+                        <p class="font-heading text-3xl lg:text-4xl font-bold text-accent">{{ config('site.metrics.structured_financing') }}</p>
                         <p class="mt-2 text-sm text-slate-300">{{ __('site.metrics.structured_financing') }}</p>
                     </div>
                     <div class="rounded-xl border border-white/10 bg-white/5 backdrop-blur p-6 text-center lg:text-left">
-                        <p class="font-heading text-3xl lg:text-4xl font-bold text-accent">15+</p>
+                        <p class="font-heading text-3xl lg:text-4xl font-bold text-accent">{{ config('site.metrics.bank_institutions') }}</p>
                         <p class="mt-2 text-sm text-slate-300">{{ __('site.metrics.bank_institutions') }}</p>
                     </div>
                     <div class="rounded-xl border border-white/10 bg-white/5 backdrop-blur p-6 text-center lg:text-left">
-                        <p class="font-heading text-3xl lg:text-4xl font-bold text-emerald-400">92%</p>
+                        <p class="font-heading text-3xl lg:text-4xl font-bold text-emerald-400">{{ config('site.metrics.approval_rate') }}</p>
                         <p class="mt-2 text-sm text-slate-300">{{ __('site.metrics.approval_rate') }}</p>
                     </div>
                 </div>

@@ -22,11 +22,11 @@ return [
     ],
     'partners' => [
         'subtitle' => 'Dipercaya oleh bank mitra strategis',
-        'bank_mandiri' => 'Bank Mandiri',
-        'bank_bca' => 'Bank BCA',
-        'bank_bni' => 'Bank BNI',
-        'bank_cimb_niaga' => 'Bank CIMB Niaga',
-        'maybank' => 'Maybank',
+        'bank_mandiri' => 'Bank Nusantara',
+        'bank_bca' => 'Bank Cakrawala',
+        'bank_bni' => 'Bank Samudra',
+        'bank_cimb_niaga' => 'Bank Mitra Niaga',
+        'maybank' => 'Bank Andalan',
     ],
 
     'a11y' => [

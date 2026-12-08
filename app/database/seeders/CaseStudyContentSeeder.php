@@ -100,7 +100,7 @@ class CaseStudyContentSeeder extends Seeder
                 ['slug' => $attributes['slug']],
                 [
                     ...$attributes,
-                    'client_name' => 'PT Contoh Nusantara',
+                    'client_name' => 'PT Nusantara Manufaktur',
                     'status' => Status::ACTIVE,
                     'published_at' => now(),
                     'author_id' => $authorId,
