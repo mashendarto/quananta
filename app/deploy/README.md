@@ -82,10 +82,10 @@ SESSION_ENCRYPT=true   # optional; encrypts the cookie payload server-side
 ### Keep Telescope off: `TELESCOPE_ENABLED`
 
 Telescope records request payloads, including form bodies and headers. It is
-disabled by default (`TELESCOPE_ENABLED=false` in `.env.example`). If it must
-run in production, fill the `viewTelescope` gate's email allowlist in
-`TelescopeServiceProvider` first: the list ships empty, which grants nobody
-access — not everybody.
+disabled by default (`TELESCOPE_ENABLED=false` in `.env.example`) and its
+provider force-disables it outside `local`/`staging`. On staging, list the
+accounts allowed to open it in `TELESCOPE_ALLOWED_EMAILS`; an empty list grants
+nobody access — not everybody. See section 7.
 
 ### Uploads
 
@@ -147,3 +147,93 @@ the configuration files; it is not a runtime proof either.
 
 Headers are set with `always`, so error responses under `/storage/` are covered
 too — an error page is still a response from our origin.
+
+## 7. Analytics, error tracking, and uptime (Task 3.5)
+
+All three are off by default and stay inert when their env var is blank.
+
+### GA4 — consent-aware: `GA_MEASUREMENT_ID`
+
+Set the measurement ID (`G-XXXXXXX`) to turn analytics on. That is the only
+switch: with it empty the page renders no consent banner, no config block, and
+the CSP does not allow any Google origin.
+
+With it set, the public layout renders `partials/analytics.blade.php`:
+
+1. A hidden consent banner with **Accept** and **Decline**.
+2. A JSON config block (`#ga-config`) read by `resources/js/analytics.js`.
+3. Nothing is loaded from Google until the visitor accepts. The decision is
+   stored in `localStorage` (`quananta_analytics_consent`) and a decline is
+   remembered as firmly as an accept.
+4. Events fired before the decision are queued in memory; they are flushed only
+   if the visitor accepts, and discarded if they decline.
+
+Custom events (sent as GA4 event names):
+
+| Event | Where | Parameters |
+|---|---|---|
+| `cta_click` | Hero, CTA band, content CTA block | `cta` |
+| `form_submit` | Contact form `submit` | `form`, `form_id` |
+| `service_view` | Service detail page load | `service_id`, `service_slug` |
+| `case_study_view` | Case study detail page load | `case_study_id`, `case_study_slug` |
+
+The CSP gains `https://www.googletagmanager.com` (script + connect) and
+`https://*.google-analytics.com` / `https://*.analytics.google.com` (connect)
+**only when** a measurement ID is configured.
+
+There is no privacy-policy page yet; the banner states the purpose but links
+nowhere. Add the policy link before this goes live in a jurisdiction that
+requires it.
+
+### Sentry — production errors: `SENTRY_LARAVEL_DSN`
+
+The SDK is wired through `bootstrap/app.php` (`Integration::handles`) and is
+inert without a DSN: every send is skipped, so nothing leaves the server.
+
+```dotenv
+SENTRY_LARAVEL_DSN=https://<key>@o<org>.ingest.sentry.io/<project>
+SENTRY_ENVIRONMENT=production
+SENTRY_RELEASE=<git sha>
+SENTRY_TRACES_SAMPLE_RATE=0.0   # raise to 0.1 only if you need performance traces
+SENTRY_SEND_DEFAULT_PII=false
+```
+
+`send_default_pii` stays `false`: no cookies, auth headers, or user IPs are
+attached. `/up` and `/telescope` are excluded from transaction reporting.
+Secrets belong in the host's environment or secret store, never in the repo.
+
+### Health check: `/up`
+
+Registered by Laravel (`withRouting(health: '/up')`) and extended by a
+`DiagnosingHealth` listener in `AppServiceProvider` that opens the database
+connection. A container that boots but cannot query returns **500**, not 200.
+
+- Browser: an HTML “Application up” page.
+- Monitor: send `Accept: application/json` and expect `{"status":"up"}` (200).
+  A failure returns `{"status":"down"}` (500).
+- Reachable during `php artisan down`, so a deploy does not page anyone.
+- Not behind the `public` limiter, so a 60-second monitor never spends quota.
+
+### Uptime monitoring
+
+`deploy/uptime-monitoring.example.json` is the monitor set to import into
+Better Stack, UptimeRobot, or a compatible checker: `/up` every 60 seconds
+(primary alert), both homepages and the contact page every 5 minutes, plus TLS
+expiry. It also records what deliberately is **not** monitored and why.
+
+### Telescope — local and staging only
+
+Telescope is in `require-dev` and its provider forces `telescope.enabled=false`
+in every environment except `local` and `staging`. Its route is therefore a 404
+in production even if `TELESCOPE_ENABLED` is left true.
+
+To use it on staging, set:
+
+```dotenv
+APP_ENV=staging
+TELESCOPE_ENABLED=true
+TELESCOPE_ALLOWED_EMAILS=ops@quananta.com,lead@quananta.com
+```
+
+The allowlist is parsed from `TELESCOPE_ALLOWED_EMAILS`; an empty list grants
+nobody access.

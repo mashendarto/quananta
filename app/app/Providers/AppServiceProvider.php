@@ -10,7 +10,10 @@ use App\Models\TeamMember;
 use App\Observers\ContentCacheObserver;
 use App\View\Composers\FooterComposer;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Foundation\Events\DiagnosingHealth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\View;
@@ -34,6 +37,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureRateLimiting();
+
+        // `/up` returns 200 only when the app also reaches its database. A
+        // container that boots but cannot query is not healthy enough to
+        // receive traffic, and an uptime monitor should see that difference.
+        Event::listen(DiagnosingHealth::class, function () {
+            DB::connection()->getPdo();
+        });
 
         // Footer service links are shared from a composer instead of a query
         // inside the Blade template (one query per request, not per render).

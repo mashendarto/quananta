@@ -20,6 +20,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Telescope Allowed Emails
+    |--------------------------------------------------------------------------
+    |
+    | Comma-separated list of accounts that may open the Telescope dashboard in
+    | non-local environments (staging). The dashboard is disabled entirely in
+    | production by TelescopeServiceProvider.
+    |
+    */
+
+    'allowed_emails' => env('TELESCOPE_ALLOWED_EMAILS', ''),
+
+    /*
+    |--------------------------------------------------------------------------
     | Telescope Domain
     |--------------------------------------------------------------------------
     |

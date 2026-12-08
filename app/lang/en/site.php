@@ -198,6 +198,12 @@ return [
             'captcha' => 'Security verification failed. Please try again.',
         ],
     ],
+    'analytics' => [
+        'region_label' => 'Analytics consent',
+        'message' => 'We would like to use Google Analytics to understand how this site is used. Data is only sent if you agree.',
+        'accept' => 'Accept',
+        'decline' => 'Decline',
+    ],
     'common' => [
         'learn_more' => 'Learn more',
         'read_more' => 'Read more',

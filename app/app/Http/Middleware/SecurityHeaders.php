@@ -40,6 +40,16 @@ class SecurityHeaders
         }
 
         $scriptSrc = "'self' 'nonce-{$nonce}' 'unsafe-eval' https://challenges.cloudflare.com";
+        $connectSrc = "'self' https://challenges.cloudflare.com";
+
+        // GA4 is only loaded after consent, but the browser needs the origins
+        // allowed up front or the (post-consent) loader would be blocked.
+        if (filled(config('services.google_analytics.measurement_id'))) {
+            $scriptSrc .= ' https://www.googletagmanager.com';
+            $connectSrc .= ' https://www.googletagmanager.com'
+                .' https://*.google-analytics.com'
+                .' https://*.analytics.google.com';
+        }
 
         // Vite dev server serves modules from another origin; allow it locally only.
         if (app()->environment('local')) {
@@ -52,7 +62,7 @@ class SecurityHeaders
             ."font-src 'self'; "
             ."img-src 'self' data: https: blob:; "
             ."frame-src 'self' https://challenges.cloudflare.com https://*.openstreetmap.org; "
-            ."connect-src 'self' https://challenges.cloudflare.com; "
+            ."connect-src {$connectSrc}; "
             ."base-uri 'self'; "
             ."form-action 'self'; "
             ."object-src 'none'; "

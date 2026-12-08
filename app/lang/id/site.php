@@ -198,6 +198,12 @@ return [
             'captcha' => 'Verifikasi keamanan gagal. Silakan coba lagi.',
         ],
     ],
+    'analytics' => [
+        'region_label' => 'Persetujuan analitik',
+        'message' => 'Kami ingin memakai Google Analytics untuk memahami bagaimana situs ini digunakan. Data hanya dikirim jika Anda menyetujui.',
+        'accept' => 'Setujui',
+        'decline' => 'Tolak',
+    ],
     'common' => [
         'learn_more' => 'Pelajari lebih lanjut',
         'read_more' => 'Baca',

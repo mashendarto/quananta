@@ -40,4 +40,10 @@ return [
         'secret_key' => env('TURNSTILE_SECRET_KEY'),
     ],
 
+    'google_analytics' => [
+        // GA4 measurement ID (G-XXXXXXX). When empty, no analytics script,
+        // no consent banner, and no Google origin in the CSP are emitted.
+        'measurement_id' => env('GA_MEASUREMENT_ID'),
+    ],
+
 ];

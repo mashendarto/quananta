@@ -39,7 +39,9 @@
     <!-- Brand typefaces: Merriweather (headings), Figtree (body) — self-hosted -->
     @include('partials.fonts')
 </head>
-<body class="h-full bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 antialiased">
+<body class="h-full bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 antialiased"
+      @hasSection('ga_event') data-ga-event-onload="@yield('ga_event')" @endif
+      @hasSection('ga_event_params') data-ga-event-params="@yield('ga_event_params')" @endif>
 
     <!-- Skip to main content link (accessibility) -->
     <a href="#main" class="skip-link">{{ __('site.a11y.skip_to_content') }}</a>
@@ -58,6 +60,8 @@
         @include('partials.footer')
 
     </div>
+
+    @include('partials.analytics')
 
     @stack('scripts')
 </body>

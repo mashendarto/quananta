@@ -799,7 +799,7 @@ curl -s localhost:8000/robots.txt
 
 ---
 
-## GATE 3: SEO, Performance & Polish Complete 🟡 **IN PROGRESS** (3.1 ✅, 3.2 ✅, 3.3 ✅, 3.4 ✅)
+## GATE 3: SEO, Performance & Polish Complete 🟡 **IN PROGRESS** (3.1 ✅, 3.2 ✅, 3.3 ✅, 3.4 ✅, 3.5 ✅)
 
 **Target Date**: 2026-01-22  
 **Phase**: Phase 3 (Tasks 3.1-3.5)  
@@ -810,7 +810,7 @@ curl -s localhost:8000/robots.txt
 - [x] **3.2 Performance**: WebP + `srcset`, lazy loading, font optimization (self-hosted woff2 + preload), asset versioning, cache headers (Apache + Nginx template), data caching with observer invalidation, Lighthouse harness + budget. *Critical CSS deferred by approval (2026-12-07); Redis digantikan cache database (lihat catatan).*
 - [x] **3.3 Accessibility**: Semantic HTML audit, contrast WCAG AA, focus management, ARIA labels, form labels, alt text, keyboard nav all pages, screen reader test. *Uji screen reader manual dijalankan approver dengan VoiceOver + Safari di 10 halaman, tanpa temuan (2026-12-07).*
 - [x] **3.4 Security**: CSP headers (strict, nonce-based), security headers, CSRF all forms, rate limiting, input sanitization, file upload validation, admin 2FA config. *CSP + headers + CSRF + sanitasi sudah ada sejak Task 2.0; yang ditambahkan: limiter login per email, limiter publik global, endpoint upload + validasi ketat, recovery code 2FA + anti-replay, trusted proxy (HSTS/secure cookie di belakang proxy).*
-- [ ] **3.5 Analytics**: GA4 consent-aware, custom events (form_submit, cta_click, service_view, case_study_view), Sentry production, health check endpoint, uptime monitoring
+- [x] **3.5 Analytics**: GA4 consent-aware, custom events (form_submit, cta_click, service_view, case_study_view), Sentry production, health check endpoint, uptime monitoring. *GA4 mati total bila `GA_MEASUREMENT_ID` kosong (termasuk origin Google di CSP); consent disimpan di `localStorage`. `/up` mengecek koneksi DB. Uptime monitor ada di `deploy/uptime-monitoring.example.json`.*
 
 ### Task 3.2 Evidence — 2026-12-07
 

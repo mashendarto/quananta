@@ -11,6 +11,7 @@
             <a
                 href="{{ $button_url }}"
                 class="mt-8 inline-flex items-center px-6 py-3 rounded-lg bg-indigo-500 text-white font-medium hover:bg-indigo-400 transition"
+                data-ga-event="cta_click" data-ga-params="{{ json_encode(['cta' => 'content_block']) }}"
             >
                 {{ $button_text }}
             </a>

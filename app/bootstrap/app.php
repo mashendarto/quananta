@@ -9,6 +9,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Sentry\Laravel\Integration;
 
 /**
  * Reverse proxies (Cloudflare, Nginx, a load balancer) terminate TLS before the
@@ -44,5 +45,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        // Forward unhandled exceptions to Sentry when a DSN is configured;
+        // without one the SDK stays inert and nothing leaves the server.
+        Integration::handles($exceptions);
     })->create();

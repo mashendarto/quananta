@@ -2,6 +2,8 @@
 
 @section('meta_title', $caseStudy->seo_title)
 @section('meta_description', $caseStudy->seo_description)
+@section('ga_event', 'case_study_view')
+@section('ga_event_params', json_encode(['case_study_id' => $caseStudy->id, 'case_study_slug' => $caseStudy->slug]))
 @if($caseStudy->hasMedia('featured_image'))
     @section('og_image', $caseStudy->getFirstMediaUrl('featured_image'))
 @endif

@@ -2,6 +2,8 @@
 
 @section('meta_title', $service->seo_title)
 @section('meta_description', $service->seo_description)
+@section('ga_event', 'service_view')
+@section('ga_event_params', json_encode(['service_id' => $service->id, 'service_slug' => $service->slug]))
 
 <x-seo.breadcrumbs :items="[
     ['name' => __('site.nav.home'), 'url' => localized_route('home')],

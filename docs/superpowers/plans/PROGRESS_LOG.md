@@ -2042,3 +2042,97 @@ dikembalikan).
 
 ### Lanjutan
 - Task 3.5 Analytics belum dimulai.
+
+---
+
+## 2026-12-08 - Task 3.5: Analytics & Monitoring
+
+**Tasks**: GA4 consent-aware + custom events, Sentry, health check `/up`,
+uptime monitoring, Telescope local/staging saja
+**Status**: selesai, menunggu review
+
+### Keputusan desain
+
+- **GA4 mati total tanpa `GA_MEASUREMENT_ID`.** Bukan hanya "tidak memuat
+  script": partial tidak dirender, banner tidak muncul, dan `SecurityHeaders`
+  tidak menambahkan origin Google ke CSP. Situs tanpa GA tidak membawa izin
+  yang tidak dipakai.
+- **Consent disimpan di `localStorage`** (`quananta_analytics_consent`), bukan
+  cookie: nilainya tidak ikut terkirim ke server di setiap request, dan
+  penolakan sama permanennya dengan persetujuan. Event yang terjadi sebelum
+  keputusan diantrekan di memori; diteruskan hanya bila pengunjung menerima,
+  dibuang bila menolak.
+- **`form_submit` dikirim saat event submit**, yaitu niat mengirim, bukan bukti
+  tersimpan. Konversi sebenarnya tetap ada di `contact_submissions`; angka GA4
+  tidak boleh diperlakukan sebagai hitungan lead.
+- **Sentry tanpa PII.** `send_default_pii=false`; cookie, header otorisasi, dan
+  IP tidak dilampirkan. Tanpa DSN, client tetap ada tetapi setiap pengiriman
+  di-skip — tidak ada yang keluar dari server.
+- **`/up` benar-benar menyentuh database.** Route bawaan framework hanya
+  melaporkan "aplikasi bisa boot"; listener `DiagnosingHealth` membuka koneksi
+  PDO, jadi container yang hidup tetapi tidak bisa query menjawab 500.
+- **Telescope dipaksa mati di luar `local`/`staging`** oleh provider, dan gate
+  `viewTelescope` membaca `TELESCOPE_ALLOWED_EMAILS`. Daftar kosong berarti
+  tidak ada yang boleh, bukan semua boleh.
+
+### Perubahan
+
+- `resources/views/partials/analytics.blade.php` — blok config JSON
+  (`#ga-config`, di-escape Blade) + banner consent tersembunyi.
+- `resources/js/analytics.js` — loader consent-aware, antrean event,
+  delegasi `data-ga-event` untuk click/submit, `data-ga-event-onload` untuk
+  `service_view`/`case_study_view`.
+- `app.js` memanggil `initAnalytics()` setelah DOM siap.
+- `SecurityHeaders` menambah `googletagmanager.com` (script+connect) dan
+  `*.google-analytics.com` / `*.analytics.google.com` (connect) hanya saat GA
+  dikonfigurasi.
+- Atribut event di hero, CTA band, blok CTA, form kontak, halaman service, dan
+  case study.
+- `sentry/sentry-laravel ^4.31` + `config/sentry.php` +
+  `Integration::handles()` di `bootstrap/app.php`.
+- `TelescopeServiceProvider` env-gating + allowlist email.
+- `/up` + listener DB di `AppServiceProvider`.
+- `deploy/uptime-monitoring.example.json` dan bagian 7 di `deploy/README.md`.
+- i18n `site.analytics.*` (id/en).
+
+### Test baru (25 PHP + 13 JS)
+
+| File | Isi |
+|---|---|
+| `tests/Feature/Public/AnalyticsTest.php` (12) | markup tidak ada tanpa ID; banner+config ada dengan ID; config tidak memuat script; escaping ID berbahaya; CSP dengan/tanpa origin Google; atribut CTA/form/service/case study; tidak ada di halaman admin; dua locale |
+| `tests/Feature/Http/HealthCheckTest.php` (6) | 200 HTML + JSON; listener DB benar-benar jalan; 500 saat probe melempar; tetap 200 saat maintenance; tidak memakai limiter publik |
+| `tests/Feature/Http/SentryReportingTest.php` (4) | exception tertangkap lewat transport palsu; tidak ada user/PII; tanpa DSN tidak ada tujuan; halaman 500 tetap dirender |
+| `tests/Feature/Http/TelescopeTest.php` (3) | mati di luar local/staging; allowlist; daftar kosong menolak semua |
+| `resources/js/tests/analytics.test.js` (13) | tanpa config = null; tidak ada request sebelum keputusan; accept memuat GA + flush antrean; decline membuang antrean; keputusan tersimpan; parameter event; JSON rusak tidak melempar; ID kosong; klik di anak elemen; localStorage diblokir |
+
+### Verifikasi
+
+- Pest: **576 passed** (2153 assertions), 0 failed.
+- Pint: PASS. PHPStan: `[OK] No errors`. ESLint: PASS. Vite build: PASS.
+- Vitest: 13 passed (2 file).
+- Axe (38 URL): **0 violations**. Lighthouse 6 halaman: a11y **100** semua,
+  perf 98–99, CLS 0.000.
+- Bukti runtime consent (Chrome headless, `php artisan serve`,
+  `GA_MEASUREMENT_ID=G-RUNTIMEPROOF`, request Google di-abort agar tidak ada
+  data keluar):
+  - sebelum accept: banner terlihat, **0** request ke Google;
+  - sesudah accept: **1** request (`googletagmanager.com/gtag/js?id=…`),
+    `localStorage` = `granted`, banner hilang;
+  - CSP memuat GTM dan `*.google-analytics.com`.
+- Axe pada halaman live dengan banner terlihat: 0 violations.
+- `/up` runtime: 200 `{"status":"up"}` saat app + DB hidup.
+
+### Batas bukti (jujur)
+
+- GA diuji dengan ID palsu dan request di-abort; tidak ada properti GA4 nyata
+  yang menerima data dalam pengujian ini.
+- Sentry diuji lewat transport in-memory; tidak ada event yang dikirim ke
+  project Sentry nyata.
+- `uptime-monitoring.example.json` adalah referensi impor; belum dipasang ke
+  layanan monitor mana pun.
+- Banner belum punya tautan kebijakan privasi karena halaman itu belum ada.
+
+### Lanjutan
+
+- Review Task 3.5. Setelah disetujui, lanjut ke Gate 3 (3.1–3.5 selesai) atau
+  Task 4.x sesuai arahan.

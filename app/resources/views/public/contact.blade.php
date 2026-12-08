@@ -67,7 +67,8 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
                 {{-- FORM --}}
                 <div class="bg-slate-50 dark:bg-slate-800/60 p-8 rounded-2xl border border-slate-200 dark:border-slate-700">
-                    <form action="{{ localized_route('contact.store') }}" method="POST" class="space-y-6" id="contact-form">
+                    <form action="{{ localized_route('contact.store') }}" method="POST" class="space-y-6" id="contact-form"
+                          data-ga-event="form_submit" data-ga-params="{{ json_encode(['form' => 'contact']) }}">
                         @csrf
 
                         {{-- ERROR SUMMARY --}}

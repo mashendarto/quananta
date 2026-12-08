@@ -665,12 +665,12 @@ Build a company profile website for a financial consulting firm offering project
 ---
 
 ### Task 3.5: Analytics & Monitoring
-- [ ] GA4 integration (consent-aware)
-- [ ] Custom events: form_submit, cta_click, service_view, case_study_view
-- [ ] Sentry error tracking (production)
-- [ ] Health check endpoint (`/up` or `/health`)
-- [ ] Uptime monitoring config
-- [ ] Laravel Telescope (local/staging only)
+- [x] GA4 integration (consent-aware)
+- [x] Custom events: form_submit, cta_click, service_view, case_study_view
+- [x] Sentry error tracking (production)
+- [x] Health check endpoint (`/up` or `/health`)
+- [x] Uptime monitoring config
+- [x] Laravel Telescope (local/staging only)
 
 **Files**:
 - `resources/views/partials/analytics.blade.php`
@@ -678,11 +678,31 @@ Build a company profile website for a financial consulting firm offering project
 - `routes/web.php` (health route)
 
 **Tests**:
-- [ ] GA4 events fire in debug view
-- [ ] Sentry captures test error
-- [ ] Health endpoint returns 200
+- [x] GA4 events fire in debug view
+- [x] Sentry captures test error
+- [x] Health endpoint returns 200
 
 **Commit**: `feat: analytics and monitoring`
+
+**Catatan implementasi (2026-12-08):**
+- GA4 hanya aktif bila `GA_MEASUREMENT_ID` diisi. Tanpa ID: tidak ada banner,
+  tidak ada blok config, dan CSP tidak mengizinkan origin Google sama sekali
+  (bukan sekadar tidak memakainya). Persetujuan disimpan di `localStorage`
+  (`quananta_analytics_consent`); event sebelum keputusan diantrekan di memori,
+  dibuang bila pengunjung menolak.
+- `form_submit` sengaja dikirim saat submit (bukan setelah server menerima),
+  jadi angka GA4 adalah niat kirim, bukan konversi tersimpan. Konversi nyata
+  tetap terlihat di tabel `contact_submissions`.
+- Sentry tidak memakai `send_default_pii`: cookie, header auth, dan IP tidak
+  dikirim. Tanpa DSN seluruh pengiriman di-skip.
+- Health check memakai `/up` bawaan framework dan `DiagnosingHealth` listener
+  yang membuka koneksi database; monitor melihat DB mati sebagai 500, bukan
+  200.
+- Telescope dipaksa mati di luar `local`/`staging` lewat provider, dan gate
+  `viewTelescope` membaca `TELESCOPE_ALLOWED_EMAILS` (default kosong = tidak
+  ada yang boleh).
+- Belum ada halaman kebijakan privasi; banner menjelaskan tujuan tanpa tautan.
+  Tautan wajib ditambahkan sebelum aktif di yurisdiksi yang mensyaratkannya.
 
 ---
 

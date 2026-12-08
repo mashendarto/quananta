@@ -70,11 +70,14 @@
                     </p>
 
                     <div class="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-                        <x-public.button :href="localized_route('contact')" variant="accent" size="lg" class="w-full sm:w-auto">
+                        <x-public.button :href="localized_route('contact')" variant="accent" size="lg"
+                            class="w-full sm:w-auto"
+                            data-ga-event="cta_click" data-ga-params="{{ json_encode(['cta' => 'hero_primary']) }}">
                             {{ __('site.hero.cta_primary') }}
                         </x-public.button>
                         <x-public.button :href="localized_route('case-studies')" variant="outline" size="lg"
-                            class="w-full sm:w-auto border-white/30 text-white hover:bg-white/10">
+                            class="w-full sm:w-auto border-white/30 text-white hover:bg-white/10"
+                            data-ga-event="cta_click" data-ga-params="{{ json_encode(['cta' => 'hero_secondary']) }}">
                             {{ __('site.hero.cta_secondary') }}
                         </x-public.button>
                     </div>
@@ -329,7 +332,9 @@
                     </p>
                 </div>
                 <div class="shrink-0">
-                    <x-public.button :href="localized_route('contact')" variant="accent" size="lg" class="w-full sm:w-auto">
+                    <x-public.button :href="localized_route('contact')" variant="accent" size="lg"
+                        class="w-full sm:w-auto"
+                        data-ga-event="cta_click" data-ga-params="{{ json_encode(['cta' => 'band_primary']) }}">
                         {{ __('site.cta-band.button') }}
                     </x-public.button>
                 </div>
