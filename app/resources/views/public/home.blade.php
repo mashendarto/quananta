@@ -282,7 +282,7 @@
     {{-- ===================================================================== --}}
     {{-- BLOG PREVIEW — dynamic from controller                              --}}
     {{-- ===================================================================== --}}
-    <x-public.section size="lg" class="bg-slate-50 dark:bg-slate-900">
+    <x-public.section size="lg" class="bg-white dark:bg-gray-900">
         <header class="max-w-2xl mx-auto text-center mb-12 lg:mb-16">
             <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary dark:text-white text-balance">
                 {{ __('site.blog.title') }}
