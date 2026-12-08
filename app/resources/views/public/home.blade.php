@@ -203,28 +203,34 @@
             <x-public.grid cols="3" gap="lg">
                 @foreach($caseStudies->take(3) as $caseStudy)
                     @php($caseImage = $caseStudy->firstMediaUrl('featured_image', 'card'))
-                    <x-public.card class="flex flex-col">
-                        @if($caseImage)
-                            <div class="-m-6 mb-4 overflow-hidden rounded-t-xl">
-                                <img src="{{ $caseImage }}" alt="{{ $caseStudy->title }}"
-                                     width="800" height="384" loading="lazy" decoding="async"
-                                     class="w-full h-48 object-cover">
-                            </div>
-                        @endif
-                        <div class="flex-1 flex flex-col">
-                            <h3 class="font-heading text-lg font-semibold text-primary dark:text-white mb-1">
-                                {{ $caseStudy->title }}
-                            </h3>
-                            @if($caseStudy->client_name)
-                                <p class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
-                                    {{ $caseStudy->client_name }}
-                                </p>
+                    <a href="{{ localized_route('case-studies.show', $caseStudy) }}" class="group block h-full rounded-xl">
+                        <x-public.card class="flex flex-col h-full">
+                            @if($caseImage)
+                                <div class="-m-6 mb-4 overflow-hidden rounded-t-xl">
+                                    <img src="{{ $caseImage }}" alt="{{ $caseStudy->title }}"
+                                         width="800" height="384" loading="lazy" decoding="async"
+                                         class="w-full h-48 object-cover">
+                                </div>
                             @endif
-                            <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed flex-1">
-                                {{ Str::limit($caseStudy->description, 120) }}
-                            </p>
-                        </div>
-                    </x-public.card>
+                            <div class="flex-1 flex flex-col">
+                                <h3 class="font-heading text-lg font-semibold text-primary dark:text-white mb-1">
+                                    {{ $caseStudy->title }}
+                                </h3>
+                                @if($caseStudy->client_name)
+                                    <p class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
+                                        {{ $caseStudy->client_name }}
+                                    </p>
+                                @endif
+                                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed flex-1">
+                                    {{ Str::limit($caseStudy->description, 120) }}
+                                </p>
+                                <span class="inline-flex items-center gap-1 text-sm font-medium text-primary dark:text-accent group-hover:underline">
+                                    <span aria-hidden="true">→</span>
+                                    {{ __('site.cta.learn_more') }}
+                                </span>
+                            </div>
+                        </x-public.card>
+                    </a>
                 @endforeach
             </x-public.grid>
         @endif
