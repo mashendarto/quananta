@@ -781,11 +781,27 @@ Build a company profile website for a financial consulting firm offering project
 ---
 
 ### Task 4.3: Content Population & Review
-- [ ] Populate all CMS content (Indonesian copy)
-- [ ] Upload images (optimized)
-- [ ] Review all pages for copy, links, images
-- [ ] Verify SEO fields populated
-- [ ] Test all forms end-to-end
+- [x] Populate all CMS content (Indonesian copy) — *seeder bilingual mengisi 6 Service, 3 Case Study, 4 Blog Post, dan Page `about`; 4 Page residu uji dihapus.*
+- [ ] Upload images (optimized) — *13 media / 25 WebP conversion diregenerasi; sumber gambar masih placeholder (foto tim 300×200 sintetis), aset final belum tersedia.*
+- [x] Review all pages for copy, links, images — *crawl 68 halaman ID+EN, 0 hard failure (status, title/meta, `<h1>`, gambar, tautan); klaim bisnis dan konten tipis dicatat di `docs/qa/content-review.md`.*
+- [x] Verify SEO fields populated — *meta_title + meta_description ID+EN lengkap untuk 6 Service, 3 Case Study, 4 Blog Post, 1 Page. Halaman kategori/tag masih memakai deskripsi listing (dicatat).*
+- [x] Test all forms end-to-end — *form kontak diuji lewat Chromium: row `contact_submissions` tersimpan + email ter-render di log. Pengiriman SMTP nyata menunggu provider (4.4).*
+
+**Tools**: browser lokal + Playwright (bukan BrowserStack)
+
+**Deliverable**: `docs/qa/content-review.md` + `docs/qa/content-audit-latest.md`/`.json`
+
+**Catatan implementasi (2026-12-08):**
+- `npm run qa:content` (`tools/qa/content-audit.mjs`) merangkak 68 halaman
+  (ID + EN, termasuk detail dan listing kategori/tag): 0 hard failure.
+- Peringatan tersisa: nama klien `PT Contoh Nusantara`, meta description
+  kategori/tag yang identik, `full_content` Service tidak dirender di halaman
+  detail, dan kedalaman konten ±100–180 kata.
+- Klaim yang belum diverifikasi (Rp 2T+, 15+ bank, 92%, nama bank mitra, angka
+  studi kasus, identitas tim, kontak) didaftar eksplisit untuk keputusan pemilik
+  konten.
+- Tes baru: paritas terjemahan ID/EN (`LocalizationTest`), kelengkapan
+  seeder/SEO (`ContentSeederTest`), dan assertion email notifikasi kontak.
 
 ---
 

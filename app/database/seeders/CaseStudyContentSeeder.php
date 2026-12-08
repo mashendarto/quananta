@@ -34,6 +34,14 @@ class CaseStudyContentSeeder extends Seeder
                     'id' => 'Menata ulang struktur utang korporasi manufaktur nasional untuk memperpanjang tenor dan menurunkan biaya modal.',
                     'en' => 'Restructuring a national manufacturer’s debt profile to extend tenor and lower cost of capital.',
                 ],
+                'meta_title' => [
+                    'id' => 'Restrukturisasi Utang Korporasi | Quananta',
+                    'en' => 'Corporate Debt Restructuring | Quananta',
+                ],
+                'meta_description' => [
+                    'id' => 'Menata ulang struktur utang korporasi manufaktur nasional untuk memperpanjang tenor dan menurunkan biaya modal.',
+                    'en' => 'Restructuring a national manufacturer’s debt profile to extend tenor and lower cost of capital.',
+                ],
                 'results' => [
                     'id' => ['nilai_proyek' => 'Rp 250 miliar', 'durasi' => '18 bulan', 'penghematan' => '22%'],
                     'en' => ['project_value' => 'IDR 250 billion', 'duration' => '18 months', 'savings' => '22%'],
@@ -47,6 +55,14 @@ class CaseStudyContentSeeder extends Seeder
                     'id' => 'Menyusun paket pembiayaan campuran untuk ekspansi kapasitas produksi dan modernisasi lini pabrik.',
                     'en' => 'Structuring a blended financing package for production capacity expansion and plant modernization.',
                 ],
+                'meta_title' => [
+                    'id' => 'Pendanaan Ekspansi Pabrik | Quananta',
+                    'en' => 'Factory Expansion Financing | Quananta',
+                ],
+                'meta_description' => [
+                    'id' => 'Menyusun paket pembiayaan campuran untuk ekspansi kapasitas produksi dan modernisasi lini pabrik.',
+                    'en' => 'Structuring a blended financing package for production capacity expansion and plant modernization.',
+                ],
                 'results' => [
                     'id' => ['nilai_proyek' => 'Rp 420 miliar', 'durasi' => '24 bulan', 'kapasitas' => '+35%'],
                     'en' => ['project_value' => 'IDR 420 billion', 'duration' => '24 months', 'capacity' => '+35%'],
@@ -57,6 +73,14 @@ class CaseStudyContentSeeder extends Seeder
                 'slug' => 'case-study-3',
                 'title' => ['id' => 'Optimasi Portofolio Kredit', 'en' => 'Credit Portfolio Optimization'],
                 'description' => [
+                    'id' => 'Mengevaluasi portofolio kredit dan merancang ulang kebijakan risiko untuk menekan rasio kredit bermasalah.',
+                    'en' => 'Evaluating the credit portfolio and redesigning risk policy to reduce the non-performing loan ratio.',
+                ],
+                'meta_title' => [
+                    'id' => 'Optimasi Portofolio Kredit | Quananta',
+                    'en' => 'Credit Portfolio Optimization | Quananta',
+                ],
+                'meta_description' => [
                     'id' => 'Mengevaluasi portofolio kredit dan merancang ulang kebijakan risiko untuk menekan rasio kredit bermasalah.',
                     'en' => 'Evaluating the credit portfolio and redesigning risk policy to reduce the non-performing loan ratio.',
                 ],

@@ -2360,3 +2360,51 @@ bukti tercatat di entri sebelumnya dan di `REVIEW_GATES.md` Gate 4.
 
 Lanjutan: penjelasan lingkup Task 4.3–4.5; 4.4/4.5 tetap ditunda sampai
 keputusan hosting/domain.
+
+---
+
+## 2026-12-08 - Task 4.3: Content population & review
+
+**Status**: pekerjaan teknis selesai; gate menunggu keputusan konten/aset final.
+
+### Yang dikerjakan
+
+1. **CMS bilingual** — `ServiceContentSeeder`, `CaseStudyContentSeeder`,
+   `BlogPostContentSeeder` diisi `meta_title`/`meta_description` ID+EN.
+   `risk-advisory` dilengkapi EN title + copy + meta (sebelumnya hanya judul ID
+   hasil input manual).
+2. **Page `about`** — `PageContentSeeder` baru: Page aktif, bilingual, dengan
+   dua blok teks yang sama dengan copy fallback. Bagian "Cerita Kami" kini bisa
+   diedit dari admin.
+3. **Bersih-bersih** — 4 Page residu uji (`test-01M…`, draft "Test") dihapus;
+   tersisa 1 Page.
+4. **Media** — `media-library:regenerate`: 13/13 media, 25 file WebP conversion.
+5. **Audit konten** — `tools/qa/content-audit.mjs` (`npm run qa:content`)
+   merangkak 68 halaman ID+EN (listing, detail, kategori, tag):
+   **0 hard failure** (HTTP, title/meta, `<h1>`, gambar rusak, tautan).
+   13 warning: nama klien `PT Contoh Nusantara`, meta description kategori/tag
+   identik, `<title>` risk-advisory sama lintas locale.
+6. **Form kontak end-to-end** — submit lewat Chromium: pesan sukses, row
+   `contact_submissions` status `new`, email notifikasi ter-render di
+   `storage/logs/laravel.log`. Row uji dihapus lagi.
+7. **Tes baru** — `LocalizationTest` (paritas kunci + nilai non-kosong ID/EN),
+   `ContentSeederTest` (6 service, 3 case study, 4 post, 1 page; judul/SEO
+   bilingual), assertion email `ContactSubmissionReceived`.
+
+### Temuan yang tidak diperbaiki (di luar keputusan konten)
+
+- `full_content` Service tidak dirender di halaman detail; hanya
+  `short_description` yang tampil. Perlu perubahan view sebelum konten panjang
+  diisi.
+- Halaman listing kategori/tag memakai meta description yang sama dengan
+  listing blog (15 halaman per locale).
+- Kedalaman konten masih tipis: service ±103–119 kata, case study ±132–140,
+  blog ±152–183.
+
+### Batas bukti
+
+- Aset gambar final belum ada; foto tim masih PNG 300×200 sintetis.
+- Klaim bisnis (Rp 2T+, 15+ bank, 92%, nama bank mitra, angka/klien studi
+  kasus, identitas tim, kontak) belum diverifikasi dan didaftar di
+  `docs/qa/content-review.md`.
+- Email hanya diuji sampai transport `log`; SMTP nyata menunggu provider di 4.4.

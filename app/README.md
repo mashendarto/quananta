@@ -61,6 +61,24 @@ firefox` langsung, set sendiri:
 CFFIXED_USER_HOME=$(mktemp -d) ./vendor/bin/pest tests/Browser --browser firefox
 ```
 
+Konten demo bilingual untuk pengembangan (butuh minimal satu user):
+
+```sh
+php artisan db:seed --class=ServiceContentSeeder
+php artisan db:seed --class=CaseStudyContentSeeder
+php artisan db:seed --class=BlogPostContentSeeder
+php artisan db:seed --class=PageContentSeeder
+```
+
+Audit konten, tautan, gambar, dan meta (68 halaman ID + EN):
+
+```sh
+npm run build && npm run qa:content
+```
+
+Laporan: `docs/qa/content-audit-latest.md`; checklist review dan klaim yang
+butuh persetujuan: `docs/qa/content-review.md`.
+
 Coverage butuh driver `pcov` atau Xdebug; tanpa driver PHPUnit berhenti
 dengan "No code coverage driver is available". Batas minimum 80%:
 

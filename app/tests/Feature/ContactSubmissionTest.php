@@ -1,8 +1,10 @@
 <?php
 
 use App\Enums\LeadStatus;
+use App\Mail\ContactSubmissionReceived;
 use App\Models\ContactSubmission;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 
 uses(RefreshDatabase::class);
 
@@ -19,6 +21,20 @@ test('user can submit contact form', function () {
     expect(ContactSubmission::count())->toBe(1);
     expect(ContactSubmission::first()->name)->toBe('John Doe');
     expect(ContactSubmission::first()->email)->toBe('john@example.com');
+});
+
+test('contact submission sends the notification email', function () {
+    Mail::fake();
+
+    $this->post(route('contact.store'), [
+        'name' => 'Mail Check',
+        'email' => 'mail@example.com',
+        'message' => 'Please confirm the notification email is sent.',
+    ]);
+
+    Mail::assertSent(ContactSubmissionReceived::class, function (ContactSubmissionReceived $mail) {
+        return $mail->hasTo(config('mail.from.address'));
+    });
 });
 
 test('contact form requires valid name and email', function () {
