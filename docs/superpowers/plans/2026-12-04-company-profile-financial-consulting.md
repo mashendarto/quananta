@@ -731,8 +731,8 @@ Build a company profile website for a financial consulting firm offering project
 
 **Catatan implementasi (2026-12-08):**
 - Coverage diukur dengan PHP 8.4 + Xdebug 3.5.3 (PHP 8.6 belum didukung Xdebug
-  maupun pcov). Total **93,1%**; file terendah: `Http/Controllers/PageController`
-  0% (tidak dipakai, kandidat dihapus), `Support/helpers` 70%,
+  maupun pcov). Total **93,1%**, naik menjadi **94,8%** setelah dead code
+  dihapus. File terendah setelah pembersihan: `Support/helpers` 70%,
   `Repositories/BaseRepository` 71,7%. Tidak ada Policies di aplikasi ini —
   otorisasi memakai middleware `admin` + role Spatie, jadi tidak ada yang perlu
   diuji sebagai policy.
@@ -741,9 +741,13 @@ Build a company profile website for a financial consulting firm offering project
   dipakai dan `RefreshDatabase` tetap berlaku.
 - `HasOrdering::moveUp()`/`moveDown()` tidak punya pemanggil dan **rusak**:
   trait mendeklarasikan `protected int $sort_order = 0`, sehingga di dalam
-  scope kelas `$this->sort_order` selalu 0, bukan atribut Eloquent. Scope
-  `ordered()` dan `getNextSortOrder()` benar dan sudah diuji. Tidak diubah
-  karena di luar Task 4.1; dicatat sebagai temuan.
+  scope kelas `$this->sort_order` selalu 0, bukan atribut Eloquent. Dihapus
+  bersama `swapSortOrder()` dan properti tersebut pada commit terpisah
+  `refactor: remove dead ordering methods and unused page controller`;
+  `ordered()` dan `getNextSortOrder()` dipertahankan (benar + diuji).
+- `Http/Controllers/PageController`, `resources/views/pages/show.blade.php`,
+  dan `resources/views/layouts/app.blade.php` adalah jalur render lama sebelum
+  i18n; tidak dirutekan dan 0% coverage. Ketiganya dihapus di commit yang sama.
 - Visual regression tidak dikerjakan (opsional).
 
 ---

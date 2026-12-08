@@ -2230,3 +2230,48 @@ Ketiganya juga memeriksa tidak ada JavaScript error di halaman awal.
 
 - Review Task 4.1. Setelah disetujui, lanjut Task 4.2 (cross-browser & device)
   atau sesuai arahan.
+
+---
+
+## 2026-12-08 - Pembersihan dead code (tindak lanjut temuan Task 4.1)
+
+**Tasks**: hapus dua temuan di luar scope Task 4.1 setelah disetujui
+**Status**: selesai, menunggu review
+
+### Yang dihapus
+
+- `app/Http/Controllers/PageController.php` — tidak dirutekan; tergantikan
+  `PublicPageController` sejak Task 2.0 (`085dcb9`).
+- `resources/views/pages/show.blade.php` — hanya dipakai controller di atas.
+- `resources/views/layouts/app.blade.php` — hanya dipakai view di atas
+  (satu-satunya `@extends('layouts.app')`).
+- `HasOrdering::moveUp()`, `moveDown()`, `swapSortOrder()`, dan properti
+  `protected int $sort_order = 0;` — nol pemanggil di app, routes, views, dan
+  tests; properti itulah yang membuat metode selalu membaca `0`.
+
+`ordered()` dan `getNextSortOrder()` dipertahankan dan tetap diuji di
+`tests/Feature/Models/ConcernsTest.php`.
+
+### Bukti sebelum hapus
+
+Runtime check pada dua Service (`sort_order` 1 dan 2): `moveUp()` → `false`,
+`moveDown()` → `true` tetapi tidak ada UPDATE, urutan DB tidak berubah,
+`updated_at` tidak berubah. Jadi bug laten, bukan kerusakan data.
+
+Grep referensi sebelum dan sesudah: nol sisa `PageController`,
+`view('pages.show')`, `layouts.app`, `moveUp`, `moveDown`, `swapSortOrder`
+di `app/`, `routes/`, `resources/`, `tests/`, `config/`, `database/`.
+(`moveUp/moveDown` di `resources/js/admin/block-editor.js` adalah metode
+penyusun blok, tidak terkait trait.)
+
+### Verifikasi
+
+- Pest penuh: **581 passed** (2194 assertions), 0 failed.
+- Coverage: **94,8%** (naik dari 93,1%), `--min=80` lulus.
+- Pint PASS, PHPStan `[OK] No errors`.
+- ESLint PASS, Vite build PASS.
+- `php artisan route:list --path=admin` tetap 57 route.
+
+### Commit
+
+`refactor: remove dead ordering methods and unused page controller`
