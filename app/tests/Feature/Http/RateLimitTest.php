@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Testing\TestResponse;
 use Spatie\Permission\Models\Role;
 
 uses(RefreshDatabase::class);
@@ -94,7 +95,10 @@ test('public pages carry the public throttle and the contact form keeps its own'
     expect($routes->getByName('home')->gatherMiddleware())->toContain('throttle:public')
         ->and($routes->getByName('contact')->gatherMiddleware())->toContain('throttle:public')
         ->and($routes->getByName('contact.store')->gatherMiddleware())->toContain('throttle:3,10')
-        ->and($loginPost?->gatherMiddleware())->toContain('throttle:login');
+        // Charged by LoginThrottle inside the controller instead. The route
+        // middleware charges every request, so a correct password would spend
+        // quota too; the tests below are the proof that this matters.
+        ->and($loginPost?->gatherMiddleware())->not->toContain('throttle:login');
 });
 
 test('the two-factor limiter is keyed on the pending account, not the address', function () {
@@ -179,4 +183,116 @@ test('the two-factor challenge uses the account-aware limiter', function () {
 
     expect($verifyPost)->not->toBeNull()
         ->and($verifyPost->gatherMiddleware())->toContain('throttle:two-factor');
+});
+
+/**
+ * A ordinary admin (no 2FA) whose password is known, so a login POST can end in
+ * a redirect to the dashboard instead of the challenge screen.
+ */
+function rateLimitLoginUser(): User
+{
+    return User::factory()->create([
+        'password' => Hash::make('login-throttle-password'),
+    ])->assignRole('admin');
+}
+
+function attemptLogin(string $email, string $password): TestResponse
+{
+    return test()->post(route('admin.login'), ['email' => $email, 'password' => $password]);
+}
+
+test('only a rejected password spends quota, so a correct login resets the account budget', function () {
+    $user = rateLimitLoginUser();
+
+    foreach (range(1, 4) as $attempt) {
+        attemptLogin($user->email, 'wrong-password')->assertSessionHasErrors('email');
+    }
+
+    attemptLogin($user->email, 'login-throttle-password')
+        ->assertRedirect(route('admin.dashboard'));
+
+    $this->post(route('admin.logout'));
+
+    // With the old `throttle:login` middleware this successful login would have
+    // been the fifth hit, and the next request would already be 429. Now the
+    // account has a full budget again: five failures are allowed, the sixth is
+    // throttled.
+    foreach (range(1, 5) as $attempt) {
+        attemptLogin($user->email, 'wrong-password')->assertSessionHasErrors('email');
+    }
+
+    attemptLogin($user->email, 'wrong-password')->assertTooManyRequests();
+});
+
+test('five rejected passwords lock the account even for the correct password', function () {
+    $user = rateLimitLoginUser();
+
+    foreach (range(1, 5) as $attempt) {
+        attemptLogin($user->email, 'wrong-password')->assertSessionHasErrors('email');
+    }
+
+    // Accepted trade-off, not a bug. OWASP ASVS 2.2.1 requires per-account
+    // lockout, and a lockout that lets the correct password through is not a
+    // lockout. The operator path out is `admin:unlock-login`.
+    attemptLogin($user->email, 'login-throttle-password')->assertTooManyRequests();
+
+    $this->assertGuest();
+});
+
+test('admin:unlock-login clears the account lockout', function () {
+    $user = rateLimitLoginUser();
+
+    foreach (range(1, 5) as $attempt) {
+        attemptLogin($user->email, 'wrong-password')->assertSessionHasErrors('email');
+    }
+
+    attemptLogin($user->email, 'login-throttle-password')->assertTooManyRequests();
+
+    $this->artisan('admin:unlock-login', ['email' => $user->email])
+        ->expectsOutputToContain('Cleared 1 login throttle bucket')
+        ->assertSuccessful();
+
+    attemptLogin($user->email, 'login-throttle-password')
+        ->assertRedirect(route('admin.dashboard'));
+});
+
+test('admin:unlock-login says so instead of pretending to have cleared nothing', function () {
+    $user = rateLimitLoginUser();
+
+    $this->artisan('admin:unlock-login', ['email' => $user->email])
+        ->expectsOutputToContain('No login throttle bucket was active')
+        ->assertSuccessful();
+});
+
+test('admin:unlock-login also clears a pending two-factor lockout', function () {
+    $user = rateLimitTwoFactorUser();
+    loginToTwoFactorChallenge($user);
+
+    foreach (range(1, 5) as $attempt) {
+        $this->post(route('admin.two-factor.verify'), ['code' => 'ZZZZZ-ZZZZZ'])
+            ->assertSessionHasErrors('code');
+    }
+
+    $this->post(route('admin.two-factor.verify'), ['code' => 'ZZZZZ-ZZZZZ'])
+        ->assertTooManyRequests();
+
+    // The email bucket has no hits; only the account's 2FA bucket does.
+    $this->artisan('admin:unlock-login', ['email' => $user->email])
+        ->expectsOutputToContain('Cleared 1 login throttle bucket')
+        ->assertSuccessful();
+
+    $this->post(route('admin.two-factor.verify'), ['code' => 'ZZZZZ-ZZZZZ'])
+        ->assertSessionHasErrors('code');
+});
+
+test('the manual buckets are the exact keys ThrottleRequests would read', function () {
+    $user = rateLimitLoginUser();
+
+    attemptLogin($user->email, 'wrong-password')->assertSessionHasErrors('email');
+
+    // ThrottleRequests hashes a named limiter key as md5($name.$key). If that
+    // ever drifts, the controller would write to a bucket the middleware never
+    // reads (or the reverse) and the limiter would silently stop working.
+    expect(RateLimiter::attempts(md5('login'.'email:'.strtolower($user->email))))->toBe(1)
+        ->and(RateLimiter::attempts(md5('login'.'ip:127.0.0.1')))->toBe(1);
 });

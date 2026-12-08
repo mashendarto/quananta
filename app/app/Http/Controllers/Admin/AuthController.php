@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\LoginThrottle;
 use App\Support\TwoFactor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -33,11 +34,24 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
+        // Checked here rather than by the route middleware: a middleware hit
+        // charges every request, including a correct password, which lets five
+        // requests a minute from anywhere keep the real admin locked out.
+        LoginThrottle::check($request);
+
         if (! Auth::attempt($validated, $request->boolean('remember'))) {
+            // Only a rejected password spends quota.
+            LoginThrottle::hit($request);
+
             throw ValidationException::withMessages([
                 'email' => ['Email atau password yang Anda masukkan salah.'],
             ]);
         }
+
+        // The password was proven, so the account and address buckets go back
+        // to full. Otherwise normal logins behind one NAT would drain the
+        // shared address budget and eventually lock the whole office out.
+        LoginThrottle::clear($request);
 
         $user = Auth::user();
 

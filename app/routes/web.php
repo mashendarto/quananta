@@ -137,8 +137,11 @@ Route::prefix('admin')
             ->name('login');
 
         Route::post('/login', [AuthController::class, 'authenticate'])
-            ->name('login')
-            ->middleware('throttle:login');
+            ->name('login');
+        // The `login` limiter is enforced inside AuthController through
+        // LoginThrottle, not as route middleware: ThrottleRequests charges every
+        // request before the controller runs, so a correct password would spend
+        // quota and five requests a minute could lock the real admin out.
 
         // Two-factor challenge (user is logged out until the code verifies).
         // Throttled per pending account, not per address: see the `two-factor`
