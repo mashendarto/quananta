@@ -6,7 +6,7 @@
 @push('head')
     <script type="application/ld+json" nonce="{{ $cspNonce }}">
         {!! json_encode([
-            '@context' => 'https://schema.org',
+            '@'.'context' => 'https://schema.org',
             '@type' => 'ContactPage',
             'name' => __('site.contact.title'),
             'description' => __('site.contact.subtitle'),

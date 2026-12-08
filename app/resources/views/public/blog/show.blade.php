@@ -15,7 +15,7 @@
 @push('head')
     <script type="application/ld+json" nonce="{{ $cspNonce }}">
         {!! json_encode([
-            '@context' => 'https://schema.org',
+            '@'.'context' => 'https://schema.org',
             '@type' => 'BlogPosting',
             'headline' => $post->title,
             'description' => $post->seo_description,

@@ -69,3 +69,36 @@ test('pages fall back to a default og image', function () {
         ->assertSee('property="og:image"', false)
         ->assertSee('name="twitter:image"', false);
 });
+
+test('json-ld blocks are valid and declare schema.org context', function () {
+    $service = Service::factory()->create(['status' => 'active']);
+    $caseStudy = CaseStudy::factory()->create(['status' => 'active']);
+    $post = BlogPost::factory()->published()->create();
+
+    $urls = [
+        route('home'),
+        route('services'),
+        route('contact'),
+        route('services.show', $service),
+        route('case-studies.show', $caseStudy),
+        route('blog.show', $post),
+    ];
+
+    foreach ($urls as $url) {
+        $response = $this->get($url)->assertOk();
+        $html = $response->getContent();
+
+        expect($html)->not->toContain('<?php', "Raw PHP leaked into the response for {$url}");
+
+        preg_match_all('#<script type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $matches);
+
+        expect($matches[1])->not->toBeEmpty("No JSON-LD blocks found on {$url}");
+
+        foreach ($matches[1] as $json) {
+            $decoded = json_decode($json, true);
+
+            expect($decoded)->not->toBeNull("Invalid JSON-LD on {$url}");
+            expect($decoded['@context'] ?? null)->toBe('https://schema.org', "Missing @context on {$url}");
+        }
+    }
+});
