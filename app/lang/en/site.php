@@ -42,6 +42,7 @@ return [
 
     'meta' => [
         'default_description' => 'Strategic financial consulting partner for project financing, bank relationship management, and credit portfolio advisory.',
+        'home_title' => 'Structured Project Financing — Quananta',
     ],
 
     'cta' => [
@@ -51,6 +52,7 @@ return [
 
     /* Homepage — Task 2.2 (Persuade narrative) */
     'hero' => [
+        'eyebrow' => 'Project Financing Consultancy',
         'headline' => 'Structured Project Financing, Not Just Financial Products.',
         'subheadline' => 'Quananta maps your financial challenges comprehensively before determining a financing scheme: financial capacity analysis, credit portfolio evaluation, instrument and institution selection, and risk mitigation.',
         'cta_primary' => 'Consult Project',

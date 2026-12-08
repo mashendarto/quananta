@@ -6,7 +6,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="@yield('meta_description', __('site.meta.default_description'))">
-    <title>@yield('meta_title', config('app.name', 'Quananta')) — {{ config('app.name', 'Quananta') }}</title>
+    <title><?php
+        $brandName = config('app.name', 'Quananta');
+        $shortBrand = explode(' ', $brandName)[0];
+        $metaTitle = trim($__env->yieldContent('meta_title', $brandName));
+    ?>{{ $metaTitle }}{{ str_contains($metaTitle, $shortBrand) ? '' : ' — '.$brandName }}</title>
 
     {{-- Open Graph / Twitter Card for social sharing --}}
     <meta property="og:type" content="@yield('og_type', 'website')">

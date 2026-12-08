@@ -1,6 +1,6 @@
 @extends('publiclayouts.app')
 
-@section('meta_title', __('site.hero.headline'))
+@section('meta_title', __('site.meta.home_title'))
 @section('meta_description', __('site.meta.default_description'))
 
 @push('head')
@@ -58,11 +58,11 @@
                 <div class="text-center lg:text-left">
                     <p class="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent-300 mb-6">
                         <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
-                        {{ __('site.nav.services') }} · {{ __('site.footer.perusahaan') }}
+                        {{ __('site.hero.eyebrow') }}
                     </p>
 
                     <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight text-balance text-white">
-                        {{ __('site.hero.headline') }} <span class="font-bold text-accent">Quananta</span>
+                        {{ __('site.hero.headline') }}
                     </h1>
 
                     <p class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 text-pretty">

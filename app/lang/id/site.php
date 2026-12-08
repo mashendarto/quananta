@@ -42,6 +42,7 @@ return [
 
     'meta' => [
         'default_description' => 'Mitra konsultansi keuangan strategis untuk pembiayaan proyek, manajemen relasi bank, dan advisory portofolio kredit.',
+        'home_title' => 'Pembiayaan Proyek Terstruktur — Quananta',
     ],
 
     'cta' => [
@@ -51,6 +52,7 @@ return [
 
     /* Homepage — Task 2.2 (Persuade narrative) */
     'hero' => [
+        'eyebrow' => 'Konsultansi Pembiayaan Proyek',
         'headline' => 'Pembiayaan Proyek yang Terstruktur, Tidak Hanya Produk Keuangan.',
         'subheadline' => 'Quananta memetakan masalah finansial Anda secara menyeluruh sebelum menentukan skema pembiayaan: analisis kemampuan finansial, evaluasi portofolio kredit, penetapan instrumen dan institusi keuangan, hingga mitigasi risiko.',
         'cta_primary' => 'Konsultasi Proyek',
