@@ -929,6 +929,28 @@ A11y 100 ×6 dengan 0 audit gagal.
 (sesuai kriteria "configurable"); throttle memakai cache store (hilang saat cache
 dibersihkan); upload belum punya virus scan/EXIF check.
 
+#### Penutupan risiko residual A/B/C — 2026-12-08
+
+Review lanjutan menemukan tiga celah yang tidak tertangkap test Task 3.4.
+Ketiganya ditutup dan diverifikasi runtime; detail ada di `PROGRESS_LOG.md`
+(entri 2026-12-08).
+
+| Item | Status | Bukti |
+|---|---|---|
+| **A. Header file statis** | ✅ **DITUTUP** | `public/.htaccess` + `deploy/apache-static-headers.conf.example` + `deploy/nginx-cache-headers.conf.example`; runtime Apache 2.4.67 (dua mode) dan Nginx 1.31.10; `deploy/verify-static-headers.sh` lolos di keduanya, gagal pada `artisan serve` |
+| **B. Throttle 2FA per akun** | ✅ **DITUTUP** | Limiter `two-factor` di-key `login.2fa.id`; runtime: akun A tidak lagi mengunci akun B di IP yang sama; rotasi IP tidak menambah kuota |
+| **C. Hitungan login & lockout** | ✅ **DITUTUP** (trade-off diterima + jalur pemulihan) | Hanya password ditolak yang dihitung (`App\Support\LoginThrottle`); login sukses mereset bucket; `php artisan admin:unlock-login <email>`; runtime sebelum: 5 login sukses → 429 pada ke-6, sesudah: tidak |
+| 1. CSP `'unsafe-eval'` (Alpine.js) | ⚠️ tetap | Perubahan arsitektur front-end, di luar hardening |
+| 2. `img-src https:` | ⚠️ tetap | Sengaja untuk media/OG eksternal; `default-src 'self'` tetap menahan script/style |
+| 3. 2FA opt-in per user | ⚠️ tetap | Sesuai kriteria "optional, configurable" |
+| 4. Throttle memakai cache store | ⚠️ tetap | Hitungan hilang bila cache dibersihkan; diterima, bukan penghitung tahan restart |
+| 5. Upload belum virus scan/EXIF | ⚠️ tetap | Di luar cakupan Task 3.4 |
+| Baru: host produksi/CDN belum diuji untuk A | ⚠️ tetap | Bukti runtime lokal; jalankan `deploy/verify-static-headers.sh` di host nyata |
+
+**Verifikasi penutupan:** Pest **550 passed** (2.072 assertions), Pint PASS,
+PHPStan `[OK] No errors`, ESLint PASS, Vite build PASS, axe 0 violation (38 URL),
+Lighthouse A11y 100 ×6.
+
 ### Verification:
 ```bash
 cd app && npm run build && npm run lighthouse      # LCP < 2.5s, CLS < 0.1, Perf > 90, A11y 100, 0 audit gagal

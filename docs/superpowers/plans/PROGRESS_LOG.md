@@ -1890,3 +1890,155 @@ proxy bisa berjalan tanpa mengubah default aplikasi.
 - Review Gate 3 (3.1–3.4 sudah terpenuhi; 3.5 masih terbuka).
 
 ---
+
+---
+
+## 2026-12-08 - Task 3.4 lanjutan: penutupan risiko residual A, B, C
+
+**Tasks**: tindak lanjut review Task 3.4 — header file statis (A), throttle 2FA
+per akun (B), hitungan login hanya untuk kegagalan + command unlock (C)
+**Status**: implementasi selesai, menunggu review
+**Branch**: `feature/gate-2-b2b-lead-generation` (belum di-push)
+
+Review Task 3.4 menemukan tiga celah yang tidak tertutup oleh test saat itu.
+Ketiganya ditutup sekarang, masing-masing dengan commit yang bisa di-revert
+sendiri:
+
+| Commit | Isi |
+|---|---|
+| `55c5752` | nosniff + CSP sandbox untuk file statis (A, versi awal) |
+| `201a7c1` | menutup celah runtime Nginx `location /`, config server-level Apache, skrip verifikasi (A lanjutan) |
+| `f2e6a8c` | throttle challenge 2FA per akun (B) |
+| `7b667f9` | hanya kegagalan login yang dihitung + `admin:unlock-login` (C) |
+| commit docs ini | PROGRESS_LOG, REVIEW_GATES, plan doc |
+
+### Koreksi klaim Task 3.4
+
+Laporan Task 3.4 menyebut `nosniff` sebagai mitigasi untuk berkas upload.
+Itu **salah untuk file statis**: `SecurityHeaders` adalah middleware Laravel,
+dan berkas di `public/` serta `public/storage/` dilayani Apache/Nginx langsung
+tanpa melewati PHP. Sebelum commit A, `GET /build/manifest.json` hanya membawa
+`Content-Type` — tanpa `nosniff`, tanpa CSP. Klaim yang benar: header baseline
+berlaku untuk respons PHP; header file statis baru aktif setelah perubahan A.
+
+### A. Header keamanan untuk file statis
+
+| | Sebelum | Sesudah |
+|---|---|---|
+| `/build/manifest.json` | hanya `Content-Type` | `X-Content-Type-Options: nosniff` |
+| `/favicon.ico` (Nginx) | tanpa nosniff | `nosniff` |
+| `/storage/<upload>` | tanpa header | `nosniff` + `CSP: default-src 'none'; sandbox` |
+| `/` (halaman PHP) | 1 CSP | tetap **tepat 1** CSP |
+
+Perubahan: `public/.htaccess` (nosniff untuk ekstensi statis, CSP sandbox
+di-scope ke `/storage/`), `deploy/nginx-cache-headers.conf.example` (nosniff di
+empat `^~` location **dan** `location /`), `deploy/apache-static-headers.conf.example`
+(ekuivalen level server untuk `AllowOverride None`, memakai `<LocationMatch>`
+karena target symlink `/storage/` ada di luar document root), dan
+`deploy/verify-static-headers.sh` (cek runtime yang exit non-zero bila gagal).
+
+Bukti runtime: **Apache 2.4.67 + mod_php** (dua mode: `.htaccess` dengan
+`AllowOverride All`, dan config server-level dengan `AllowOverride None`) serta
+**Nginx 1.31.10 + PHP-FPM 8.6**. Skrip verifikasi lolos di keduanya. Skrip juga
+gagal sesuai harapan terhadap `php artisan serve` (yang tidak menerapkan
+`.htaccess`) dan terhadap simulasi CSP level server (2 header CSP → gagal),
+membuktikan guard terhadap gotcha pewarisan `add_header` Nginx.
+
+Catatan desain: CSP `always` sengaja menempel pada respons error di `/storage/`.
+Berkas yang tidak ada tetap harus tersandbox kalau server menyajikan halaman
+error HTML.
+
+Test: `tests/Feature/Http/StaticAssetHeadersTest.php` (7 test, config test —
+bukan runtime test; batas ini ditulis di komentar file).
+
+### B. Throttle challenge 2FA per akun
+
+`throttle:5,1` pada `admin.two-factor.verify` adalah bucket per IP. Kalau
+password sudah bocor, kode 6 digit adalah satu-satunya penghalang, dan rotasi
+alamat IP membeli kuota baru setiap kali. Limiter `two-factor` sekarang di-key
+pada akun yang sedang menantang (`login.2fa.id`), dengan fallback ke IP hanya
+bila tidak ada challenge tertunda.
+
+Bukti runtime (`php artisan serve`, dua akun 2FA terkonfirmasi, satu alamat IP):
+
+| | Sebelum | Sesudah |
+|---|---|---|
+| Akun A, tebakan 1–5 | 302 | 302 |
+| Akun A, tebakan 6 | 429 | 429 |
+| Akun B (IP sama), tebakan 1 | **429** (A mengunci B) | **302** |
+| Akun B, tebakan 6 | 429 | 429 |
+
+Test: 5 test baru di `RateLimitTest`, termasuk rotasi `REMOTE_ADDR` untuk akun
+yang sama. Mengembalikan route ke `throttle:5,1` atau mengganti key limiter
+kembali ke IP membuat test gagal (dijalankan, lalu dikembalikan).
+
+### C. Hanya kegagalan yang menghitung + `admin:unlock-login`
+
+`ThrottleRequests` memanggil `hit()` sebelum controller berjalan, jadi login
+dengan password benar pun memakan kuota. Limiter `login` sekarang dibaca dan
+ditulis lewat satu sumber kebenaran, `App\Support\LoginThrottle`:
+
+- `check()` sebelum `Auth::attempt` → melempar 429 yang sama dengan middleware
+  (termasuk `Retry-After`);
+- `hit()` hanya saat password ditolak;
+- `clear()` saat sukses, mereset bucket akun **dan** alamat (penting untuk NAT
+  kantor);
+- key memakai `md5($name.$key)` yang sama dengan `ThrottleRequests`, sehingga
+  menambahkan kembali middleware tidak membuat bucket kedua yang tidak efektif.
+
+Route `admin.login` tidak lagi memakai `throttle:login`; test lama yang
+meng-assert middleware itu **diperbarui**, bukan dihapus.
+
+Bukti runtime (lima browser berbeda, host sama, `php artisan serve`):
+
+| Skenario | Sebelum | Sesudah |
+|---|---|---|
+| Login sukses 1–5 | 302 | 302 |
+| Login sukses ke-6 | **429** — kuota habis oleh login sukses | **302** |
+| 5 password salah lalu password benar | 429 | 429 (trade-off diterima) |
+| Setelah `admin:unlock-login` | — | 302 |
+
+Lockout per akun adalah konsekuensi yang **diterima**, bukan bug: OWASP ASVS
+2.2.1 mewajibkan lockout per akun, dan lockout yang meloloskan password benar
+bukan lockout. Jalur pemulihan operator: `php artisan admin:unlock-login <email>`
+(menghapus bucket email dan bucket 2FA akun itu, dan melaporkan bila tidak ada
+bucket aktif).
+
+Test: 6 test baru di `RateLimitTest`. Menambahkan kembali `throttle:login` atau
+menghapus `clear()` saat sukses membuat test gagal (dijalankan, lalu
+dikembalikan).
+
+### Verifikasi
+
+| Gate | Hasil |
+|---|---|
+| Pest | **550 passed** (2.072 assertions) — 532 baseline → 539 setelah A → 544 setelah B → 550 setelah C |
+| Pint | PASS |
+| PHPStan | `[OK] No errors` |
+| ESLint | PASS |
+| Vite build | PASS |
+| axe-core (38 URL) | 0 violation, 0 focus stop tanpa indikator |
+| Lighthouse (strict) | A11y 100 ×6, perf 98–99, CLS 0, TBT 0 |
+
+### Risiko residual yang masih terbuka
+
+1. **Host produksi belum diuji.** Bukti A dibuat di Apache/Nginx lokal, bukan
+   staging/produksi. `deploy/verify-static-headers.sh` disediakan untuk dijalankan
+   di host nyata sebelum/sesudah deploy.
+2. **CDN/proxy di depan** bisa menelan atau mengganti header statis; skrip akan
+   menangkapnya, tetapi perbaikannya ada di konfigurasi CDN.
+3. **Apache tetap butuh `mod_headers`** (dan `mod_expires` untuk cache). Tanpa
+   modul itu blok `<IfModule>` dilewati tanpa error — skrip verifikasi yang
+   menangkapnya.
+4. **Bucket rate limiter memakai cache store.** Kalau cache dibersihkan, hitungan
+   lockout ikut hilang. Untuk operasi normal ini tidak masalah; untuk audit
+   forensik, hitungan tidak tahan restart. `admin:unlock-login` juga bergantung
+   pada store yang sama.
+5. **Lockout per akun masih bisa dipakai menekan pemilik akun** selama satu
+   menit. Diterima dengan alasan di atas; command unlock adalah jalur keluar.
+6. **`img-src https:` dan `'unsafe-eval'`** pada CSP halaman PHP tidak berubah —
+   alasan lama tetap berlaku (media eksternal, reaktivitas Alpine.js).
+7. **2FA tetap opt-in per user**, belum dipaksa global.
+
+### Lanjutan
+- Task 3.5 Analytics belum dimulai.

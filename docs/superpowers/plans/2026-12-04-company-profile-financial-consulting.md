@@ -650,8 +650,15 @@ Build a company profile website for a financial consulting firm offering project
   purifikasi string HTML.
 - 2FA tetap opt-in per user (kriteria "optional, configurable"), ditambah 8
   recovery code sekali pakai dan penolakan TOTP replay.
-- Bukti lengkap: `PROGRESS_LOG.md` (2026-12-07, Task 3.4) dan
-  `REVIEW_GATES.md` (Gate 3, Task 3.4 Evidence).
+- Header untuk **file statis** (nosniff, CSP sandbox untuk `/storage/`) ditangani
+  di level web server (Apache `.htaccess`/config, Nginx snippet), bukan middleware:
+  file di `public/` tidak melewati PHP sehingga `SecurityHeaders` tidak pernah
+  berjalan untuknya. Diverifikasi runtime dengan Apache dan Nginx nyata.
+- Login throttle menghitung **hanya password yang ditolak** (lewat
+  `App\Support\LoginThrottle`), dan `admin:unlock-login <email>` menjadi jalur
+  pemulihan operator untuk lockout per akun.
+- Bukti lengkap: `PROGRESS_LOG.md` (2026-12-07 Task 3.4, 2026-12-08 Task 3.4
+  lanjutan) dan `REVIEW_GATES.md` (Gate 3, Task 3.4 Evidence).
 
 **Commit**: `security: hardening and headers`
 
