@@ -20,12 +20,12 @@ $navItems = [
         @click.outside="mobileMenuOpen = false"
         @resize.window="if (window.matchMedia('(min-width: 64rem)').matches) mobileMenuOpen = false">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center gap-2 h-24">
+        <div class="flex justify-between items-center gap-2 h-20 lg:h-24">
 
             <!-- Logo -->
             <a href="{{ localized_route('home') }}" class="flex min-w-0 items-center py-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 dark:focus-visible:ring-accent">
                 <img src="{{ asset('images/logo-primary.svg') }}" alt="{{ config('app.name') }}"
-                     width="1842" height="894" decoding="async" class="h-16 w-auto max-h-16">
+                     width="1842" height="894" decoding="async" class="h-12 lg:h-16 w-auto max-h-12 lg:max-h-16">
             </a>
 
             <!-- Desktop Navigation -->
@@ -51,7 +51,7 @@ $navItems = [
     </div>
 
     <!-- Mobile Navigation -->
-    <div id="mobile-navigation" x-cloak x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2" class="lg:hidden absolute inset-x-0 top-full bg-white dark:bg-gray-800 z-40 border-b border-gray-200 dark:border-gray-700 max-h-[calc(100dvh-6rem)] overflow-y-auto">
+    <div id="mobile-navigation" x-cloak x-show="mobileMenuOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2" class="lg:hidden absolute inset-x-0 top-full bg-white dark:bg-gray-800 z-40 border-b border-gray-200 dark:border-gray-700 max-h-[calc(100dvh-5rem)] overflow-y-auto">
         {{-- Two navigation landmarks with the same name make "navigate to
              navigation" ambiguous in a screen reader's landmark list. --}}
         <nav class="px-2 pt-2 pb-3 space-y-1" aria-label="{{ __('site.a11y.main_navigation_mobile') }}">

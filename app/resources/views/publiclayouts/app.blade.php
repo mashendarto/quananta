@@ -1,10 +1,12 @@
 {{-- Master Layout — Public Pages (Task 2.1) --}}
 {{-- Header + Footer + Main Content with skip link for accessibility --}}
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full scroll-smooth" x-data="{ mobileMenuOpen: false }">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="h-full scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
     <meta name="description" content="@yield('meta_description', __('site.meta.default_description'))">
     <title><?php
         $brandName = config('app.name', 'Quananta');
