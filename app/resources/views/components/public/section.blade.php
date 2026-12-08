@@ -14,6 +14,6 @@
     $containerClass = $container ? 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8' : '';
 @endphp
 
-<section class="w-full {{ $sizeClass }} {{ $containerClass }} {{ $attributes->get('class') ?? '' }}">
-    {{ $slot }}
+<section {{ $attributes->merge(['class' => "w-full {$sizeClass}"]) }}>
+    <div class="{{ $containerClass }}">{{ $slot }}</div>
 </section>

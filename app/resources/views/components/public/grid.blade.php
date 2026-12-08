@@ -20,6 +20,6 @@
     $gapClass = $gapClasses[$gap] ?? $gapClasses['base'];
 @endphp
 
-<div class="grid {{ $colClass }} {{ $gapClass }} {{ $attributes->get('class') ?? '' }}">
+<div {{ $attributes->merge(['class' => "grid {$colClass} {$gapClass}"]) }}>
     {{ $slot }}
 </div>
