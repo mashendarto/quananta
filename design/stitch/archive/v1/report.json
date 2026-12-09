@@ -1,0 +1,1931 @@
+{
+  "path": "/__stitch/archive/v1/desktop.render.html",
+  "widths": {
+    "360": {
+      "documentHeight": 3784,
+      "overflow": false,
+      "scrollWidth": 360,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 235,
+          "left": 0,
+          "w": 360,
+          "h": 271,
+          "hidden": false
+        },
+        {
+          "id": "post-grid",
+          "top": 506,
+          "left": 0,
+          "w": 360,
+          "h": 1551,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        },
+        {
+          "id": "taxonomy-strip",
+          "top": 2057,
+          "left": 0,
+          "w": 360,
+          "h": 442,
+          "hidden": false
+        }
+      ],
+      "hero": {
+        "top": 235,
+        "left": 0,
+        "w": 360,
+        "h": 271,
+        "back": {
+          "top": 259,
+          "left": 24,
+          "w": 126,
+          "h": 44
+        },
+        "backColor": "rgb(163, 176, 194)",
+        "backH": 44,
+        "h1": {
+          "top": 331,
+          "left": 24,
+          "w": 312,
+          "h": 78,
+          "font": "36px",
+          "lines": 2
+        },
+        "rule": {
+          "top": 457,
+          "left": 24,
+          "w": 312,
+          "h": 1
+        }
+      },
+      "grid": {
+        "top": 554,
+        "left": 24,
+        "w": 312,
+        "h": 1455,
+        "columns": "312px",
+        "colGap": "40px",
+        "rowGap": "48px",
+        "cards": [
+          {
+            "top": 554,
+            "left": 24,
+            "w": 312,
+            "h": 463,
+            "img": {
+              "top": 554,
+              "left": 24,
+              "w": 312,
+              "h": 176,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "eager",
+              "priority": "high"
+            },
+            "date": "8 Desember 2026",
+            "title": {
+              "top": 775,
+              "left": 24,
+              "w": 312,
+              "h": 94,
+              "font": "24px",
+              "lines": 3
+            },
+            "summary": {
+              "top": 880,
+              "left": 24,
+              "w": 312,
+              "h": 77,
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 973,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1065,
+            "left": 24,
+            "w": 312,
+            "h": 463,
+            "img": {
+              "top": 1065,
+              "left": 24,
+              "w": 312,
+              "h": 176,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 1286,
+              "left": 24,
+              "w": 312,
+              "h": 94,
+              "font": "24px",
+              "lines": 3
+            },
+            "summary": {
+              "top": 1392,
+              "left": 24,
+              "w": 312,
+              "h": 77,
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1485,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1577,
+            "left": 24,
+            "w": 312,
+            "h": 432,
+            "img": {
+              "top": 1577,
+              "left": 24,
+              "w": 312,
+              "h": 176,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 1798,
+              "left": 24,
+              "w": 312,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 1872,
+              "left": 24,
+              "w": 312,
+              "h": 77,
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1965,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "linkTopsAligned": false,
+      "empty": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "hidden": true
+      },
+      "pagination": {
+        "hidden": true
+      },
+      "strip": {
+        "top": 2057,
+        "left": 24,
+        "w": 312,
+        "h": 378,
+        "columns": "312px",
+        "colGap": "64px",
+        "borderTop": "1px",
+        "heading": {
+          "top": 2106,
+          "left": 24,
+          "w": 312,
+          "h": 14,
+          "font": "12px",
+          "marginBottom": "12px"
+        },
+        "links": [
+          {
+            "text": "Manajemen Risiko",
+            "top": 2132,
+            "left": 24,
+            "w": 129,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Pembiayaan Korporasi",
+            "top": 2132,
+            "left": 177,
+            "w": 158,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Perbankan & Kredit",
+            "top": 2184,
+            "left": 24,
+            "w": 136,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Restrukturisasi",
+            "top": 2184,
+            "left": 184,
+            "w": 105,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "manajemen-risiko",
+            "top": 2287,
+            "left": 24,
+            "w": 127,
+            "h": 44,
+            "color": "rgb(122, 102, 8)",
+            "current": "page"
+          },
+          {
+            "text": "pembiayaan",
+            "top": 2287,
+            "left": 175,
+            "w": 86,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "perbankan",
+            "top": 2339,
+            "left": 24,
+            "w": 75,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "portofolio",
+            "top": 2339,
+            "left": 123,
+            "w": 71,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "restrukturisasi",
+            "top": 2339,
+            "left": 218,
+            "w": 101,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "suku-bunga",
+            "top": 2391,
+            "left": 24,
+            "w": 85,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          }
+        ],
+        "active": {
+          "text": "manajemen-risiko",
+          "color": "rgb(122, 102, 8)",
+          "decoration": "underline",
+          "thickness": "1px"
+        }
+      }
+    },
+    "390": {
+      "documentHeight": 3732,
+      "overflow": false,
+      "scrollWidth": 390,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 235,
+          "left": 0,
+          "w": 390,
+          "h": 271,
+          "hidden": false
+        },
+        {
+          "id": "post-grid",
+          "top": 506,
+          "left": 0,
+          "w": 390,
+          "h": 1571,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        },
+        {
+          "id": "taxonomy-strip",
+          "top": 2076,
+          "left": 0,
+          "w": 390,
+          "h": 390,
+          "hidden": false
+        }
+      ],
+      "hero": {
+        "top": 235,
+        "left": 0,
+        "w": 390,
+        "h": 271,
+        "back": {
+          "top": 259,
+          "left": 24,
+          "w": 126,
+          "h": 44
+        },
+        "backColor": "rgb(163, 176, 194)",
+        "backH": 44,
+        "h1": {
+          "top": 331,
+          "left": 24,
+          "w": 342,
+          "h": 78,
+          "font": "36px",
+          "lines": 2
+        },
+        "rule": {
+          "top": 457,
+          "left": 24,
+          "w": 342,
+          "h": 1
+        }
+      },
+      "grid": {
+        "top": 554,
+        "left": 24,
+        "w": 342,
+        "h": 1475,
+        "columns": "342px",
+        "colGap": "40px",
+        "rowGap": "48px",
+        "cards": [
+          {
+            "top": 554,
+            "left": 24,
+            "w": 342,
+            "h": 480,
+            "img": {
+              "top": 554,
+              "left": 24,
+              "w": 342,
+              "h": 192,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "eager",
+              "priority": "high"
+            },
+            "date": "8 Desember 2026",
+            "title": {
+              "top": 792,
+              "left": 24,
+              "w": 342,
+              "h": 94,
+              "font": "24px",
+              "lines": 3
+            },
+            "summary": {
+              "top": 897,
+              "left": 24,
+              "w": 342,
+              "h": 77,
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 990,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1082,
+            "left": 24,
+            "w": 342,
+            "h": 449,
+            "img": {
+              "top": 1082,
+              "left": 24,
+              "w": 342,
+              "h": 192,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 1320,
+              "left": 24,
+              "w": 342,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 1394,
+              "left": 24,
+              "w": 342,
+              "h": 77,
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1487,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1579,
+            "left": 24,
+            "w": 342,
+            "h": 449,
+            "img": {
+              "top": 1579,
+              "left": 24,
+              "w": 342,
+              "h": 192,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 1817,
+              "left": 24,
+              "w": 342,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 1892,
+              "left": 24,
+              "w": 342,
+              "h": 77,
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1984,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "linkTopsAligned": false,
+      "empty": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "hidden": true
+      },
+      "pagination": {
+        "hidden": true
+      },
+      "strip": {
+        "top": 2076,
+        "left": 24,
+        "w": 342,
+        "h": 326,
+        "columns": "342px",
+        "colGap": "64px",
+        "borderTop": "1px",
+        "heading": {
+          "top": 2125,
+          "left": 24,
+          "w": 342,
+          "h": 14,
+          "font": "12px",
+          "marginBottom": "12px"
+        },
+        "links": [
+          {
+            "text": "Manajemen Risiko",
+            "top": 2152,
+            "left": 24,
+            "w": 129,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Pembiayaan Korporasi",
+            "top": 2152,
+            "left": 177,
+            "w": 158,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Perbankan & Kredit",
+            "top": 2204,
+            "left": 24,
+            "w": 136,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Restrukturisasi",
+            "top": 2204,
+            "left": 184,
+            "w": 105,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "manajemen-risiko",
+            "top": 2306,
+            "left": 24,
+            "w": 127,
+            "h": 44,
+            "color": "rgb(122, 102, 8)",
+            "current": "page"
+          },
+          {
+            "text": "pembiayaan",
+            "top": 2306,
+            "left": 175,
+            "w": 86,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "perbankan",
+            "top": 2306,
+            "left": 285,
+            "w": 75,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "portofolio",
+            "top": 2358,
+            "left": 24,
+            "w": 71,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "restrukturisasi",
+            "top": 2358,
+            "left": 119,
+            "w": 101,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "suku-bunga",
+            "top": 2358,
+            "left": 244,
+            "w": 85,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          }
+        ],
+        "active": {
+          "text": "manajemen-risiko",
+          "color": "rgb(122, 102, 8)",
+          "decoration": "underline",
+          "thickness": "1px"
+        }
+      }
+    },
+    "768": {
+      "documentHeight": 3108,
+      "overflow": false,
+      "scrollWidth": 768,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 137,
+          "left": 0,
+          "w": 768,
+          "h": 268,
+          "hidden": false
+        },
+        {
+          "id": "post-grid",
+          "top": 405,
+          "left": 0,
+          "w": 768,
+          "h": 1119,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        },
+        {
+          "id": "taxonomy-strip",
+          "top": 1524,
+          "left": 0,
+          "w": 768,
+          "h": 318,
+          "hidden": false
+        }
+      ],
+      "hero": {
+        "top": 137,
+        "left": 0,
+        "w": 768,
+        "h": 268,
+        "back": {
+          "top": 169,
+          "left": 24,
+          "w": 126,
+          "h": 44
+        },
+        "backColor": "rgb(163, 176, 194)",
+        "backH": 44,
+        "h1": {
+          "top": 241,
+          "left": 24,
+          "w": 720,
+          "h": 43,
+          "font": "40px",
+          "lines": 1
+        },
+        "rule": {
+          "top": 332,
+          "left": 24,
+          "w": 720,
+          "h": 1
+        }
+      },
+      "grid": {
+        "top": 477,
+        "left": 24,
+        "w": 720,
+        "h": 983,
+        "columns": "340px 340px",
+        "colGap": "40px",
+        "rowGap": "56px",
+        "cards": [
+          {
+            "top": 477,
+            "left": 24,
+            "w": 340,
+            "h": 479,
+            "img": {
+              "top": 477,
+              "left": 24,
+              "w": 340,
+              "h": 191,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "eager",
+              "priority": "high"
+            },
+            "date": "8 Desember 2026",
+            "title": {
+              "top": 714,
+              "left": 24,
+              "w": 340,
+              "h": 94,
+              "font": "24px",
+              "lines": 3
+            },
+            "summary": {
+              "top": 820,
+              "left": 24,
+              "w": 340,
+              "h": 77,
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 912,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 477,
+            "left": 404,
+            "w": 340,
+            "h": 479,
+            "img": {
+              "top": 477,
+              "left": 404,
+              "w": 340,
+              "h": 191,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 714,
+              "left": 404,
+              "w": 340,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 788,
+              "left": 404,
+              "w": 340,
+              "h": 77,
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 912,
+              "left": 404,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1012,
+            "left": 24,
+            "w": 340,
+            "h": 448,
+            "img": {
+              "top": 1012,
+              "left": 24,
+              "w": 340,
+              "h": 191,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 1249,
+              "left": 24,
+              "w": 340,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 1324,
+              "left": 24,
+              "w": 340,
+              "h": 77,
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1416,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "linkTopsAligned": false,
+      "empty": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "hidden": true
+      },
+      "pagination": {
+        "hidden": true
+      },
+      "strip": {
+        "top": 1524,
+        "left": 24,
+        "w": 720,
+        "h": 222,
+        "columns": "720px",
+        "colGap": "64px",
+        "borderTop": "1px",
+        "heading": {
+          "top": 1573,
+          "left": 24,
+          "w": 720,
+          "h": 14,
+          "font": "12px",
+          "marginBottom": "12px"
+        },
+        "links": [
+          {
+            "text": "Manajemen Risiko",
+            "top": 1600,
+            "left": 24,
+            "w": 129,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Pembiayaan Korporasi",
+            "top": 1600,
+            "left": 177,
+            "w": 158,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Perbankan & Kredit",
+            "top": 1600,
+            "left": 359,
+            "w": 136,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Restrukturisasi",
+            "top": 1600,
+            "left": 518,
+            "w": 105,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "manajemen-risiko",
+            "top": 1702,
+            "left": 24,
+            "w": 127,
+            "h": 44,
+            "color": "rgb(122, 102, 8)",
+            "current": "page"
+          },
+          {
+            "text": "pembiayaan",
+            "top": 1702,
+            "left": 175,
+            "w": 86,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "perbankan",
+            "top": 1702,
+            "left": 285,
+            "w": 75,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "portofolio",
+            "top": 1702,
+            "left": 384,
+            "w": 71,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "restrukturisasi",
+            "top": 1702,
+            "left": 479,
+            "w": 101,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "suku-bunga",
+            "top": 1702,
+            "left": 604,
+            "w": 85,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          }
+        ],
+        "active": {
+          "text": "manajemen-risiko",
+          "color": "rgb(122, 102, 8)",
+          "decoration": "underline",
+          "thickness": "1px"
+        }
+      }
+    },
+    "1024": {
+      "documentHeight": 2748,
+      "overflow": false,
+      "scrollWidth": 1024,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1024,
+          "h": 277,
+          "hidden": false
+        },
+        {
+          "id": "post-grid",
+          "top": 365,
+          "left": 0,
+          "w": 1024,
+          "h": 1181,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        },
+        {
+          "id": "taxonomy-strip",
+          "top": 1546,
+          "left": 0,
+          "w": 1024,
+          "h": 318,
+          "hidden": false
+        }
+      ],
+      "hero": {
+        "top": 88,
+        "left": 0,
+        "w": 1024,
+        "h": 277,
+        "back": {
+          "top": 120,
+          "left": 24,
+          "w": 126,
+          "h": 44
+        },
+        "backColor": "rgb(163, 176, 194)",
+        "backH": 44,
+        "h1": {
+          "top": 192,
+          "left": 24,
+          "w": 976,
+          "h": 52,
+          "font": "48px",
+          "lines": 1
+        },
+        "rule": {
+          "top": 292,
+          "left": 24,
+          "w": 976,
+          "h": 1
+        }
+      },
+      "grid": {
+        "top": 437,
+        "left": 24,
+        "w": 976,
+        "h": 1045,
+        "columns": "468px 468px",
+        "colGap": "40px",
+        "rowGap": "56px",
+        "cards": [
+          {
+            "top": 437,
+            "left": 24,
+            "w": 468,
+            "h": 494,
+            "img": {
+              "top": 437,
+              "left": 24,
+              "w": 468,
+              "h": 263,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "eager",
+              "priority": "high"
+            },
+            "date": "8 Desember 2026",
+            "title": {
+              "top": 746,
+              "left": 24,
+              "w": 468,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 820,
+              "left": 24,
+              "w": 468,
+              "h": 51,
+              "font": "16px",
+              "lines": 2
+            },
+            "link": {
+              "top": 887,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 437,
+            "left": 532,
+            "w": 468,
+            "h": 494,
+            "img": {
+              "top": 437,
+              "left": 532,
+              "w": 468,
+              "h": 263,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 746,
+              "left": 532,
+              "w": 468,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 820,
+              "left": 532,
+              "w": 468,
+              "h": 51,
+              "font": "16px",
+              "lines": 2
+            },
+            "link": {
+              "top": 887,
+              "left": 532,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 987,
+            "left": 24,
+            "w": 468,
+            "h": 494,
+            "img": {
+              "top": 987,
+              "left": 24,
+              "w": 468,
+              "h": 263,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 1296,
+              "left": 24,
+              "w": 468,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 1370,
+              "left": 24,
+              "w": 468,
+              "h": 51,
+              "font": "16px",
+              "lines": 2
+            },
+            "link": {
+              "top": 1438,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "linkTopsAligned": false,
+      "empty": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "hidden": true
+      },
+      "pagination": {
+        "hidden": true
+      },
+      "strip": {
+        "top": 1546,
+        "left": 24,
+        "w": 976,
+        "h": 222,
+        "columns": "976px",
+        "colGap": "64px",
+        "borderTop": "1px",
+        "heading": {
+          "top": 1595,
+          "left": 24,
+          "w": 976,
+          "h": 14,
+          "font": "12px",
+          "marginBottom": "12px"
+        },
+        "links": [
+          {
+            "text": "Manajemen Risiko",
+            "top": 1621,
+            "left": 24,
+            "w": 129,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Pembiayaan Korporasi",
+            "top": 1621,
+            "left": 177,
+            "w": 158,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Perbankan & Kredit",
+            "top": 1621,
+            "left": 359,
+            "w": 136,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Restrukturisasi",
+            "top": 1621,
+            "left": 518,
+            "w": 105,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "manajemen-risiko",
+            "top": 1723,
+            "left": 24,
+            "w": 127,
+            "h": 44,
+            "color": "rgb(122, 102, 8)",
+            "current": "page"
+          },
+          {
+            "text": "pembiayaan",
+            "top": 1723,
+            "left": 175,
+            "w": 86,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "perbankan",
+            "top": 1723,
+            "left": 285,
+            "w": 75,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "portofolio",
+            "top": 1723,
+            "left": 384,
+            "w": 71,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "restrukturisasi",
+            "top": 1723,
+            "left": 479,
+            "w": 101,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "suku-bunga",
+            "top": 1723,
+            "left": 604,
+            "w": 85,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          }
+        ],
+        "active": {
+          "text": "manajemen-risiko",
+          "color": "rgb(122, 102, 8)",
+          "decoration": "underline",
+          "thickness": "1px"
+        }
+      }
+    },
+    "1280": {
+      "documentHeight": 1869,
+      "overflow": false,
+      "scrollWidth": 1280,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1280,
+          "h": 294,
+          "hidden": false
+        },
+        {
+          "id": "post-grid",
+          "top": 382,
+          "left": 0,
+          "w": 1280,
+          "h": 600,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        },
+        {
+          "id": "taxonomy-strip",
+          "top": 982,
+          "left": 0,
+          "w": 1280,
+          "h": 267,
+          "hidden": false
+        }
+      ],
+      "hero": {
+        "top": 88,
+        "left": 0,
+        "w": 1280,
+        "h": 294,
+        "back": {
+          "top": 120,
+          "left": 48,
+          "w": 126,
+          "h": 44
+        },
+        "backColor": "rgb(163, 176, 194)",
+        "backH": 44,
+        "h1": {
+          "top": 192,
+          "left": 48,
+          "w": 1184,
+          "h": 69,
+          "font": "64px",
+          "lines": 1
+        },
+        "rule": {
+          "top": 309,
+          "left": 48,
+          "w": 1184,
+          "h": 1
+        }
+      },
+      "grid": {
+        "top": 454,
+        "left": 48,
+        "w": 1184,
+        "h": 464,
+        "columns": "368px 368px 368px",
+        "colGap": "40px",
+        "rowGap": "56px",
+        "cards": [
+          {
+            "top": 454,
+            "left": 48,
+            "w": 368,
+            "h": 464,
+            "img": {
+              "top": 454,
+              "left": 48,
+              "w": 368,
+              "h": 207,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "eager",
+              "priority": "high"
+            },
+            "date": "8 Desember 2026",
+            "title": {
+              "top": 707,
+              "left": 48,
+              "w": 368,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 781,
+              "left": 48,
+              "w": 368,
+              "h": 51,
+              "font": "16px",
+              "lines": 2
+            },
+            "link": {
+              "top": 874,
+              "left": 48,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 454,
+            "left": 456,
+            "w": 368,
+            "h": 464,
+            "img": {
+              "top": 454,
+              "left": 456,
+              "w": 368,
+              "h": 207,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 707,
+              "left": 456,
+              "w": 368,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 781,
+              "left": 456,
+              "w": 368,
+              "h": 51,
+              "font": "16px",
+              "lines": 2
+            },
+            "link": {
+              "top": 874,
+              "left": 456,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 454,
+            "left": 864,
+            "w": 368,
+            "h": 464,
+            "img": {
+              "top": 454,
+              "left": 864,
+              "w": 368,
+              "h": 207,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 707,
+              "left": 864,
+              "w": 368,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 781,
+              "left": 864,
+              "w": 368,
+              "h": 77,
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 874,
+              "left": 864,
+              "w": 55,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "linkTopsAligned": true,
+      "empty": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "hidden": true
+      },
+      "pagination": {
+        "hidden": true
+      },
+      "strip": {
+        "top": 982,
+        "left": 48,
+        "w": 1184,
+        "h": 171,
+        "columns": "476.594px 643.406px",
+        "colGap": "64px",
+        "borderTop": "1px",
+        "heading": {
+          "top": 1031,
+          "left": 48,
+          "w": 477,
+          "h": 14,
+          "font": "12px",
+          "marginBottom": "12px"
+        },
+        "links": [
+          {
+            "text": "Manajemen Risiko",
+            "top": 1057,
+            "left": 48,
+            "w": 129,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Pembiayaan Korporasi",
+            "top": 1057,
+            "left": 201,
+            "w": 158,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Perbankan & Kredit",
+            "top": 1057,
+            "left": 383,
+            "w": 136,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Restrukturisasi",
+            "top": 1109,
+            "left": 48,
+            "w": 105,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "manajemen-risiko",
+            "top": 1057,
+            "left": 589,
+            "w": 127,
+            "h": 44,
+            "color": "rgb(122, 102, 8)",
+            "current": "page"
+          },
+          {
+            "text": "pembiayaan",
+            "top": 1057,
+            "left": 740,
+            "w": 86,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "perbankan",
+            "top": 1057,
+            "left": 850,
+            "w": 75,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "portofolio",
+            "top": 1057,
+            "left": 949,
+            "w": 71,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "restrukturisasi",
+            "top": 1057,
+            "left": 1044,
+            "w": 101,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "suku-bunga",
+            "top": 1109,
+            "left": 589,
+            "w": 85,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          }
+        ],
+        "active": {
+          "text": "manajemen-risiko",
+          "color": "rgb(122, 102, 8)",
+          "decoration": "underline",
+          "thickness": "1px"
+        }
+      }
+    },
+    "1440": {
+      "documentHeight": 1869,
+      "overflow": false,
+      "scrollWidth": 1440,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1440,
+          "h": 294,
+          "hidden": false
+        },
+        {
+          "id": "post-grid",
+          "top": 382,
+          "left": 0,
+          "w": 1440,
+          "h": 600,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        },
+        {
+          "id": "taxonomy-strip",
+          "top": 982,
+          "left": 0,
+          "w": 1440,
+          "h": 267,
+          "hidden": false
+        }
+      ],
+      "hero": {
+        "top": 88,
+        "left": 0,
+        "w": 1440,
+        "h": 294,
+        "back": {
+          "top": 120,
+          "left": 128,
+          "w": 126,
+          "h": 44
+        },
+        "backColor": "rgb(163, 176, 194)",
+        "backH": 44,
+        "h1": {
+          "top": 192,
+          "left": 128,
+          "w": 1184,
+          "h": 69,
+          "font": "64px",
+          "lines": 1
+        },
+        "rule": {
+          "top": 309,
+          "left": 128,
+          "w": 1184,
+          "h": 1
+        }
+      },
+      "grid": {
+        "top": 454,
+        "left": 128,
+        "w": 1184,
+        "h": 464,
+        "columns": "368px 368px 368px",
+        "colGap": "40px",
+        "rowGap": "56px",
+        "cards": [
+          {
+            "top": 454,
+            "left": 128,
+            "w": 368,
+            "h": 464,
+            "img": {
+              "top": 454,
+              "left": 128,
+              "w": 368,
+              "h": 207,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "eager",
+              "priority": "high"
+            },
+            "date": "8 Desember 2026",
+            "title": {
+              "top": 707,
+              "left": 128,
+              "w": 368,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 781,
+              "left": 128,
+              "w": 368,
+              "h": 51,
+              "font": "16px",
+              "lines": 2
+            },
+            "link": {
+              "top": 874,
+              "left": 128,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 454,
+            "left": 536,
+            "w": 368,
+            "h": 464,
+            "img": {
+              "top": 454,
+              "left": 536,
+              "w": 368,
+              "h": 207,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 707,
+              "left": 536,
+              "w": 368,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 781,
+              "left": 536,
+              "w": 368,
+              "h": 51,
+              "font": "16px",
+              "lines": 2
+            },
+            "link": {
+              "top": 874,
+              "left": 536,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 454,
+            "left": 944,
+            "w": 368,
+            "h": 464,
+            "img": {
+              "top": 454,
+              "left": 944,
+              "w": 368,
+              "h": 207,
+              "ratio": 1.78,
+              "border": "1px",
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 707,
+              "left": 944,
+              "w": 368,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "summary": {
+              "top": 781,
+              "left": 944,
+              "w": 368,
+              "h": 77,
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 874,
+              "left": 944,
+              "w": 55,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "linkTopsAligned": true,
+      "empty": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "hidden": true
+      },
+      "pagination": {
+        "hidden": true
+      },
+      "strip": {
+        "top": 982,
+        "left": 128,
+        "w": 1184,
+        "h": 171,
+        "columns": "476.594px 643.406px",
+        "colGap": "64px",
+        "borderTop": "1px",
+        "heading": {
+          "top": 1031,
+          "left": 128,
+          "w": 477,
+          "h": 14,
+          "font": "12px",
+          "marginBottom": "12px"
+        },
+        "links": [
+          {
+            "text": "Manajemen Risiko",
+            "top": 1057,
+            "left": 128,
+            "w": 129,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Pembiayaan Korporasi",
+            "top": 1057,
+            "left": 281,
+            "w": 158,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Perbankan & Kredit",
+            "top": 1057,
+            "left": 463,
+            "w": 136,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "Restrukturisasi",
+            "top": 1109,
+            "left": 128,
+            "w": 105,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "manajemen-risiko",
+            "top": 1057,
+            "left": 669,
+            "w": 127,
+            "h": 44,
+            "color": "rgb(122, 102, 8)",
+            "current": "page"
+          },
+          {
+            "text": "pembiayaan",
+            "top": 1057,
+            "left": 820,
+            "w": 86,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "perbankan",
+            "top": 1057,
+            "left": 930,
+            "w": 75,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "portofolio",
+            "top": 1057,
+            "left": 1029,
+            "w": 71,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "restrukturisasi",
+            "top": 1057,
+            "left": 1124,
+            "w": 101,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          },
+          {
+            "text": "suku-bunga",
+            "top": 1109,
+            "left": 669,
+            "w": 85,
+            "h": 44,
+            "color": "rgb(15, 23, 42)",
+            "current": null
+          }
+        ],
+        "active": {
+          "text": "manajemen-risiko",
+          "color": "rgb(122, 102, 8)",
+          "decoration": "underline",
+          "thickness": "1px"
+        }
+      }
+    }
+  }
+}
