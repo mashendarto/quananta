@@ -37,6 +37,14 @@ membawa aksi yang sama; share dan tautan kembali tetap tampil.
 > `service-detail-v1-content-only.md`: konten dibangun tanpa chrome, lalu
 > disisipkan ke `stitch/listing-services/v2/desktop.html` yang sudah dibekukan.
 
+> Kalau yang tersisa hanya **v1** (`Quananta — Layanan (Desktop)`), ia tetap sah
+> sebagai induk: footer identik, header hanya berbeda pada state aktif nav (v1
+> belum punya `nav-trigger--active` dan menaruh `aria-current` di trigger). A2 di
+> bawah sudah meminta state yang benar, dan penandaan ARIA final dikerjakan di
+> Blade. Bedanya saat menghapus: v1 hanya punya **empat** section konten
+> (`page-hero`, `search`, `service-grid`, `empty-state`) — tidak ada
+> `image-band`.
+
 1. Buka project Stitch yang sama, **duplikat screen "Quananta — Layanan (Desktop) v2"**
    (bukan Home, bukan v1). Beri nama `Quananta — Detail Layanan (Desktop) v1`.
    Screen Home, Layanan v1, dan Layanan v2 **jangan disentuh**.
