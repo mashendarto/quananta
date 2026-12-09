@@ -18,8 +18,11 @@ default. Jangan menambah gambar atau animasi di luar tiga kartu 3:2 itu.
 ## Sebelum paste
 
 1. Buka **project Stitch yang sama**. Jangan buat project baru.
-2. **Duplikat screen Home** (jangan menimpa Home) dan beri nama
-   "Quananta — Studi Kasus (Desktop)". Home yang approved adalah style anchor.
+2. **Duplikat screen chrome yang sudah disetujui** —
+   `Quananta — Desktop Chrome Specimen` (header + footer + area konten netral).
+   Ini basis terbersih: tidak ada konten Home yang harus dihapus. Kalau screen itu
+   sudah tidak ada, duplikat screen **Home** yang approved. Jangan menimpa
+   sumbernya. Beri nama "Quananta — Studi Kasus (Desktop)".
 3. Ganti hanya **AREA KONTEN** antara header dan footer. Header/footer identik.
 4. Jangan unggah referensi visual baru. Jangan pakai template. Jangan minta
    "make it more attractive".
@@ -224,7 +227,8 @@ Kirim ke saya:
 1. File HTML hasil ekspor.
 2. Screenshot penuh 1440 (bukan hanya viewport pertama).
 3. Catatan bila Stitch menolak, menghapus, atau menambah sesuatu.
-4. Nomor screen yang dihasilkan — pastikan screen Home tidak berubah.
+4. Nomor screen yang dihasilkan — pastikan screen Home dan chrome specimen
+   tidak berubah.
 
 Saya simpan di `design/stitch/listing-cases/v1/`, nilai dengan
 `04-evaluation-rubric.md`, dan balas maksimal 5 catatan.
