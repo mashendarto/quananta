@@ -98,6 +98,24 @@ di kolom kanan sementara rail berhenti di 45% tinggi. Saya usulkan satu interven
 tipografis di ronde 2 (mis. paragraf pembuka sebagai standfirst), dan akan
 menuliskannya sebagai deviasi eksplisit seperti CTA rail — bukan diam-diam.
 
+## Deviasi tipografis yang disetujui untuk ronde 2
+
+Disetujui pengguna 9 Desember 2026, ditulis lengkap di
+`design/prompts/service-detail-v2.md`. Dicatat di sini agar tidak menjadi
+keputusan yang muncul diam-diam saat porting:
+
+1. **Prosa mengisi 8 kolom penuh** (773 px di 1440), bukan 697 px. Baris mendarat di
+   68 karakter — tepat di batas maksimum yang sudah disepakati, tidak melewatinya.
+   Alasan: tepi kanan teks yang berhenti 76 px sebelum tepi container membuat blok
+   terasa melayang, dan itu terlihat jelas saat badan tulisan pendek.
+2. **Paragraf pertama badan menjadi standfirst**: 22 px / 1,6, warna `#1A2542`,
+   32 px di bawahnya; 20 px di ≤768. Hanya berlaku bila blok pertama adalah
+   paragraf. Alasan: badan asli hanya 4 paragraf, sehingga tanpa perbedaan bobot
+   kolom kanan terbaca sebagai teks kecil di halaman besar.
+
+Keduanya presentasional dan tidak menuntut perubahan skema CMS: cukup selektor
+`p:first-child` dan lebar kolom. Tidak ada drop cap, pull quote, atau block baru.
+
 ## Jalur yang disarankan
 
 Ronde 2 fokus ke catatan 1–3 saja (satu prompt). Catatan 4–5 bisa sekalian karena
