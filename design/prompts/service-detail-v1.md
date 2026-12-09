@@ -32,6 +32,11 @@ membawa aksi yang sama; share dan tautan kembali tetap tampil.
 
 ## Sebelum paste
 
+> Kalau screen induk "Layanan (Desktop) v2" sudah tidak ada di Stitch, jangan
+> membuatnya ulang dari nol. Pakai
+> `service-detail-v1-content-only.md`: konten dibangun tanpa chrome, lalu
+> disisipkan ke `stitch/listing-services/v2/desktop.html` yang sudah dibekukan.
+
 1. Buka project Stitch yang sama, **duplikat screen "Quananta — Layanan (Desktop) v2"**
    (bukan Home, bukan v1). Beri nama `Quananta — Detail Layanan (Desktop) v1`.
    Screen Home, Layanan v1, dan Layanan v2 **jangan disentuh**.
