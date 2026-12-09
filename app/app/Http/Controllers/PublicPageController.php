@@ -365,8 +365,13 @@ class PublicPageController extends Controller
             ->filter(fn (BlogPost $post) => in_array($tag, array_map(Str::slug(...), $post->tags ?? []), true))
             ->values();
 
+        // Tags are stored as free text, so the slug in the URL has to be matched
+        // back to the term the CMS holds and the heading shows that name. Falling
+        // back to the slug keeps archives of retired tags readable.
+        $label = $this->publishedTags()->firstWhere('slug', $tag)['name'] ?? $tag;
+
         return view('public.blog.archive', [
-            'heading' => __('site.blog.tag_title', ['tag' => $tag]),
+            'heading' => __('site.blog.tag_title', ['tag' => $label]),
             'posts' => $this->paginatePosts($posts),
             'tags' => $this->publishedTags(),
             'categories' => $this->publishedCategories(),

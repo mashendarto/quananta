@@ -109,7 +109,7 @@
                     class="mb-5 ml-6 border-l border-gold pl-5">
                     <li>
                         <a href="{{ localized_route('blog') }}"
-                           @if (request()->routeIs('blog*')) aria-current="page" @endif
+                           @if (request()->routeIs('blog')) aria-current="page" @endif
                            class="flex min-h-11 items-center py-3 text-base leading-[1.35] text-ink dark:text-slate-100">{{ __('site.nav.all_insights') }}</a>
                     </li>
                     <li>

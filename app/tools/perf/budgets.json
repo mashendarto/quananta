@@ -4,6 +4,7 @@
         "/services",
         "/service/structured-project-financing",
         "/blog",
+        "/blog/tag/manajemen-risiko",
         "/case-studies",
         "/case-studies/case-study-1",
         "/team",
@@ -33,6 +34,10 @@
             "total-byte-weight": 400000
         },
         "/blog": {
+            "largest-contentful-paint": 3000,
+            "total-byte-weight": 400000
+        },
+        "/blog/tag/manajemen-risiko": {
             "largest-contentful-paint": 3000,
             "total-byte-weight": 400000
         },

@@ -153,9 +153,40 @@ Catatan port yang mengikat implementasi:
 | 1 | `page-hero` | WAJIB | tautan "← Kembali ke blog", H1 = judul arsip ("Kategori: …" / "Topik: …") |
 | 2 | `post-grid` | WAJIB | kartu artikel 3 kolom (gambar 16:9, judul, ringkasan, tanggal, "Baca") |
 | 3 | `pagination` | WAJIB | kontrol halaman |
-| 4 | `taxonomy-strip` | KONDISIONAL | blok "Kategori" dan "Topik" di bawah grid, chip aktif ditandai |
+| 4 | `taxonomy-strip` | KONDISIONAL | blok "Kategori" dan "Topik" di bawah grid, tautan aktif ditandai |
 
 Tidak ada sidebar. Perbedaan dengan template blog index harus dipertahankan.
+
+**Status: diport** (disetujui 4,60) — `design/stitch/archive/v1` →
+`public/blog/archive.blade.php`.
+
+Catatan port yang mengikat implementasi:
+
+- H1 menyelesaikan nama tampilan dari `publishedTags()` / `publishedCategories()`
+  berdasarkan slug (fallback ke slug). Data demo menyimpan tag sebagai slug,
+  jadi `Topik: manajemen-risiko` identik antara layar dan hasil port; begitu CMS
+  menyimpan nama seperti `Manajemen Risiko`, H1 memakai nama itu.
+- Grid: tiga kolom di ≥1025, dua di 601–1024, satu di ≤600. Tidak ada H2 section —
+  H1 sudah menamai arsip, jadi kartu memakai `<h2>` dan grid dimulai langsung.
+- Kartu memakai konversi `card-wide` (640×360, q65) dengan fallback `card`;
+  kartu pertama `eager` + `fetchpriority="high"` + preload dari `<head>`, dua
+  kartu berikutnya lazy. Tanpa bingkai kartu, hanya border 1 px pada foto.
+- Pagination hanya dirender saat `hasPages()`; state kosong memakai
+  `site.common.empty`. Keduanya tidak "disembunyikan" dengan `hidden` di Blade.
+- Strip taksonomi: dua blok berdampingan di ≥1025 (`1fr / 1.35fr`, gap 64),
+  bersusun di bawahnya. Isi tiap blok memakai kolom tetap — kategori 2 kolom,
+  topik 3 kolom — dari 601 px supaya tidak ada istilah yatim di baris kedua;
+  di ≤600 kembali `flex-wrap`. Jarak label→daftar 20 px, tanpa jumlah artikel.
+  Istilah aktif berwarna `gold-text` + garis bawah 1 px + `aria-current="page"`;
+  yang lain `ink` dengan hover emas. Tanpa pil, chip, atau kotak.
+- Nav: tautan "Semua Wawasan" di dropdown hanya memakai `aria-current="page"`
+  saat halaman adalah indeks blog (`routeIs('blog')`); di arsip, trigger
+  "Wawasan" yang menandai seksi dan tautan istilah yang menandai halaman.
+  Diubah di `partials/navigation.blade.php` dan `partials/mobile-menu.blade.php`.
+- Perf: `/blog/tag/manajemen-risiko` adalah halaman wakil (arsip kategori memakai
+  view yang sama). Override LCP 3000 ms + bytes 400 kB tercatat di
+  `app/tools/perf/README.md`; batas byte menampung satu halaman penuh sembilan
+  kartu (~392 kB).
 
 ---
 

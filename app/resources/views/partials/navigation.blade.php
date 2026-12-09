@@ -92,7 +92,10 @@
             <div id="menu-wawasan"
                  class="w-[320px] rounded-[2px] border border-line bg-ivory py-3 shadow-[0_12px_32px_rgba(15,23,42,0.10)] dark:border-footer-line dark:bg-ink-soft">
                 <a href="{{ localized_route('blog') }}"
-                   @if ($isInsights) aria-current="page" @endif
+                   {{-- Only the index itself is this page; on an archive or an
+                        article the trigger marks the section and the page's own
+                        link carries aria-current. --}}
+                   @if (request()->routeIs('blog')) aria-current="page" @endif
                    class="mb-1 flex min-h-11 items-center border-b border-line px-[18px] pb-3 text-sm font-semibold leading-[1.4] text-ink hover:underline dark:border-footer-line dark:text-slate-100 hover:decoration-gold hover:decoration-1 hover:underline-offset-4">
                     {{ __('site.nav.all_insights') }}
                 </a>

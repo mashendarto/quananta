@@ -347,6 +347,15 @@ test('blog tag archive shows only matching posts', function () {
         ->not->toContain('Other Post T4');
 });
 
+test('blog tag archive heading uses the stored term, not the url slug', function () {
+    BlogPost::factory()->published()->create(['title' => 'Tagged Post T3c', 'tags' => ['Manajemen Risiko']]);
+
+    $content = $this->get(route('blog.tag', ['tag' => 'manajemen-risiko']))->assertOk()->getContent();
+
+    expect($content)->toContain('Topik: Manajemen Risiko')
+        ->toContain('Tagged Post T3c');
+});
+
 test('blog category archive shows only matching posts', function () {
     BlogPost::factory()->published()->create([
         'title' => 'Category Post T3b',
