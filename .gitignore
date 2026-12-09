@@ -37,3 +37,6 @@ yarn-error.log*
 *.tsbuildinfo/vendor
 /composer.json
 /composer.lock
+
+# Stitch specimen static mount (measurement fixture, symlink to design/stitch)
+app/public/__stitch

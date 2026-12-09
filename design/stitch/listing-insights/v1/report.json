@@ -1,0 +1,2169 @@
+{
+  "path": "/__stitch/listing-insights/v1/desktop.render.html",
+  "widths": {
+    "360": {
+      "documentHeight": 4894,
+      "overflow": false,
+      "scrollWidth": 360,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 235,
+          "left": 0,
+          "w": 360,
+          "h": 305,
+          "hidden": false
+        },
+        {
+          "id": "featured-post",
+          "top": 588,
+          "left": 24,
+          "w": 312,
+          "h": 588,
+          "hidden": false
+        },
+        {
+          "id": "post-grid",
+          "top": 1176,
+          "left": 24,
+          "w": 312,
+          "h": 1593,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        },
+        {
+          "id": "sidebar-taxonomy",
+          "top": 2825,
+          "left": 24,
+          "w": 312,
+          "h": 719,
+          "hidden": false
+        }
+      ],
+      "h1": {
+        "top": 291,
+        "left": 24,
+        "w": 312,
+        "h": 39,
+        "font": "36px",
+        "lines": 1
+      },
+      "hero": {
+        "top": 235,
+        "left": 0,
+        "w": 360,
+        "h": 305,
+        "sub": {
+          "top": 350,
+          "left": 24,
+          "w": 312,
+          "h": 93,
+          "font": "20px",
+          "lines": 3
+        },
+        "rule": {
+          "top": 491,
+          "left": 24,
+          "w": 312,
+          "h": 1
+        }
+      },
+      "layout": {
+        "grid": "312px",
+        "gap": "0px",
+        "content": {
+          "top": 588,
+          "left": 24,
+          "w": 312,
+          "h": 2181
+        },
+        "sidebar": {
+          "top": 2825,
+          "left": 24,
+          "w": 312,
+          "h": 719
+        }
+      },
+      "featured": {
+        "top": 588,
+        "left": 24,
+        "w": 312,
+        "h": 588,
+        "label": {
+          "font": "12px",
+          "letter": "1.92px"
+        },
+        "img": {
+          "top": 618,
+          "left": 24,
+          "w": 312,
+          "h": 176,
+          "ratio": 1.78,
+          "border": "1px",
+          "loading": "eager",
+          "priority": "high"
+        },
+        "title": {
+          "top": 818,
+          "left": 24,
+          "w": 312,
+          "h": 134,
+          "font": "28px",
+          "lines": 4
+        },
+        "summary": {
+          "top": 964,
+          "left": 24,
+          "w": 312,
+          "h": 84,
+          "font": "17px",
+          "lines": 3
+        },
+        "meta": {
+          "top": 1068,
+          "left": 24,
+          "w": 312,
+          "h": 44
+        }
+      },
+      "grid": {
+        "top": 1176,
+        "left": 24,
+        "w": 312,
+        "h": 1593,
+        "h2": {
+          "top": 1176,
+          "left": 24,
+          "w": 312,
+          "h": 43,
+          "font": "36px"
+        },
+        "columns": "312px",
+        "gap": "48px 40px",
+        "count": 3,
+        "linksAligned": false,
+        "cards": [
+          {
+            "top": 1259,
+            "left": 24,
+            "w": 312,
+            "h": 471,
+            "img": {
+              "top": 1259,
+              "left": 24,
+              "w": 312,
+              "h": 176,
+              "ratio": 1.78
+            },
+            "date": "7 Desember 2026",
+            "title": {
+              "top": 1481,
+              "left": 24,
+              "w": 312,
+              "h": 101,
+              "font": "26px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1687,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1779,
+            "left": 24,
+            "w": 312,
+            "h": 471,
+            "img": {
+              "top": 1779,
+              "left": 24,
+              "w": 312,
+              "h": 176,
+              "ratio": 1.78
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 2000,
+              "left": 24,
+              "w": 312,
+              "h": 101,
+              "font": "26px",
+              "lines": 3
+            },
+            "link": {
+              "top": 2206,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 2298,
+            "left": 24,
+            "w": 312,
+            "h": 471,
+            "img": {
+              "top": 2298,
+              "left": 24,
+              "w": 312,
+              "h": 176,
+              "ratio": 1.78
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 2519,
+              "left": 24,
+              "w": 312,
+              "h": 101,
+              "font": "26px",
+              "lines": 3
+            },
+            "link": {
+              "top": 2725,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "empty": {
+        "hidden": true,
+        "text": "Belum ada konten."
+      },
+      "pagination": {
+        "hidden": true
+      },
+      "sidebar": {
+        "top": 2825,
+        "left": 24,
+        "w": 312,
+        "h": 719,
+        "position": "static",
+        "stickyTop": "96px",
+        "borderLeft": "0px",
+        "paddingLeft": "0px",
+        "headings": [
+          {
+            "text": "Kategori",
+            "font": "12px",
+            "letter": "1.92px"
+          },
+          {
+            "text": "Topik",
+            "font": "12px",
+            "letter": "1.92px"
+          }
+        ],
+        "categories": [
+          {
+            "text": "Manajemen Risiko",
+            "top": 2897,
+            "left": 24,
+            "w": 312,
+            "h": 44,
+            "href": "/blog/kategori/manajemen-risiko"
+          },
+          {
+            "text": "Pembiayaan Korporasi",
+            "top": 2953,
+            "left": 24,
+            "w": 312,
+            "h": 44,
+            "href": "/blog/kategori/pembiayaan-korporasi"
+          },
+          {
+            "text": "Perbankan & Kredit",
+            "top": 3009,
+            "left": 24,
+            "w": 312,
+            "h": 44,
+            "href": "/blog/kategori/perbankan-kredit"
+          },
+          {
+            "text": "Restrukturisasi",
+            "top": 3065,
+            "left": 24,
+            "w": 312,
+            "h": 44,
+            "href": "/blog/kategori/restrukturisasi"
+          }
+        ],
+        "topics": [
+          {
+            "text": "manajemen-risiko (3)",
+            "top": 3220,
+            "left": 24,
+            "w": 312,
+            "h": 44,
+            "href": "/blog/tag/manajemen-risiko"
+          },
+          {
+            "text": "pembiayaan (2)",
+            "top": 3276,
+            "left": 24,
+            "w": 312,
+            "h": 44,
+            "href": "/blog/tag/pembiayaan"
+          },
+          {
+            "text": "perbankan (1)",
+            "top": 3332,
+            "left": 24,
+            "w": 312,
+            "h": 44,
+            "href": "/blog/tag/perbankan"
+          },
+          {
+            "text": "portofolio (1)",
+            "top": 3388,
+            "left": 24,
+            "w": 312,
+            "h": 44,
+            "href": "/blog/tag/portofolio"
+          },
+          {
+            "text": "restrukturisasi (1)",
+            "top": 3444,
+            "left": 24,
+            "w": 312,
+            "h": 44,
+            "href": "/blog/tag/restrukturisasi"
+          },
+          {
+            "text": "suku-bunga (1)",
+            "top": 3500,
+            "left": 24,
+            "w": 312,
+            "h": 44,
+            "href": "/blog/tag/suku-bunga"
+          }
+        ]
+      },
+      "navActive": "Wawasan",
+      "navCurrent": [
+        "Semua Wawasan"
+      ],
+      "footer": {
+        "top": 3608,
+        "left": 0,
+        "w": 360,
+        "h": 1286
+      }
+    },
+    "390": {
+      "documentHeight": 4874,
+      "overflow": false,
+      "scrollWidth": 390,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 235,
+          "left": 0,
+          "w": 390,
+          "h": 305,
+          "hidden": false
+        },
+        {
+          "id": "featured-post",
+          "top": 588,
+          "left": 24,
+          "w": 342,
+          "h": 572,
+          "hidden": false
+        },
+        {
+          "id": "post-grid",
+          "top": 1160,
+          "left": 24,
+          "w": 342,
+          "h": 1610,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        },
+        {
+          "id": "sidebar-taxonomy",
+          "top": 2825,
+          "left": 24,
+          "w": 342,
+          "h": 719,
+          "hidden": false
+        }
+      ],
+      "h1": {
+        "top": 291,
+        "left": 24,
+        "w": 342,
+        "h": 39,
+        "font": "36px",
+        "lines": 1
+      },
+      "hero": {
+        "top": 235,
+        "left": 0,
+        "w": 390,
+        "h": 305,
+        "sub": {
+          "top": 350,
+          "left": 24,
+          "w": 342,
+          "h": 93,
+          "font": "20px",
+          "lines": 3
+        },
+        "rule": {
+          "top": 491,
+          "left": 24,
+          "w": 342,
+          "h": 1
+        }
+      },
+      "layout": {
+        "grid": "342px",
+        "gap": "0px",
+        "content": {
+          "top": 588,
+          "left": 24,
+          "w": 342,
+          "h": 2182
+        },
+        "sidebar": {
+          "top": 2825,
+          "left": 24,
+          "w": 342,
+          "h": 719
+        }
+      },
+      "featured": {
+        "top": 588,
+        "left": 24,
+        "w": 342,
+        "h": 572,
+        "label": {
+          "font": "12px",
+          "letter": "1.92px"
+        },
+        "img": {
+          "top": 618,
+          "left": 24,
+          "w": 342,
+          "h": 192,
+          "ratio": 1.78,
+          "border": "1px",
+          "loading": "eager",
+          "priority": "high"
+        },
+        "title": {
+          "top": 835,
+          "left": 24,
+          "w": 342,
+          "h": 101,
+          "font": "28px",
+          "lines": 3
+        },
+        "summary": {
+          "top": 947,
+          "left": 24,
+          "w": 342,
+          "h": 84,
+          "font": "17px",
+          "lines": 3
+        },
+        "meta": {
+          "top": 1052,
+          "left": 24,
+          "w": 342,
+          "h": 44
+        }
+      },
+      "grid": {
+        "top": 1160,
+        "left": 24,
+        "w": 342,
+        "h": 1610,
+        "h2": {
+          "top": 1160,
+          "left": 24,
+          "w": 342,
+          "h": 43,
+          "font": "36px"
+        },
+        "columns": "342px",
+        "gap": "48px 40px",
+        "count": 3,
+        "linksAligned": false,
+        "cards": [
+          {
+            "top": 1243,
+            "left": 24,
+            "w": 342,
+            "h": 488,
+            "img": {
+              "top": 1243,
+              "left": 24,
+              "w": 342,
+              "h": 192,
+              "ratio": 1.78
+            },
+            "date": "7 Desember 2026",
+            "title": {
+              "top": 1481,
+              "left": 24,
+              "w": 342,
+              "h": 101,
+              "font": "26px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1687,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1779,
+            "left": 24,
+            "w": 342,
+            "h": 488,
+            "img": {
+              "top": 1779,
+              "left": 24,
+              "w": 342,
+              "h": 192,
+              "ratio": 1.78
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 2017,
+              "left": 24,
+              "w": 342,
+              "h": 101,
+              "font": "26px",
+              "lines": 3
+            },
+            "link": {
+              "top": 2223,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 2315,
+            "left": 24,
+            "w": 342,
+            "h": 454,
+            "img": {
+              "top": 2315,
+              "left": 24,
+              "w": 342,
+              "h": 192,
+              "ratio": 1.78
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 2553,
+              "left": 24,
+              "w": 342,
+              "h": 68,
+              "font": "26px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2725,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "empty": {
+        "hidden": true,
+        "text": "Belum ada konten."
+      },
+      "pagination": {
+        "hidden": true
+      },
+      "sidebar": {
+        "top": 2825,
+        "left": 24,
+        "w": 342,
+        "h": 719,
+        "position": "static",
+        "stickyTop": "96px",
+        "borderLeft": "0px",
+        "paddingLeft": "0px",
+        "headings": [
+          {
+            "text": "Kategori",
+            "font": "12px",
+            "letter": "1.92px"
+          },
+          {
+            "text": "Topik",
+            "font": "12px",
+            "letter": "1.92px"
+          }
+        ],
+        "categories": [
+          {
+            "text": "Manajemen Risiko",
+            "top": 2897,
+            "left": 24,
+            "w": 342,
+            "h": 44,
+            "href": "/blog/kategori/manajemen-risiko"
+          },
+          {
+            "text": "Pembiayaan Korporasi",
+            "top": 2953,
+            "left": 24,
+            "w": 342,
+            "h": 44,
+            "href": "/blog/kategori/pembiayaan-korporasi"
+          },
+          {
+            "text": "Perbankan & Kredit",
+            "top": 3009,
+            "left": 24,
+            "w": 342,
+            "h": 44,
+            "href": "/blog/kategori/perbankan-kredit"
+          },
+          {
+            "text": "Restrukturisasi",
+            "top": 3065,
+            "left": 24,
+            "w": 342,
+            "h": 44,
+            "href": "/blog/kategori/restrukturisasi"
+          }
+        ],
+        "topics": [
+          {
+            "text": "manajemen-risiko (3)",
+            "top": 3220,
+            "left": 24,
+            "w": 342,
+            "h": 44,
+            "href": "/blog/tag/manajemen-risiko"
+          },
+          {
+            "text": "pembiayaan (2)",
+            "top": 3276,
+            "left": 24,
+            "w": 342,
+            "h": 44,
+            "href": "/blog/tag/pembiayaan"
+          },
+          {
+            "text": "perbankan (1)",
+            "top": 3332,
+            "left": 24,
+            "w": 342,
+            "h": 44,
+            "href": "/blog/tag/perbankan"
+          },
+          {
+            "text": "portofolio (1)",
+            "top": 3388,
+            "left": 24,
+            "w": 342,
+            "h": 44,
+            "href": "/blog/tag/portofolio"
+          },
+          {
+            "text": "restrukturisasi (1)",
+            "top": 3444,
+            "left": 24,
+            "w": 342,
+            "h": 44,
+            "href": "/blog/tag/restrukturisasi"
+          },
+          {
+            "text": "suku-bunga (1)",
+            "top": 3500,
+            "left": 24,
+            "w": 342,
+            "h": 44,
+            "href": "/blog/tag/suku-bunga"
+          }
+        ]
+      },
+      "navActive": "Wawasan",
+      "navCurrent": [
+        "Semua Wawasan"
+      ],
+      "footer": {
+        "top": 3608,
+        "left": 0,
+        "w": 390,
+        "h": 1266
+      }
+    },
+    "768": {
+      "documentHeight": 4464,
+      "overflow": false,
+      "scrollWidth": 768,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 137,
+          "left": 0,
+          "w": 768,
+          "h": 334,
+          "hidden": false
+        },
+        {
+          "id": "featured-post",
+          "top": 543,
+          "left": 24,
+          "w": 720,
+          "h": 704,
+          "hidden": false
+        },
+        {
+          "id": "post-grid",
+          "top": 1247,
+          "left": 24,
+          "w": 720,
+          "h": 1079,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        },
+        {
+          "id": "sidebar-taxonomy",
+          "top": 2383,
+          "left": 24,
+          "w": 720,
+          "h": 719,
+          "hidden": false
+        }
+      ],
+      "h1": {
+        "top": 225,
+        "left": 24,
+        "w": 720,
+        "h": 43,
+        "font": "40px",
+        "lines": 1
+      },
+      "hero": {
+        "top": 137,
+        "left": 0,
+        "w": 768,
+        "h": 334,
+        "sub": {
+          "top": 288,
+          "left": 24,
+          "w": 680,
+          "h": 62,
+          "font": "20px",
+          "lines": 2
+        },
+        "rule": {
+          "top": 398,
+          "left": 24,
+          "w": 720,
+          "h": 1
+        }
+      },
+      "layout": {
+        "grid": "720px",
+        "gap": "0px",
+        "content": {
+          "top": 543,
+          "left": 24,
+          "w": 720,
+          "h": 1784
+        },
+        "sidebar": {
+          "top": 2383,
+          "left": 24,
+          "w": 720,
+          "h": 719
+        }
+      },
+      "featured": {
+        "top": 543,
+        "left": 24,
+        "w": 720,
+        "h": 704,
+        "label": {
+          "font": "12px",
+          "letter": "1.92px"
+        },
+        "img": {
+          "top": 574,
+          "left": 24,
+          "w": 720,
+          "h": 405,
+          "ratio": 1.78,
+          "border": "1px",
+          "loading": "eager",
+          "priority": "high"
+        },
+        "title": {
+          "top": 1003,
+          "left": 24,
+          "w": 720,
+          "h": 77,
+          "font": "32px",
+          "lines": 2
+        },
+        "summary": {
+          "top": 1091,
+          "left": 24,
+          "w": 720,
+          "h": 28,
+          "font": "17px",
+          "lines": 1
+        },
+        "meta": {
+          "top": 1139,
+          "left": 24,
+          "w": 720,
+          "h": 44
+        }
+      },
+      "grid": {
+        "top": 1247,
+        "left": 24,
+        "w": 720,
+        "h": 1079,
+        "h2": {
+          "top": 1247,
+          "left": 24,
+          "w": 720,
+          "h": 43,
+          "font": "36px"
+        },
+        "columns": "340px 340px",
+        "gap": "56px 40px",
+        "count": 3,
+        "linksAligned": false,
+        "cards": [
+          {
+            "top": 1331,
+            "left": 24,
+            "w": 340,
+            "h": 487,
+            "img": {
+              "top": 1331,
+              "left": 24,
+              "w": 340,
+              "h": 191,
+              "ratio": 1.78
+            },
+            "date": "7 Desember 2026",
+            "title": {
+              "top": 1567,
+              "left": 24,
+              "w": 340,
+              "h": 101,
+              "font": "26px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1774,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1331,
+            "left": 404,
+            "w": 340,
+            "h": 487,
+            "img": {
+              "top": 1331,
+              "left": 404,
+              "w": 340,
+              "h": 191,
+              "ratio": 1.78
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 1567,
+              "left": 404,
+              "w": 340,
+              "h": 101,
+              "font": "26px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1774,
+              "left": 404,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1874,
+            "left": 24,
+            "w": 340,
+            "h": 453,
+            "img": {
+              "top": 1874,
+              "left": 24,
+              "w": 340,
+              "h": 191,
+              "ratio": 1.78
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 2110,
+              "left": 24,
+              "w": 340,
+              "h": 68,
+              "font": "26px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2283,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "empty": {
+        "hidden": true,
+        "text": "Belum ada konten."
+      },
+      "pagination": {
+        "hidden": true
+      },
+      "sidebar": {
+        "top": 2383,
+        "left": 24,
+        "w": 720,
+        "h": 719,
+        "position": "static",
+        "stickyTop": "96px",
+        "borderLeft": "0px",
+        "paddingLeft": "0px",
+        "headings": [
+          {
+            "text": "Kategori",
+            "font": "12px",
+            "letter": "1.92px"
+          },
+          {
+            "text": "Topik",
+            "font": "12px",
+            "letter": "1.92px"
+          }
+        ],
+        "categories": [
+          {
+            "text": "Manajemen Risiko",
+            "top": 2454,
+            "left": 24,
+            "w": 720,
+            "h": 44,
+            "href": "/blog/kategori/manajemen-risiko"
+          },
+          {
+            "text": "Pembiayaan Korporasi",
+            "top": 2510,
+            "left": 24,
+            "w": 720,
+            "h": 44,
+            "href": "/blog/kategori/pembiayaan-korporasi"
+          },
+          {
+            "text": "Perbankan & Kredit",
+            "top": 2566,
+            "left": 24,
+            "w": 720,
+            "h": 44,
+            "href": "/blog/kategori/perbankan-kredit"
+          },
+          {
+            "text": "Restrukturisasi",
+            "top": 2622,
+            "left": 24,
+            "w": 720,
+            "h": 44,
+            "href": "/blog/kategori/restrukturisasi"
+          }
+        ],
+        "topics": [
+          {
+            "text": "manajemen-risiko (3)",
+            "top": 2778,
+            "left": 24,
+            "w": 720,
+            "h": 44,
+            "href": "/blog/tag/manajemen-risiko"
+          },
+          {
+            "text": "pembiayaan (2)",
+            "top": 2834,
+            "left": 24,
+            "w": 720,
+            "h": 44,
+            "href": "/blog/tag/pembiayaan"
+          },
+          {
+            "text": "perbankan (1)",
+            "top": 2890,
+            "left": 24,
+            "w": 720,
+            "h": 44,
+            "href": "/blog/tag/perbankan"
+          },
+          {
+            "text": "portofolio (1)",
+            "top": 2946,
+            "left": 24,
+            "w": 720,
+            "h": 44,
+            "href": "/blog/tag/portofolio"
+          },
+          {
+            "text": "restrukturisasi (1)",
+            "top": 3002,
+            "left": 24,
+            "w": 720,
+            "h": 44,
+            "href": "/blog/tag/restrukturisasi"
+          },
+          {
+            "text": "suku-bunga (1)",
+            "top": 3058,
+            "left": 24,
+            "w": 720,
+            "h": 44,
+            "href": "/blog/tag/suku-bunga"
+          }
+        ]
+      },
+      "navActive": "Wawasan",
+      "navCurrent": [
+        "Semua Wawasan"
+      ],
+      "footer": {
+        "top": 3198,
+        "left": 0,
+        "w": 768,
+        "h": 1266
+      }
+    },
+    "1024": {
+      "documentHeight": 4264,
+      "overflow": false,
+      "scrollWidth": 1024,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1024,
+          "h": 343,
+          "hidden": false
+        },
+        {
+          "id": "featured-post",
+          "top": 503,
+          "left": 24,
+          "w": 976,
+          "h": 867,
+          "hidden": false
+        },
+        {
+          "id": "post-grid",
+          "top": 1370,
+          "left": 24,
+          "w": 976,
+          "h": 1138,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        },
+        {
+          "id": "sidebar-taxonomy",
+          "top": 2565,
+          "left": 24,
+          "w": 976,
+          "h": 719,
+          "hidden": false
+        }
+      ],
+      "h1": {
+        "top": 176,
+        "left": 24,
+        "w": 976,
+        "h": 52,
+        "font": "48px",
+        "lines": 1
+      },
+      "hero": {
+        "top": 88,
+        "left": 0,
+        "w": 1024,
+        "h": 343,
+        "sub": {
+          "top": 248,
+          "left": 24,
+          "w": 680,
+          "h": 62,
+          "font": "20px",
+          "lines": 2
+        },
+        "rule": {
+          "top": 358,
+          "left": 24,
+          "w": 976,
+          "h": 1
+        }
+      },
+      "layout": {
+        "grid": "976px",
+        "gap": "0px",
+        "content": {
+          "top": 503,
+          "left": 24,
+          "w": 976,
+          "h": 2006
+        },
+        "sidebar": {
+          "top": 2565,
+          "left": 24,
+          "w": 976,
+          "h": 719
+        }
+      },
+      "featured": {
+        "top": 503,
+        "left": 24,
+        "w": 976,
+        "h": 867,
+        "label": {
+          "font": "12px",
+          "letter": "1.92px"
+        },
+        "img": {
+          "top": 533,
+          "left": 24,
+          "w": 976,
+          "h": 549,
+          "ratio": 1.78,
+          "border": "1px",
+          "loading": "eager",
+          "priority": "high"
+        },
+        "title": {
+          "top": 1106,
+          "left": 24,
+          "w": 976,
+          "h": 96,
+          "font": "40px",
+          "lines": 2
+        },
+        "summary": {
+          "top": 1214,
+          "left": 24,
+          "w": 976,
+          "h": 28,
+          "font": "17px",
+          "lines": 1
+        },
+        "meta": {
+          "top": 1262,
+          "left": 24,
+          "w": 976,
+          "h": 44
+        }
+      },
+      "grid": {
+        "top": 1370,
+        "left": 24,
+        "w": 976,
+        "h": 1138,
+        "h2": {
+          "top": 1370,
+          "left": 24,
+          "w": 976,
+          "h": 43,
+          "font": "36px"
+        },
+        "columns": "468px 468px",
+        "gap": "56px 40px",
+        "count": 3,
+        "linksAligned": false,
+        "cards": [
+          {
+            "top": 1453,
+            "left": 24,
+            "w": 468,
+            "h": 500,
+            "img": {
+              "top": 1453,
+              "left": 24,
+              "w": 468,
+              "h": 263,
+              "ratio": 1.78
+            },
+            "date": "7 Desember 2026",
+            "title": {
+              "top": 1762,
+              "left": 24,
+              "w": 468,
+              "h": 68,
+              "font": "26px",
+              "lines": 2
+            },
+            "link": {
+              "top": 1909,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1453,
+            "left": 532,
+            "w": 468,
+            "h": 500,
+            "img": {
+              "top": 1453,
+              "left": 532,
+              "w": 468,
+              "h": 263,
+              "ratio": 1.78
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 1762,
+              "left": 532,
+              "w": 468,
+              "h": 68,
+              "font": "26px",
+              "lines": 2
+            },
+            "link": {
+              "top": 1909,
+              "left": 532,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 2009,
+            "left": 24,
+            "w": 468,
+            "h": 500,
+            "img": {
+              "top": 2009,
+              "left": 24,
+              "w": 468,
+              "h": 263,
+              "ratio": 1.78
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 2318,
+              "left": 24,
+              "w": 468,
+              "h": 68,
+              "font": "26px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2465,
+              "left": 24,
+              "w": 55,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "empty": {
+        "hidden": true,
+        "text": "Belum ada konten."
+      },
+      "pagination": {
+        "hidden": true
+      },
+      "sidebar": {
+        "top": 2565,
+        "left": 24,
+        "w": 976,
+        "h": 719,
+        "position": "static",
+        "stickyTop": "96px",
+        "borderLeft": "0px",
+        "paddingLeft": "0px",
+        "headings": [
+          {
+            "text": "Kategori",
+            "font": "12px",
+            "letter": "1.92px"
+          },
+          {
+            "text": "Topik",
+            "font": "12px",
+            "letter": "1.92px"
+          }
+        ],
+        "categories": [
+          {
+            "text": "Manajemen Risiko",
+            "top": 2636,
+            "left": 24,
+            "w": 976,
+            "h": 44,
+            "href": "/blog/kategori/manajemen-risiko"
+          },
+          {
+            "text": "Pembiayaan Korporasi",
+            "top": 2692,
+            "left": 24,
+            "w": 976,
+            "h": 44,
+            "href": "/blog/kategori/pembiayaan-korporasi"
+          },
+          {
+            "text": "Perbankan & Kredit",
+            "top": 2748,
+            "left": 24,
+            "w": 976,
+            "h": 44,
+            "href": "/blog/kategori/perbankan-kredit"
+          },
+          {
+            "text": "Restrukturisasi",
+            "top": 2804,
+            "left": 24,
+            "w": 976,
+            "h": 44,
+            "href": "/blog/kategori/restrukturisasi"
+          }
+        ],
+        "topics": [
+          {
+            "text": "manajemen-risiko (3)",
+            "top": 2959,
+            "left": 24,
+            "w": 976,
+            "h": 44,
+            "href": "/blog/tag/manajemen-risiko"
+          },
+          {
+            "text": "pembiayaan (2)",
+            "top": 3015,
+            "left": 24,
+            "w": 976,
+            "h": 44,
+            "href": "/blog/tag/pembiayaan"
+          },
+          {
+            "text": "perbankan (1)",
+            "top": 3071,
+            "left": 24,
+            "w": 976,
+            "h": 44,
+            "href": "/blog/tag/perbankan"
+          },
+          {
+            "text": "portofolio (1)",
+            "top": 3127,
+            "left": 24,
+            "w": 976,
+            "h": 44,
+            "href": "/blog/tag/portofolio"
+          },
+          {
+            "text": "restrukturisasi (1)",
+            "top": 3183,
+            "left": 24,
+            "w": 976,
+            "h": 44,
+            "href": "/blog/tag/restrukturisasi"
+          },
+          {
+            "text": "suku-bunga (1)",
+            "top": 3239,
+            "left": 24,
+            "w": 976,
+            "h": 44,
+            "href": "/blog/tag/suku-bunga"
+          }
+        ]
+      },
+      "navActive": "Wawasan",
+      "navCurrent": [
+        "Semua Wawasan"
+      ],
+      "footer": {
+        "top": 3379,
+        "left": 0,
+        "w": 1024,
+        "h": 884
+      }
+    },
+    "1280": {
+      "documentHeight": 3115,
+      "overflow": false,
+      "scrollWidth": 1280,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1280,
+          "h": 360,
+          "hidden": false
+        },
+        {
+          "id": "featured-post",
+          "top": 520,
+          "left": 48,
+          "w": 840,
+          "h": 791,
+          "hidden": false
+        },
+        {
+          "id": "post-grid",
+          "top": 1311,
+          "left": 48,
+          "w": 840,
+          "h": 1088,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        },
+        {
+          "id": "sidebar-taxonomy",
+          "top": 520,
+          "left": 952,
+          "w": 280,
+          "h": 678,
+          "hidden": false
+        }
+      ],
+      "h1": {
+        "top": 176,
+        "left": 48,
+        "w": 1184,
+        "h": 69,
+        "font": "64px",
+        "lines": 1
+      },
+      "hero": {
+        "top": 88,
+        "left": 0,
+        "w": 1280,
+        "h": 360,
+        "sub": {
+          "top": 265,
+          "left": 48,
+          "w": 680,
+          "h": 62,
+          "font": "20px",
+          "lines": 2
+        },
+        "rule": {
+          "top": 375,
+          "left": 48,
+          "w": 1184,
+          "h": 1
+        }
+      },
+      "layout": {
+        "grid": "840px 280px",
+        "gap": "64px",
+        "content": {
+          "top": 520,
+          "left": 48,
+          "w": 840,
+          "h": 1878
+        },
+        "sidebar": {
+          "top": 520,
+          "left": 952,
+          "w": 280,
+          "h": 678
+        }
+      },
+      "featured": {
+        "top": 520,
+        "left": 48,
+        "w": 840,
+        "h": 791,
+        "label": {
+          "font": "12px",
+          "letter": "1.92px"
+        },
+        "img": {
+          "top": 551,
+          "left": 48,
+          "w": 840,
+          "h": 473,
+          "ratio": 1.78,
+          "border": "1px",
+          "loading": "eager",
+          "priority": "high"
+        },
+        "title": {
+          "top": 1047,
+          "left": 48,
+          "w": 840,
+          "h": 96,
+          "font": "40px",
+          "lines": 2
+        },
+        "summary": {
+          "top": 1155,
+          "left": 48,
+          "w": 840,
+          "h": 28,
+          "font": "17px",
+          "lines": 1
+        },
+        "meta": {
+          "top": 1203,
+          "left": 48,
+          "w": 840,
+          "h": 44
+        }
+      },
+      "grid": {
+        "top": 1311,
+        "left": 48,
+        "w": 840,
+        "h": 1088,
+        "h2": {
+          "top": 1311,
+          "left": 48,
+          "w": 840,
+          "h": 43,
+          "font": "36px"
+        },
+        "columns": "400px 400px",
+        "gap": "56px 40px",
+        "count": 3,
+        "linksAligned": false,
+        "cards": [
+          {
+            "top": 1394,
+            "left": 48,
+            "w": 400,
+            "h": 461,
+            "img": {
+              "top": 1394,
+              "left": 48,
+              "w": 400,
+              "h": 225,
+              "ratio": 1.78
+            },
+            "date": "7 Desember 2026",
+            "title": {
+              "top": 1665,
+              "left": 48,
+              "w": 400,
+              "h": 68,
+              "font": "26px",
+              "lines": 2
+            },
+            "link": {
+              "top": 1812,
+              "left": 48,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1394,
+            "left": 488,
+            "w": 400,
+            "h": 461,
+            "img": {
+              "top": 1394,
+              "left": 488,
+              "w": 400,
+              "h": 225,
+              "ratio": 1.78
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 1665,
+              "left": 488,
+              "w": 400,
+              "h": 68,
+              "font": "26px",
+              "lines": 2
+            },
+            "link": {
+              "top": 1812,
+              "left": 488,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1912,
+            "left": 48,
+            "w": 400,
+            "h": 487,
+            "img": {
+              "top": 1912,
+              "left": 48,
+              "w": 400,
+              "h": 225,
+              "ratio": 1.78
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 2182,
+              "left": 48,
+              "w": 400,
+              "h": 68,
+              "font": "26px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2355,
+              "left": 48,
+              "w": 55,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "empty": {
+        "hidden": true,
+        "text": "Belum ada konten."
+      },
+      "pagination": {
+        "hidden": true
+      },
+      "sidebar": {
+        "top": 520,
+        "left": 952,
+        "w": 280,
+        "h": 678,
+        "position": "sticky",
+        "stickyTop": "96px",
+        "borderLeft": "1px",
+        "paddingLeft": "48px",
+        "headings": [
+          {
+            "text": "Kategori",
+            "font": "12px",
+            "letter": "1.92px"
+          },
+          {
+            "text": "Topik",
+            "font": "12px",
+            "letter": "1.92px"
+          }
+        ],
+        "categories": [
+          {
+            "text": "Manajemen Risiko",
+            "top": 551,
+            "left": 1001,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/kategori/manajemen-risiko"
+          },
+          {
+            "text": "Pembiayaan Korporasi",
+            "top": 607,
+            "left": 1001,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/kategori/pembiayaan-korporasi"
+          },
+          {
+            "text": "Perbankan & Kredit",
+            "top": 663,
+            "left": 1001,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/kategori/perbankan-kredit"
+          },
+          {
+            "text": "Restrukturisasi",
+            "top": 719,
+            "left": 1001,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/kategori/restrukturisasi"
+          }
+        ],
+        "topics": [
+          {
+            "text": "manajemen-risiko (3)",
+            "top": 874,
+            "left": 1001,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/tag/manajemen-risiko"
+          },
+          {
+            "text": "pembiayaan (2)",
+            "top": 930,
+            "left": 1001,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/tag/pembiayaan"
+          },
+          {
+            "text": "perbankan (1)",
+            "top": 986,
+            "left": 1001,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/tag/perbankan"
+          },
+          {
+            "text": "portofolio (1)",
+            "top": 1042,
+            "left": 1001,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/tag/portofolio"
+          },
+          {
+            "text": "restrukturisasi (1)",
+            "top": 1098,
+            "left": 1001,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/tag/restrukturisasi"
+          },
+          {
+            "text": "suku-bunga (1)",
+            "top": 1154,
+            "left": 1001,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/tag/suku-bunga"
+          }
+        ]
+      },
+      "navActive": "Wawasan",
+      "navCurrent": [
+        "Semua Wawasan"
+      ],
+      "footer": {
+        "top": 2495,
+        "left": 0,
+        "w": 1280,
+        "h": 620
+      },
+      "sticky": {
+        "before": 520,
+        "after": 96,
+        "held": true
+      }
+    },
+    "1440": {
+      "documentHeight": 3115,
+      "overflow": false,
+      "scrollWidth": 1440,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1440,
+          "h": 360,
+          "hidden": false
+        },
+        {
+          "id": "featured-post",
+          "top": 520,
+          "left": 128,
+          "w": 840,
+          "h": 791,
+          "hidden": false
+        },
+        {
+          "id": "post-grid",
+          "top": 1311,
+          "left": 128,
+          "w": 840,
+          "h": 1088,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        },
+        {
+          "id": "sidebar-taxonomy",
+          "top": 520,
+          "left": 1032,
+          "w": 280,
+          "h": 678,
+          "hidden": false
+        }
+      ],
+      "h1": {
+        "top": 176,
+        "left": 128,
+        "w": 1184,
+        "h": 69,
+        "font": "64px",
+        "lines": 1
+      },
+      "hero": {
+        "top": 88,
+        "left": 0,
+        "w": 1440,
+        "h": 360,
+        "sub": {
+          "top": 265,
+          "left": 128,
+          "w": 680,
+          "h": 62,
+          "font": "20px",
+          "lines": 2
+        },
+        "rule": {
+          "top": 375,
+          "left": 128,
+          "w": 1184,
+          "h": 1
+        }
+      },
+      "layout": {
+        "grid": "840px 280px",
+        "gap": "64px",
+        "content": {
+          "top": 520,
+          "left": 128,
+          "w": 840,
+          "h": 1878
+        },
+        "sidebar": {
+          "top": 520,
+          "left": 1032,
+          "w": 280,
+          "h": 678
+        }
+      },
+      "featured": {
+        "top": 520,
+        "left": 128,
+        "w": 840,
+        "h": 791,
+        "label": {
+          "font": "12px",
+          "letter": "1.92px"
+        },
+        "img": {
+          "top": 551,
+          "left": 128,
+          "w": 840,
+          "h": 473,
+          "ratio": 1.78,
+          "border": "1px",
+          "loading": "eager",
+          "priority": "high"
+        },
+        "title": {
+          "top": 1047,
+          "left": 128,
+          "w": 840,
+          "h": 96,
+          "font": "40px",
+          "lines": 2
+        },
+        "summary": {
+          "top": 1155,
+          "left": 128,
+          "w": 840,
+          "h": 28,
+          "font": "17px",
+          "lines": 1
+        },
+        "meta": {
+          "top": 1203,
+          "left": 128,
+          "w": 840,
+          "h": 44
+        }
+      },
+      "grid": {
+        "top": 1311,
+        "left": 128,
+        "w": 840,
+        "h": 1088,
+        "h2": {
+          "top": 1311,
+          "left": 128,
+          "w": 840,
+          "h": 43,
+          "font": "36px"
+        },
+        "columns": "400px 400px",
+        "gap": "56px 40px",
+        "count": 3,
+        "linksAligned": false,
+        "cards": [
+          {
+            "top": 1394,
+            "left": 128,
+            "w": 400,
+            "h": 461,
+            "img": {
+              "top": 1394,
+              "left": 128,
+              "w": 400,
+              "h": 225,
+              "ratio": 1.78
+            },
+            "date": "7 Desember 2026",
+            "title": {
+              "top": 1665,
+              "left": 128,
+              "w": 400,
+              "h": 68,
+              "font": "26px",
+              "lines": 2
+            },
+            "link": {
+              "top": 1812,
+              "left": 128,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1394,
+            "left": 568,
+            "w": 400,
+            "h": 461,
+            "img": {
+              "top": 1394,
+              "left": 568,
+              "w": 400,
+              "h": 225,
+              "ratio": 1.78
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 1665,
+              "left": 568,
+              "w": 400,
+              "h": 68,
+              "font": "26px",
+              "lines": 2
+            },
+            "link": {
+              "top": 1812,
+              "left": 568,
+              "w": 55,
+              "h": 44
+            }
+          },
+          {
+            "top": 1912,
+            "left": 128,
+            "w": 400,
+            "h": 487,
+            "img": {
+              "top": 1912,
+              "left": 128,
+              "w": 400,
+              "h": 225,
+              "ratio": 1.78
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 2182,
+              "left": 128,
+              "w": 400,
+              "h": 68,
+              "font": "26px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2355,
+              "left": 128,
+              "w": 55,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "empty": {
+        "hidden": true,
+        "text": "Belum ada konten."
+      },
+      "pagination": {
+        "hidden": true
+      },
+      "sidebar": {
+        "top": 520,
+        "left": 1032,
+        "w": 280,
+        "h": 678,
+        "position": "sticky",
+        "stickyTop": "96px",
+        "borderLeft": "1px",
+        "paddingLeft": "48px",
+        "headings": [
+          {
+            "text": "Kategori",
+            "font": "12px",
+            "letter": "1.92px"
+          },
+          {
+            "text": "Topik",
+            "font": "12px",
+            "letter": "1.92px"
+          }
+        ],
+        "categories": [
+          {
+            "text": "Manajemen Risiko",
+            "top": 551,
+            "left": 1081,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/kategori/manajemen-risiko"
+          },
+          {
+            "text": "Pembiayaan Korporasi",
+            "top": 607,
+            "left": 1081,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/kategori/pembiayaan-korporasi"
+          },
+          {
+            "text": "Perbankan & Kredit",
+            "top": 663,
+            "left": 1081,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/kategori/perbankan-kredit"
+          },
+          {
+            "text": "Restrukturisasi",
+            "top": 719,
+            "left": 1081,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/kategori/restrukturisasi"
+          }
+        ],
+        "topics": [
+          {
+            "text": "manajemen-risiko (3)",
+            "top": 874,
+            "left": 1081,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/tag/manajemen-risiko"
+          },
+          {
+            "text": "pembiayaan (2)",
+            "top": 930,
+            "left": 1081,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/tag/pembiayaan"
+          },
+          {
+            "text": "perbankan (1)",
+            "top": 986,
+            "left": 1081,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/tag/perbankan"
+          },
+          {
+            "text": "portofolio (1)",
+            "top": 1042,
+            "left": 1081,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/tag/portofolio"
+          },
+          {
+            "text": "restrukturisasi (1)",
+            "top": 1098,
+            "left": 1081,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/tag/restrukturisasi"
+          },
+          {
+            "text": "suku-bunga (1)",
+            "top": 1154,
+            "left": 1081,
+            "w": 231,
+            "h": 44,
+            "href": "/blog/tag/suku-bunga"
+          }
+        ]
+      },
+      "navActive": "Wawasan",
+      "navCurrent": [
+        "Semua Wawasan"
+      ],
+      "footer": {
+        "top": 2495,
+        "left": 0,
+        "w": 1440,
+        "h": 620
+      },
+      "sticky": {
+        "before": 520,
+        "after": 96,
+        "held": true
+      }
+    }
+  }
+}

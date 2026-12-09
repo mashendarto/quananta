@@ -122,6 +122,28 @@ kartu supaya baris CTA sejajar meski judul satu/dua baris.
 State: ada/tidak ada featured post; daftar kosong; topik kosong; pagination.
 Layout: 3/4 + 1/4 di desktop, sidebar turun ke bawah di mobile.
 
+**Status: diport** (disetujui 4,55) — `design/stitch/listing-insights/v1` →
+`public/blog.blade.php`.
+
+Catatan port yang mengikat implementasi:
+
+- Judul halaman memakai kunci baru `site.blog.index_title` (`Wawasan` / `Insights`);
+  `site.blog.title` tetap untuk section Home dan RSS.
+- Unggulan = artikel terbaru, dikeluarkan dari paginasi; gambar memakai
+  `hero`/`card` + `srcset`, di-preload dari `<head>` dengan `fetchpriority="high"`.
+- Kartu grid memakai konversi 16:9 `card-wide` (640×360, q65, ~20 kB) dengan
+  fallback `card` untuk media lama. Kartu pertama lazy seperti sisanya; hanya
+  unggulan yang menjadi kandidat LCP.
+- Sidebar: sticky 96 px + garis kiri 1 px di ≥1025; menjadi **dua kolom
+  Kategori | Topik** di 601–1024 (jumlah topik rata kanan per kolom, hairline
+  pemisah dihapus); satu kolom di ≤600.
+- Judul unggulan: `clamp(27px, 7.5vw, 28px)` + `text-wrap: balance` di bawah
+  768 sehingga 360–390 selalu tiga baris tanpa baris yatim.
+- Ringkasan unggulan dibatasi 680 px (dua baris di desktop), judul dan foto
+  tetap selebar kolom.
+- Pagination hanya dirender saat `hasPages()`; state kosong memakai
+  `site.common.empty`. Keduanya tidak "disembunyikan" dengan `hidden` di Blade.
+
 ---
 
 ## 6. Arsip taksonomi `/blog/kategori/*`, `/blog/tag/*`
