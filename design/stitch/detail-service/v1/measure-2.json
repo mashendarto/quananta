@@ -1,0 +1,161 @@
+{
+  "390": {
+    "viewport": 390,
+    "scrollWidth": 552,
+    "charsPerLine": 51.2,
+    "proseWidth": 528,
+    "proseCss": {
+      "font": "18px",
+      "maxWidth": "none"
+    },
+    "cards": 3,
+    "card": {
+      "l": 24,
+      "w": 342,
+      "h": 479
+    },
+    "cardGap": -342,
+    "cardTitleFont": "24px",
+    "cardMetaFont": "12px",
+    "cardCtaFont": "15px",
+    "imgRatio": 1.5,
+    "railDividers": [
+      {
+        "l": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none"
+      }
+    ],
+    "railCtaDisplay": "none",
+    "heroRule": true,
+    "over": [
+      {
+        "tag": "aside",
+        "cls": "sticky-rail",
+        "right": 552
+      },
+      {
+        "tag": "a",
+        "cls": "rail-back-link",
+        "right": 552
+      },
+      {
+        "tag": "div",
+        "cls": "prose-col",
+        "right": 552
+      },
+      {
+        "tag": "article",
+        "cls": "prose",
+        "right": 552
+      },
+      {
+        "tag": "p",
+        "cls": "",
+        "right": 552
+      },
+      {
+        "tag": "p",
+        "cls": "",
+        "right": 552
+      }
+    ]
+  },
+  "768": {
+    "viewport": 768,
+    "scrollWidth": 768,
+    "charsPerLine": 61.4,
+    "proseWidth": 697,
+    "proseCss": {
+      "font": "18px",
+      "maxWidth": "none"
+    },
+    "cards": 3,
+    "card": {
+      "l": 24,
+      "w": 344,
+      "h": 480
+    },
+    "cardGap": 32,
+    "cardTitleFont": "24px",
+    "cardMetaFont": "12px",
+    "cardCtaFont": "15px",
+    "imgRatio": 1.5,
+    "railDividers": [
+      {
+        "l": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none"
+      }
+    ],
+    "railCtaDisplay": "none",
+    "heroRule": true,
+    "over": []
+  },
+  "1024": {
+    "viewport": 1024,
+    "scrollWidth": 1024,
+    "charsPerLine": 61.4,
+    "proseWidth": 635,
+    "proseCss": {
+      "font": "18px",
+      "maxWidth": "none"
+    },
+    "cards": 3,
+    "card": {
+      "l": 24,
+      "w": 304,
+      "h": 453
+    },
+    "cardGap": 32,
+    "cardTitleFont": "24px",
+    "cardMetaFont": "12px",
+    "cardCtaFont": "15px",
+    "imgRatio": 1.5,
+    "railDividers": [
+      {
+        "l": 24,
+        "w": 293,
+        "h": 1,
+        "display": "block"
+      }
+    ],
+    "railCtaDisplay": "flex",
+    "heroRule": true,
+    "over": []
+  },
+  "1440": {
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "charsPerLine": 61.4,
+    "proseWidth": 697,
+    "proseCss": {
+      "font": "19px",
+      "maxWidth": "none"
+    },
+    "cards": 3,
+    "card": {
+      "l": 128,
+      "w": 373,
+      "h": 500
+    },
+    "cardGap": 32,
+    "cardTitleFont": "24px",
+    "cardMetaFont": "12px",
+    "cardCtaFont": "15px",
+    "imgRatio": 1.5,
+    "railDividers": [
+      {
+        "l": 128,
+        "w": 363,
+        "h": 1,
+        "display": "block"
+      }
+    ],
+    "railCtaDisplay": "flex",
+    "heroRule": true,
+    "over": []
+  }
+}
