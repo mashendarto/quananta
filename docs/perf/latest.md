@@ -1,10 +1,10 @@
 # Lighthouse baseline
 
-Run: 2026-12-09T03:26:06Z
+Run: 2026-12-09T05:15:55Z
 
 | | |
 |---|---|
-| Base URL | `http://127.0.0.1:52035` |
+| Base URL | `http://127.0.0.1:57519` |
 | Lighthouse | 13.0.1 |
 | Chrome | auto-detected |
 | Node | v26.13.1 |
@@ -16,12 +16,12 @@ Run: 2026-12-09T03:26:06Z
 
 | Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests | Failed audits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | 97 | 100 | 100 | 100 | 2421 ms | 0.000 | 0 ms | 235 kB | 11 | — |
-| `/services` | 99 | 100 | 100 | 100 | 1985 ms | 0.000 | 0 ms | 198 kB | 9 | — |
-| `/blog` | 99 | 100 | 100 | 100 | 1974 ms | 0.000 | 0 ms | 198 kB | 9 | — |
-| `/case-studies` | 99 | 100 | 100 | 100 | 1998 ms | 0.000 | 0 ms | 197 kB | 9 | — |
-| `/team` | 99 | 100 | 100 | 100 | 1971 ms | 0.000 | 0 ms | 198 kB | 9 | — |
-| `/about` | 99 | 100 | 100 | 100 | 1971 ms | 0.000 | 0 ms | 198 kB | 9 | — |
+| `/` | 97 | 100 | 100 | 100 | 2426 ms | 0.000 | 0 ms | 235 kB | 11 | — |
+| `/services` | 97 | 100 | 100 | 100 | 2444 ms | 0.000 | 0 ms | 238 kB | 10 | — |
+| `/blog` | 99 | 100 | 100 | 100 | 1976 ms | 0.000 | 0 ms | 198 kB | 9 | — |
+| `/case-studies` | 99 | 100 | 100 | 100 | 1994 ms | 0.000 | 0 ms | 198 kB | 9 | — |
+| `/team` | 99 | 100 | 100 | 100 | 1974 ms | 0.000 | 0 ms | 198 kB | 9 | — |
+| `/about` | 99 | 100 | 100 | 100 | 1991 ms | 0.000 | 0 ms | 198 kB | 9 | — |
 
 ## Budgets
 
@@ -44,7 +44,7 @@ Run: 2026-12-09T03:26:06Z
 | Page | Element |
 |---|---|
 | `/` | `Sosok eksekutif berdiri menghadap jendela kaca menara perkantoran Jakarta pada …` |
-| `/services` | `Solusi keuangan komprehensif untuk pertumbuhan bisnis Anda.` |
+| `/services` | `main#main > section.bg-paper > div.mx-auto > img.block` |
 | `/blog` | `Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan` |
 | `/case-studies` | `Menata ulang struktur utang korporasi manufaktur nasional untuk memperpanjang t…` |
 | `/team` | `Profesional dengan pengalaman luas di industri perbankan dan keuangan.` |
