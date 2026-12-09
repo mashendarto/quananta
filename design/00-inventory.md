@@ -1,0 +1,286 @@
+# 00 — Inventaris Section per Template
+
+Sumber: view Laravel di `/Users/mashendarto/WebApp/Quananta/app/resources/views/`
+(bukan tebakan). Setiap section diberi **ID stabil** yang harus dipakai Stitch
+sebagai `data-section="<id>"`.
+
+Aturan keras:
+
+- Section bertanda **WAJIB** tidak boleh dihapus, digabung, atau diubah urutannya.
+- Section **KONDISIONAL** hanya tampil bila ada data; Stitch tetap harus mendesain
+  contohnya (dengan data contoh) supaya komponennya siap.
+- Jangan menambah section baru. Usulan section baru dicatat terpisah, tidak
+  langsung dieksekusi.
+- Satu prompt = satu template. Chrome (header/footer) tidak digambar ulang di
+  prompt halaman; ia ditempel sebagai referensi "identik, jangan didesain ulang".
+
+## 1. Daftar template family
+
+| # | Family | Route | View | Prompt |
+|---|---|---|---|---|
+| C | Chrome (header, nav, footer, language switcher) | semua | `partials/header`, `partials/footer`, `partials/navigation`, `components/public/language-switcher` | `chrome-v1` |
+| 1 | Home | `/` | `public/home.blade.php` | `home-v1` |
+| 2 | Listing — Layanan | `/services` | `public/services.blade.php` | `listing-services-v1` |
+| 3 | Listing — Studi Kasus | `/case-studies` | `public/case-studies.blade.php` | `listing-cases-v1` |
+| 4 | Listing — Wawasan (blog) | `/blog` | `public/blog.blade.php` | `listing-insights-v1` |
+| 5 | Arsip taksonomi | `/blog/kategori/{category}`, `/blog/tag/{tag}` | `public/blog/archive.blade.php` | `archive-v1` |
+| 6 | Detail — Layanan | `/service/{slug}` | `public/services/show.blade.php` | `detail-service-v1` |
+| 7 | Detail — Studi Kasus | `/case-studies/{slug}` | `public/case-studies/show.blade.php` | `detail-case-v1` |
+| 8 | Detail — Artikel | `/blog/{slug}` | `public/blog/show.blade.php` | `detail-post-v1` |
+| 9 | Tim | `/team` | `public/team.blade.php` | `team-v1` |
+| 10 | Tentang | `/about` | `public/about.blade.php` | `about-v1` |
+| 11 | Kontak | `/contact` (GET + POST) | `public/contact.blade.php` | `contact-v1` |
+| 12 | Halaman generik / legal | `/{slug}` → `public/page.blade.php` | `public/page.blade.php` | `page-v1` + `legal-v1` |
+
+Di luar scope desain: `sitemap.blade.php`, `blog/rss.blade.php`, `robots`,
+halaman error (ditangani terpisah setelah 12 template selesai).
+
+Catatan route: halaman legal **tidak butuh route baru**. `Route::get('/{slug}')`
+sudah menangkap `/privacy` dan `/terms` sebagai halaman CMS. Yang perlu ditambah
+adalah view/template `legal` dan entri CMS-nya.
+
+---
+
+## 2. Home — `/`
+
+Tujuh section, urutan tetap (ditambah header dan footer). Tinggi halaman saat ini
+5.862 px @1440.
+
+| # | `data-section` | Status | Slot konten | Sumber data |
+|---|---|---|---|---|
+| 1 | `hero` | WAJIB | eyebrow, H1, subheadline, 2 CTA, panel 3 metrik, baris 5 mitra bank | i18n + `config/site.php` |
+| 2 | `methodology` | WAJIB | judul, subjudul, 6 langkah (nomor, judul, deskripsi) | i18n array |
+| 3 | `services` | WAJIB | judul, subjudul, kartu layanan (ikon, judul, deskripsi singkat, tautan) | DB `services`, maks. 6 |
+| 4 | `case-studies` | WAJIB | judul, subjudul, 3 kartu (gambar, judul, nama klien, ringkasan, tautan) | DB, `take(3)` |
+| 5 | `team` | KONDISIONAL | judul, subjudul, 4 orang (foto, nama, jabatan) | DB, `take(4)` |
+| 6 | `insights` | WAJIB | judul, subjudul, 3 kartu artikel (gambar, judul, ringkasan, tautan) | DB `featuredPosts` |
+| 7 | `cta-band` | WAJIB | H2, subjudul, 1 tombol | i18n |
+
+Catatan struktur:
+
+- Metrik (3) dan mitra bank (5) **di dalam** section hero. Jangan dijadikan dua
+  section terpisah tanpa persetujuan — itu mengubah hierarki.
+- Metrik: angka (`Rp 2T+`, `15+`, `92%`) berasal dari config; label dari i18n.
+  Jangan mengarang angka baru.
+- Kartu layanan di home memakai ikon; di halaman listing layanan **tidak**. Itu
+  perbedaan yang disengaja.
+- Section team hilang seluruhnya bila tidak ada anggota. Desain harus tetap
+  menyisakan komponen kartu orang yang bisa dipakai di halaman Tim.
+
+---
+
+## 3. Listing — Layanan `/services`
+
+| # | `data-section` | Status | Slot |
+|---|---|---|---|
+| 1 | `page-hero` | WAJIB | H1 "Layanan Kami", subjudul |
+| 2 | `search` | WAJIB | input pencarian, tombol "Cari", tombol "Hapus pencarian" (kondisional), baris "Hasil untuk …" (`aria-live`) |
+| 3 | `service-grid` | WAJIB | kartu: judul, deskripsi singkat, tautan "Pelajari lebih lanjut" |
+| 4 | `empty-state` | WAJIB | pesan "Belum ada konten." |
+
+State: default, hasil pencarian, hasil kosong. Tidak ada pagination.
+Jumlah item: 6.
+
+---
+
+## 4. Listing — Studi Kasus `/case-studies`
+
+| # | `data-section` | Status | Slot |
+|---|---|---|---|
+| 1 | `page-hero` | WAJIB | H1 "Studi Kasus", subjudul |
+| 2 | `filter-bar` | WAJIB | input `q`, select "Filter berdasarkan layanan" (6 opsi + "Semua layanan"), tombol Cari, tombol Hapus (kondisional), baris hasil (`aria-live`) |
+| 3 | `case-grid` | WAJIB | kartu: gambar 3:2, judul, "Klien: …", ringkasan, tautan "Lihat detail" |
+| 4 | `pagination` | WAJIB | kontrol halaman |
+
+State: default, filter aktif, hasil kosong.
+Catatan: kartu pertama adalah LCP di mobile — gambar pertama `fetchpriority="high"`,
+sisanya lazy. Pertahankan prioritas ini saat porting.
+
+---
+
+## 5. Listing — Wawasan `/blog`
+
+| # | `data-section` | Status | Slot |
+|---|---|---|---|
+| 1 | `page-hero` | WAJIB | H1, subjudul |
+| 2 | `featured-post` | KONDISIONAL | label "Artikel Unggulan", gambar 16:9, judul, ringkasan, tanggal, tautan |
+| 3 | `post-grid` | WAJIB | H2 "Semua Artikel", grid 2 kolom: gambar 16:9, judul, ringkasan, tanggal, tautan |
+| 4 | `pagination` | WAJIB | kontrol halaman |
+| 5 | `sidebar-taxonomy` | KONDISIONAL | "Kategori" (daftar tautan), "Topik" (tautan + jumlah), sticky di desktop |
+
+State: ada/tidak ada featured post; daftar kosong; topik kosong; pagination.
+Layout: 3/4 + 1/4 di desktop, sidebar turun ke bawah di mobile.
+
+---
+
+## 6. Arsip taksonomi `/blog/kategori/*`, `/blog/tag/*`
+
+| # | `data-section` | Status | Slot |
+|---|---|---|---|
+| 1 | `page-hero` | WAJIB | tautan "← Kembali ke blog", H1 = judul arsip ("Kategori: …" / "Topik: …") |
+| 2 | `post-grid` | WAJIB | kartu artikel 3 kolom (gambar 16:9, judul, ringkasan, tanggal, "Baca") |
+| 3 | `pagination` | WAJIB | kontrol halaman |
+| 4 | `taxonomy-strip` | KONDISIONAL | blok "Kategori" dan "Topik" di bawah grid, chip aktif ditandai |
+
+Tidak ada sidebar. Perbedaan dengan template blog index harus dipertahankan.
+
+---
+
+## 7. Detail — Layanan `/service/{slug}`
+
+| # | `data-section` | Status | Slot |
+|---|---|---|---|
+| 0 | `breadcrumbs` | WAJIB | Beranda → Layanan → judul |
+| 1 | `detail-hero` | WAJIB | tautan kembali, H1, deskripsi singkat, CTA "Konsultasi Gratis", share LinkedIn + X |
+| 2 | `rich-content` | WAJIB | konten HTML dari CMS (prose) |
+| 3 | `related-case-studies` | KONDISIONAL | H2 "Studi Kasus Terkait", 3 kartu (gambar 3:2, judul, ringkasan, tautan) |
+| 4 | `cta-band` | WAJIB | H2, subjudul, tombol |
+
+State: konten kosong ("Belum ada konten."), tanpa studi kasus terkait.
+
+---
+
+## 8. Detail — Studi Kasus `/case-studies/{slug}`
+
+| # | `data-section` | Status | Slot |
+|---|---|---|---|
+| 0 | `breadcrumbs` | WAJIB | Beranda → Studi Kasus → judul |
+| 1 | `detail-hero` | WAJIB | tautan kembali, H1, ringkasan (maks. 220 karakter), daftar meta: Klien, Durasi, Nilai proyek |
+| 2 | `story` | WAJIB | narasi (paragraf, lebar baca sempit) |
+| 3 | `results` | KONDISIONAL | H2 "Hasil", grid metrik: label + nilai |
+| 4 | `gallery` | KONDISIONAL | grid gambar 3 kolom (3:2), alt text dari media |
+| 5 | `related-services` | KONDISIONAL | H2 "Layanan Terkait", chip tautan |
+| 6 | `cta-band` | WAJIB | H2, subjudul, tombol |
+
+State: tanpa hasil, tanpa galeri, tanpa layanan terkait.
+
+---
+
+## 9. Detail — Artikel `/blog/{slug}`
+
+| # | `data-section` | Status | Slot |
+|---|---|---|---|
+| 0 | `breadcrumbs` | WAJIB | Beranda → Blog → judul |
+| 1 | `article-hero` | WAJIB | tautan kembali, H1, penulis, tanggal terbit |
+| 2 | `cover` | KONDISIONAL | gambar 16:9, lebar baca, `fetchpriority="high"` |
+| 3 | `article-body` | WAJIB | excerpt sebagai lede, konten prose, daftar tag, share LinkedIn + X, kartu penulis |
+| 4 | `related-posts` | KONDISIONAL | H2 "Artikel Terkait", 3 kartu (16:9) |
+| 5 | `cta-band` | WAJIB | H2, subjudul, tombol |
+
+State: tanpa cover, tanpa tag, tanpa penulis, konten kosong.
+Catatan: ini satu-satunya template dengan **lebar baca sempit** (maks. ~720 px)
+untuk body; jangan dibuat full-width.
+
+---
+
+## 10. Tim `/team`
+
+| # | `data-section` | Status | Slot |
+|---|---|---|---|
+| 1 | `page-hero` | WAJIB | garis aksen, H1 "Tim Ahli Keuangan", subjudul |
+| 2 | `team-grid` | WAJIB | kartu orang: foto 1:1, nama, jabatan, "Lihat profil" (membuka dialog bio), LinkedIn |
+| 3 | `empty-state` | WAJIB | "Belum ada konten." |
+| 4 | `cta-band` | WAJIB | H2, subjudul, tombol |
+
+Interaksi yang harus didesain: dialog profil (judul = nama, jabatan, bio, LinkedIn,
+tombol tutup, ESC, focus trap). Desktop 4 kolom, tablet 2, mobile 1.
+Tidak boleh memakai wajah hasil AI untuk foto tim.
+
+---
+
+## 11. Tentang `/about`
+
+| # | `data-section` | Status | Slot |
+|---|---|---|---|
+| 1 | `page-hero` | WAJIB | garis aksen, H1 (dari CMS atau i18n), subjudul |
+| 2 | `story-vision` | WAJIB | kolom 2/3: H2 "Cerita Kami" + konten CMS; kolom 1/3: H2 "Visi & Misi" + pernyataan |
+| 3 | `values` | WAJIB | H2 "Nilai Kami", 2 kartu nilai (Integritas, Excellence) |
+| 4 | `team-preview` | WAJIB | H2 "Tim Kami", intro, tautan "Lihat seluruh tim", 4 orang |
+| 5 | `partner-band` | WAJIB | H2 "Dipercaya Oleh Mitra Strategis", 5 nama bank |
+| 6 | `cta-band` | WAJIB | H2, subjudul, tombol |
+
+Catatan: hanya ada **2** nilai. Jangan memaksakan grid 3 atau 4 kolom yang
+menyisakan lubang; desain harus terlihat utuh dengan 2 item.
+
+---
+
+## 12. Kontak `/contact`
+
+| # | `data-section` | Status | Slot |
+|---|---|---|---|
+| 1 | `page-hero` | WAJIB | H1 "Kontak Kami", subjudul (terpusat) |
+| 2 | `contact-form` | WAJIB | Nama*, Email*, Telepon (opsional), Perusahaan (opsional), Layanan diminati (select 6 + placeholder), Pesan*, consent checkbox (baru), Turnstile (kondisional), tombol "Kirim Pesan" |
+| 3 | `contact-info` | WAJIB | Alamat, Email, Telepon, Jam Kerja |
+| 4 | `map` | WAJIB | peta OpenStreetMap (iframe, rasio tetap) |
+| 5 | `form-states` | WAJIB | error summary (`role="alert"`), error per field, sukses (toast/`role="status"`), loading saat submit |
+
+State yang harus digambar: default, error validasi (ringkasan + 2 field error),
+sukses, dan Turnstile aktif. Tanpa state, hasil Stitch hanya happy path.
+
+Perubahan yang perlu disepakati: **consent checkbox** untuk UU PDP. Ini tambahan
+field, bukan perubahan visual — perlu masuk sebelum form difinalkan.
+
+---
+
+## 13. Halaman generik & legal `/{slug}`
+
+Struktur sekarang hanya satu kolom konten tanpa hero. Untuk konsistensi chrome,
+kita tambahkan header halaman ringkas.
+
+| # | `data-section` | Status | Slot |
+|---|---|---|---|
+| 1 | `page-header` | WAJIB (baru) | H1, excerpt/ringkasan, hairline |
+| 2 | `page-body` | WAJIB | konten prose (lebar baca) |
+| 3 | `page-toc` | OPSIONAL | daftar isi sticky (dipakai template legal) |
+
+### Varian legal (Privacy / Terms)
+
+| # | `data-section` | Status | Slot |
+|---|---|---|---|
+| 1 | `legal-header` | WAJIB | H1, "Terakhir diperbarui: …", ringkasan 1–2 kalimat |
+| 2 | `legal-toc` | WAJIB | daftar isi 5–6 bagian |
+| 3 | `legal-body` | WAJIB | bagian bernomor: Informasi yang Kami Kumpulkan, Dasar & Tujuan Pemrosesan, Retensi, Hak Anda, Cookie & Analitik, Kontak |
+| 4 | `legal-contact` | WAJIB | kontak pertanyaan privasi |
+
+Isi legal **placeholder** — bukan teks final. Jangan mengarang kewajiban hukum.
+
+---
+
+## 14. Inventaris slot gambar
+
+Rasio dikunci di CSS (`aspect-ratio`), bukan dari dimensi file.
+
+| Slot | Rasio | Lebar render maks. | Jumlah | Sumber |
+|---|---|---|---|---|
+| Hero home | 4:5 (potret) atau 3:2 (landscape) — pilih satu, konsisten | 720 px | 1 | generate (boleh manusia) |
+| Kartu layanan | tanpa gambar (ikon) | — | 6 | — |
+| Kartu studi kasus | 3:2 | 640 px | 3 + N | media library |
+| Kartu artikel | 16:9 | 640 px | 3 + N | media library |
+| Cover artikel | 16:9 | 896 px | 1 | media library |
+| Foto tim | 1:1 | 320 px (kartu), 96 px (preview) | N | **foto asli saja** |
+| Galeri studi kasus | 3:2 | 640 px | 3–6 | media library |
+| Tentang (opsional) | 3:2 | 720 px | 0–1 | generate |
+| OG default | 1.91:1 | 1200×630 | 1 | desain |
+
+Aturan: tanpa teks, logo, atau merek yang dikenali di dalam gambar; color grade
+muted navy/ivory; konteks bisnis Indonesia; hindari klise jabat tangan/teamwork.
+
+---
+
+## 15. Backlog prompt (urutan eksekusi)
+
+1. `chrome-v1` — header, nav, dropdown, language switcher, footer, mobile menu.
+2. `home-v1` — style anchor; wajib approve sebelum yang lain.
+3. `listing-services-v1`
+4. `listing-cases-v1`
+5. `listing-insights-v1`
+6. `archive-v1`
+7. `detail-service-v1`
+8. `detail-case-v1`
+9. `detail-post-v1`
+10. `team-v1`
+11. `about-v1`
+12. `contact-v1` (termasuk seluruh state)
+13. `page-v1` + `legal-v1`
+
+Total 13 prompt, 12 layar inti + chrome. Bukan 20+.

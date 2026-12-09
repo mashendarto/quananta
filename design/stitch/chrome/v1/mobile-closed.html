@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<!--
+  Sumber: ekspor Stitch, prompt chrome-v1 blok B (mobile 390, menu tertutup).
+  Dibersihkan: blok <style data-stitch-css-vh> yang tidak tertutup dibuang,
+  entity di CSS di-decode, blok CSS duplikat digabung. Markup tidak diubah
+  selain komentar penanda. Status: v1, APPROVE. Lihat ./score-b.md.
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quananta — Spesimen Chrome Mobile (390px)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-ink: #0F172A;
+      --color-ink-soft: #1A2542;
+      --color-paper: #FFFFFF;
+      --color-ivory: #FAF8F3;
+      --color-ivory-deep: #F3F0E8;
+      --color-line: #E4E1D8;
+      --color-line-strong: #CFCBBD;
+      --color-muted: #5B6472;
+      --color-gold: #D4A843;
+      --color-gold-text: #7A6608;
+      --color-footer-text: #E8E6DF;
+      --color-footer-muted: #A3B0C2;
+      --color-footer-line: #24324D;
+
+      --font-serif: 'Merriweather', Georgia, serif;
+      --font-sans: 'Figtree', system-ui, -apple-system, sans-serif;
+
+      --radius: 2px;
+      --shadow-dropdown: 0 12px 32px rgba(15, 23, 42, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* CATATAN PORTING: nilai 884px adalah artefak ekspor (tinggi viewport Stitch).
+       Ganti dengan 100vh + 100dvh. */
+    .page-shell {
+      min-height: 884px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-gold-text);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      background-color: var(--color-ink);
+      color: var(--color-ivory);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 16px; }
+
+    /* Mobile Header (64px tall) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 64px;
+      background-color: var(--color-ivory);
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .header-inner {
+      width: 100%;
+      height: 100%;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wordmark {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      color: var(--color-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .menu-button {
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      margin: 0 -10px 0 0;
+      background: transparent;
+      border: 0;
+      border-radius: var(--radius);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .menu-line {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background-color: var(--color-ink);
+    }
+
+    /* Content Placeholder (480px tall) */
+    .content-placeholder {
+      width: 100%;
+      min-height: 480px;
+      background-color: var(--color-paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 0 auto;
+    }
+
+    .content-placeholder-label {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 11px;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--color-muted);
+    }
+
+    /* Site Footer */
+    .site-footer {
+      background-color: var(--color-ink);
+      color: var(--color-footer-text);
+      padding: 64px 0 32px;
+    }
+
+    .footer-inner {
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .footer-brand-rule {
+      width: 40px;
+      height: 2px;
+      background-color: var(--color-gold);
+      margin-bottom: 20px;
+    }
+
+    .footer-wordmark {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      color: var(--color-ivory);
+      text-decoration: none;
+      margin-bottom: 16px;
+    }
+
+    .footer-tagline {
+      margin: 0 0 16px;
+      max-width: 30ch;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--color-footer-text);
+    }
+
+    .footer-location {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--color-footer-muted);
+    }
+
+    .footer-heading {
+      margin: 0 0 20px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--color-footer-muted);
+    }
+
+    .footer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-link {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 2.2;
+      color: var(--color-footer-text);
+      text-decoration: none;
+    }
+    .footer-link--lead { font-weight: 600; }
+
+    .footer-link:hover {
+      color: var(--color-gold);
+      text-decoration: underline;
+      text-decoration-color: var(--color-gold);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .footer-text-item {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 2.2;
+      color: var(--color-footer-text);
+    }
+
+    .footer-legal {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--color-footer-line);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--color-footer-muted);
+    }
+
+    .footer-legal-copy { margin: 0; }
+
+    .footer-legal-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-legal-link {
+      color: var(--color-footer-muted);
+      text-decoration: none;
+    }
+
+    .footer-legal-link:hover {
+      color: var(--color-gold);
+      text-decoration: underline;
+      text-decoration-color: var(--color-gold);
+      text-underline-offset: 4px;
+    }
+
+    .footer-legal-lang-active {
+      color: var(--color-footer-text);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <a class="skip-link" href="#main">Langsung ke konten utama</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="/" class="wordmark">Quananta</a>
+
+        <!-- CATATAN PORTING: tambah aria-controls="mobile-navigation",
+             hapus aria-haspopup (overlay bukan widget menu). -->
+        <button type="button" class="menu-button" aria-label="Menu utama" aria-expanded="false" aria-haspopup="true">
+          <span class="menu-line" aria-hidden="true"></span>
+          <span class="menu-line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="content-placeholder" tabindex="-1">
+      <p class="content-placeholder-label">AREA KONTEN</p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-brand-rule" aria-hidden="true"></div>
+            <a href="/" class="footer-wordmark">Quananta</a>
+            <p class="footer-tagline">Mitra konsultansi keuangan strategis untuk pertumbuhan bisnis Anda.</p>
+            <p class="footer-location">Jakarta, Indonesia</p>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Layanan</h2>
+            <ul class="footer-list">
+              <li><a href="/services" class="footer-link footer-link--lead">Semua Layanan</a></li>
+              <li><a href="/services" class="footer-link">Structured Project Financing</a></li>
+              <li><a href="/services" class="footer-link">Bank Relationship Management</a></li>
+              <li><a href="/services" class="footer-link">Credit Portfolio Advisory</a></li>
+              <li><a href="/services" class="footer-link">Bank Instruments &amp; Guarantees</a></li>
+              <li><a href="/services" class="footer-link">International Trade Transactions</a></li>
+              <li><a href="/services" class="footer-link">Risk Advisory</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Perusahaan</h2>
+            <ul class="footer-list">
+              <li><a href="/about" class="footer-link">Tentang Kami</a></li>
+              <li><a href="/team" class="footer-link">Tim</a></li>
+              <li><a href="/case-studies" class="footer-link">Studi Kasus</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Wawasan</h2>
+            <ul class="footer-list">
+              <li><a href="/blog" class="footer-link">Semua Wawasan</a></li>
+              <li><a href="/blog" class="footer-link">Blog</a></li>
+              <li><a href="/blog/rss.xml" class="footer-link">RSS</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Kontak</h2>
+            <ul class="footer-list">
+              <li><a href="mailto:info@quananta.com" class="footer-link">info@quananta.com</a></li>
+              <li><a href="tel:+622112345678" class="footer-link">+62 21 1234 5678</a></li>
+              <li><span class="footer-text-item">Jakarta, Indonesia</span></li>
+              <li><a href="/contact" class="footer-link">Hubungi Kami</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-legal">
+          <p class="footer-legal-copy">© 2026 Quananta. Hak cipta dilindungi undang-undang.</p>
+          <div class="footer-legal-links">
+            <a href="/privacy" class="footer-legal-link">Kebijakan Privasi</a>
+            <span aria-hidden="true">·</span>
+            <a href="/terms" class="footer-legal-link">Syarat &amp; Ketentuan</a>
+            <span aria-hidden="true">·</span>
+            <span>
+              <a href="/" class="footer-legal-link footer-legal-lang-active" lang="id" hreflang="id" aria-current="true">ID</a>
+              <span aria-hidden="true"> / </span>
+              <a href="/en" class="footer-legal-link" lang="en" hreflang="en">EN</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
