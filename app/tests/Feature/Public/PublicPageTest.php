@@ -111,14 +111,15 @@ test('team page renders media photo and linkedin in a new tab', function () {
     ]);
     $member->addMedia(UploadedFile::fake()->image('photo.jpg'))->toMediaCollection('photo');
 
-    $photoUrl = $member->firstMediaUrl('photo', 'avatar');
+    $photoUrl = $member->firstMediaUrl('photo', 'portrait');
 
     expect($photoUrl)->not->toBe('');
 
     $this->get(route('team'))
         ->assertOk()
         ->assertSee($photoUrl)
-        ->assertSee('href="https://linkedin.com/in/photo-member-t1" target="_blank"', false);
+        ->assertSee('href="https://linkedin.com/in/photo-member-t1"', false)
+        ->assertSee('target="_blank"', false);
 });
 
 test('team page shows bio in a modal and follows the active locale', function () {
@@ -140,6 +141,25 @@ test('team page shows bio in a modal and follows the active locale', function ()
         ->assertSee('English bio.')
         ->assertSee('View profile')
         ->assertDontSee('Bio Bahasa Indonesia.');
+});
+
+test('team page falls back to a monogram plate and names each profile button', function () {
+    TeamMember::factory()->published()->create(['name' => 'Monogram Member']);
+
+    $content = $this->get(route('team'))->assertOk()->getContent();
+
+    expect($content)->toContain('aria-hidden="true"')
+        ->toContain('>MM</span>')
+        ->toContain('aria-label="Lihat profil: Monogram Member"');
+});
+
+test('team page shows the empty state when no member is published', function () {
+    TeamMember::factory()->draft()->create(['name' => 'Draft Only Person']);
+
+    $this->get(route('team'))
+        ->assertOk()
+        ->assertSee('Belum ada konten.')
+        ->assertDontSee('Draft Only Person');
 });
 
 // ============================================================================

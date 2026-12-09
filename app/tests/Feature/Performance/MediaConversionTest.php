@@ -85,20 +85,20 @@ test('a conversion never upscales a smaller original', function () {
     expect(getimagesize($path)[0])->toBe(200);
 });
 
-test('the team page points at the webp avatar, not the original', function () {
+test('the team page points at the 4:5 webp portrait, not the original', function () {
     Storage::fake('public');
 
     $member = TeamMember::factory()->published()->create(['name' => 'Anggota WebP']);
     $member->addMedia(UploadedFile::fake()->image('photo.jpg', 600, 600))
         ->toMediaCollection('photo');
 
-    $avatarUrl = $member->firstMediaUrl('photo', 'avatar');
+    $portraitUrl = $member->firstMediaUrl('photo', 'portrait');
 
-    expect($avatarUrl)->toContain('avatar')->toContain('.webp');
+    expect($portraitUrl)->toContain('portrait')->toContain('.webp');
 
     $this->get(route('team'))
         ->assertOk()
-        ->assertSee($avatarUrl);
+        ->assertSee($portraitUrl);
 });
 
 test('the blog listing points at the 16:9 card crop', function () {

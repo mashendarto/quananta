@@ -126,9 +126,6 @@
     --color-footer-text: #e8e6df;
     --color-footer-muted: #a3b0c2;
     --color-footer-line: #24324d;
-    /* Decorative team monogram. Deliberately lighter than line-strong so an
-       empty frame still reads as a placeholder, not a broken image. */
-    --color-initials: #8a8370;
     /* Dark-mode canvas; the footer itself stays navy in both themes. */
     --color-night: #0b1120;
 
@@ -287,6 +284,24 @@ body.menu-open {
 
 .article-prose strong {
     font-weight: 600;
+}
+
+/* Team monogram (design/stitch/team/v1, approved).
+   The initials track the plate width, so the same mark keeps its optical size
+   when a portrait widens from 272px (four columns) to 472px (two columns).
+   At 1440 the plate is 272px, which resolves to the approved 48px. */
+.team-member {
+    container-type: inline-size;
+}
+
+.team-initials {
+    font-size: 48px;
+}
+
+@supports (container-type: inline-size) {
+    .team-initials {
+        font-size: clamp(48px, 17.5cqw, 88px);
+    }
 }
 
 @media (prefers-color-scheme: dark) {

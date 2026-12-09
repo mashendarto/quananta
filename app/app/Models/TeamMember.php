@@ -78,13 +78,25 @@ class TeamMember extends Model implements HasMedia
 
     public function registerMediaConversions(?Media $media = null): void
     {
-        // Rendered at 96-128 CSS pixels, so 256 covers 2x displays.
+        // Legacy circle portrait: rendered at 96-128 CSS pixels, so 256 covers
+        // 2x displays. Kept so any surface still asking for `avatar` does not
+        // break; the redesigned team grid uses `portrait` below.
         $this->addMediaConversion('avatar')
             ->performOnCollections('photo')
             ->nonQueued()
             ->width(256, [Constraint::PreserveAspectRatio, Constraint::DoNotUpsize])
             ->format('webp')
             ->quality(82);
+
+        // Editorial 4:5 portrait. The card slot runs 272 CSS px wide at four
+        // columns and 472 px at two, so 640 covers the widest slot at 2x. The
+        // grid crops with object-cover; the file keeps the upload's aspect.
+        $this->addMediaConversion('portrait')
+            ->performOnCollections('photo')
+            ->nonQueued()
+            ->width(640, [Constraint::PreserveAspectRatio, Constraint::DoNotUpsize])
+            ->format('webp')
+            ->quality(78);
     }
 
     public function getActivitylogOptions(): LogOptions

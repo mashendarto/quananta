@@ -285,14 +285,45 @@ LCP 3000 ms dan byte 400 kB (cover 16:9 + tiga kartu terkait), lihat
 
 | # | `data-section` | Status | Slot |
 |---|---|---|---|
-| 1 | `page-hero` | WAJIB | garis aksen, H1 "Tim Ahli Keuangan", subjudul |
-| 2 | `team-grid` | WAJIB | kartu orang: foto 1:1, nama, jabatan, "Lihat profil" (membuka dialog bio), LinkedIn |
-| 3 | `empty-state` | WAJIB | "Belum ada konten." |
-| 4 | `cta-band` | WAJIB | H2, subjudul, tombol |
+| 1 | `page-hero` | WAJIB | H1 "Tim Ahli Keuangan", subjudul, hairline |
+| 2 | `team-grid` | WAJIB | kartu orang: plat 4:5 (foto atau monogram), nama, jabatan, "Lihat profil" (membuka dialog bio), LinkedIn |
+| 3 | `cta-band` | WAJIB | H2, subjudul, tombol |
 
-Interaksi yang harus didesain: dialog profil (judul = nama, jabatan, bio, LinkedIn,
-tombol tutup, ESC, focus trap). Desktop 4 kolom, tablet 2, mobile 1.
+Empty state dan dialog bukan section sendiri: keduanya hidup di dalam markup
+`team-grid` (empty state menggantikan grid, dialog dirender per anggota).
+Interaksi yang harus didesain: dialog profil (judul = nama, jabatan, bio,
+LinkedIn, tombol tutup, ESC, focus trap). Desktop 4 kolom, tablet 2, mobile 1.
 Tidak boleh memakai wajah hasil AI untuk foto tim.
+
+**Status: diport** (disetujui 4,65) — `design/stitch/team/v1` →
+`public/team.blade.php`.
+
+Catatan port yang mengikat implementasi:
+
+- Masthead 7/5 yang sama dengan Layanan: H1 36/40/48/56/64 px di kiri, subjudul
+  20 px rata bawah di kanan, lalu hairline `footer-line` 48 px di bawah blok.
+  Bar emas lama tidak dipakai lagi.
+- Grid 4 kolom ≥1025 (272 px), 2 di 768–1024 (472 / 344 px), 1 di bawahnya;
+  gap kolom 32 px, gap baris 48 px. Tanpa bingkai kartu, shadow, atau radius —
+  hanya border 1 px pada plat.
+- Plat selalu 4:5. Tanpa foto, plat jatuh ke monogram `ivory-deep`: inisial dua
+  kata pertama, uppercase, `gold-text`, diskalakan `clamp(48px, 17.5cqw, 88px)`
+  dengan `container-type: inline-size` pada kartu (48 px di 1440 — layar yang
+  disetujui tidak berubah; 82 px di 1024). Monogram `aria-hidden`.
+- Foto memakai konversi `portrait` (640×800, q78, nonQueued) dengan fallback
+  `avatar` lalu file asli. Semua potret `loading="lazy"`: H1 adalah elemen LCP
+  di halaman ini, jadi tidak ada gambar yang boleh menyalipnya.
+- Dialog memakai `<dialog>` native per anggota dan bio dirender server (bukan
+  satu dialog yang diisi JS). 560 px, padding 40, border 1 px `line-strong`,
+  radius 2 px, tanpa shadow, backdrop `ink/60`, tombol tutup 44×44, ESC dan
+  focus trap native. Kelas `m-auto` wajib: preflight Tailwind menghapus
+  `margin: auto` bawaan `<dialog>`, dan `relative` tidak boleh dipakai karena
+  menimpa `position: fixed` saat modal terbuka.
+- Baris aksi memakai `mt-auto` + `pt-5` supaya keempat "Lihat profil" duduk di
+  baseline yang sama; tiap tombol membawa `aria-label="Lihat profil: {nama}"`
+  karena teks visualnya identik. LinkedIn hanya muncul bila CMS punya URL.
+- Perf: `/team` 98 / LCP 2.146 ms / 212 kB — lolos budget default tanpa
+  override.
 
 ---
 
