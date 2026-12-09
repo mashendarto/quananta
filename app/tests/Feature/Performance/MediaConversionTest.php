@@ -220,7 +220,7 @@ test('social share images keep the original format', function () {
         ->assertSee($original, false);
 });
 
-test('case study gallery images use the card conversion', function () {
+test('case study gallery images use the 3:2 frame conversion', function () {
     Storage::fake('public');
 
     $caseStudy = CaseStudy::factory()->published()->create(['title' => 'Studi Galeri']);
@@ -228,11 +228,27 @@ test('case study gallery images use the card conversion', function () {
         ->toMediaCollection('gallery');
 
     $media = $caseStudy->getFirstMedia('gallery');
-    $galleryUrl = $media->getAvailableUrl(['card']);
+    $galleryUrl = $media->getAvailableUrl(['frame']);
 
     expect($galleryUrl)->toContain('.webp');
 
     $this->get(route('case-studies.show', $caseStudy))
         ->assertOk()
         ->assertSee($galleryUrl);
+});
+
+test('case study lead photo uses the 3:2 lead conversion', function () {
+    Storage::fake('public');
+
+    $caseStudy = CaseStudy::factory()->published()->create(['title' => 'Studi Lead']);
+    $caseStudy->addMedia(UploadedFile::fake()->image('lead.jpg', 1600, 900))
+        ->toMediaCollection('featured_image');
+
+    $leadUrl = $caseStudy->getFirstMedia('featured_image')->getAvailableUrl(['lead']);
+
+    expect($leadUrl)->toContain('lead');
+
+    $this->get(route('case-studies.show', $caseStudy))
+        ->assertOk()
+        ->assertSee($leadUrl, false);
 });

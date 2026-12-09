@@ -222,6 +222,26 @@ body.menu-open {
     }
 }
 
+/* Case-study story prose (design/stitch/detail-case/v1, approved).
+   Unlike the service template there is no standfirst: every paragraph is body
+   copy at 19px above the 1025px breakpoint and 18px below it. */
+.story-prose > p {
+    margin: 0 0 20px;
+    max-width: 68ch;
+    font-size: 18px;
+    line-height: 1.75;
+}
+
+@media (min-width: 64.0625rem) {
+    .story-prose > p {
+        font-size: 19px;
+    }
+}
+
+.story-prose > p:last-child {
+    margin-bottom: 0;
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
     *,

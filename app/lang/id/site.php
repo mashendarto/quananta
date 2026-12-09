@@ -137,6 +137,11 @@ return [
         'project_value' => 'Nilai proyek',
         'results_title' => 'Hasil',
         'related_services' => 'Layanan Terkait',
+        'share' => 'Bagikan',
+        'share_linkedin' => 'Bagikan di LinkedIn',
+        'share_x' => 'Bagikan di X',
+        // Accessible name for the sticky action rail on a case study detail.
+        'page_actions' => 'Aksi halaman',
     ],
     'team' => [
         'title' => 'Tim Ahli Keuangan',

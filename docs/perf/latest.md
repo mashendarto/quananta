@@ -1,10 +1,10 @@
 # Lighthouse baseline
 
-Run: 2026-12-09T12:22:06Z
+Run: 2026-12-09T13:51:52Z
 
 | | |
 |---|---|
-| Base URL | `http://127.0.0.1:56671` |
+| Base URL | `http://127.0.0.1:61585` |
 | Lighthouse | 13.0.1 |
 | Chrome | auto-detected |
 | Node | v26.13.1 |
@@ -16,13 +16,14 @@ Run: 2026-12-09T12:22:06Z
 
 | Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests | Failed audits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | 97 | 100 | 100 | 100 | 2424 ms | 0.000 | 0 ms | 236 kB | 11 | — |
-| `/services` | 97 | 100 | 100 | 100 | 2448 ms | 0.000 | 0 ms | 239 kB | 10 | — |
-| `/service/structured-project-financing` | 97 | 100 | 100 | 100 | 2421 ms | 0.000 | 0 ms | 440 kB | 13 | — |
-| `/blog` | 99 | 100 | 100 | 100 | 1972 ms | 0.000 | 0 ms | 199 kB | 9 | — |
-| `/case-studies` | 96 | 100 | 100 | 100 | 2665 ms | 0.000 | 0 ms | 319 kB | 12 | — |
-| `/team` | 99 | 100 | 100 | 100 | 1974 ms | 0.000 | 0 ms | 199 kB | 9 | — |
-| `/about` | 99 | 100 | 100 | 100 | 1977 ms | 0.000 | 0 ms | 199 kB | 9 | — |
+| `/` | 97 | 100 | 100 | 100 | 2420 ms | 0.000 | 0 ms | 236 kB | 11 | — |
+| `/services` | 97 | 100 | 100 | 100 | 2445 ms | 0.000 | 4 ms | 239 kB | 10 | — |
+| `/service/structured-project-financing` | 97 | 100 | 100 | 100 | 2419 ms | 0.000 | 0 ms | 440 kB | 13 | — |
+| `/blog` | 99 | 100 | 100 | 100 | 1976 ms | 0.000 | 0 ms | 199 kB | 9 | — |
+| `/case-studies` | 96 | 100 | 100 | 100 | 2667 ms | 0.000 | 0 ms | 319 kB | 12 | — |
+| `/case-studies/case-study-1` | 97 | 100 | 100 | 100 | 2418 ms | 0.000 | 0 ms | 412 kB | 13 | — |
+| `/team` | 99 | 100 | 100 | 100 | 1969 ms | 0.000 | 0 ms | 199 kB | 9 | — |
+| `/about` | 99 | 100 | 100 | 100 | 1971 ms | 0.000 | 0 ms | 199 kB | 9 | — |
 
 ## Budgets
 
@@ -49,6 +50,7 @@ Run: 2026-12-09T12:22:06Z
 | `/service/structured-project-financing` | `Kombinasi utang, ekuitas, dan modal mezzanine untuk proyek berskala kompleks.` |
 | `/blog` | `Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan` |
 | `/case-studies` | `Restrukturisasi Utang Korporasi` |
+| `/case-studies/case-study-1` | `Menata ulang struktur utang korporasi manufaktur nasional untuk memperpanjang t…` |
 | `/team` | `Profesional dengan pengalaman luas di industri perbankan dan keuangan.` |
 | `/about` | `Quananta adalah firma financial consulting yang berkomitmen membantu bisnis Ind…` |
 
@@ -59,6 +61,7 @@ Run: 2026-12-09T12:22:06Z
 - `/service/structured-project-financing` — none
 - `/blog` — none
 - `/case-studies` — none
+- `/case-studies/case-study-1` — none
 - `/team` — none
 - `/about` — none
 

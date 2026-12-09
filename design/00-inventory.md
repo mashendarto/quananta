@@ -156,17 +156,35 @@ tidak dirender).
 
 ## 8. Detail — Studi Kasus `/case-studies/{slug}`
 
+**Status: diport** (template detail kedua, berlaku untuk semua studi kasus).
+Sumber: `design/stitch/detail-case/v1` (disetujui 4,56) →
+`public/case-studies/show.blade.php`.
+
+CMS: `summary` (ringkasan hero, jatuh ke `description` bila kosong) dan `body`
+(teks polos, baris kosong memisahkan paragraf; jatuh ke `description` untuk data
+lama). `description` tetap dipakai untuk meta/SEO dan kartu daftar. `results`
+adalah peta label → nilai yang dapat diterjemahkan; kunci mesin lama
+(`nilai_proyek`) tetap tampil lewat `Str::headline`.
+
 | # | `data-section` | Status | Slot |
 |---|---|---|---|
-| 0 | `breadcrumbs` | WAJIB | Beranda → Studi Kasus → judul |
-| 1 | `detail-hero` | WAJIB | tautan kembali, H1, ringkasan (maks. 220 karakter), daftar meta: Klien, Durasi, Nilai proyek |
-| 2 | `story` | WAJIB | narasi (paragraf, lebar baca sempit) |
-| 3 | `results` | KONDISIONAL | H2 "Hasil", grid metrik: label + nilai |
-| 4 | `gallery` | KONDISIONAL | grid gambar 3 kolom (3:2), alt text dari media |
-| 5 | `related-services` | KONDISIONAL | H2 "Layanan Terkait", chip tautan |
-| 6 | `cta-band` | WAJIB | H2, subjudul, tombol |
+| 0 | `breadcrumbs` | WAJIB | Beranda → Studi Kasus → judul (JSON-LD BreadcrumbList + remah terlihat, `aria-current="page"` di item terakhir) |
+| 1 | `detail-hero` | WAJIB | remah, tautan kembali, H1, ringkasan (maks. 220 karakter), daftar meta: Klien, Durasi, Nilai proyek. Tanpa gambar — teks hero adalah elemen LCP |
+| 2 | `story` | WAJIB | dua kolom 4/8: rail kiri sticky (label "Bagikan" + LinkedIn/X + garis rambut + CTA "Konsultasi Gratis" + tautan kembali), foto utama 3:2 + narasi kanan |
+| 3 | `results` | KONDISIONAL | H2 "Hasil", grid metrik label + nilai di atas ivory, tanpa kartu |
+| 4 | `gallery` | KONDISIONAL | grid gambar 3:2 (3 kolom, 2 di ≤768, 1 di ≤767), alt text dari media |
+| 5 | `related-services` | KONDISIONAL | H2 "Layanan Terkait", chip tautan dari relasi, bukan judul hardcoded |
+| 6 | `cta-band` | WAJIB | H2, subjudul, tombol "Konsultasi Gratis" |
 
-State: tanpa hasil, tanpa galeri, tanpa layanan terkait.
+Deviasi tercatat: foto utama memakai `loading="lazy"` dan tidak di-preload.
+Lighthouse mengukur paragraf ringkasan sebagai elemen LCP; preload foto membuat
+teks menunggu byte dan melewati budget 2500 ms. Konversi `lead` 1000×667 dan
+`frame` 720×480 menjaga halaman di perf 97 / LCP ~2420 ms dengan override byte
+500 kB (lihat `app/tools/perf/README.md`). Di ≤768 rail menjadi satu baris
+(share kiri, kembali kanan) dan CTA rail disembunyikan.
+
+State: tanpa hasil, tanpa galeri, tanpa layanan terkait (section tidak dirender);
+tanpa foto utama (story mulai dari prosa); konten kosong ("Belum ada konten.").
 
 ---
 

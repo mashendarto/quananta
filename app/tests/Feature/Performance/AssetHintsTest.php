@@ -131,6 +131,23 @@ test('team photos are lazy and dimensioned', function () {
     }
 });
 
+test('the case study lead photo waits for the hero text', function () {
+    seedImages();
+
+    $caseStudy = CaseStudy::first();
+    $html = $this->get(route('case-studies.show', $caseStudy))->assertOk()->getContent();
+
+    // The hero is typographic, so the summary paragraph is the LCP element.
+    // Preloading the lead photo competed with the webfonts and pushed the text
+    // LCP past 2500 ms on a simulated 4G link.
+    $lead = collect(imgTags($html))->first(fn (string $img) => str_contains($img, 'width="1000"'));
+
+    expect($lead)->not->toBeNull()
+        ->and($lead)->toContain('loading="lazy"')
+        ->and($lead)->toContain('height="667"')
+        ->and($html)->not->toContain('rel="preload" as="image"');
+});
+
 test('the first case study card is prioritized and the rest are lazy', function () {
     seedImages();
 

@@ -1,13 +1,13 @@
 {
-  "stamp": "2026-12-09T12:22:02Z",
-  "baseUrl": "http://127.0.0.1:56650",
+  "stamp": "2026-12-09T13:51:42Z",
+  "baseUrl": "http://127.0.0.1:61559",
   "axe": "4.14.1",
   "pagesAudited": 1,
   "totalViolations": 0,
   "totalUnreachable": 0,
   "pages": [
     {
-      "path": "/case-studies",
+      "path": "/case-studies/case-study-1",
       "violations": [],
       "stops": 78,
       "unreachable": []

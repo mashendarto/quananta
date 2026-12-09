@@ -212,16 +212,61 @@ test('case study detail shows metrics, related services, and JSON-LD', function 
     $service = Service::factory()->published()->create(['title' => 'Advisory Service K6']);
     $caseStudy = CaseStudy::factory()->published()->create([
         'title' => 'Metrics Case K7',
-        'results' => ['nilai_proyek' => 'Rp 250 miliar', 'durasi' => '18 bulan'],
+        'results' => ['Penghematan biaya modal' => '22%', 'Waktu financial close' => '5 bulan'],
     ]);
     $caseStudy->services()->attach($service->id);
 
     $this->get(route('case-studies.show', $caseStudy))
         ->assertOk()
-        ->assertSee('Rp 250 miliar')
-        ->assertSee('18 bulan')
+        ->assertSee('Penghematan biaya modal')
+        ->assertSee('22%')
+        ->assertSee('Waktu financial close')
         ->assertSee('Advisory Service K6')
         ->assertSee('"@type":"Article"', false);
+});
+
+test('case study detail renders the summary and story paragraphs', function () {
+    $caseStudy = CaseStudy::factory()->published()->create([
+        'summary' => 'Ringkasan hero K9',
+        'body' => "Paragraf pertama K9.\n\nParagraf kedua K9.",
+    ]);
+
+    $this->get(route('case-studies.show', $caseStudy))
+        ->assertOk()
+        ->assertSee('Ringkasan hero K9')
+        ->assertSee('<p>Paragraf pertama K9.</p>', false)
+        ->assertSee('<p>Paragraf kedua K9.</p>', false)
+        ->assertSee('class="story-prose"', false);
+});
+
+test('case study detail falls back to the description when the story is empty', function () {
+    $caseStudy = CaseStudy::factory()->published()->create([
+        'description' => 'Deskripsi cadangan K10.',
+        'body' => null,
+    ]);
+
+    $this->get(route('case-studies.show', $caseStudy))
+        ->assertOk()
+        ->assertSee('<p>Deskripsi cadangan K10.</p>', false);
+});
+
+test('case study detail hides the gallery when the collection is empty', function () {
+    $caseStudy = CaseStudy::factory()->published()->create();
+
+    $this->get(route('case-studies.show', $caseStudy))
+        ->assertOk()
+        ->assertDontSee('data-section="gallery"', false);
+});
+
+test('case study detail renders related service chips from the relation', function () {
+    $service = Service::factory()->published()->create(['title' => 'Layanan Relasi K11']);
+    $caseStudy = CaseStudy::factory()->published()->create();
+    $caseStudy->services()->attach($service->id);
+
+    $this->get(route('case-studies.show', $caseStudy))
+        ->assertOk()
+        ->assertSee('Layanan Relasi K11')
+        ->assertDontSee('Manajemen Hubungan Bank');
 });
 
 test('case study meta description falls back to its description', function () {

@@ -135,6 +135,10 @@ return [
         'project_value' => 'Project value',
         'results_title' => 'Results',
         'related_services' => 'Related Services',
+        'share' => 'Share',
+        'share_linkedin' => 'Share on LinkedIn',
+        'share_x' => 'Share on X',
+        'page_actions' => 'Page actions',
     ],
     'team' => [
         'title' => 'Financial Experts Team',
