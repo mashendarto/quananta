@@ -90,16 +90,22 @@ menjadi elemen LCP di mobile (verifikasi saat porting).
 
 ## 4. Listing — Studi Kasus `/case-studies`
 
+**Status: diport** (acuan grid kartu untuk listing berikutnya).
+Sumber: `design/stitch/listing-cases/v1` (disetujui 4,58) →
+`public/case-studies.blade.php`.
+
 | # | `data-section` | Status | Slot |
 |---|---|---|---|
 | 1 | `page-hero` | WAJIB | H1 "Studi Kasus", subjudul |
 | 2 | `filter-bar` | WAJIB | input `q`, select "Filter berdasarkan layanan" (6 opsi + "Semua layanan"), tombol Cari, tombol Hapus (kondisional), baris hasil (`aria-live`) |
-| 3 | `case-grid` | WAJIB | kartu: gambar 3:2, judul, "Klien: …", ringkasan, tautan "Lihat detail" |
-| 4 | `pagination` | WAJIB | kontrol halaman |
+| 3 | `case-grid` | WAJIB | kartu: gambar 3:2, "Klien: …", judul, ringkasan, tautan "Lihat detail" |
+| 4 | `pagination` | WAJIB | kontrol halaman (label Indonesia, disembunyikan bila satu halaman) |
 
 State: default, filter aktif, hasil kosong.
-Catatan: kartu pertama adalah LCP di mobile — gambar pertama `fetchpriority="high"`,
-sisanya lazy. Pertahankan prioritas ini saat porting.
+Catatan: kartu pertama adalah LCP di mobile — gambar pertama `fetchpriority="high"`
+dan di-preload dari `<head>`, sisanya lazy. Foto kartu memakai konversi
+`card-frame` 640×427 (3:2), bukan `card` 800 px. "Lihat detail" didorong ke dasar
+kartu supaya baris CTA sejajar meski judul satu/dua baris.
 
 ---
 

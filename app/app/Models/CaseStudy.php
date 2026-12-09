@@ -135,16 +135,18 @@ class CaseStudy extends Model implements HasMedia
             ->format('webp')
             ->quality(82);
 
-        // The listing crops the 3:2 photo into a short 2.4:1 band (h-40), so the
-        // full frame cannot be seen there. Sending a pre-cropped, narrower file
-        // for that slot cuts the first card from 76 kB to ~25 kB — the listing
-        // image is the LCP element on mobile. Detail pages keep the 3:2 'card'.
-        $this->addMediaConversion('card-wide')
+        // The listing shows the featured photo at 3:2 (three columns at 373px on
+        // desktop, full width on phones). 640px is still ~1.7x the desktop slot
+        // and ~1.8x a 350px phone card; at quality 65 each file lands around
+        // 45 kB. The 800px 'card' pushed the three-card listing past its byte
+        // ceiling, and the retired 'card-wide' band was 2.4:1 and cropped this
+        // layout.
+        $this->addMediaConversion('card-frame')
             ->performOnCollections('featured_image')
             ->nonQueued()
-            ->fit(Fit::Crop, 720, 300)
+            ->fit(Fit::Crop, 640, 427)
             ->format('webp')
-            ->quality(70);
+            ->quality(65);
 
         $this->addMediaConversion('hero')
             ->performOnCollections('featured_image')

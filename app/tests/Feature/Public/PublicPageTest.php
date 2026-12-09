@@ -208,6 +208,29 @@ test('case studies listing paginates results', function () {
         ->assertSee('page=2', false);
 });
 
+test('case studies listing uses Indonesian pagination labels', function () {
+    CaseStudy::factory()->count(10)->published()->create();
+
+    $this->get(route('case-studies'))
+        ->assertOk()
+        ->assertSee('Paginasi studi kasus')
+        ->assertSee('Sebelumnya')
+        ->assertSee('Berikutnya')
+        ->assertDontSee('Previous');
+});
+
+test('case studies listing shows the empty state and a way back when filtered', function () {
+    CaseStudy::factory()->published()->create(['title' => 'Studi Yang Ada']);
+
+    $content = $this->get(route('case-studies', ['q' => 'tidak-ada-hasil']))->assertOk()->getContent();
+    [$main] = explode('<footer', $content);
+
+    expect($main)->toContain(__('site.common.empty'))
+        ->toContain(__('site.case-studies.clear_search'))
+        ->toContain(e(__('site.case-studies.results_for', ['term' => 'tidak-ada-hasil'])))
+        ->not->toContain('Studi Yang Ada');
+});
+
 test('case study detail shows metrics, related services, and JSON-LD', function () {
     $service = Service::factory()->published()->create(['title' => 'Advisory Service K6']);
     $caseStudy = CaseStudy::factory()->published()->create([

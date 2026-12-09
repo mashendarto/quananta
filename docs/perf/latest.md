@@ -1,10 +1,10 @@
 # Lighthouse baseline
 
-Run: 2026-12-09T13:51:52Z
+Run: 2026-12-09T14:51:41Z
 
 | | |
 |---|---|
-| Base URL | `http://127.0.0.1:61585` |
+| Base URL | `http://127.0.0.1:49963` |
 | Lighthouse | 13.0.1 |
 | Chrome | auto-detected |
 | Node | v26.13.1 |
@@ -16,14 +16,14 @@ Run: 2026-12-09T13:51:52Z
 
 | Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests | Failed audits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | 97 | 100 | 100 | 100 | 2420 ms | 0.000 | 0 ms | 236 kB | 11 | — |
-| `/services` | 97 | 100 | 100 | 100 | 2445 ms | 0.000 | 4 ms | 239 kB | 10 | — |
-| `/service/structured-project-financing` | 97 | 100 | 100 | 100 | 2419 ms | 0.000 | 0 ms | 440 kB | 13 | — |
-| `/blog` | 99 | 100 | 100 | 100 | 1976 ms | 0.000 | 0 ms | 199 kB | 9 | — |
-| `/case-studies` | 96 | 100 | 100 | 100 | 2667 ms | 0.000 | 0 ms | 319 kB | 12 | — |
-| `/case-studies/case-study-1` | 97 | 100 | 100 | 100 | 2418 ms | 0.000 | 0 ms | 412 kB | 13 | — |
-| `/team` | 99 | 100 | 100 | 100 | 1969 ms | 0.000 | 0 ms | 199 kB | 9 | — |
-| `/about` | 99 | 100 | 100 | 100 | 1971 ms | 0.000 | 0 ms | 199 kB | 9 | — |
+| `/` | 97 | 100 | 100 | 100 | 2419 ms | 0.000 | 0 ms | 236 kB | 11 | — |
+| `/services` | 97 | 100 | 100 | 100 | 2444 ms | 0.000 | 0 ms | 239 kB | 10 | — |
+| `/service/structured-project-financing` | 97 | 100 | 100 | 100 | 2418 ms | 0.000 | 0 ms | 440 kB | 13 | — |
+| `/blog` | 99 | 100 | 100 | 100 | 1968 ms | 0.000 | 0 ms | 199 kB | 9 | — |
+| `/case-studies` | 95 | 100 | 100 | 100 | 2885 ms | 0.000 | 0 ms | 343 kB | 13 | — |
+| `/case-studies/case-study-1` | 97 | 100 | 100 | 100 | 2416 ms | 0.000 | 0 ms | 412 kB | 13 | — |
+| `/team` | 99 | 100 | 100 | 100 | 1968 ms | 0.000 | 0 ms | 199 kB | 9 | — |
+| `/about` | 99 | 100 | 100 | 100 | 1972 ms | 0.000 | 0 ms | 199 kB | 9 | — |
 
 ## Budgets
 

@@ -1,0 +1,1128 @@
+{
+  "path": "/case-studies",
+  "dark": false,
+  "widths": {
+    "360": {
+      "documentHeight": 3713,
+      "overflow": false,
+      "scrollWidth": 360,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 64,
+          "left": 0,
+          "w": 360,
+          "h": 298,
+          "hidden": false
+        },
+        {
+          "id": "filter-bar",
+          "top": 362,
+          "left": 0,
+          "w": 360,
+          "h": 248,
+          "hidden": false
+        },
+        {
+          "id": "case-grid",
+          "top": 610,
+          "left": 0,
+          "w": 360,
+          "h": 1670,
+          "hidden": false
+        }
+      ],
+      "h1": {
+        "top": 128,
+        "left": 20,
+        "w": 320,
+        "h": 39,
+        "font": "36px",
+        "lineHeight": "38.88px"
+      },
+      "sub": {
+        "top": 187,
+        "left": 20,
+        "w": 320,
+        "h": 62,
+        "font": "20px",
+        "maxWidth": "680px"
+      },
+      "hero": {
+        "padTop": "64px",
+        "padBottom": "56px"
+      },
+      "filter": {
+        "input": {
+          "top": 402,
+          "left": 20,
+          "w": 320,
+          "h": 48
+        },
+        "select": {
+          "top": 462,
+          "left": 20,
+          "w": 320,
+          "h": 48
+        },
+        "submit": {
+          "top": 522,
+          "left": 20,
+          "w": 320,
+          "h": 48
+        },
+        "clear": null,
+        "results": null
+      },
+      "grid": {
+        "columns": "320px",
+        "rowGap": "48px",
+        "count": 3,
+        "linksAligned": false,
+        "items": [
+          {
+            "top": 674,
+            "left": 20,
+            "w": 320,
+            "h": 474,
+            "img": {
+              "top": 674,
+              "left": 20,
+              "w": 320,
+              "h": 213,
+              "ratio": 1.5,
+              "loading": null,
+              "priority": "high"
+            },
+            "client": "Klien: PT Nusantara Manufaktur",
+            "title": {
+              "top": 934,
+              "left": 20,
+              "w": 320,
+              "h": 65,
+              "font": "26px",
+              "lines": 2
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 1104,
+              "left": 20,
+              "w": 320,
+              "h": 44,
+              "bottom": 1148
+            }
+          },
+          {
+            "top": 1196,
+            "left": 20,
+            "w": 320,
+            "h": 474,
+            "img": {
+              "top": 1196,
+              "left": 20,
+              "w": 320,
+              "h": 213,
+              "ratio": 1.5,
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "client": "Klien: PT Arunika Pangan Sejahtera",
+            "title": {
+              "top": 1456,
+              "left": 20,
+              "w": 320,
+              "h": 65,
+              "font": "26px",
+              "lines": 2
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 1626,
+              "left": 20,
+              "w": 320,
+              "h": 44,
+              "bottom": 1670
+            }
+          },
+          {
+            "top": 1718,
+            "left": 20,
+            "w": 320,
+            "h": 474,
+            "img": {
+              "top": 1718,
+              "left": 20,
+              "w": 320,
+              "h": 213,
+              "ratio": 1.5,
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "client": "Klien: PT Cakrawala Niaga",
+            "title": {
+              "top": 1978,
+              "left": 20,
+              "w": 320,
+              "h": 65,
+              "font": "26px",
+              "lines": 2
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 2148,
+              "left": 20,
+              "w": 320,
+              "h": 44,
+              "bottom": 2192
+            }
+          }
+        ]
+      },
+      "empty": {
+        "present": false,
+        "text": null
+      },
+      "pagination": {
+        "present": false,
+        "text": null,
+        "active": null
+      },
+      "navActive": "Studi Kasus"
+    },
+    "390": {
+      "documentHeight": 3688,
+      "overflow": false,
+      "scrollWidth": 390,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 64,
+          "left": 0,
+          "w": 390,
+          "h": 298,
+          "hidden": false
+        },
+        {
+          "id": "filter-bar",
+          "top": 362,
+          "left": 0,
+          "w": 390,
+          "h": 248,
+          "hidden": false
+        },
+        {
+          "id": "case-grid",
+          "top": 610,
+          "left": 0,
+          "w": 390,
+          "h": 1665,
+          "hidden": false
+        }
+      ],
+      "h1": {
+        "top": 128,
+        "left": 20,
+        "w": 350,
+        "h": 39,
+        "font": "36px",
+        "lineHeight": "38.88px"
+      },
+      "sub": {
+        "top": 187,
+        "left": 20,
+        "w": 350,
+        "h": 62,
+        "font": "20px",
+        "maxWidth": "680px"
+      },
+      "hero": {
+        "padTop": "64px",
+        "padBottom": "56px"
+      },
+      "filter": {
+        "input": {
+          "top": 402,
+          "left": 20,
+          "w": 350,
+          "h": 48
+        },
+        "select": {
+          "top": 462,
+          "left": 20,
+          "w": 350,
+          "h": 48
+        },
+        "submit": {
+          "top": 522,
+          "left": 20,
+          "w": 350,
+          "h": 48
+        },
+        "clear": null,
+        "results": null
+      },
+      "grid": {
+        "columns": "350px",
+        "rowGap": "48px",
+        "count": 3,
+        "linksAligned": false,
+        "items": [
+          {
+            "top": 674,
+            "left": 20,
+            "w": 350,
+            "h": 494,
+            "img": {
+              "top": 674,
+              "left": 20,
+              "w": 350,
+              "h": 233,
+              "ratio": 1.5,
+              "loading": null,
+              "priority": "high"
+            },
+            "client": "Klien: PT Nusantara Manufaktur",
+            "title": {
+              "top": 954,
+              "left": 20,
+              "w": 350,
+              "h": 65,
+              "font": "26px",
+              "lines": 2
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 1124,
+              "left": 20,
+              "w": 350,
+              "h": 44,
+              "bottom": 1168
+            }
+          },
+          {
+            "top": 1216,
+            "left": 20,
+            "w": 350,
+            "h": 461,
+            "img": {
+              "top": 1216,
+              "left": 20,
+              "w": 350,
+              "h": 233,
+              "ratio": 1.5,
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "client": "Klien: PT Arunika Pangan Sejahtera",
+            "title": {
+              "top": 1496,
+              "left": 20,
+              "w": 350,
+              "h": 33,
+              "font": "26px",
+              "lines": 1
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 1633,
+              "left": 20,
+              "w": 350,
+              "h": 44,
+              "bottom": 1677
+            }
+          },
+          {
+            "top": 1725,
+            "left": 20,
+            "w": 350,
+            "h": 461,
+            "img": {
+              "top": 1725,
+              "left": 20,
+              "w": 350,
+              "h": 233,
+              "ratio": 1.5,
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "client": "Klien: PT Cakrawala Niaga",
+            "title": {
+              "top": 2005,
+              "left": 20,
+              "w": 350,
+              "h": 33,
+              "font": "26px",
+              "lines": 1
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 2143,
+              "left": 20,
+              "w": 350,
+              "h": 44,
+              "bottom": 2187
+            }
+          }
+        ]
+      },
+      "empty": {
+        "present": false,
+        "text": null
+      },
+      "pagination": {
+        "present": false,
+        "text": null,
+        "active": null
+      },
+      "navActive": "Studi Kasus"
+    },
+    "768": {
+      "documentHeight": 2646,
+      "overflow": false,
+      "scrollWidth": 768,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 72,
+          "left": 0,
+          "w": 768,
+          "h": 271,
+          "hidden": false
+        },
+        {
+          "id": "filter-bar",
+          "top": 343,
+          "left": 0,
+          "w": 768,
+          "h": 128,
+          "hidden": false
+        },
+        {
+          "id": "case-grid",
+          "top": 471,
+          "left": 0,
+          "w": 768,
+          "h": 1147,
+          "hidden": false
+        }
+      ],
+      "h1": {
+        "top": 136,
+        "left": 24,
+        "w": 720,
+        "h": 43,
+        "font": "40px",
+        "lineHeight": "43.2px"
+      },
+      "sub": {
+        "top": 199,
+        "left": 24,
+        "w": 680,
+        "h": 31,
+        "font": "20px",
+        "maxWidth": "680px"
+      },
+      "hero": {
+        "padTop": "64px",
+        "padBottom": "56px"
+      },
+      "filter": {
+        "input": {
+          "top": 383,
+          "left": 24,
+          "w": 324,
+          "h": 48
+        },
+        "select": {
+          "top": 383,
+          "left": 360,
+          "w": 280,
+          "h": 48
+        },
+        "submit": {
+          "top": 383,
+          "left": 652,
+          "w": 92,
+          "h": 48
+        },
+        "clear": null,
+        "results": null
+      },
+      "grid": {
+        "columns": "344px 344px",
+        "rowGap": "48px",
+        "count": 3,
+        "linksAligned": false,
+        "items": [
+          {
+            "top": 535,
+            "left": 24,
+            "w": 344,
+            "h": 490,
+            "img": {
+              "top": 535,
+              "left": 24,
+              "w": 344,
+              "h": 229,
+              "ratio": 1.5,
+              "loading": null,
+              "priority": "high"
+            },
+            "client": "Klien: PT Nusantara Manufaktur",
+            "title": {
+              "top": 811,
+              "left": 24,
+              "w": 344,
+              "h": 65,
+              "font": "26px",
+              "lines": 2
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 981,
+              "left": 24,
+              "w": 344,
+              "h": 44,
+              "bottom": 1025
+            }
+          },
+          {
+            "top": 535,
+            "left": 400,
+            "w": 344,
+            "h": 490,
+            "img": {
+              "top": 535,
+              "left": 400,
+              "w": 344,
+              "h": 229,
+              "ratio": 1.5,
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "client": "Klien: PT Arunika Pangan Sejahtera",
+            "title": {
+              "top": 811,
+              "left": 400,
+              "w": 344,
+              "h": 65,
+              "font": "26px",
+              "lines": 2
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 981,
+              "left": 400,
+              "w": 344,
+              "h": 44,
+              "bottom": 1025
+            }
+          },
+          {
+            "top": 1073,
+            "left": 24,
+            "w": 344,
+            "h": 457,
+            "img": {
+              "top": 1073,
+              "left": 24,
+              "w": 344,
+              "h": 229,
+              "ratio": 1.5,
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "client": "Klien: PT Cakrawala Niaga",
+            "title": {
+              "top": 1349,
+              "left": 24,
+              "w": 344,
+              "h": 33,
+              "font": "26px",
+              "lines": 1
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 1487,
+              "left": 24,
+              "w": 344,
+              "h": 44,
+              "bottom": 1531
+            }
+          }
+        ]
+      },
+      "empty": {
+        "present": false,
+        "text": null
+      },
+      "pagination": {
+        "present": false,
+        "text": null,
+        "active": null
+      },
+      "navActive": "Studi Kasus"
+    },
+    "1024": {
+      "documentHeight": 2725,
+      "overflow": false,
+      "scrollWidth": 1024,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1024,
+          "h": 320,
+          "hidden": false
+        },
+        {
+          "id": "filter-bar",
+          "top": 408,
+          "left": 0,
+          "w": 1024,
+          "h": 128,
+          "hidden": false
+        },
+        {
+          "id": "case-grid",
+          "top": 536,
+          "left": 0,
+          "w": 1024,
+          "h": 1298,
+          "hidden": false
+        }
+      ],
+      "h1": {
+        "top": 176,
+        "left": 24,
+        "w": 976,
+        "h": 52,
+        "font": "48px",
+        "lineHeight": "51.84px"
+      },
+      "sub": {
+        "top": 248,
+        "left": 24,
+        "w": 680,
+        "h": 31,
+        "font": "20px",
+        "maxWidth": "680px"
+      },
+      "hero": {
+        "padTop": "88px",
+        "padBottom": "72px"
+      },
+      "filter": {
+        "input": {
+          "top": 448,
+          "left": 24,
+          "w": 360,
+          "h": 48
+        },
+        "select": {
+          "top": 448,
+          "left": 396,
+          "w": 280,
+          "h": 48
+        },
+        "submit": {
+          "top": 448,
+          "left": 688,
+          "w": 92,
+          "h": 48
+        },
+        "clear": null,
+        "results": null
+      },
+      "grid": {
+        "columns": "472px 472px",
+        "rowGap": "48px",
+        "count": 3,
+        "linksAligned": false,
+        "items": [
+          {
+            "top": 632,
+            "left": 24,
+            "w": 472,
+            "h": 517,
+            "img": {
+              "top": 632,
+              "left": 24,
+              "w": 472,
+              "h": 315,
+              "ratio": 1.5,
+              "loading": null,
+              "priority": "high"
+            },
+            "client": "Klien: PT Nusantara Manufaktur",
+            "title": {
+              "top": 993,
+              "left": 24,
+              "w": 472,
+              "h": 33,
+              "font": "26px",
+              "lines": 1
+            },
+            "summaryLines": 2,
+            "link": {
+              "top": 1105,
+              "left": 24,
+              "w": 472,
+              "h": 44,
+              "bottom": 1149
+            }
+          },
+          {
+            "top": 632,
+            "left": 528,
+            "w": 472,
+            "h": 517,
+            "img": {
+              "top": 632,
+              "left": 528,
+              "w": 472,
+              "h": 315,
+              "ratio": 1.5,
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "client": "Klien: PT Arunika Pangan Sejahtera",
+            "title": {
+              "top": 993,
+              "left": 528,
+              "w": 472,
+              "h": 33,
+              "font": "26px",
+              "lines": 1
+            },
+            "summaryLines": 2,
+            "link": {
+              "top": 1105,
+              "left": 528,
+              "w": 472,
+              "h": 44,
+              "bottom": 1149
+            }
+          },
+          {
+            "top": 1197,
+            "left": 24,
+            "w": 472,
+            "h": 517,
+            "img": {
+              "top": 1197,
+              "left": 24,
+              "w": 472,
+              "h": 315,
+              "ratio": 1.5,
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "client": "Klien: PT Cakrawala Niaga",
+            "title": {
+              "top": 1558,
+              "left": 24,
+              "w": 472,
+              "h": 33,
+              "font": "26px",
+              "lines": 1
+            },
+            "summaryLines": 2,
+            "link": {
+              "top": 1670,
+              "left": 24,
+              "w": 472,
+              "h": 44,
+              "bottom": 1714
+            }
+          }
+        ]
+      },
+      "empty": {
+        "present": false,
+        "text": null
+      },
+      "pagination": {
+        "present": false,
+        "text": null,
+        "active": null
+      },
+      "navActive": "Studi Kasus"
+    },
+    "1280": {
+      "documentHeight": 1784,
+      "overflow": false,
+      "scrollWidth": 1280,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1280,
+          "h": 337,
+          "hidden": false
+        },
+        {
+          "id": "filter-bar",
+          "top": 425,
+          "left": 0,
+          "w": 1280,
+          "h": 128,
+          "hidden": false
+        },
+        {
+          "id": "case-grid",
+          "top": 553,
+          "left": 0,
+          "w": 1280,
+          "h": 725,
+          "hidden": false
+        }
+      ],
+      "h1": {
+        "top": 176,
+        "left": 48,
+        "w": 1184,
+        "h": 69,
+        "font": "64px",
+        "lineHeight": "69.12px"
+      },
+      "sub": {
+        "top": 265,
+        "left": 48,
+        "w": 680,
+        "h": 31,
+        "font": "20px",
+        "maxWidth": "680px"
+      },
+      "hero": {
+        "padTop": "88px",
+        "padBottom": "72px"
+      },
+      "filter": {
+        "input": {
+          "top": 465,
+          "left": 48,
+          "w": 360,
+          "h": 48
+        },
+        "select": {
+          "top": 465,
+          "left": 420,
+          "w": 280,
+          "h": 48
+        },
+        "submit": {
+          "top": 465,
+          "left": 712,
+          "w": 92,
+          "h": 48
+        },
+        "clear": null,
+        "results": null
+      },
+      "grid": {
+        "columns": "373.328px 373.328px 373.344px",
+        "rowGap": "56px",
+        "count": 3,
+        "linksAligned": true,
+        "items": [
+          {
+            "top": 649,
+            "left": 48,
+            "w": 373,
+            "h": 509,
+            "img": {
+              "top": 649,
+              "left": 48,
+              "w": 373,
+              "h": 249,
+              "ratio": 1.5,
+              "loading": null,
+              "priority": "high"
+            },
+            "client": "Klien: PT Nusantara Manufaktur",
+            "title": {
+              "top": 945,
+              "left": 48,
+              "w": 373,
+              "h": 65,
+              "font": "26px",
+              "lines": 2
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 1115,
+              "left": 48,
+              "w": 373,
+              "h": 44,
+              "bottom": 1159
+            }
+          },
+          {
+            "top": 649,
+            "left": 453,
+            "w": 373,
+            "h": 509,
+            "img": {
+              "top": 649,
+              "left": 453,
+              "w": 373,
+              "h": 249,
+              "ratio": 1.5,
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "client": "Klien: PT Arunika Pangan Sejahtera",
+            "title": {
+              "top": 945,
+              "left": 453,
+              "w": 373,
+              "h": 33,
+              "font": "26px",
+              "lines": 1
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 1115,
+              "left": 453,
+              "w": 373,
+              "h": 44,
+              "bottom": 1159
+            }
+          },
+          {
+            "top": 649,
+            "left": 859,
+            "w": 373,
+            "h": 509,
+            "img": {
+              "top": 649,
+              "left": 859,
+              "w": 373,
+              "h": 249,
+              "ratio": 1.5,
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "client": "Klien: PT Cakrawala Niaga",
+            "title": {
+              "top": 945,
+              "left": 859,
+              "w": 373,
+              "h": 33,
+              "font": "26px",
+              "lines": 1
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 1115,
+              "left": 859,
+              "w": 373,
+              "h": 44,
+              "bottom": 1159
+            }
+          }
+        ]
+      },
+      "empty": {
+        "present": false,
+        "text": null
+      },
+      "pagination": {
+        "present": false,
+        "text": null,
+        "active": null
+      },
+      "navActive": "Studi Kasus"
+    },
+    "1440": {
+      "documentHeight": 1784,
+      "overflow": false,
+      "scrollWidth": 1440,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1440,
+          "h": 337,
+          "hidden": false
+        },
+        {
+          "id": "filter-bar",
+          "top": 425,
+          "left": 0,
+          "w": 1440,
+          "h": 128,
+          "hidden": false
+        },
+        {
+          "id": "case-grid",
+          "top": 553,
+          "left": 0,
+          "w": 1440,
+          "h": 725,
+          "hidden": false
+        }
+      ],
+      "h1": {
+        "top": 176,
+        "left": 128,
+        "w": 1184,
+        "h": 69,
+        "font": "64px",
+        "lineHeight": "69.12px"
+      },
+      "sub": {
+        "top": 265,
+        "left": 128,
+        "w": 680,
+        "h": 31,
+        "font": "20px",
+        "maxWidth": "680px"
+      },
+      "hero": {
+        "padTop": "88px",
+        "padBottom": "72px"
+      },
+      "filter": {
+        "input": {
+          "top": 465,
+          "left": 128,
+          "w": 360,
+          "h": 48
+        },
+        "select": {
+          "top": 465,
+          "left": 500,
+          "w": 280,
+          "h": 48
+        },
+        "submit": {
+          "top": 465,
+          "left": 792,
+          "w": 92,
+          "h": 48
+        },
+        "clear": null,
+        "results": null
+      },
+      "grid": {
+        "columns": "373.328px 373.328px 373.344px",
+        "rowGap": "56px",
+        "count": 3,
+        "linksAligned": true,
+        "items": [
+          {
+            "top": 649,
+            "left": 128,
+            "w": 373,
+            "h": 509,
+            "img": {
+              "top": 649,
+              "left": 128,
+              "w": 373,
+              "h": 249,
+              "ratio": 1.5,
+              "loading": null,
+              "priority": "high"
+            },
+            "client": "Klien: PT Nusantara Manufaktur",
+            "title": {
+              "top": 945,
+              "left": 128,
+              "w": 373,
+              "h": 65,
+              "font": "26px",
+              "lines": 2
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 1115,
+              "left": 128,
+              "w": 373,
+              "h": 44,
+              "bottom": 1159
+            }
+          },
+          {
+            "top": 649,
+            "left": 533,
+            "w": 373,
+            "h": 509,
+            "img": {
+              "top": 649,
+              "left": 533,
+              "w": 373,
+              "h": 249,
+              "ratio": 1.5,
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "client": "Klien: PT Arunika Pangan Sejahtera",
+            "title": {
+              "top": 945,
+              "left": 533,
+              "w": 373,
+              "h": 33,
+              "font": "26px",
+              "lines": 1
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 1115,
+              "left": 533,
+              "w": 373,
+              "h": 44,
+              "bottom": 1159
+            }
+          },
+          {
+            "top": 649,
+            "left": 939,
+            "w": 373,
+            "h": 509,
+            "img": {
+              "top": 649,
+              "left": 939,
+              "w": 373,
+              "h": 249,
+              "ratio": 1.5,
+              "loading": "lazy",
+              "priority": "low"
+            },
+            "client": "Klien: PT Cakrawala Niaga",
+            "title": {
+              "top": 945,
+              "left": 939,
+              "w": 373,
+              "h": 33,
+              "font": "26px",
+              "lines": 1
+            },
+            "summaryLines": 3,
+            "link": {
+              "top": 1115,
+              "left": 939,
+              "w": 373,
+              "h": 44,
+              "bottom": 1159
+            }
+          }
+        ]
+      },
+      "empty": {
+        "present": false,
+        "text": null
+      },
+      "pagination": {
+        "present": false,
+        "text": null,
+        "active": null
+      },
+      "navActive": "Studi Kasus"
+    }
+  }
+}

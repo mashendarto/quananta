@@ -132,20 +132,20 @@ test('the case study listing preloads the cropped card photograph', function () 
         ->toMediaCollection('featured_image');
 
     $media = $caseStudy->getFirstMedia('featured_image');
-    $wide = $media->getAvailableUrl(['card-wide']);
+    $frame = $media->getAvailableUrl(['card-frame']);
 
-    expect($wide)->toContain('card-wide')->toContain('.webp');
+    expect($frame)->toContain('card-frame')->toContain('.webp');
 
-    $size = getimagesize($media->getPath('card-wide'));
+    $size = getimagesize($media->getPath('card-frame'));
 
-    expect([$size[0], $size[1]])->toBe([720, 300]);
+    expect([$size[0], $size[1]])->toBe([640, 427]);
 
-    // The listing crops the photo into a short band, so it ships a pre-cropped
-    // file and starts it from the head: the first card is the LCP element.
+    // The listing renders 3:2 cards, so it ships a pre-cropped file and starts
+    // the first card from the head: that card is the LCP element on phones.
     $this->get(route('case-studies'))
         ->assertOk()
-        ->assertSee('as="image" href="'.$wide.'"', false)
-        ->assertSee($wide, false);
+        ->assertSee('as="image" href="'.$frame.'"', false)
+        ->assertSee($frame, false);
 });
 
 test('a missing conversion falls back to the original file', function () {

@@ -27,8 +27,8 @@
             "total-byte-weight": 500000
         },
         "/case-studies": {
-            "performance": 92,
-            "largest-contentful-paint": 3200,
+            "performance": 94,
+            "largest-contentful-paint": 3000,
             "total-byte-weight": 400000
         },
         "/case-studies/case-study-1": {

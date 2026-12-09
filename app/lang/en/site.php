@@ -139,6 +139,9 @@ return [
         'share_linkedin' => 'Share on LinkedIn',
         'share_x' => 'Share on X',
         'page_actions' => 'Page actions',
+        'pagination_label' => 'Case study pagination',
+        'pagination_previous' => 'Previous',
+        'pagination_next' => 'Next',
     ],
     'team' => [
         'title' => 'Financial Experts Team',

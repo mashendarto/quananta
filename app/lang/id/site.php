@@ -142,6 +142,11 @@ return [
         'share_x' => 'Bagikan di X',
         // Accessible name for the sticky action rail on a case study detail.
         'page_actions' => 'Aksi halaman',
+        // Listing pagination. The labels are reader-facing because Laravel's
+        // default paginator would print English "Previous"/"Next".
+        'pagination_label' => 'Paginasi studi kasus',
+        'pagination_previous' => 'Sebelumnya',
+        'pagination_next' => 'Berikutnya',
     ],
     'team' => [
         'title' => 'Tim Ahli Keuangan',
