@@ -1,14 +1,14 @@
 # Lighthouse baseline
 
-Run: 2026-12-07T09:27:33Z
+Run: 2026-12-09T01:13:28Z
 
 | | |
 |---|---|
-| Base URL | `http://127.0.0.1:65294` |
+| Base URL | `http://127.0.0.1:8123` |
 | Lighthouse | 13.0.1 |
 | Chrome | auto-detected |
 | Node | v26.13.1 |
-| Runs per page | 3 (median) |
+| Runs per page | 1 (median) |
 | Throttling | simulated mobile (412×823, 4x CPU) |
 | Mode | strict (budget **and** every audit must pass) |
 
@@ -16,12 +16,12 @@ Run: 2026-12-07T09:27:33Z
 
 | Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests | Failed audits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | 99 | 100 | 100 | 100 | 1966 ms | 0.000 | 0 ms | 166 kB | 10 | — |
-| `/services` | 99 | 100 | 100 | 100 | 1981 ms | 0.000 | 0 ms | 163 kB | 10 | — |
-| `/blog` | 98 | 100 | 100 | 100 | 2152 ms | 0.000 | 0 ms | 181 kB | 13 | — |
-| `/case-studies` | 98 | 100 | 100 | 100 | 2055 ms | 0.000 | 0 ms | 165 kB | 13 | — |
-| `/team` | 99 | 100 | 100 | 100 | 1959 ms | 0.000 | 0 ms | 165 kB | 14 | — |
-| `/about` | 99 | 100 | 100 | 100 | 2029 ms | 0.000 | 0 ms | 165 kB | 14 | — |
+| `/` | 97 | 100 | 100 | 100 | 2261 ms | 0.000 | 0 ms | 218 kB | 10 | — |
+| `/services` | 98 | 100 | 100 | 100 | 2110 ms | 0.000 | 0 ms | 186 kB | 10 | — |
+| `/blog` | 97 | 100 | 100 | 100 | 2337 ms | 0.000 | 0 ms | 212 kB | 13 | — |
+| `/case-studies` | 98 | 100 | 100 | 100 | 2184 ms | 0.000 | 0 ms | 188 kB | 13 | — |
+| `/team` | 98 | 100 | 100 | 100 | 2179 ms | 0.000 | 0 ms | 194 kB | 14 | — |
+| `/about` | 98 | 100 | 100 | 100 | 2106 ms | 0.000 | 0 ms | 189 kB | 14 | — |
 
 ## Budgets
 
@@ -43,7 +43,7 @@ Run: 2026-12-07T09:27:33Z
 
 | Page | Element |
 |---|---|
-| `/` | `Pembiayaan Proyek yang Terstruktur, Tidak Hanya Produk Keuangan. Quananta` |
+| `/` | `Quananta memetakan masalah finansial Anda secara menyeluruh sebelum menentukan …` |
 | `/services` | `Solusi keuangan komprehensif untuk pertumbuhan bisnis Anda.` |
 | `/blog` | `Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan` |
 | `/case-studies` | `Restrukturisasi Utang Korporasi` |
