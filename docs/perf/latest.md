@@ -1,14 +1,14 @@
 # Lighthouse baseline
 
-Run: 2026-12-09T01:36:19Z
+Run: 2026-12-09T02:43:19Z
 
 | | |
 |---|---|
-| Base URL | `http://127.0.0.1:53131` |
+| Base URL | `http://127.0.0.1:62857` |
 | Lighthouse | 13.0.1 |
 | Chrome | auto-detected |
 | Node | v26.13.1 |
-| Runs per page | 1 (median) |
+| Runs per page | 3 (median) |
 | Throttling | simulated mobile (412×823, 4x CPU) |
 | Mode | strict (budget **and** every audit must pass) |
 
@@ -16,12 +16,12 @@ Run: 2026-12-09T01:36:19Z
 
 | Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests | Failed audits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | 99 | 100 | 100 | 100 | 1807 ms | 0.000 | 30 ms | 164 kB | 9 | — |
-| `/services` | 99 | 100 | 100 | 100 | 1810 ms | 0.000 | 0 ms | 148 kB | 8 | — |
-| `/blog` | 99 | 100 | 100 | 100 | 1968 ms | 0.000 | 0 ms | 167 kB | 11 | — |
-| `/case-studies` | 99 | 100 | 100 | 100 | 1879 ms | 0.000 | 0 ms | 150 kB | 11 | — |
-| `/team` | 99 | 100 | 100 | 100 | 1887 ms | 0.000 | 0 ms | 151 kB | 12 | — |
-| `/about` | 99 | 100 | 100 | 100 | 1887 ms | 0.000 | 0 ms | 151 kB | 12 | — |
+| `/` | 98 | 100 | 100 | 100 | 2267 ms | 0.000 | 9 ms | 235 kB | 11 | — |
+| `/services` | 98 | 100 | 100 | 100 | 2133 ms | 0.000 | 0 ms | 197 kB | 9 | — |
+| `/blog` | 99 | 100 | 100 | 100 | 1972 ms | 0.000 | 0 ms | 198 kB | 9 | — |
+| `/case-studies` | 99 | 100 | 100 | 100 | 1994 ms | 0.000 | 0 ms | 197 kB | 9 | — |
+| `/team` | 99 | 100 | 100 | 100 | 1969 ms | 0.000 | 0 ms | 197 kB | 9 | — |
+| `/about` | 99 | 100 | 100 | 100 | 1971 ms | 0.000 | 0 ms | 197 kB | 9 | — |
 
 ## Budgets
 
@@ -43,10 +43,12 @@ Run: 2026-12-09T01:36:19Z
 
 | Page | Element |
 |---|---|
-| `/` | `Quananta memetakan masalah finansial Anda secara menyeluruh sebelum menentukan …` |
+| `/` | `Pembiayaan Proyek yang Terstruktur,
+Tidak Hanya
+Produk Keuangan.` |
 | `/services` | `Solusi keuangan komprehensif untuk pertumbuhan bisnis Anda.` |
 | `/blog` | `Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan` |
-| `/case-studies` | `Restrukturisasi Utang Korporasi` |
+| `/case-studies` | `Menata ulang struktur utang korporasi manufaktur nasional untuk memperpanjang t…` |
 | `/team` | `Profesional dengan pengalaman luas di industri perbankan dan keuangan.` |
 | `/about` | `Quananta adalah firma financial consulting yang berkomitmen membantu bisnis Ind…` |
 

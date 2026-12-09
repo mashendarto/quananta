@@ -188,3 +188,25 @@ footer satu kolom tanpa wrap.
 - [ ] Fokus keyboard terlihat di terang dan gelap.
 - [ ] Dark mode: kontras ≥4.5:1, gambar ber-hairline.
 - [ ] Lighthouse a11y ≥95; tanpa pelanggaran axe serious/critical.
+---
+
+## 15. Addendum Blade (Gate 2, 9 Des 2026)
+
+Home sudah di-port dan checklist §14 diverifikasi lewat render nyata; bukti dan
+angka lengkap ada di `design/qa/home-v1/README.md`. Tiga keputusan menyimpang
+dari catatan di atas, semuanya karena pengukuran, bukan selera:
+
+1. **Hero tanpa `fetchpriority="high"`.** Lighthouse menetapkan LCP Home pada
+   `<h1>`, bukan foto. A/B 3 run: dengan atribut 2.416 ms, tanpa 2.268 ms.
+   Foto tetap eager tanpa `loading="lazy"`.
+2. **CTA H2 `clamp(24px,6.9vw,30px)`.** Pada 26 px, "Anda?" menjadi baris
+   ketiga di 360. Pada 24,84 px H2 dua baris di 360 dan 390, satu baris ≥1024.
+   `text-wrap: balance` saja tidak cukup; `<br class="md:hidden">` tetap dipakai.
+3. **Label metrik ketiga 3 baris di ≤375 px.** Kolom 1fr = 107 px (360) dan
+   117 px (390); "TINGKAT PERSETUJUAN PENGAJUAN" butuh ±124 px untuk dua baris
+   pada 9,5 px + 0,05em. Dua label lain dua baris; tidak ada overflow.
+
+Selain itu, foto Home memakai aset statis di `public/images/home/` dan
+`config('site.home_media.*')`, bukan lampiran media model — melampirkan foto ke
+`CaseStudy`/`BlogPost` menaikkan `/blog` 212→293 kB dan `/case-studies`
+188→406 kB (LCP 2.184→3.242 ms), padahal kedua layar itu belum disetujui ulang.
