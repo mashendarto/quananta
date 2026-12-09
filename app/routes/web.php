@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\CaseStudyController;
 use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\HomeSettingsController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\SecurityController;
@@ -69,6 +70,13 @@ Route::prefix('admin')
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
+
+        // Home hero switches (metrics and partner strip) — content is kept,
+        // only the public rendering is toggled.
+        Route::get('/home-settings', [HomeSettingsController::class, 'edit'])
+            ->name('home-settings.edit');
+        Route::put('/home-settings', [HomeSettingsController::class, 'update'])
+            ->name('home-settings.update');
 
         // Profile (stub — full profile management comes later)
         Route::get('/profile', fn () => view('admin.profile'))

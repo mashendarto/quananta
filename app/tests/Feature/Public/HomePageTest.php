@@ -4,6 +4,8 @@ use App\Models\BlogPost;
 use App\Models\CaseStudy;
 use App\Models\Service;
 use App\Models\TeamMember;
+use App\Support\ContentCache;
+use App\Support\HomeHeroSettings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -68,6 +70,10 @@ test('the hero headline keeps the approved line breaks', function () {
 });
 
 test('the hero metrics come from config, never from the view', function () {
+    // Metrics are off by default (unverified claims); this test covers the
+    // rendering contract once an editor has enabled them.
+    HomeHeroSettings::save(array_fill_keys(HomeHeroSettings::keys(), '1'));
+
     $hero = heroSection($this->get(route('home'))->assertOk()->getContent());
 
     expect($hero)
@@ -75,6 +81,31 @@ test('the hero metrics come from config, never from the view', function () {
         ->toContain(config('site.metrics.bank_institutions'))
         ->toContain(config('site.metrics.approval_rate'))
         ->toContain(__('site.metrics.approval_rate'));
+});
+
+test('unverified hero claims stay out of the markup by default', function () {
+    $html = $this->get(route('home'))->assertOk()->getContent();
+
+    expect($html)
+        ->not->toContain(config('site.metrics.structured_financing'))
+        ->not->toContain(config('site.metrics.bank_institutions'))
+        ->not->toContain(config('site.metrics.approval_rate'))
+        ->not->toContain(__('site.partners.subtitle'))
+        ->not->toContain(__('site.partners.bank_mandiri'));
+});
+
+test('only the metrics an editor enabled are rendered', function () {
+    HomeHeroSettings::save([
+        HomeHeroSettings::metricKey('bank_institutions') => '1',
+    ]);
+
+    $hero = heroSection($this->get(route('home'))->assertOk()->getContent());
+
+    expect($hero)
+        ->toContain(config('site.metrics.bank_institutions'))
+        ->not->toContain(config('site.metrics.structured_financing'))
+        ->not->toContain(config('site.metrics.approval_rate'))
+        ->not->toContain(__('site.partners.subtitle'));
 });
 
 test('service cards link to their own detail pages', function () {
@@ -123,16 +154,23 @@ test('team members without a photo fall back to their initials', function () {
         ->toContain('Chief Financing Officer');
 });
 
-test('the hero photo is eager without outranking the LCP heading', function () {
-    // Lighthouse attributes Home's LCP to the hero <h1>, not the photo.
-    // fetchpriority="high" on the photo made it compete with the two
-    // Merriweather faces the heading needs and pushed LCP the wrong way, so the
-    // photo stays eager (it is above the fold) but carries no priority hint.
+test('the hero photo is eager and prioritised only while no metric renders', function () {
+    // The LCP element depends on whether the proof blocks are on. Without
+    // metrics the photo is the largest visible block on a phone, so it carries
+    // fetchpriority="high" (Lighthouse's lcp-discovery check requires it).
     $hero = heroSection($this->get(route('home'))->assertOk()->getContent());
 
     expect($hero)
         ->toContain('images/home/hero-office-window.webp')
         ->not->toContain('loading="lazy"')
+        ->toContain('fetchpriority="high"');
+
+    // With a metric the headline is larger and becomes LCP; the hint then only
+    // competes with the Merriweather faces (2.862 ms vs 2.715 ms, 3 runs).
+    HomeHeroSettings::save([HomeHeroSettings::metricKey('bank_institutions') => '1']);
+    app(ContentCache::class)->bump();
+
+    expect(heroSection($this->get(route('home'))->assertOk()->getContent()))
         ->not->toContain('fetchpriority=');
 });
 

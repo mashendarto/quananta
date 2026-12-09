@@ -86,59 +86,76 @@
                         </x-public.editorial-button>
                     </div>
 
-                    {{-- Metrics: thirds on mobile, stacked at 768–1024 (the hero is
-                         still 7/5 there), thirds again from 1025. Two labels fit in
-                         two lines at 360–390; "Tingkat Persetujuan Pengajuan" needs
-                         three (≈124 px for two lines against a 99 px column). --}}
-                    <div class="mt-9 grid w-full grid-cols-3 md:mt-11 md:grid-cols-1 md:gap-6 desk:grid-cols-3 desk:gap-0">
-                        @foreach([
-                            'structured_financing',
-                            'bank_institutions',
-                            'approval_rate',
-                        ] as $metric)
-                            <div @class([
-                                'px-2',
-                                'border-l border-footer-line first:border-l-0 first:pl-0 last:pr-0',
-                                'md:border-l-0 md:border-t md:px-0 md:pt-5 md:first:border-t-0 md:first:pt-0',
-                                'desk:border-l desk:border-t-0 desk:px-8 desk:first:border-l-0 desk:first:pr-8 desk:last:pl-8 desk:last:pr-0',
-                            ])>
-                                <p class="whitespace-nowrap font-heading text-[clamp(28px,8.4vw,32px)] leading-none tabular-nums text-ivory md:text-5xl">
-                                    {{ config('site.metrics.'.$metric) }}
-                                </p>
-                                <p class="mt-1.5 text-[9.5px] font-medium uppercase leading-[1.3] tracking-[0.05em] text-footer-muted md:mt-2 md:text-xs md:leading-[1.4] md:tracking-[0.08em]">
-                                    {{ __('site.metrics.'.$metric) }}
-                                </p>
-                            </div>
-                        @endforeach
-                    </div>
+                    {{-- Each metric has its own admin switch (default off: the
+                         claims are unverified). Only active ones render, and the
+                         grid adapts to the count so one metric does not leave two
+                         empty thirds. Two labels fit in two lines at 360–390;
+                         "Tingkat Persetujuan Pengajuan" needs three (≈124 px for
+                         two lines against a 99 px column). --}}
+                    @php
+                        $activeMetrics = collect(['structured_financing', 'bank_institutions', 'approval_rate'])
+                            ->filter(fn (string $metric): bool => $heroSettings['home.hero.metric.'.$metric] ?? false);
+                        $metricCount = $activeMetrics->count();
+                        $metricGrid = match ($metricCount) {
+                            1 => 'grid-cols-1 md:grid-cols-1 desk:grid-cols-1',
+                            2 => 'grid-cols-2 md:grid-cols-1 desk:grid-cols-2',
+                            default => 'grid-cols-3 md:grid-cols-1 desk:grid-cols-3',
+                        };
+                    @endphp
+
+                    @if($metricCount > 0)
+                        <div class="mt-9 grid w-full {{ $metricGrid }} md:mt-11 md:gap-6 desk:gap-0">
+                            @foreach($activeMetrics as $metric)
+                                <div @class([
+                                    'md:border-t md:pt-5 md:first:border-t-0 md:first:pt-0' => $metricCount > 1,
+                                    'px-2 border-l border-footer-line first:border-l-0 first:pl-0 last:pr-0 md:border-l-0 md:px-0 desk:border-l desk:border-t-0 desk:px-8 desk:first:border-l-0 desk:first:pr-8 desk:last:pl-8 desk:last:pr-0' => $metricCount > 1,
+                                ])>
+                                    <p class="whitespace-nowrap font-heading text-[clamp(28px,8.4vw,32px)] leading-none tabular-nums text-ivory md:text-5xl">
+                                        {{ config('site.metrics.'.$metric) }}
+                                    </p>
+                                    <p class="mt-1.5 text-[9.5px] font-medium uppercase leading-[1.3] tracking-[0.05em] text-footer-muted md:mt-2 md:text-xs md:leading-[1.4] md:tracking-[0.08em]">
+                                        {{ __('site.metrics.'.$metric) }}
+                                    </p>
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
 
                 <div class="md:col-span-5 md:row-span-2 md:self-end">
+                    {{-- fetchpriority only while no metric renders. With metrics
+                         the headline is the LCP element (measured 2.715 ms without
+                         the hint vs 2.862 ms with it); without them the photo is
+                         larger on mobile and becomes LCP, where the hint is what
+                         keeps Lighthouse's lcp-discovery audit green. --}}
                     <img
                         src="{{ asset('images/home/hero-office-window.webp') }}"
                         alt="Sosok eksekutif berdiri menghadap jendela kaca menara perkantoran Jakarta pada cahaya pagi"
                         width="800"
                         height="1071"
                         decoding="async"
+                        @if($metricCount === 0) fetchpriority="high" @endif
                         class="block aspect-[4/5] max-h-[70vh] w-full object-cover dark:ring-1 dark:ring-footer-line md:max-h-[520px] desk:max-h-[70vh]"
                     >
                 </div>
 
-                {{-- On mobile the partner strip follows the image, as in Home B. --}}
-                <div class="md:col-span-7">
-                    <div class="border-t border-footer-line pt-6 md:pt-7">
-                        <p class="text-[11px] font-medium uppercase leading-[1.4] tracking-[0.08em] text-footer-muted md:text-xs">
-                            {{ __('site.partners.subtitle') }}
-                        </p>
-                        <ul class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3 md:gap-x-8">
-                            @foreach(['bank_mandiri', 'bank_bca', 'bank_bni', 'bank_cimb_niaga', 'maybank'] as $bank)
-                                <li class="whitespace-nowrap text-sm font-medium leading-[1.4] text-footer-text md:text-[15px]">
-                                    {{ __('site.partners.'.$bank) }}
-                                </li>
-                            @endforeach
-                        </ul>
+                @if($heroSettings['home.hero.partners'] ?? false)
+                    {{-- On mobile the partner strip follows the image, as in Home B. --}}
+                    <div class="md:col-span-7">
+                        <div class="border-t border-footer-line pt-6 md:pt-7">
+                            <p class="text-[11px] font-medium uppercase leading-[1.4] tracking-[0.08em] text-footer-muted md:text-xs">
+                                {{ __('site.partners.subtitle') }}
+                            </p>
+                            <ul class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3 md:gap-x-8">
+                                @foreach(['bank_mandiri', 'bank_bca', 'bank_bni', 'bank_cimb_niaga', 'maybank'] as $bank)
+                                    <li class="whitespace-nowrap text-sm font-medium leading-[1.4] text-footer-text md:text-[15px]">
+                                        {{ __('site.partners.'.$bank) }}
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
                     </div>
-                </div>
+                @endif
             </div>
         </div>
     </section>

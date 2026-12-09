@@ -14,6 +14,7 @@ use App\Models\Service;
 use App\Models\TeamMember;
 use App\Services\Blocks\BlockRenderer;
 use App\Support\ContentCache;
+use App\Support\HomeHeroSettings;
 use App\Support\Translations;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -121,6 +122,9 @@ class PublicPageController extends Controller
                 ->orderBy('published_at', 'desc')
                 ->limit(3)
                 ->get(),
+            // Admin switches for the hero proof points. Cached with the rest of
+            // the Home data; HomeSettingsController bumps the cache on save.
+            'heroSettings' => HomeHeroSettings::current(),
         ]);
 
         return view('public.home', $data + [
