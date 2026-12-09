@@ -1,0 +1,196 @@
+Build a case study detail page inside our already-approved header and footer on
+the same Stitch project. Duplicate the approved "Detail Layanan" screen and
+replace ONLY the content area between header and footer with the six sections
+below, in this order. Keep the chrome exactly as it is: same markup, colors,
+fonts, nav items, language switcher, "Hubungi Kami" CTA. Only the active nav
+state changes: "Studi Kasus" is semibold with a 2px gold underline offset 6px and
+aria-current="page" on its own link (it has no dropdown); "Layanan" has no active
+state.
+
+CONTEXT
+Quananta is an Indonesian financial consulting firm. This page is one client
+case study: a corporate debt restructuring for a national manufacturer. Audience:
+CFOs, finance directors, corporate finance teams, partner banks. Tone:
+authoritative, calm, editorial — a case study in a printed annual report, not a
+SaaS customer story, not a marketing landing page.
+
+DESIGN TOKENS — use exactly these values, no other colors:
+ink #0F172A; ink-soft #1A2542; paper #FFFFFF; ivory #FAF8F3; ivory-deep #F3F0E8;
+line #E4E1D8; line-strong #CFCBBD; muted #5B6472; gold #D4A843; gold-text #7A6608;
+footer-text #E8E6DF; footer-muted #A3B0C2; dark-hairline #24324D.
+Fonts: Merriweather (400, 700) for every heading; Figtree (400, 500, 600) for
+body, labels, UI. Border radius 2px on buttons/chips only; 0 on every section
+block and every image; never above 4px. The only shadow allowed is the approved
+dropdown shadow. No gradient. No icons anywhere on this page — share actions are
+text.
+
+PAGE RHYTHM — navy hero · white story with lead photo · ivory results · white
+gallery · ivory related services · navy CTA band · footer. Container max-width
+1280px, horizontal padding 48px. 12-column grid, 32px gutters. Never
+center-align, except the CTA band.
+
+TYPOGRAPHY — one H1 only, Merriweather 400, 56px, line-height 1.08,
+letter-spacing -0.02em, paper white. Section H2: Merriweather 400, 36px,
+line-height 1.15, letter-spacing -0.01em, ink. Body: Figtree 400, 17px,
+line-height 1.65. Prose: 19px, line-height 1.75, ink, max-width 68ch.
+
+────────────────────────────────────────
+SECTION 1 — data-section="detail-hero"  (dark #0F172A)
+
+Padding 28px top / 72px bottom, left-aligned on columns 1–8. A single 1px rule in
+dark-hairline #24324D closes the section inside the container.
+
+- Breadcrumb, 13px Figtree 400, color footer-muted, separated by " / " with 10px
+  either side: "Beranda" and "Studi Kasus" are links; "Restrukturisasi Utang
+  Korporasi" is plain text with aria-current="page". Nothing above it.
+- 40px below: back link, 15px Figtree 500, color footer-muted, exactly
+  "← Kembali ke studi kasus", pointing to /case-studies, min-height 44px
+  inline-flex.
+- 28px below: H1 "Restrukturisasi Utang Korporasi", 56px, maximum 2 lines.
+- 24px below: summary, 20px, line-height 1.55, color footer-text, max-width 58ch,
+  exactly: "Menata ulang struktur utang korporasi manufaktur nasional untuk
+  memperpanjang tenor dan menurunkan biaya modal."
+- 32px below: three metadata pairs in one row, 40px apart:
+  "Klien" / "PT Nusantara Manufaktur"; "Durasi" / "18 bulan"; "Nilai proyek" /
+  "Rp 250 miliar". Label: Figtree 600 12px uppercase, letter-spacing 0.16em,
+  color footer-muted. Value: Figtree 600 15px, paper white, 6px below the label.
+  No separators, no icons, no cards.
+
+No button, no share link, no image, no metric, no author, no date, no reading
+time, no scroll cue. The hero ends at the rule.
+
+────────────────────────────────────────
+SECTION 2 — data-section="story"  (white #FFFFFF)
+
+Two columns on the 12-column grid, 48px column gap, padding 80px top / 112px
+bottom.
+
+LEFT — sticky rail, columns 1–4, sticky 120px from the top of the viewport,
+self-start, and it must not scroll past the prose:
+- 1px top hairline in line #E4E1D8 across the rail width only.
+- 28px below: label "Bagikan", Figtree 600 12px uppercase, letter-spacing 0.16em,
+  color muted.
+- 14px below: two text links on one row, 24px apart, Figtree 500 15px, ink,
+  underline 1px offset 4px: "LinkedIn" and "X". Accessible names must read
+  "Bagikan di LinkedIn" and "Bagikan di X"; hover turns the text gold-text.
+  Each at least 44px tall.
+- 40px below: a second 1px hairline in line.
+- 32px below: CTA button, full rail width, 48px tall, background ink #0F172A,
+  text ivory #FAF8F3, Figtree 600 15px, radius 2px, no border, label exactly
+  "Konsultasi Gratis", pointing to /contact.
+- 16px below: the back link again, 15px Figtree 500, muted, exactly
+  "← Kembali ke studi kasus", 44px tall.
+No card box, no background, no border around the rail, no icon.
+
+RIGHT — columns 5–12, top-aligned with the top hairline of the rail. This column
+opens with the lead photograph, then the story.
+
+Lead photograph (part of this section, not a new band):
+- 3:2, full width of the 8 columns (773px at 1440), 0 radius, object-cover, 1px
+  border in line #E4E1D8.
+- No caption, no overlay, no text on the image, no badge.
+- Use the first case-study photograph already present in the parent screen.
+- 32px below the image the story begins.
+
+Story text: plain multi-paragraph CMS content, no subheadings, no lists inside
+this section. Render exactly these four paragraphs, 19px, line-height 1.75, ink,
+20px between, max-width 68ch:
+
+  [p] Perusahaan menghadapi jatuh tempo utang jangka pendek yang menumpuk,
+      sementara arus kas operasional masih positif. Tujuannya bukan menghindari
+      kewajiban, melainkan menyelaraskan jadwal pembayaran dengan siklus
+      produksi.
+  [p] Kami memetakan seluruh fasilitas yang berjalan, menguji asumsi arus kas
+      terhadap skenario harga dan suku bunga, lalu menyusun urutan negosiasi
+      dengan para kreditur.
+  [p] Setiap kreditur melihat risiko dari sisinya sendiri. Karena itu usulan
+      disusun per kelompok: tenor dan jaminan untuk bank, struktur pembayaran
+      untuk pemegang obligasi, serta ruang modal kerja untuk operasional.
+  [p] Hasilnya adalah perpanjangan tenor tanpa menambah agunan baru, dengan biaya
+      modal yang lebih rendah dan ruang gerak yang cukup untuk modal kerja.
+
+Empty state (reserve the class, do not show it): one line "Belum ada konten." in
+17px muted, in place of the story paragraphs; the lead photograph disappears too.
+
+On screens narrower than 1025px the rail stacks above the prose, the hairline
+becomes a full-width divider, the CTA button in the rail is hidden, and share
+links come first, then the back link. The lead photograph follows the rail.
+
+────────────────────────────────────────
+SECTION 3 — data-section="results"  (ivory #FAF8F3)
+
+Padding 72px top / 80px bottom. H2 "Hasil", Merriweather 400 36px, ink.
+40px below: a metric grid of three columns, 32px gutters, holding 2 to 6 items.
+Each item has NO box, NO background, NO border, NO icon:
+- 1px top hairline in line #E4E1D8, full item width;
+- 24px below the rule: label, Figtree 600 12px uppercase, letter-spacing 0.16em,
+  color gold-text #7A6608;
+- 10px below: value, Merriweather 400 32px, line-height 1.15, ink.
+
+Items in this order (all values are placeholders from the CMS `results` map, not
+claims to publish):
+1. "Penghematan biaya modal" — "22%"
+2. "Rasio utang terhadap ekuitas" — "2,4×"
+3. "Waktu financial close" — "5 bulan"
+
+If a fourth to sixth item exists they continue on a second row with the same
+column width and the same 32px gutters; never stretch one item to full width.
+
+────────────────────────────────────────
+SECTION 4 — data-section="gallery"  (white #FFFFFF)
+
+Padding 72px top / 80px bottom. No heading, no intro line.
+Three images side by side, 4 of 12 columns each, 32px gutters:
+- 3:2, 0 radius, object-cover, 1px border in line #E4E1D8;
+- no caption, no overlay, no text on the image;
+- use the three case-study photographs already present in the parent screen.
+If fewer than three gallery images exist, the remaining slots stay empty and the
+images stay left-aligned — never stretch one image to full width.
+
+────────────────────────────────────────
+SECTION 5 — data-section="related-services"  (ivory #FAF8F3)
+
+Padding 72px top / 80px bottom. H2 "Layanan Terkait", Merriweather 400 36px,
+ink. 32px below: a wrapped row of link chips, 12px gaps.
+Each chip: Figtree 500 15px, ink, 1px border in line-strong #CFCBBD, radius 2px,
+0 20px horizontal padding, min-height 44px, no fill, no icon. Hover: border
+gold #D4A843, text gold-text #7A6608. Exactly these three, in this order:
+1. "Pembiayaan Proyek Terstruktur" → /service/structured-project-financing
+2. "Manajemen Hubungan Bank" → /service/bank-relationship-management
+3. "Instrumen & Garansi Bank" → /service/bank-instruments-guarantees
+
+────────────────────────────────────────
+SECTION 6 — data-section="cta-band"  (dark #0F172A)
+
+The site-wide closing band, identical to the parent screen. Padding 88px top /
+88px bottom, centered, max-width 880px.
+- H2, Merriweather 400 40px, line-height 1.15, paper white, exactly:
+  "Siap struktur pembiayaan proyek Anda?"
+- 20px below: 17px Figtree 400, line-height 1.7, color footer-text, max-width
+  56ch, exactly: "Jadwalkan konsultasi gratis dengan tim ahli Quananta dan
+  dapatkan skema pembiayaan yang sesuai untuk bisnis Anda."
+- 32px below: gold #D4A843 button, navy text, 48px tall, 24px horizontal padding,
+  radius 2px, label exactly "Konsultasi Gratis", pointing to /contact.
+No gold rule, no image, no secondary link.
+
+────────────────────────────────────────
+RULES
+- Only these six sections: detail-hero, story, results, gallery,
+  related-services, cta-band. No client logo, no quote, no timeline, no table of
+  contents, no author box, no date, no reading time, no newsletter, no FAQ, no
+  "challenge / solution" columns, no image band outside the story and gallery.
+- Do not change any word of copy. Do not add punctuation or different
+  capitalization. The four story paragraphs and the three metric values are
+  placeholders supplied by the CMS — keep them exactly as written.
+- Do not source new photographs. Only the three case-study photographs already
+  in the parent screen.
+- No icons, no SVG, no badge, no logo strip.
+- All links are real paths; no href="#".
+- Focus-visible on every interactive element: 2px outline, 2px offset — gold-text
+  #7A6608 on light surfaces, gold #D4A843 on dark. Never remove the outline.
+- Every link and button is at least 44px tall.
+- Responsive: at 1024 the H1 is 48px, prose 18px, the rail keeps 4 columns and the
+  48px gutter, results stay three columns, gallery stays three columns. At 768
+  the H1 is 40px, results become two columns, gallery becomes two columns per
+  row, chips wrap. Below 768 everything is one column; the lead photograph is
+  full width.

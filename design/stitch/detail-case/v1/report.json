@@ -1,0 +1,1535 @@
+{
+  "file": "desktop.render.html",
+  "widths": {
+    "360": {
+      "documentHeight": 5855,
+      "overflow": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 235,
+          "left": 0,
+          "w": 360,
+          "h": 722
+        },
+        {
+          "id": "story",
+          "top": 957,
+          "left": 0,
+          "w": 360,
+          "h": 1333
+        },
+        {
+          "id": "results",
+          "top": 2290,
+          "left": 0,
+          "w": 360,
+          "h": 563
+        },
+        {
+          "id": "gallery",
+          "top": 2853,
+          "left": 0,
+          "w": 360,
+          "h": 840
+        },
+        {
+          "id": "related-services",
+          "top": 3693,
+          "left": 0,
+          "w": 360,
+          "h": 381
+        },
+        {
+          "id": "cta-band",
+          "top": 4074,
+          "left": 0,
+          "w": 360,
+          "h": 495
+        }
+      ],
+      "h1": {
+        "top": 463,
+        "left": 24,
+        "w": 312,
+        "h": 78,
+        "font": "36px",
+        "lh": "38.88px",
+        "lines": 2,
+        "text": "Restrukturisasi Utang Korporasi"
+      },
+      "intro": {
+        "top": 565,
+        "left": 24,
+        "w": 312,
+        "h": 124,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 4,
+        "maxWidth": "743.367px"
+      },
+      "meta": {
+        "count": 3,
+        "gap": "24px 40px",
+        "items": [
+          {
+            "label": "Klien",
+            "value": "PT Nusantara Manufaktur",
+            "labelColor": "rgb(163, 176, 194)"
+          },
+          {
+            "label": "Durasi",
+            "value": "18 bulan",
+            "labelColor": "rgb(163, 176, 194)"
+          },
+          {
+            "label": "Nilai proyek",
+            "value": "Rp 250 miliar",
+            "labelColor": "rgb(163, 176, 194)"
+          }
+        ]
+      },
+      "heroRule": {
+        "top": 884,
+        "left": 24,
+        "w": 312,
+        "h": 1,
+        "color": "rgb(36, 50, 77)"
+      },
+      "story": {
+        "grid": "312px",
+        "gap": "0px",
+        "rail": {
+          "top": 1013,
+          "left": 24,
+          "w": 312,
+          "h": 101
+        },
+        "railPosition": "static",
+        "railTop": "120px",
+        "railCtaDisplay": "none",
+        "railCtaH": 0,
+        "railDividers": 1,
+        "share": [
+          {
+            "text": "LinkedIn",
+            "aria": "Bagikan di LinkedIn"
+          },
+          {
+            "text": "X",
+            "aria": "Bagikan di X"
+          }
+        ],
+        "col": {
+          "top": 1154,
+          "left": 24,
+          "w": 312,
+          "h": 1056
+        },
+        "lead": {
+          "top": 1154,
+          "left": 24,
+          "w": 312,
+          "h": 208,
+          "ratio": 1.5,
+          "border": "1px",
+          "radius": "0px"
+        },
+        "leadGap": 32,
+        "prose": {
+          "top": 1394,
+          "left": 24,
+          "w": 312,
+          "h": 816,
+          "font": "18px",
+          "lh": "31.5px",
+          "maxWidth": "784.38px",
+          "paraCount": 4,
+          "h2Count": 0,
+          "liCount": 0,
+          "align": "left"
+        },
+        "emptyHidden": true
+      },
+      "ch68": 517,
+      "results": {
+        "grid": "312px",
+        "gap": "32px",
+        "count": 3,
+        "item": {
+          "top": 2443,
+          "left": 24,
+          "w": 312,
+          "h": 89,
+          "borderTop": "1px",
+          "bg": "rgba(0, 0, 0, 0)",
+          "labelFont": "12px",
+          "labelColor": "rgb(122, 102, 8)",
+          "valueFont": "32px",
+          "valueFamily": "Merriweather, Georgia, serif"
+        },
+        "labels": [
+          "Penghematan biaya modal",
+          "Rasio utang terhadap ekuitas",
+          "Waktu financial close"
+        ],
+        "values": [
+          "22%",
+          "2,4×",
+          "5 bulan"
+        ],
+        "h2": {
+          "font": "36px",
+          "text": "Hasil"
+        }
+      },
+      "gallery": {
+        "grid": "312px",
+        "gap": "32px",
+        "count": 3,
+        "first": {
+          "top": 2925,
+          "left": 24,
+          "w": 312,
+          "h": 208,
+          "ratio": 1.5,
+          "border": "1px"
+        },
+        "captions": 0
+      },
+      "related": {
+        "h2": {
+          "font": "36px",
+          "text": "Layanan Terkait"
+        },
+        "chips": [
+          {
+            "text": "Pembiayaan Proyek Terstruktur",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/structured-project-financing"
+          },
+          {
+            "text": "Manajemen Hubungan Bank",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/bank-relationship-management"
+          },
+          {
+            "text": "Instrumen & Garansi Bank",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/bank-instruments-guarantees"
+          }
+        ]
+      },
+      "band": {
+        "top": 4074,
+        "left": 0,
+        "w": 360,
+        "h": 495,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "30px",
+        "h2Text": "Siap struktur pembiayaan proyek Anda?",
+        "h2Lines": 3,
+        "subText": "Jadwalkan konsultasi gratis dengan tim ahli Quananta dan dapatkan skema pembiayaan yang sesuai untuk bisnis Anda.",
+        "btnLabel": "Konsultasi Gratis",
+        "btnH": 48
+      },
+      "nav": {
+        "active": [
+          "Studi Kasus"
+        ],
+        "caseLink": "/case-studies"
+      },
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      }
+    },
+    "390": {
+      "documentHeight": 5824,
+      "overflow": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 235,
+          "left": 0,
+          "w": 390,
+          "h": 722
+        },
+        {
+          "id": "story",
+          "top": 957,
+          "left": 0,
+          "w": 390,
+          "h": 1290
+        },
+        {
+          "id": "results",
+          "top": 2247,
+          "left": 0,
+          "w": 390,
+          "h": 563
+        },
+        {
+          "id": "gallery",
+          "top": 2810,
+          "left": 0,
+          "w": 390,
+          "h": 900
+        },
+        {
+          "id": "related-services",
+          "top": 3710,
+          "left": 0,
+          "w": 390,
+          "h": 381
+        },
+        {
+          "id": "cta-band",
+          "top": 4091,
+          "left": 0,
+          "w": 390,
+          "h": 466
+        }
+      ],
+      "h1": {
+        "top": 463,
+        "left": 24,
+        "w": 342,
+        "h": 78,
+        "font": "36px",
+        "lh": "38.88px",
+        "lines": 2,
+        "text": "Restrukturisasi Utang Korporasi"
+      },
+      "intro": {
+        "top": 565,
+        "left": 24,
+        "w": 342,
+        "h": 124,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 4,
+        "maxWidth": "743.367px"
+      },
+      "meta": {
+        "count": 3,
+        "gap": "24px 40px",
+        "items": [
+          {
+            "label": "Klien",
+            "value": "PT Nusantara Manufaktur",
+            "labelColor": "rgb(163, 176, 194)"
+          },
+          {
+            "label": "Durasi",
+            "value": "18 bulan",
+            "labelColor": "rgb(163, 176, 194)"
+          },
+          {
+            "label": "Nilai proyek",
+            "value": "Rp 250 miliar",
+            "labelColor": "rgb(163, 176, 194)"
+          }
+        ]
+      },
+      "heroRule": {
+        "top": 884,
+        "left": 24,
+        "w": 342,
+        "h": 1,
+        "color": "rgb(36, 50, 77)"
+      },
+      "story": {
+        "grid": "342px",
+        "gap": "0px",
+        "rail": {
+          "top": 1013,
+          "left": 24,
+          "w": 342,
+          "h": 101
+        },
+        "railPosition": "static",
+        "railTop": "120px",
+        "railCtaDisplay": "none",
+        "railCtaH": 0,
+        "railDividers": 1,
+        "share": [
+          {
+            "text": "LinkedIn",
+            "aria": "Bagikan di LinkedIn"
+          },
+          {
+            "text": "X",
+            "aria": "Bagikan di X"
+          }
+        ],
+        "col": {
+          "top": 1154,
+          "left": 24,
+          "w": 342,
+          "h": 1013
+        },
+        "lead": {
+          "top": 1154,
+          "left": 24,
+          "w": 342,
+          "h": 228,
+          "ratio": 1.5,
+          "border": "1px",
+          "radius": "0px"
+        },
+        "leadGap": 32,
+        "prose": {
+          "top": 1414,
+          "left": 24,
+          "w": 342,
+          "h": 753,
+          "font": "18px",
+          "lh": "31.5px",
+          "maxWidth": "784.38px",
+          "paraCount": 4,
+          "h2Count": 0,
+          "liCount": 0,
+          "align": "left"
+        },
+        "emptyHidden": true
+      },
+      "ch68": 517,
+      "results": {
+        "grid": "342px",
+        "gap": "32px",
+        "count": 3,
+        "item": {
+          "top": 2400,
+          "left": 24,
+          "w": 342,
+          "h": 89,
+          "borderTop": "1px",
+          "bg": "rgba(0, 0, 0, 0)",
+          "labelFont": "12px",
+          "labelColor": "rgb(122, 102, 8)",
+          "valueFont": "32px",
+          "valueFamily": "Merriweather, Georgia, serif"
+        },
+        "labels": [
+          "Penghematan biaya modal",
+          "Rasio utang terhadap ekuitas",
+          "Waktu financial close"
+        ],
+        "values": [
+          "22%",
+          "2,4×",
+          "5 bulan"
+        ],
+        "h2": {
+          "font": "36px",
+          "text": "Hasil"
+        }
+      },
+      "gallery": {
+        "grid": "342px",
+        "gap": "32px",
+        "count": 3,
+        "first": {
+          "top": 2882,
+          "left": 24,
+          "w": 342,
+          "h": 228,
+          "ratio": 1.5,
+          "border": "1px"
+        },
+        "captions": 0
+      },
+      "related": {
+        "h2": {
+          "font": "36px",
+          "text": "Layanan Terkait"
+        },
+        "chips": [
+          {
+            "text": "Pembiayaan Proyek Terstruktur",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/structured-project-financing"
+          },
+          {
+            "text": "Manajemen Hubungan Bank",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/bank-relationship-management"
+          },
+          {
+            "text": "Instrumen & Garansi Bank",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/bank-instruments-guarantees"
+          }
+        ]
+      },
+      "band": {
+        "top": 4091,
+        "left": 0,
+        "w": 390,
+        "h": 466,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "30px",
+        "h2Text": "Siap struktur pembiayaan proyek Anda?",
+        "h2Lines": 3,
+        "subText": "Jadwalkan konsultasi gratis dengan tim ahli Quananta dan dapatkan skema pembiayaan yang sesuai untuk bisnis Anda.",
+        "btnLabel": "Konsultasi Gratis",
+        "btnH": 48
+      },
+      "nav": {
+        "active": [
+          "Studi Kasus"
+        ],
+        "caseLink": "/case-studies"
+      },
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      }
+    },
+    "768": {
+      "documentHeight": 4862,
+      "overflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 137,
+          "left": 0,
+          "w": 768,
+          "h": 516
+        },
+        {
+          "id": "story",
+          "top": 653,
+          "left": 0,
+          "w": 768,
+          "h": 1164
+        },
+        {
+          "id": "results",
+          "top": 1817,
+          "left": 0,
+          "w": 768,
+          "h": 443
+        },
+        {
+          "id": "gallery",
+          "top": 2260,
+          "left": 0,
+          "w": 768,
+          "h": 643
+        },
+        {
+          "id": "related-services",
+          "top": 2902,
+          "left": 0,
+          "w": 768,
+          "h": 325
+        },
+        {
+          "id": "cta-band",
+          "top": 3228,
+          "left": 0,
+          "w": 768,
+          "h": 368
+        }
+      ],
+      "h1": {
+        "top": 321,
+        "left": 24,
+        "w": 720,
+        "h": 43,
+        "font": "40px",
+        "lh": "43.2px",
+        "lines": 1,
+        "text": "Restrukturisasi Utang Korporasi"
+      },
+      "intro": {
+        "top": 388,
+        "left": 24,
+        "w": 720,
+        "h": 62,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 2,
+        "maxWidth": "743.367px"
+      },
+      "meta": {
+        "count": 3,
+        "gap": "24px 40px",
+        "items": [
+          {
+            "label": "Klien",
+            "value": "PT Nusantara Manufaktur",
+            "labelColor": "rgb(163, 176, 194)"
+          },
+          {
+            "label": "Durasi",
+            "value": "18 bulan",
+            "labelColor": "rgb(163, 176, 194)"
+          },
+          {
+            "label": "Nilai proyek",
+            "value": "Rp 250 miliar",
+            "labelColor": "rgb(163, 176, 194)"
+          }
+        ]
+      },
+      "heroRule": {
+        "top": 580,
+        "left": 24,
+        "w": 720,
+        "h": 1,
+        "color": "rgb(36, 50, 77)"
+      },
+      "story": {
+        "grid": "720px",
+        "gap": "0px",
+        "rail": {
+          "top": 709,
+          "left": 24,
+          "w": 720,
+          "h": 101
+        },
+        "railPosition": "static",
+        "railTop": "120px",
+        "railCtaDisplay": "none",
+        "railCtaH": 0,
+        "railDividers": 1,
+        "share": [
+          {
+            "text": "LinkedIn",
+            "aria": "Bagikan di LinkedIn"
+          },
+          {
+            "text": "X",
+            "aria": "Bagikan di X"
+          }
+        ],
+        "col": {
+          "top": 850,
+          "left": 24,
+          "w": 720,
+          "h": 887
+        },
+        "lead": {
+          "top": 850,
+          "left": 24,
+          "w": 720,
+          "h": 480,
+          "ratio": 1.5,
+          "border": "1px",
+          "radius": "0px"
+        },
+        "leadGap": 32,
+        "prose": {
+          "top": 1362,
+          "left": 24,
+          "w": 720,
+          "h": 375,
+          "font": "18px",
+          "lh": "31.5px",
+          "maxWidth": "784.38px",
+          "paraCount": 4,
+          "h2Count": 0,
+          "liCount": 0,
+          "align": "left"
+        },
+        "emptyHidden": true
+      },
+      "ch68": 517,
+      "results": {
+        "grid": "344px 344px",
+        "gap": "32px",
+        "count": 3,
+        "item": {
+          "top": 1970,
+          "left": 24,
+          "w": 344,
+          "h": 89,
+          "borderTop": "1px",
+          "bg": "rgba(0, 0, 0, 0)",
+          "labelFont": "12px",
+          "labelColor": "rgb(122, 102, 8)",
+          "valueFont": "32px",
+          "valueFamily": "Merriweather, Georgia, serif"
+        },
+        "labels": [
+          "Penghematan biaya modal",
+          "Rasio utang terhadap ekuitas",
+          "Waktu financial close"
+        ],
+        "values": [
+          "22%",
+          "2,4×",
+          "5 bulan"
+        ],
+        "h2": {
+          "font": "36px",
+          "text": "Hasil"
+        }
+      },
+      "gallery": {
+        "grid": "344px 344px",
+        "gap": "32px",
+        "count": 3,
+        "first": {
+          "top": 2332,
+          "left": 24,
+          "w": 344,
+          "h": 229,
+          "ratio": 1.5,
+          "border": "1px"
+        },
+        "captions": 0
+      },
+      "related": {
+        "h2": {
+          "font": "36px",
+          "text": "Layanan Terkait"
+        },
+        "chips": [
+          {
+            "text": "Pembiayaan Proyek Terstruktur",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/structured-project-financing"
+          },
+          {
+            "text": "Manajemen Hubungan Bank",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/bank-relationship-management"
+          },
+          {
+            "text": "Instrumen & Garansi Bank",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/bank-instruments-guarantees"
+          }
+        ]
+      },
+      "band": {
+        "top": 3228,
+        "left": 0,
+        "w": 768,
+        "h": 368,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "30px",
+        "h2Text": "Siap struktur pembiayaan proyek Anda?",
+        "h2Lines": 1,
+        "subText": "Jadwalkan konsultasi gratis dengan tim ahli Quananta dan dapatkan skema pembiayaan yang sesuai untuk bisnis Anda.",
+        "btnLabel": "Konsultasi Gratis",
+        "btnH": 48
+      },
+      "nav": {
+        "active": [
+          "Studi Kasus"
+        ],
+        "caseLink": "/case-studies"
+      },
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      }
+    },
+    "1024": {
+      "documentHeight": 3959,
+      "overflow": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1024,
+          "h": 576
+        },
+        {
+          "id": "story",
+          "top": 664,
+          "left": 0,
+          "w": 1024,
+          "h": 1085
+        },
+        {
+          "id": "results",
+          "top": 1749,
+          "left": 0,
+          "w": 1024,
+          "h": 322
+        },
+        {
+          "id": "gallery",
+          "top": 2071,
+          "left": 0,
+          "w": 1024,
+          "h": 355
+        },
+        {
+          "id": "related-services",
+          "top": 2426,
+          "left": 0,
+          "w": 1024,
+          "h": 269
+        },
+        {
+          "id": "cta-band",
+          "top": 2695,
+          "left": 0,
+          "w": 1024,
+          "h": 380
+        }
+      ],
+      "h1": {
+        "top": 272,
+        "left": 24,
+        "w": 640,
+        "h": 104,
+        "font": "48px",
+        "lh": "51.84px",
+        "lines": 2,
+        "text": "Restrukturisasi Utang Korporasi"
+      },
+      "intro": {
+        "top": 400,
+        "left": 24,
+        "w": 640,
+        "h": 62,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 2,
+        "maxWidth": "743.367px"
+      },
+      "meta": {
+        "count": 3,
+        "gap": "24px 40px",
+        "items": [
+          {
+            "label": "Klien",
+            "value": "PT Nusantara Manufaktur",
+            "labelColor": "rgb(163, 176, 194)"
+          },
+          {
+            "label": "Durasi",
+            "value": "18 bulan",
+            "labelColor": "rgb(163, 176, 194)"
+          },
+          {
+            "label": "Nilai proyek",
+            "value": "Rp 250 miliar",
+            "labelColor": "rgb(163, 176, 194)"
+          }
+        ]
+      },
+      "heroRule": {
+        "top": 591,
+        "left": 24,
+        "w": 976,
+        "h": 1,
+        "color": "rgb(36, 50, 77)"
+      },
+      "story": {
+        "grid": "37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px",
+        "gap": "48px",
+        "rail": {
+          "top": 744,
+          "left": 24,
+          "w": 293,
+          "h": 282
+        },
+        "railPosition": "sticky",
+        "railTop": "120px",
+        "railCtaDisplay": "flex",
+        "railCtaH": 48,
+        "railDividers": 1,
+        "share": [
+          {
+            "text": "LinkedIn",
+            "aria": "Bagikan di LinkedIn"
+          },
+          {
+            "text": "X",
+            "aria": "Bagikan di X"
+          }
+        ],
+        "col": {
+          "top": 744,
+          "left": 365,
+          "w": 635,
+          "h": 893
+        },
+        "lead": {
+          "top": 744,
+          "left": 365,
+          "w": 635,
+          "h": 423,
+          "ratio": 1.5,
+          "border": "1px",
+          "radius": "0px"
+        },
+        "leadGap": 32,
+        "prose": {
+          "top": 1199,
+          "left": 365,
+          "w": 635,
+          "h": 438,
+          "font": "18px",
+          "lh": "31.5px",
+          "maxWidth": "784.38px",
+          "paraCount": 4,
+          "h2Count": 0,
+          "liCount": 0,
+          "align": "left"
+        },
+        "emptyHidden": true
+      },
+      "ch68": 517,
+      "results": {
+        "grid": "304px 304px 304px",
+        "gap": "32px",
+        "count": 3,
+        "item": {
+          "top": 1903,
+          "left": 24,
+          "w": 304,
+          "h": 89,
+          "borderTop": "1px",
+          "bg": "rgba(0, 0, 0, 0)",
+          "labelFont": "12px",
+          "labelColor": "rgb(122, 102, 8)",
+          "valueFont": "32px",
+          "valueFamily": "Merriweather, Georgia, serif"
+        },
+        "labels": [
+          "Penghematan biaya modal",
+          "Rasio utang terhadap ekuitas",
+          "Waktu financial close"
+        ],
+        "values": [
+          "22%",
+          "2,4×",
+          "5 bulan"
+        ],
+        "h2": {
+          "font": "36px",
+          "text": "Hasil"
+        }
+      },
+      "gallery": {
+        "grid": "304px 304px 304px",
+        "gap": "32px",
+        "count": 3,
+        "first": {
+          "top": 2143,
+          "left": 24,
+          "w": 304,
+          "h": 203,
+          "ratio": 1.5,
+          "border": "1px"
+        },
+        "captions": 0
+      },
+      "related": {
+        "h2": {
+          "font": "36px",
+          "text": "Layanan Terkait"
+        },
+        "chips": [
+          {
+            "text": "Pembiayaan Proyek Terstruktur",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/structured-project-financing"
+          },
+          {
+            "text": "Manajemen Hubungan Bank",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/bank-relationship-management"
+          },
+          {
+            "text": "Instrumen & Garansi Bank",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/bank-instruments-guarantees"
+          }
+        ]
+      },
+      "band": {
+        "top": 2695,
+        "left": 0,
+        "w": 1024,
+        "h": 380,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "40px",
+        "h2Text": "Siap struktur pembiayaan proyek Anda?",
+        "h2Lines": 1,
+        "subText": "Jadwalkan konsultasi gratis dengan tim ahli Quananta dan dapatkan skema pembiayaan yang sesuai untuk bisnis Anda.",
+        "btnLabel": "Konsultasi Gratis",
+        "btnH": 48
+      },
+      "nav": {
+        "active": [
+          "Studi Kasus"
+        ],
+        "caseLink": "/case-studies"
+      },
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      }
+    },
+    "1280": {
+      "documentHeight": 3806,
+      "overflow": false,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1280,
+          "h": 593
+        },
+        {
+          "id": "story",
+          "top": 681,
+          "left": 0,
+          "w": 1280,
+          "h": 1132
+        },
+        {
+          "id": "results",
+          "top": 1813,
+          "left": 0,
+          "w": 1280,
+          "h": 322
+        },
+        {
+          "id": "gallery",
+          "top": 2135,
+          "left": 0,
+          "w": 1280,
+          "h": 401
+        },
+        {
+          "id": "related-services",
+          "top": 2536,
+          "left": 0,
+          "w": 1280,
+          "h": 269
+        },
+        {
+          "id": "cta-band",
+          "top": 2806,
+          "left": 0,
+          "w": 1280,
+          "h": 380
+        }
+      ],
+      "h1": {
+        "top": 272,
+        "left": 48,
+        "w": 779,
+        "h": 121,
+        "font": "56px",
+        "lh": "60.48px",
+        "lines": 2,
+        "text": "Restrukturisasi Utang Korporasi"
+      },
+      "intro": {
+        "top": 417,
+        "left": 48,
+        "w": 743,
+        "h": 62,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 2,
+        "maxWidth": "743.367px"
+      },
+      "meta": {
+        "count": 3,
+        "gap": "24px 40px",
+        "items": [
+          {
+            "label": "Klien",
+            "value": "PT Nusantara Manufaktur",
+            "labelColor": "rgb(163, 176, 194)"
+          },
+          {
+            "label": "Durasi",
+            "value": "18 bulan",
+            "labelColor": "rgb(163, 176, 194)"
+          },
+          {
+            "label": "Nilai proyek",
+            "value": "Rp 250 miliar",
+            "labelColor": "rgb(163, 176, 194)"
+          }
+        ]
+      },
+      "heroRule": {
+        "top": 608,
+        "left": 48,
+        "w": 1184,
+        "h": 1,
+        "color": "rgb(36, 50, 77)"
+      },
+      "story": {
+        "grid": "54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px",
+        "gap": "48px",
+        "rail": {
+          "top": 761,
+          "left": 48,
+          "w": 363,
+          "h": 282
+        },
+        "railPosition": "sticky",
+        "railTop": "120px",
+        "railCtaDisplay": "flex",
+        "railCtaH": 48,
+        "railDividers": 1,
+        "share": [
+          {
+            "text": "LinkedIn",
+            "aria": "Bagikan di LinkedIn"
+          },
+          {
+            "text": "X",
+            "aria": "Bagikan di X"
+          }
+        ],
+        "col": {
+          "top": 761,
+          "left": 459,
+          "w": 773,
+          "h": 940
+        },
+        "lead": {
+          "top": 761,
+          "left": 459,
+          "w": 773,
+          "h": 516,
+          "ratio": 1.5,
+          "border": "1px",
+          "radius": "0px"
+        },
+        "leadGap": 32,
+        "prose": {
+          "top": 1309,
+          "left": 459,
+          "w": 773,
+          "h": 393,
+          "font": "19px",
+          "lh": "33.25px",
+          "maxWidth": "827.957px",
+          "paraCount": 4,
+          "h2Count": 0,
+          "liCount": 0,
+          "align": "left"
+        },
+        "emptyHidden": true
+      },
+      "ch68": 517,
+      "results": {
+        "grid": "373.328px 373.328px 373.344px",
+        "gap": "32px",
+        "count": 3,
+        "item": {
+          "top": 1967,
+          "left": 48,
+          "w": 373,
+          "h": 89,
+          "borderTop": "1px",
+          "bg": "rgba(0, 0, 0, 0)",
+          "labelFont": "12px",
+          "labelColor": "rgb(122, 102, 8)",
+          "valueFont": "32px",
+          "valueFamily": "Merriweather, Georgia, serif"
+        },
+        "labels": [
+          "Penghematan biaya modal",
+          "Rasio utang terhadap ekuitas",
+          "Waktu financial close"
+        ],
+        "values": [
+          "22%",
+          "2,4×",
+          "5 bulan"
+        ],
+        "h2": {
+          "font": "36px",
+          "text": "Hasil"
+        }
+      },
+      "gallery": {
+        "grid": "373.328px 373.328px 373.344px",
+        "gap": "32px",
+        "count": 3,
+        "first": {
+          "top": 2207,
+          "left": 48,
+          "w": 373,
+          "h": 249,
+          "ratio": 1.5,
+          "border": "1px"
+        },
+        "captions": 0
+      },
+      "related": {
+        "h2": {
+          "font": "36px",
+          "text": "Layanan Terkait"
+        },
+        "chips": [
+          {
+            "text": "Pembiayaan Proyek Terstruktur",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/structured-project-financing"
+          },
+          {
+            "text": "Manajemen Hubungan Bank",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/bank-relationship-management"
+          },
+          {
+            "text": "Instrumen & Garansi Bank",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/bank-instruments-guarantees"
+          }
+        ]
+      },
+      "band": {
+        "top": 2806,
+        "left": 0,
+        "w": 1280,
+        "h": 380,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "40px",
+        "h2Text": "Siap struktur pembiayaan proyek Anda?",
+        "h2Lines": 1,
+        "subText": "Jadwalkan konsultasi gratis dengan tim ahli Quananta dan dapatkan skema pembiayaan yang sesuai untuk bisnis Anda.",
+        "btnLabel": "Konsultasi Gratis",
+        "btnH": 48
+      },
+      "nav": {
+        "active": [
+          "Studi Kasus"
+        ],
+        "caseLink": "/case-studies"
+      },
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      }
+    },
+    "1440": {
+      "documentHeight": 3806,
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1440,
+          "h": 593
+        },
+        {
+          "id": "story",
+          "top": 681,
+          "left": 0,
+          "w": 1440,
+          "h": 1132
+        },
+        {
+          "id": "results",
+          "top": 1813,
+          "left": 0,
+          "w": 1440,
+          "h": 322
+        },
+        {
+          "id": "gallery",
+          "top": 2135,
+          "left": 0,
+          "w": 1440,
+          "h": 401
+        },
+        {
+          "id": "related-services",
+          "top": 2536,
+          "left": 0,
+          "w": 1440,
+          "h": 269
+        },
+        {
+          "id": "cta-band",
+          "top": 2806,
+          "left": 0,
+          "w": 1440,
+          "h": 380
+        }
+      ],
+      "h1": {
+        "top": 272,
+        "left": 128,
+        "w": 779,
+        "h": 121,
+        "font": "56px",
+        "lh": "60.48px",
+        "lines": 2,
+        "text": "Restrukturisasi Utang Korporasi"
+      },
+      "intro": {
+        "top": 417,
+        "left": 128,
+        "w": 743,
+        "h": 62,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 2,
+        "maxWidth": "743.367px"
+      },
+      "meta": {
+        "count": 3,
+        "gap": "24px 40px",
+        "items": [
+          {
+            "label": "Klien",
+            "value": "PT Nusantara Manufaktur",
+            "labelColor": "rgb(163, 176, 194)"
+          },
+          {
+            "label": "Durasi",
+            "value": "18 bulan",
+            "labelColor": "rgb(163, 176, 194)"
+          },
+          {
+            "label": "Nilai proyek",
+            "value": "Rp 250 miliar",
+            "labelColor": "rgb(163, 176, 194)"
+          }
+        ]
+      },
+      "heroRule": {
+        "top": 608,
+        "left": 128,
+        "w": 1184,
+        "h": 1,
+        "color": "rgb(36, 50, 77)"
+      },
+      "story": {
+        "grid": "54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px",
+        "gap": "48px",
+        "rail": {
+          "top": 761,
+          "left": 128,
+          "w": 363,
+          "h": 282
+        },
+        "railPosition": "sticky",
+        "railTop": "120px",
+        "railCtaDisplay": "flex",
+        "railCtaH": 48,
+        "railDividers": 1,
+        "share": [
+          {
+            "text": "LinkedIn",
+            "aria": "Bagikan di LinkedIn"
+          },
+          {
+            "text": "X",
+            "aria": "Bagikan di X"
+          }
+        ],
+        "col": {
+          "top": 761,
+          "left": 539,
+          "w": 773,
+          "h": 940
+        },
+        "lead": {
+          "top": 761,
+          "left": 539,
+          "w": 773,
+          "h": 516,
+          "ratio": 1.5,
+          "border": "1px",
+          "radius": "0px"
+        },
+        "leadGap": 32,
+        "prose": {
+          "top": 1309,
+          "left": 539,
+          "w": 773,
+          "h": 393,
+          "font": "19px",
+          "lh": "33.25px",
+          "maxWidth": "827.957px",
+          "paraCount": 4,
+          "h2Count": 0,
+          "liCount": 0,
+          "align": "left"
+        },
+        "emptyHidden": true
+      },
+      "ch68": 517,
+      "results": {
+        "grid": "373.328px 373.328px 373.344px",
+        "gap": "32px",
+        "count": 3,
+        "item": {
+          "top": 1967,
+          "left": 128,
+          "w": 373,
+          "h": 89,
+          "borderTop": "1px",
+          "bg": "rgba(0, 0, 0, 0)",
+          "labelFont": "12px",
+          "labelColor": "rgb(122, 102, 8)",
+          "valueFont": "32px",
+          "valueFamily": "Merriweather, Georgia, serif"
+        },
+        "labels": [
+          "Penghematan biaya modal",
+          "Rasio utang terhadap ekuitas",
+          "Waktu financial close"
+        ],
+        "values": [
+          "22%",
+          "2,4×",
+          "5 bulan"
+        ],
+        "h2": {
+          "font": "36px",
+          "text": "Hasil"
+        }
+      },
+      "gallery": {
+        "grid": "373.328px 373.328px 373.344px",
+        "gap": "32px",
+        "count": 3,
+        "first": {
+          "top": 2207,
+          "left": 128,
+          "w": 373,
+          "h": 249,
+          "ratio": 1.5,
+          "border": "1px"
+        },
+        "captions": 0
+      },
+      "related": {
+        "h2": {
+          "font": "36px",
+          "text": "Layanan Terkait"
+        },
+        "chips": [
+          {
+            "text": "Pembiayaan Proyek Terstruktur",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/structured-project-financing"
+          },
+          {
+            "text": "Manajemen Hubungan Bank",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/bank-relationship-management"
+          },
+          {
+            "text": "Instrumen & Garansi Bank",
+            "h": 44,
+            "radius": "2px",
+            "border": "rgb(207, 203, 189)",
+            "font": "15px",
+            "href": "/service/bank-instruments-guarantees"
+          }
+        ]
+      },
+      "band": {
+        "top": 2806,
+        "left": 0,
+        "w": 1440,
+        "h": 380,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "40px",
+        "h2Text": "Siap struktur pembiayaan proyek Anda?",
+        "h2Lines": 1,
+        "subText": "Jadwalkan konsultasi gratis dengan tim ahli Quananta dan dapatkan skema pembiayaan yang sesuai untuk bisnis Anda.",
+        "btnLabel": "Konsultasi Gratis",
+        "btnH": 48
+      },
+      "nav": {
+        "active": [
+          "Studi Kasus"
+        ],
+        "caseLink": "/case-studies"
+      },
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      }
+    }
+  }
+}
