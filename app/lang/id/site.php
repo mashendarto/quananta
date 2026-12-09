@@ -192,6 +192,7 @@ return [
         'by_author' => 'Oleh :name',
         'published_on' => 'Dipublikasikan :date',
         'related_posts' => 'Artikel Terkait',
+        'author_affiliation' => 'Quananta',
         'rss' => 'RSS',
     ],
     'about' => [

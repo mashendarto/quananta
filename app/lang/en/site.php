@@ -183,6 +183,7 @@ return [
         'by_author' => 'By :name',
         'published_on' => 'Published :date',
         'related_posts' => 'Related Articles',
+        'author_affiliation' => 'Quananta',
         'rss' => 'RSS',
     ],
     'about' => [

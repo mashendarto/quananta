@@ -1,0 +1,1337 @@
+{
+  "path": "/blog/membaca-siklus-suku-bunga-pembiayaan",
+  "widths": {
+    "360": {
+      "documentHeight": 5296,
+      "overflow": false,
+      "scrollWidth": 360,
+      "sections": [
+        {
+          "id": "article-hero",
+          "top": 64,
+          "left": 0,
+          "w": 360,
+          "h": 472
+        },
+        {
+          "id": "cover",
+          "top": 536,
+          "left": 0,
+          "w": 360,
+          "h": 220
+        },
+        {
+          "id": "article-body",
+          "top": 756,
+          "left": 0,
+          "w": 360,
+          "h": 1361
+        },
+        {
+          "id": "related-posts",
+          "top": 2117,
+          "left": 0,
+          "w": 360,
+          "h": 1247
+        },
+        {
+          "id": "cta-band",
+          "top": 3364,
+          "left": 0,
+          "w": 360,
+          "h": 500
+        }
+      ],
+      "h1": {
+        "top": 280,
+        "left": 20,
+        "w": 320,
+        "h": 96,
+        "font": "28px",
+        "lineHeight": "31.92px",
+        "lines": 3
+      },
+      "back": {
+        "top": 204,
+        "left": 20,
+        "w": 124,
+        "h": 44
+      },
+      "meta": {
+        "top": 400,
+        "left": 20,
+        "w": 320,
+        "h": 47,
+        "font": "14px"
+      },
+      "heroRule": {
+        "top": 487,
+        "left": 20,
+        "w": 320,
+        "h": 1
+      },
+      "cover": {
+        "top": 576,
+        "left": 20,
+        "w": 320,
+        "h": 180
+      },
+      "column": {
+        "top": 788,
+        "left": 20,
+        "w": 320,
+        "h": 1265
+      },
+      "lede": {
+        "top": 788,
+        "left": 20,
+        "w": 320,
+        "h": 86,
+        "font": "18px"
+      },
+      "prose": {
+        "top": 914,
+        "left": 20,
+        "w": 320,
+        "h": 814,
+        "font": "18px",
+        "lineHeight": "30.6px"
+      },
+      "tags": {
+        "count": 3
+      },
+      "share": {
+        "top": 1874,
+        "left": 20,
+        "w": 320,
+        "h": 66
+      },
+      "author": {
+        "top": 2011,
+        "left": 20,
+        "w": 40,
+        "h": 40,
+        "name": "Quananta Admin"
+      },
+      "related": {
+        "top": 2117,
+        "left": 0,
+        "w": 360,
+        "h": 1247,
+        "columns": "320px",
+        "gap": "40px normal",
+        "count": 3,
+        "linksAligned": false,
+        "cards": [
+          {
+            "top": 2243,
+            "left": 20,
+            "w": 320,
+            "h": 326,
+            "img": {
+              "top": 2243,
+              "left": 20,
+              "w": 320,
+              "h": 180,
+              "ratio": 1.78
+            },
+            "date": "7 Desember 2026",
+            "title": {
+              "top": 2468,
+              "left": 20,
+              "w": 320,
+              "h": 57,
+              "font": "22px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2525,
+              "left": 20,
+              "w": 320,
+              "h": 44
+            }
+          },
+          {
+            "top": 2609,
+            "left": 20,
+            "w": 320,
+            "h": 326,
+            "img": {
+              "top": 2609,
+              "left": 20,
+              "w": 320,
+              "h": 180,
+              "ratio": 1.78
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 2833,
+              "left": 20,
+              "w": 320,
+              "h": 57,
+              "font": "22px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2890,
+              "left": 20,
+              "w": 320,
+              "h": 44
+            }
+          },
+          {
+            "top": 2974,
+            "left": 20,
+            "w": 320,
+            "h": 326,
+            "img": {
+              "top": 2974,
+              "left": 20,
+              "w": 320,
+              "h": 180,
+              "ratio": 1.78
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 3199,
+              "left": 20,
+              "w": 320,
+              "h": 57,
+              "font": "22px",
+              "lines": 2
+            },
+            "link": {
+              "top": 3256,
+              "left": 20,
+              "w": 320,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "cta": {
+        "top": 3364,
+        "left": 0,
+        "w": 360,
+        "h": 500
+      },
+      "navActive": "Semua Wawasan",
+      "footer": {
+        "top": 3864,
+        "left": 0,
+        "w": 360,
+        "h": 1433
+      }
+    },
+    "390": {
+      "documentHeight": 5295,
+      "overflow": false,
+      "scrollWidth": 390,
+      "sections": [
+        {
+          "id": "article-hero",
+          "top": 64,
+          "left": 0,
+          "w": 390,
+          "h": 482
+        },
+        {
+          "id": "cover",
+          "top": 546,
+          "left": 0,
+          "w": 390,
+          "h": 237
+        },
+        {
+          "id": "article-body",
+          "top": 783,
+          "left": 0,
+          "w": 390,
+          "h": 1331
+        },
+        {
+          "id": "related-posts",
+          "top": 2114,
+          "left": 0,
+          "w": 390,
+          "h": 1297
+        },
+        {
+          "id": "cta-band",
+          "top": 3411,
+          "left": 0,
+          "w": 390,
+          "h": 471
+        }
+      ],
+      "h1": {
+        "top": 280,
+        "left": 20,
+        "w": 350,
+        "h": 106,
+        "font": "31px",
+        "lineHeight": "35.34px",
+        "lines": 3
+      },
+      "back": {
+        "top": 204,
+        "left": 20,
+        "w": 124,
+        "h": 44
+      },
+      "meta": {
+        "top": 410,
+        "left": 20,
+        "w": 350,
+        "h": 47,
+        "font": "14px"
+      },
+      "heroRule": {
+        "top": 497,
+        "left": 20,
+        "w": 350,
+        "h": 1
+      },
+      "cover": {
+        "top": 586,
+        "left": 20,
+        "w": 350,
+        "h": 197
+      },
+      "column": {
+        "top": 815,
+        "left": 20,
+        "w": 350,
+        "h": 1235
+      },
+      "lede": {
+        "top": 815,
+        "left": 20,
+        "w": 350,
+        "h": 86,
+        "font": "18px"
+      },
+      "prose": {
+        "top": 941,
+        "left": 20,
+        "w": 350,
+        "h": 784,
+        "font": "18px",
+        "lineHeight": "30.6px"
+      },
+      "tags": {
+        "count": 3
+      },
+      "share": {
+        "top": 1870,
+        "left": 20,
+        "w": 350,
+        "h": 66
+      },
+      "author": {
+        "top": 2008,
+        "left": 20,
+        "w": 40,
+        "h": 40,
+        "name": "Quananta Admin"
+      },
+      "related": {
+        "top": 2114,
+        "left": 0,
+        "w": 390,
+        "h": 1297,
+        "columns": "350px",
+        "gap": "40px normal",
+        "count": 3,
+        "linksAligned": false,
+        "cards": [
+          {
+            "top": 2240,
+            "left": 20,
+            "w": 350,
+            "h": 342,
+            "img": {
+              "top": 2240,
+              "left": 20,
+              "w": 350,
+              "h": 197,
+              "ratio": 1.78
+            },
+            "date": "7 Desember 2026",
+            "title": {
+              "top": 2481,
+              "left": 20,
+              "w": 350,
+              "h": 57,
+              "font": "22px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2538,
+              "left": 20,
+              "w": 350,
+              "h": 44
+            }
+          },
+          {
+            "top": 2622,
+            "left": 20,
+            "w": 350,
+            "h": 342,
+            "img": {
+              "top": 2622,
+              "left": 20,
+              "w": 350,
+              "h": 197,
+              "ratio": 1.78
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 2863,
+              "left": 20,
+              "w": 350,
+              "h": 57,
+              "font": "22px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2921,
+              "left": 20,
+              "w": 350,
+              "h": 44
+            }
+          },
+          {
+            "top": 3005,
+            "left": 20,
+            "w": 350,
+            "h": 342,
+            "img": {
+              "top": 3005,
+              "left": 20,
+              "w": 350,
+              "h": 197,
+              "ratio": 1.78
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 3246,
+              "left": 20,
+              "w": 350,
+              "h": 57,
+              "font": "22px",
+              "lines": 2
+            },
+            "link": {
+              "top": 3303,
+              "left": 20,
+              "w": 350,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "cta": {
+        "top": 3411,
+        "left": 0,
+        "w": 390,
+        "h": 471
+      },
+      "navActive": "Semua Wawasan",
+      "footer": {
+        "top": 3882,
+        "left": 0,
+        "w": 390,
+        "h": 1413
+      }
+    },
+    "768": {
+      "documentHeight": 4336,
+      "overflow": false,
+      "scrollWidth": 768,
+      "sections": [
+        {
+          "id": "article-hero",
+          "top": 72,
+          "left": 0,
+          "w": 768,
+          "h": 443
+        },
+        {
+          "id": "cover",
+          "top": 515,
+          "left": 0,
+          "w": 768,
+          "h": 477
+        },
+        {
+          "id": "article-body",
+          "top": 992,
+          "left": 0,
+          "w": 768,
+          "h": 993
+        },
+        {
+          "id": "related-posts",
+          "top": 1985,
+          "left": 0,
+          "w": 768,
+          "h": 954
+        },
+        {
+          "id": "cta-band",
+          "top": 2939,
+          "left": 0,
+          "w": 768,
+          "h": 370
+        }
+      ],
+      "h1": {
+        "top": 256,
+        "left": 24,
+        "w": 720,
+        "h": 86,
+        "font": "40px",
+        "lineHeight": "43.2px",
+        "lines": 2
+      },
+      "back": {
+        "top": 184,
+        "left": 24,
+        "w": 124,
+        "h": 44
+      },
+      "meta": {
+        "top": 366,
+        "left": 24,
+        "w": 720,
+        "h": 20,
+        "font": "14px"
+      },
+      "heroRule": {
+        "top": 442,
+        "left": 24,
+        "w": 720,
+        "h": 1
+      },
+      "cover": {
+        "top": 587,
+        "left": 24,
+        "w": 720,
+        "h": 405
+      },
+      "column": {
+        "top": 1040,
+        "left": 24,
+        "w": 720,
+        "h": 849
+      },
+      "lede": {
+        "top": 1040,
+        "left": 24,
+        "w": 720,
+        "h": 64,
+        "font": "20px"
+      },
+      "prose": {
+        "top": 1144,
+        "left": 24,
+        "w": 720,
+        "h": 443,
+        "font": "18px",
+        "lineHeight": "31.5px"
+      },
+      "tags": {
+        "count": 3
+      },
+      "share": {
+        "top": 1731,
+        "left": 24,
+        "w": 720,
+        "h": 44
+      },
+      "author": {
+        "top": 1847,
+        "left": 24,
+        "w": 40,
+        "h": 40,
+        "name": "Quananta Admin"
+      },
+      "related": {
+        "top": 1985,
+        "left": 0,
+        "w": 768,
+        "h": 954,
+        "columns": "344px 344px",
+        "gap": "32px",
+        "count": 3,
+        "linksAligned": false,
+        "cards": [
+          {
+            "top": 2138,
+            "left": 24,
+            "w": 344,
+            "h": 344,
+            "img": {
+              "top": 2138,
+              "left": 24,
+              "w": 344,
+              "h": 194,
+              "ratio": 1.78
+            },
+            "date": "7 Desember 2026",
+            "title": {
+              "top": 2376,
+              "left": 24,
+              "w": 344,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2439,
+              "left": 24,
+              "w": 344,
+              "h": 44
+            }
+          },
+          {
+            "top": 2138,
+            "left": 400,
+            "w": 344,
+            "h": 344,
+            "img": {
+              "top": 2138,
+              "left": 400,
+              "w": 344,
+              "h": 194,
+              "ratio": 1.78
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 2376,
+              "left": 400,
+              "w": 344,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2439,
+              "left": 400,
+              "w": 344,
+              "h": 44
+            }
+          },
+          {
+            "top": 2515,
+            "left": 24,
+            "w": 344,
+            "h": 344,
+            "img": {
+              "top": 2515,
+              "left": 24,
+              "w": 344,
+              "h": 194,
+              "ratio": 1.78
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 2752,
+              "left": 24,
+              "w": 344,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2815,
+              "left": 24,
+              "w": 344,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "cta": {
+        "top": 2939,
+        "left": 0,
+        "w": 768,
+        "h": 370
+      },
+      "navActive": "Semua Wawasan",
+      "footer": {
+        "top": 3309,
+        "left": 0,
+        "w": 768,
+        "h": 1028
+      }
+    },
+    "1024": {
+      "documentHeight": 3876,
+      "overflow": false,
+      "scrollWidth": 1024,
+      "sections": [
+        {
+          "id": "article-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1024,
+          "h": 460
+        },
+        {
+          "id": "cover",
+          "top": 548,
+          "left": 0,
+          "w": 1024,
+          "h": 477
+        },
+        {
+          "id": "article-body",
+          "top": 1025,
+          "left": 0,
+          "w": 1024,
+          "h": 993
+        },
+        {
+          "id": "related-posts",
+          "top": 2018,
+          "left": 0,
+          "w": 1024,
+          "h": 586
+        },
+        {
+          "id": "cta-band",
+          "top": 2604,
+          "left": 0,
+          "w": 1024,
+          "h": 380
+        }
+      ],
+      "h1": {
+        "top": 272,
+        "left": 24,
+        "w": 900,
+        "h": 104,
+        "font": "48px",
+        "lineHeight": "51.84px",
+        "lines": 2
+      },
+      "back": {
+        "top": 200,
+        "left": 24,
+        "w": 124,
+        "h": 44
+      },
+      "meta": {
+        "top": 400,
+        "left": 24,
+        "w": 976,
+        "h": 20,
+        "font": "14px"
+      },
+      "heroRule": {
+        "top": 475,
+        "left": 24,
+        "w": 976,
+        "h": 1
+      },
+      "cover": {
+        "top": 620,
+        "left": 152,
+        "w": 720,
+        "h": 405
+      },
+      "column": {
+        "top": 1073,
+        "left": 152,
+        "w": 720,
+        "h": 849
+      },
+      "lede": {
+        "top": 1073,
+        "left": 152,
+        "w": 720,
+        "h": 64,
+        "font": "20px"
+      },
+      "prose": {
+        "top": 1177,
+        "left": 152,
+        "w": 720,
+        "h": 443,
+        "font": "18px",
+        "lineHeight": "31.5px"
+      },
+      "tags": {
+        "count": 3
+      },
+      "share": {
+        "top": 1765,
+        "left": 152,
+        "w": 720,
+        "h": 44
+      },
+      "author": {
+        "top": 1880,
+        "left": 152,
+        "w": 40,
+        "h": 40,
+        "name": "Quananta Admin"
+      },
+      "related": {
+        "top": 2018,
+        "left": 0,
+        "w": 1024,
+        "h": 586,
+        "columns": "304px 304px 304px",
+        "gap": "32px",
+        "count": 3,
+        "linksAligned": true,
+        "cards": [
+          {
+            "top": 2172,
+            "left": 24,
+            "w": 304,
+            "h": 353,
+            "img": {
+              "top": 2172,
+              "left": 24,
+              "w": 304,
+              "h": 171,
+              "ratio": 1.78
+            },
+            "date": "7 Desember 2026",
+            "title": {
+              "top": 2387,
+              "left": 24,
+              "w": 304,
+              "h": 94,
+              "font": "24px",
+              "lines": 3
+            },
+            "link": {
+              "top": 2480,
+              "left": 24,
+              "w": 304,
+              "h": 44
+            }
+          },
+          {
+            "top": 2172,
+            "left": 360,
+            "w": 304,
+            "h": 353,
+            "img": {
+              "top": 2172,
+              "left": 360,
+              "w": 304,
+              "h": 171,
+              "ratio": 1.78
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 2387,
+              "left": 360,
+              "w": 304,
+              "h": 94,
+              "font": "24px",
+              "lines": 3
+            },
+            "link": {
+              "top": 2480,
+              "left": 360,
+              "w": 304,
+              "h": 44
+            }
+          },
+          {
+            "top": 2172,
+            "left": 696,
+            "w": 304,
+            "h": 353,
+            "img": {
+              "top": 2172,
+              "left": 696,
+              "w": 304,
+              "h": 171,
+              "ratio": 1.78
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 2387,
+              "left": 696,
+              "w": 304,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2480,
+              "left": 696,
+              "w": 304,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "cta": {
+        "top": 2604,
+        "left": 0,
+        "w": 1024,
+        "h": 380
+      },
+      "navActive": "Semua Wawasan",
+      "footer": {
+        "top": 2984,
+        "left": 0,
+        "w": 1024,
+        "h": 891
+      }
+    },
+    "1280": {
+      "documentHeight": 3515,
+      "overflow": false,
+      "scrollWidth": 1280,
+      "sections": [
+        {
+          "id": "article-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1280,
+          "h": 478
+        },
+        {
+          "id": "cover",
+          "top": 566,
+          "left": 0,
+          "w": 1280,
+          "h": 477
+        },
+        {
+          "id": "article-body",
+          "top": 1043,
+          "left": 0,
+          "w": 1280,
+          "h": 993
+        },
+        {
+          "id": "related-posts",
+          "top": 2035,
+          "left": 0,
+          "w": 1280,
+          "h": 594
+        },
+        {
+          "id": "cta-band",
+          "top": 2630,
+          "left": 0,
+          "w": 1280,
+          "h": 380
+        }
+      ],
+      "h1": {
+        "top": 272,
+        "left": 48,
+        "w": 900,
+        "h": 121,
+        "font": "56px",
+        "lineHeight": "60.48px",
+        "lines": 2
+      },
+      "back": {
+        "top": 200,
+        "left": 48,
+        "w": 124,
+        "h": 44
+      },
+      "meta": {
+        "top": 417,
+        "left": 48,
+        "w": 1184,
+        "h": 20,
+        "font": "14px"
+      },
+      "heroRule": {
+        "top": 493,
+        "left": 48,
+        "w": 1184,
+        "h": 1
+      },
+      "cover": {
+        "top": 638,
+        "left": 280,
+        "w": 720,
+        "h": 405
+      },
+      "column": {
+        "top": 1091,
+        "left": 280,
+        "w": 720,
+        "h": 849
+      },
+      "lede": {
+        "top": 1091,
+        "left": 280,
+        "w": 720,
+        "h": 64,
+        "font": "20px"
+      },
+      "prose": {
+        "top": 1195,
+        "left": 280,
+        "w": 720,
+        "h": 443,
+        "font": "18px",
+        "lineHeight": "31.5px"
+      },
+      "tags": {
+        "count": 3
+      },
+      "share": {
+        "top": 1782,
+        "left": 280,
+        "w": 720,
+        "h": 44
+      },
+      "author": {
+        "top": 1897,
+        "left": 280,
+        "w": 40,
+        "h": 40,
+        "name": "Quananta Admin"
+      },
+      "related": {
+        "top": 2035,
+        "left": 0,
+        "w": 1280,
+        "h": 594,
+        "columns": "373.328px 373.328px 373.344px",
+        "gap": "32px",
+        "count": 3,
+        "linksAligned": true,
+        "cards": [
+          {
+            "top": 2189,
+            "left": 48,
+            "w": 373,
+            "h": 361,
+            "img": {
+              "top": 2189,
+              "left": 48,
+              "w": 373,
+              "h": 210,
+              "ratio": 1.78
+            },
+            "date": "7 Desember 2026",
+            "title": {
+              "top": 2443,
+              "left": 48,
+              "w": 373,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2506,
+              "left": 48,
+              "w": 373,
+              "h": 44
+            }
+          },
+          {
+            "top": 2189,
+            "left": 453,
+            "w": 373,
+            "h": 361,
+            "img": {
+              "top": 2189,
+              "left": 453,
+              "w": 373,
+              "h": 210,
+              "ratio": 1.78
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 2443,
+              "left": 453,
+              "w": 373,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2506,
+              "left": 453,
+              "w": 373,
+              "h": 44
+            }
+          },
+          {
+            "top": 2189,
+            "left": 859,
+            "w": 373,
+            "h": 361,
+            "img": {
+              "top": 2189,
+              "left": 859,
+              "w": 373,
+              "h": 210,
+              "ratio": 1.78
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 2443,
+              "left": 859,
+              "w": 373,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2506,
+              "left": 859,
+              "w": 373,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "cta": {
+        "top": 2630,
+        "left": 0,
+        "w": 1280,
+        "h": 380
+      },
+      "navActive": "Semua Wawasan",
+      "footer": {
+        "top": 3009,
+        "left": 0,
+        "w": 1280,
+        "h": 506
+      }
+    },
+    "1440": {
+      "documentHeight": 3515,
+      "overflow": false,
+      "scrollWidth": 1440,
+      "sections": [
+        {
+          "id": "article-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1440,
+          "h": 478
+        },
+        {
+          "id": "cover",
+          "top": 566,
+          "left": 0,
+          "w": 1440,
+          "h": 477
+        },
+        {
+          "id": "article-body",
+          "top": 1043,
+          "left": 0,
+          "w": 1440,
+          "h": 993
+        },
+        {
+          "id": "related-posts",
+          "top": 2035,
+          "left": 0,
+          "w": 1440,
+          "h": 594
+        },
+        {
+          "id": "cta-band",
+          "top": 2630,
+          "left": 0,
+          "w": 1440,
+          "h": 380
+        }
+      ],
+      "h1": {
+        "top": 272,
+        "left": 128,
+        "w": 900,
+        "h": 121,
+        "font": "56px",
+        "lineHeight": "60.48px",
+        "lines": 2
+      },
+      "back": {
+        "top": 200,
+        "left": 128,
+        "w": 124,
+        "h": 44
+      },
+      "meta": {
+        "top": 417,
+        "left": 128,
+        "w": 1184,
+        "h": 20,
+        "font": "14px"
+      },
+      "heroRule": {
+        "top": 493,
+        "left": 128,
+        "w": 1184,
+        "h": 1
+      },
+      "cover": {
+        "top": 638,
+        "left": 360,
+        "w": 720,
+        "h": 405
+      },
+      "column": {
+        "top": 1091,
+        "left": 360,
+        "w": 720,
+        "h": 849
+      },
+      "lede": {
+        "top": 1091,
+        "left": 360,
+        "w": 720,
+        "h": 64,
+        "font": "20px"
+      },
+      "prose": {
+        "top": 1195,
+        "left": 360,
+        "w": 720,
+        "h": 443,
+        "font": "18px",
+        "lineHeight": "31.5px"
+      },
+      "tags": {
+        "count": 3
+      },
+      "share": {
+        "top": 1782,
+        "left": 360,
+        "w": 720,
+        "h": 44
+      },
+      "author": {
+        "top": 1897,
+        "left": 360,
+        "w": 40,
+        "h": 40,
+        "name": "Quananta Admin"
+      },
+      "related": {
+        "top": 2035,
+        "left": 0,
+        "w": 1440,
+        "h": 594,
+        "columns": "373.328px 373.328px 373.344px",
+        "gap": "32px",
+        "count": 3,
+        "linksAligned": true,
+        "cards": [
+          {
+            "top": 2189,
+            "left": 128,
+            "w": 373,
+            "h": 361,
+            "img": {
+              "top": 2189,
+              "left": 128,
+              "w": 373,
+              "h": 210,
+              "ratio": 1.78
+            },
+            "date": "7 Desember 2026",
+            "title": {
+              "top": 2443,
+              "left": 128,
+              "w": 373,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2506,
+              "left": 128,
+              "w": 373,
+              "h": 44
+            }
+          },
+          {
+            "top": 2189,
+            "left": 533,
+            "w": 373,
+            "h": 361,
+            "img": {
+              "top": 2189,
+              "left": 533,
+              "w": 373,
+              "h": 210,
+              "ratio": 1.78
+            },
+            "date": "6 Desember 2026",
+            "title": {
+              "top": 2443,
+              "left": 533,
+              "w": 373,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2506,
+              "left": 533,
+              "w": 373,
+              "h": 44
+            }
+          },
+          {
+            "top": 2189,
+            "left": 939,
+            "w": 373,
+            "h": 361,
+            "img": {
+              "top": 2189,
+              "left": 939,
+              "w": 373,
+              "h": 210,
+              "ratio": 1.78
+            },
+            "date": "5 Desember 2026",
+            "title": {
+              "top": 2443,
+              "left": 939,
+              "w": 373,
+              "h": 62,
+              "font": "24px",
+              "lines": 2
+            },
+            "link": {
+              "top": 2506,
+              "left": 939,
+              "w": 373,
+              "h": 44
+            }
+          }
+        ]
+      },
+      "cta": {
+        "top": 2630,
+        "left": 0,
+        "w": 1440,
+        "h": 380
+      },
+      "navActive": "Semua Wawasan",
+      "footer": {
+        "top": 3009,
+        "left": 0,
+        "w": 1440,
+        "h": 506
+      }
+    }
+  }
+}

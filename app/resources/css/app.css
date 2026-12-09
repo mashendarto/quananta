@@ -242,6 +242,60 @@ body.menu-open {
     margin-bottom: 0;
 }
 
+/* Article body (design/stitch/detail-blog/v1, approved).
+   Content arrives through the "detail" block views, which style headings,
+   lists, figures and dividers themselves. Only the paragraph rhythm and the
+   few inline elements an editor can reach are set here, so the article column
+   reads at 18px/1.75 (1.7 below 768px) with 24px between paragraphs. */
+.article-prose {
+    max-width: 720px;
+}
+
+.article-prose > :first-child {
+    margin-top: 0;
+}
+
+.article-prose > p {
+    margin: 0 0 20px;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+    .article-prose > p {
+        margin-bottom: 24px;
+        line-height: 1.75;
+    }
+}
+
+.article-prose > p:last-child {
+    margin-bottom: 0;
+}
+
+.article-prose a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.article-prose a:hover {
+    color: var(--color-gold-text);
+    text-decoration-color: var(--color-gold-text);
+}
+
+.article-prose strong {
+    font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+    .article-prose a:hover {
+        color: var(--color-gold);
+        text-decoration-color: var(--color-gold);
+    }
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
     *,

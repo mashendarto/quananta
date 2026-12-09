@@ -7,7 +7,8 @@
         "/case-studies",
         "/case-studies/case-study-1",
         "/team",
-        "/about"
+        "/about",
+        "/blog/membaca-siklus-suku-bunga-pembiayaan"
     ],
     "runs": 3,
     "strict": true,
@@ -33,6 +34,10 @@
         },
         "/case-studies/case-study-1": {
             "total-byte-weight": 500000
+        },
+        "/blog/membaca-siklus-suku-bunga-pembiayaan": {
+            "largest-contentful-paint": 3000,
+            "total-byte-weight": 400000
         }
     }
 }

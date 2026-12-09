@@ -475,7 +475,7 @@ class PublicPageController extends Controller
             abort(404);
         }
 
-        $renderedContent = app(BlockRenderer::class)->render(Translations::unwrap($post->getTranslations('content')) ?? []);
+        $renderedContent = app(BlockRenderer::class)->render(Translations::unwrap($post->getTranslations('content')) ?? [], 'detail');
 
         // ponytail: relasi dihitung di memori; ganti query jsonb bila volume membesar.
         $postTags = $post->tags ?? [];

@@ -196,18 +196,35 @@ tanpa foto utama (story mulai dari prosa); konten kosong ("Belum ada konten.").
 
 ## 9. Detail — Artikel `/blog/{slug}`
 
+**Status: diport** (template detail artikel). Sumber:
+`design/stitch/detail-blog/v1` (disetujui 4,58) → `public/blog/show.blade.php`.
+
 | # | `data-section` | Status | Slot |
 |---|---|---|---|
-| 0 | `breadcrumbs` | WAJIB | Beranda → Blog → judul |
-| 1 | `article-hero` | WAJIB | tautan kembali, H1, penulis, tanggal terbit |
-| 2 | `cover` | KONDISIONAL | gambar 16:9, lebar baca, `fetchpriority="high"` |
-| 3 | `article-body` | WAJIB | excerpt sebagai lede, konten prose, daftar tag, share LinkedIn + X, kartu penulis |
-| 4 | `related-posts` | KONDISIONAL | H2 "Artikel Terkait", 3 kartu (16:9) |
-| 5 | `cta-band` | WAJIB | H2, subjudul, tombol |
+| 0 | `breadcrumbs` | WAJIB | Beranda → Blog → judul (JSON-LD BreadcrumbList + remah terlihat, `aria-current="page"` di judul) |
+| 1 | `article-hero` | WAJIB | remah, tautan kembali, H1, "Oleh {nama}", "Dipublikasikan {tanggal}", garis rambut. Tanpa gambar |
+| 2 | `cover` | KONDISIONAL | 16:9 di dalam lebar baca 720 px (bukan full-bleed), `srcset` `card` 800 + `hero` 1600, `sizes` 720 px, preload dari `<head>` + `fetchpriority="high"`; hilang tanpa `featured_image` |
+| 3 | `article-body` | WAJIB | excerpt sebagai lede 20 px (18 px di ponsel), prosa 18 px dari blok `text` varian `detail`, tag sebagai tautan teks `#tag`, share LinkedIn + X, kartu penulis monogram |
+| 4 | `related-posts` | KONDISIONAL | H2 "Artikel Terkait", 3 kartu 16:9 (3 kolom ≥1024, 2 kolom 768, 1 kolom di bawahnya), kartu flex + `mt-auto` supaya "Baca →" sejajar |
+| 5 | `cta-band` | WAJIB | band penutup yang sama dengan semua halaman |
 
-State: tanpa cover, tanpa tag, tanpa penulis, konten kosong.
-Catatan: ini satu-satunya template dengan **lebar baca sempit** (maks. ~720 px)
-untuk body; jangan dibuat full-width.
+Deviasi tercatat: penulis memakai `users.name`; afiliasi dibaca defensif
+`data_get($post->author, 'job_title') ?: __('site.blog.author_affiliation')`
+karena belum ada kolom jabatan atau layar admin pengguna. Tag, share, dan kartu
+penulis tidak dirender bila datanya kosong.
+
+Tipografi ponsel: H1 `clamp(26px, 10vw − 8px, 36px)` sehingga 390 px = 31 px dan
+360 px = 28 px, keduanya tiga baris tanpa baris yatim (diukur, bukan ditebak);
+≥768 px memakai tangga 40/48/56. Blok B dijalankan langsung di Blade (meta
+bertumpuk 8 px, lede 18 px, padding body 32/64, H2 terkait 26 px, judul kartu
+22 px, jarak tag 12 px, prose 18/1.7).
+
+Catatan: ini satu-satunya template dengan **lebar baca sempit** (maks. 720 px)
+untuk body; jangan dibuat full-width. Prosa memakai CSS `.article-prose` di
+`resources/css/app.css` karena plugin Tailwind Typography tidak terpasang.
+Lighthouse: perf 95 / LCP 2791 ms / CLS 0 pada build ber-gzip; override hanya
+LCP 3000 ms dan byte 400 kB (cover 16:9 + tiga kartu terkait), lihat
+`app/tools/perf/README.md`.
 
 ---
 
