@@ -1,0 +1,130 @@
+{
+  "390": {
+    "viewport": 390,
+    "scrollWidth": 390,
+    "charsPerLine": 33.1,
+    "proseWidth": 342,
+    "proseCss": {
+      "font": "22px",
+      "maxWidth": "none"
+    },
+    "cards": 3,
+    "card": {
+      "l": 24,
+      "w": 342,
+      "h": 455
+    },
+    "cardGap": -342,
+    "cardTitleFont": "24px",
+    "cardMetaFont": "12px",
+    "cardCtaFont": "15px",
+    "imgRatio": 1.5,
+    "railDividers": [
+      {
+        "l": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none"
+      }
+    ],
+    "railCtaDisplay": "none",
+    "heroRule": true,
+    "over": []
+  },
+  "768": {
+    "viewport": 768,
+    "scrollWidth": 768,
+    "charsPerLine": 62.6,
+    "proseWidth": 720,
+    "proseCss": {
+      "font": "22px",
+      "maxWidth": "none"
+    },
+    "cards": 3,
+    "card": {
+      "l": 24,
+      "w": 344,
+      "h": 456
+    },
+    "cardGap": 32,
+    "cardTitleFont": "24px",
+    "cardMetaFont": "12px",
+    "cardCtaFont": "15px",
+    "imgRatio": 1.5,
+    "railDividers": [
+      {
+        "l": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none"
+      }
+    ],
+    "railCtaDisplay": "none",
+    "heroRule": true,
+    "over": []
+  },
+  "1024": {
+    "viewport": 1024,
+    "scrollWidth": 1024,
+    "charsPerLine": 62.6,
+    "proseWidth": 635,
+    "proseCss": {
+      "font": "22px",
+      "maxWidth": "none"
+    },
+    "cards": 3,
+    "card": {
+      "l": 24,
+      "w": 304,
+      "h": 429
+    },
+    "cardGap": 32,
+    "cardTitleFont": "24px",
+    "cardMetaFont": "12px",
+    "cardCtaFont": "15px",
+    "imgRatio": 1.5,
+    "railDividers": [
+      {
+        "l": 24,
+        "w": 293,
+        "h": 1,
+        "display": "block"
+      }
+    ],
+    "railCtaDisplay": "flex",
+    "heroRule": true,
+    "over": []
+  },
+  "1440": {
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "charsPerLine": 70.4,
+    "proseWidth": 773,
+    "proseCss": {
+      "font": "22px",
+      "maxWidth": "none"
+    },
+    "cards": 3,
+    "card": {
+      "l": 128,
+      "w": 373,
+      "h": 452
+    },
+    "cardGap": 32,
+    "cardTitleFont": "24px",
+    "cardMetaFont": "12px",
+    "cardCtaFont": "15px",
+    "imgRatio": 1.5,
+    "railDividers": [
+      {
+        "l": 128,
+        "w": 363,
+        "h": 1,
+        "display": "block"
+      }
+    ],
+    "railCtaDisplay": "flex",
+    "heroRule": true,
+    "over": []
+  }
+}

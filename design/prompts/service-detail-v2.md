@@ -104,7 +104,7 @@ these blocks, in this order, with nothing added before, between or after:
   [ul] "Pemetaan dan uji kelayakan struktur" / "Penataan komposisi modal dan
       jaminan" / "Pendampingan hingga financial close"
 
-That is the entire body: three paragraphs, one H2, one paragraph, one list of three
+That is the entire body: two paragraphs, one H2, one paragraph, one list of three
 items. No closing paragraph, no link at the end, no horizontal rule, no intro
 sentence, no numbering. Do not paraphrase, shorten, lengthen or "improve" any of it.
 
@@ -167,7 +167,7 @@ Saya ukur ulang dengan `measure.mjs` + `measure-2.mjs` di
 `design/stitch/detail-service/v1/`, lalu menulis `score-b.md`. Yang diperiksa
 kembali secara eksplisit: `scrollWidth` di 390/360, karakter per baris (target
 68, tidak lebih), lebar kolom prosa (773 px), ukuran standfirst, kelima label copy,
-dan jumlah blok badan (harus tepat 3 paragraf + 1 H2 + 1 paragraf + 3 butir).
+dan jumlah blok badan (harus tepat 2 paragraf + 1 H2 + 1 paragraf + 3 butir).
 
 ## Checklist cepat sebelum kirim
 
