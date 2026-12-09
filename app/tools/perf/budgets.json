@@ -32,6 +32,10 @@
             "largest-contentful-paint": 3000,
             "total-byte-weight": 400000
         },
+        "/blog": {
+            "largest-contentful-paint": 3000,
+            "total-byte-weight": 400000
+        },
         "/case-studies/case-study-1": {
             "total-byte-weight": 500000
         },

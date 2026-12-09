@@ -181,6 +181,7 @@ return [
     ],
     'blog' => [
         'title' => 'Terbaru dari Blog',
+        'index_title' => 'Wawasan',
         'subtitle' => 'Wawasan tentang pembiayaan terstruktur, perbankan, dan pertumbuhan bisnis.',
         'featured' => 'Artikel Unggulan',
         'all_posts' => 'Semua Artikel',
@@ -193,6 +194,9 @@ return [
         'published_on' => 'Dipublikasikan :date',
         'related_posts' => 'Artikel Terkait',
         'author_affiliation' => 'Quananta',
+        'pagination_label' => 'Paginasi wawasan',
+        'pagination_previous' => 'Sebelumnya',
+        'pagination_next' => 'Berikutnya',
         'rss' => 'RSS',
     ],
     'about' => [

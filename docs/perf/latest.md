@@ -1,10 +1,10 @@
 # Lighthouse baseline
 
-Run: 2026-12-09T16:18:51Z
+Run: 2026-12-09T22:02:12Z
 
 | | |
 |---|---|
-| Base URL | `http://127.0.0.1:56259` |
+| Base URL | `http://127.0.0.1:62178` |
 | Lighthouse | 13.0.1 |
 | Chrome | auto-detected |
 | Node | v26.13.1 |
@@ -16,15 +16,15 @@ Run: 2026-12-09T16:18:51Z
 
 | Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests | Failed audits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | 97 | 100 | 100 | 100 | 2423 ms | 0.000 | 0 ms | 236 kB | 11 | — |
-| `/services` | 97 | 100 | 100 | 100 | 2447 ms | 0.000 | 0 ms | 239 kB | 10 | — |
-| `/service/structured-project-financing` | 97 | 100 | 100 | 100 | 2424 ms | 0.000 | 0 ms | 441 kB | 13 | — |
-| `/blog` | 96 | 100 | 100 | 100 | 2641 ms | 0.000 | 0 ms | 323 kB | 13 | — |
-| `/case-studies` | 94 | 100 | 100 | 100 | 2898 ms | 0.000 | 0 ms | 343 kB | 13 | — |
-| `/case-studies/case-study-1` | 97 | 100 | 100 | 100 | 2424 ms | 0.000 | 0 ms | 413 kB | 13 | — |
-| `/team` | 99 | 100 | 100 | 100 | 1973 ms | 0.000 | 0 ms | 199 kB | 9 | — |
-| `/about` | 99 | 100 | 100 | 100 | 1972 ms | 0.000 | 0 ms | 199 kB | 9 | — |
-| `/blog/membaca-siklus-suku-bunga-pembiayaan` | 95 | 100 | 100 | 100 | 2792 ms | 0.000 | 0 ms | 336 kB | 14 | — |
+| `/` | 97 | 100 | 100 | 100 | 2419 ms | 0.000 | 0 ms | 237 kB | 11 | — |
+| `/services` | 98 | 100 | 100 | 100 | 2298 ms | 0.000 | 0 ms | 240 kB | 10 | — |
+| `/service/structured-project-financing` | 97 | 100 | 100 | 100 | 2417 ms | 0.000 | 0 ms | 441 kB | 13 | — |
+| `/blog` | 96 | 100 | 100 | 100 | 2641 ms | 0.000 | 0 ms | 302 kB | 14 | — |
+| `/case-studies` | 95 | 100 | 100 | 100 | 2887 ms | 0.000 | 0 ms | 343 kB | 13 | — |
+| `/case-studies/case-study-1` | 97 | 100 | 100 | 100 | 2416 ms | 0.000 | 0 ms | 413 kB | 13 | — |
+| `/team` | 99 | 100 | 100 | 100 | 1969 ms | 0.000 | 0 ms | 199 kB | 9 | — |
+| `/about` | 99 | 100 | 100 | 100 | 1968 ms | 0.000 | 0 ms | 199 kB | 9 | — |
+| `/blog/membaca-siklus-suku-bunga-pembiayaan` | 95 | 100 | 100 | 100 | 2793 ms | 0.000 | 0 ms | 336 kB | 14 | — |
 
 ## Budgets
 
@@ -40,10 +40,7 @@ Run: 2026-12-09T16:18:51Z
 | cumulative-layout-shift | 0.050 |
 | total-byte-weight | 244 kB |
 
-## Violations
-
-- `/blog` — **largest-contentful-paint** 2641 ms (limit 2500 ms)
-- `/blog` — **total-byte-weight** 323 kB (limit 244 kB)
+**Result: every page is inside budget and every audit passes.**
 
 ## LCP element
 

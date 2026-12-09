@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Image\Enums\Constraint;
+use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -88,6 +89,17 @@ class BlogPost extends Model implements HasMedia
             ->width(800, [Constraint::PreserveAspectRatio, Constraint::DoNotUpsize])
             ->format('webp')
             ->quality(82);
+
+        // The Wawasan listing renders 16:9 frames (featured 840×473, grid cards
+        // 400×225). A 640×360 crop at quality 65 is still 1.6x the 400px card
+        // and lands near 20 kB; the 3:2 'card' would ship pixels the 16:9 slot
+        // discards. Falls back to 'card' for media uploaded before this existed.
+        $this->addMediaConversion('card-wide')
+            ->performOnCollections('featured_image')
+            ->nonQueued()
+            ->fit(Fit::Crop, 640, 360)
+            ->format('webp')
+            ->quality(65);
 
         $this->addMediaConversion('hero')
             ->performOnCollections('featured_image')

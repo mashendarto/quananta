@@ -101,11 +101,11 @@ test('the team page points at the webp avatar, not the original', function () {
         ->assertSee($avatarUrl);
 });
 
-test('the blog listing points at the webp card conversion', function () {
+test('the blog listing points at the 16:9 card crop', function () {
     Storage::fake('public');
 
-    // The newest post is rendered as the hero, so this one has to be older to
-    // appear in the card grid where the card conversion is used.
+    // The newest post is rendered as the featured block, so this one has to be
+    // older to appear in the 16:9 card grid.
     $post = BlogPost::factory()->published()->create([
         'title' => 'Artikel Kartu WebP',
         'published_at' => now()->subDay(),
@@ -115,9 +115,16 @@ test('the blog listing points at the webp card conversion', function () {
 
     BlogPost::factory()->published()->create(['published_at' => now()]);
 
-    $cardUrl = $post->firstMediaUrl('featured_image', 'card');
+    $media = $post->getFirstMedia('featured_image');
+    $cardUrl = $media->getAvailableUrl(['card-wide']);
 
-    expect($cardUrl)->toContain('card')->toContain('.webp');
+    expect($cardUrl)->toContain('card-wide')->toContain('.webp');
+
+    // The grid slot is 16:9, so the file is pre-cropped instead of shipping the
+    // 3:2 'card' and letting the browser throw away a quarter of it.
+    $size = getimagesize($media->getPath('card-wide'));
+
+    expect([$size[0], $size[1]])->toBe([640, 360]);
 
     $this->get(route('blog'))
         ->assertOk()

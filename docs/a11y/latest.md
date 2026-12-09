@@ -1,10 +1,10 @@
 # Accessibility audit
 
-Run: 2026-12-09T16:13:34Z
+Run: 2026-12-09T22:02:06Z
 
 | | |
 |---|---|
-| Base URL | `http://127.0.0.1:55019` |
+| Base URL | `http://127.0.0.1:62056` |
 | axe-core | 4.14.1 |
 | Pages | 40 (from /sitemap.xml) |
 | Rules | full axe rule set, colour-contrast excluded (guarded by the Lighthouse budget) |
