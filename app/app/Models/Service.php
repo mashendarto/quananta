@@ -84,13 +84,11 @@ class Service extends Model
      */
     public function contentBlocks(): array
     {
-        $raw = $this->full_content;
+        // full_content is cast to array and translated by Spatie, so the
+        // attribute is always a decoded array here — never a JSON string.
+        $raw = $this->full_content ?? [];
 
-        if (is_string($raw)) {
-            $raw = json_decode($raw, true) ?: [];
-        }
-
-        return collect(is_array($raw) ? $raw : [])
+        return collect($raw)
             ->filter(fn ($block) => is_array($block) && is_string($block['type'] ?? null) && $block['type'] !== '')
             ->values()
             ->map(fn (array $block) => [
