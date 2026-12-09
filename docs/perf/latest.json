@@ -1,11 +1,11 @@
 {
-  "stamp": "2026-12-09T05:15:55Z",
+  "stamp": "2026-12-09T12:00:38Z",
   "environment": {
-    "baseUrl": "http://127.0.0.1:57519",
+    "baseUrl": "http://127.0.0.1:53991",
     "lighthouse": "13.0.1",
     "chrome": "auto-detected",
     "node": "v26.13.1",
-    "runs": 3,
+    "runs": 1,
     "relax": 0,
     "strict": true
   },
@@ -24,18 +24,18 @@
     {
       "path": "/",
       "scores": {
-        "performance": 97,
+        "performance": 98,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1675.814,
-        "largest-contentful-paint": 2425.8140000000003,
-        "total-blocking-time": 0,
+        "first-contentful-paint": 1668.918,
+        "largest-contentful-paint": 2268.918,
+        "total-blocking-time": 14,
         "cumulative-layout-shift": 0,
-        "speed-index": 1675.814,
-        "total-byte-weight": 240996
+        "speed-index": 1668.918,
+        "total-byte-weight": 241555
       },
       "requests": 11,
       "lcpElement": {
@@ -44,12 +44,12 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 116.10800000000017,
-        "largest-contentful-paint": 266.1080000000002,
-        "total-blocking-time": 11,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 116.10800000000017,
-        "total-byte-weight": 1
+        "speed-index": 0,
+        "total-byte-weight": 0
       }
     },
     {
@@ -61,12 +61,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1521.602,
-        "largest-contentful-paint": 2444.109,
+        "first-contentful-paint": 1518.574,
+        "largest-contentful-paint": 2441.574,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1521.602,
-        "total-byte-weight": 244134
+        "speed-index": 1518.574,
+        "total-byte-weight": 244657
       },
       "requests": 10,
       "lcpElement": {
@@ -75,12 +75,43 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 2.0900000000001455,
-        "largest-contentful-paint": 4.583000000000084,
-        "total-blocking-time": 1,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 2.0900000000001455,
-        "total-byte-weight": 3
+        "speed-index": 0,
+        "total-byte-weight": 0
+      }
+    },
+    {
+      "path": "/service/structured-project-financing",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1676.67,
+        "largest-contentful-paint": 2351.67,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1676.67,
+        "total-byte-weight": 450497
+      },
+      "requests": 13,
+      "lcpElement": {
+        "selector": "div.mx-auto > div.grid > div.min-[769px]:col-span-8 > p.max-w-[58ch]",
+        "label": "Kombinasi utang, ekuitas, dan modal mezzanine untuk proyek berskala kompleks."
+      },
+      "failures": [],
+      "spread": {
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 0,
+        "total-byte-weight": 0
       }
     },
     {
@@ -92,12 +123,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1526.3160000000003,
-        "largest-contentful-paint": 1976.3160000000003,
+        "first-contentful-paint": 1521.792,
+        "largest-contentful-paint": 1971.792,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1526.3160000000003,
-        "total-byte-weight": 202993
+        "speed-index": 1521.792,
+        "total-byte-weight": 203522
       },
       "requests": 9,
       "lcpElement": {
@@ -106,42 +137,42 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 5.440000000000055,
-        "largest-contentful-paint": 5.440000000000055,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 5.440000000000055,
+        "speed-index": 0,
         "total-byte-weight": 0
       }
     },
     {
       "path": "/case-studies",
       "scores": {
-        "performance": 99,
+        "performance": 92,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1523.2379999999998,
-        "largest-contentful-paint": 1994.366,
+        "first-contentful-paint": 1519.098,
+        "largest-contentful-paint": 3319.098,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1523.2379999999998,
-        "total-byte-weight": 202386
+        "speed-index": 1519.098,
+        "total-byte-weight": 437094
       },
-      "requests": 9,
+      "requests": 12,
       "lcpElement": {
-        "selector": "div.grid > div.bg-slate-50 > div.p-6 > p.text-slate-600",
-        "label": "Menata ulang struktur utang korporasi manufaktur nasional untuk memperpanjang t…"
+        "selector": "div.max-w-7xl > div.grid > div.bg-slate-50 > img.w-full",
+        "label": "Restrukturisasi Utang Korporasi"
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 5.326000000000022,
-        "largest-contentful-paint": 2.6979999999998654,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 5.326000000000022,
+        "speed-index": 0,
         "total-byte-weight": 0
       }
     },
@@ -154,12 +185,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1524.4739999999997,
-        "largest-contentful-paint": 1974.4739999999997,
+        "first-contentful-paint": 1523.648,
+        "largest-contentful-paint": 1973.648,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1524.4739999999997,
-        "total-byte-weight": 202796
+        "speed-index": 1523.648,
+        "total-byte-weight": 203325
       },
       "requests": 9,
       "lcpElement": {
@@ -168,11 +199,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 1.2460000000000946,
-        "largest-contentful-paint": 1.2460000000000946,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1.2460000000000946,
+        "speed-index": 0,
         "total-byte-weight": 0
       }
     },
@@ -185,12 +216,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1523.226,
-        "largest-contentful-paint": 1990.828,
+        "first-contentful-paint": 1520.668,
+        "largest-contentful-paint": 1970.668,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1523.226,
-        "total-byte-weight": 202741
+        "speed-index": 1520.668,
+        "total-byte-weight": 203271
       },
       "requests": 9,
       "lcpElement": {
@@ -199,15 +230,44 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 19.639999999999873,
-        "largest-contentful-paint": 147.962,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 19.639999999999873,
+        "speed-index": 0,
         "total-byte-weight": 0
       }
     }
   ],
-  "violations": [],
+  "violations": [
+    {
+      "metric": "total-byte-weight",
+      "actual": 450497,
+      "limit": 250000,
+      "unit": "bytes",
+      "path": "/service/structured-project-financing"
+    },
+    {
+      "metric": "performance",
+      "actual": 92,
+      "limit": 95,
+      "unit": "score",
+      "path": "/case-studies"
+    },
+    {
+      "metric": "largest-contentful-paint",
+      "actual": 3319.098,
+      "limit": 2500,
+      "unit": "ms",
+      "path": "/case-studies"
+    },
+    {
+      "metric": "total-byte-weight",
+      "actual": 437094,
+      "limit": 250000,
+      "unit": "bytes",
+      "path": "/case-studies"
+    }
+  ],
   "strictFailures": []
 }

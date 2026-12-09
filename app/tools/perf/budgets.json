@@ -1,5 +1,13 @@
 {
-    "pages": ["/", "/services", "/blog", "/case-studies", "/team", "/about"],
+    "pages": [
+        "/",
+        "/services",
+        "/service/structured-project-financing",
+        "/blog",
+        "/case-studies",
+        "/team",
+        "/about"
+    ],
     "runs": 3,
     "strict": true,
     "budgets": {

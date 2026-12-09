@@ -180,6 +180,48 @@ body.menu-open {
     top: 1rem;
 }
 
+/* Service detail prose (design/stitch/detail-service/v3, approved).
+   The block views render bare <p>/<h2>/<ul> with their own utilities, but the
+   detail template owns the type scale so all six service pages stay identical.
+   These rules are intentionally unlayered: they must win over the utilities
+   the shared block views ship, and they only touch what the template needs.
+   The lead paragraph applies only when the body opens with prose, which is
+   exactly what :first-child expresses — a heading first means no standfirst. */
+.detail-prose > p,
+.detail-prose > ul > li {
+    font-size: 18px;
+}
+
+@media (min-width: 64.0625rem) {
+    .detail-prose > p,
+    .detail-prose > ul > li {
+        font-size: 19px;
+    }
+}
+
+.detail-prose > h2 {
+    font-size: 24px;
+}
+
+@media (min-width: 64.0625rem) {
+    .detail-prose > h2 {
+        font-size: 30px;
+    }
+}
+
+.detail-prose > p:first-child {
+    margin-bottom: 32px;
+    font-size: 22px;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+}
+
+@media (prefers-color-scheme: dark) {
+    .detail-prose > p:first-child {
+        color: var(--color-footer-text);
+    }
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
     *,

@@ -82,7 +82,7 @@
             Belum ada blok untuk dipratinjau.
         </div>
 
-        <div class="preview-canvas max-h-[600px] overflow-y-auto" x-html="previewHtml"></div>
+        <div class="preview-canvas detail-prose max-h-[600px] overflow-y-auto" x-html="previewHtml"></div>
     </div>
 
     {{-- Block list --}}

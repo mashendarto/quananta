@@ -133,15 +133,24 @@ Tidak ada sidebar. Perbedaan dengan template blog index harus dipertahankan.
 
 ## 7. Detail — Layanan `/service/{slug}`
 
+**Status: diport** (template 4/8, berlaku untuk keenam halaman layanan).
+Sumber: `design/stitch/detail-service/v3` (disetujui 4,56) →
+`public/services/show.blade.php`.
+
 | # | `data-section` | Status | Slot |
 |---|---|---|---|
-| 0 | `breadcrumbs` | WAJIB | Beranda → Layanan → judul |
-| 1 | `detail-hero` | WAJIB | tautan kembali, H1, deskripsi singkat, CTA "Konsultasi Gratis", share LinkedIn + X |
-| 2 | `rich-content` | WAJIB | konten HTML dari CMS (prose) |
-| 3 | `related-case-studies` | KONDISIONAL | H2 "Studi Kasus Terkait", 3 kartu (gambar 3:2, judul, ringkasan, tautan) |
-| 4 | `cta-band` | WAJIB | H2, subjudul, tombol |
+| 0 | `breadcrumbs` | WAJIB | Beranda → Layanan → judul (JSON-LD BreadcrumbList + remah terlihat, `aria-current="page"` di item terakhir) |
+| 1 | `detail-hero` | WAJIB | remah, tautan kembali, H1, deskripsi singkat. Tanpa tombol, tanpa gambar — H1 adalah elemen LCP |
+| 2 | `rich-content` | WAJIB | dua kolom 4/8: rail kiri sticky (label "Bagikan" + LinkedIn/X + garis rambut + CTA "Konsultasi Gratis" + tautan kembali), prosa kanan dari CMS |
+| 3 | `related-case-studies` | KONDISIONAL | H2 "Studi Kasus Terkait", 3 kartu (gambar 3:2, "Klien: …", judul, ringkasan 2 baris, "Lihat detail") |
+| 4 | `cta-band` | WAJIB | H2, subjudul, tombol "Konsultasi Gratis" |
 
-State: konten kosong ("Belum ada konten."), tanpa studi kasus terkait.
+Deviasi tercatat: slot CTA + share pindah dari hero ke rail (disetujui pengguna).
+Di ≤768 rail menjadi satu baris (share kiri, kembali kanan) dan CTA rail
+disembunyikan karena CTA band di bawah membawa aksi yang sama.
+
+State: konten kosong ("Belum ada konten."), tanpa studi kasus terkait (section 3
+tidak dirender).
 
 ---
 

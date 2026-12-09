@@ -1,0 +1,297 @@
+{
+  "360": {
+    "standfirst": {
+      "font": "22px",
+      "lh": "35.2px",
+      "color": "rgb(26, 37, 66)",
+      "cls": "",
+      "chars": 224,
+      "lines": 8,
+      "cpl": 28,
+      "w": 312
+    },
+    "second": {
+      "font": "18px",
+      "color": "rgb(15, 23, 42)",
+      "chars": 198,
+      "lines": 6,
+      "cpl": 33,
+      "w": 312
+    },
+    "h1": "36px",
+    "bandH2": "30px",
+    "rail": {
+      "w": 312,
+      "borderTop": "1px",
+      "gridCol": "1 / -1"
+    },
+    "dividers": 1,
+    "backLinks": [
+      "Layanan",
+      "← Kembali ke layanan",
+      "← Kembali ke layanan"
+    ],
+    "share": [
+      {
+        "tag": "A",
+        "text": "LinkedIn",
+        "aria": "Bagikan di LinkedIn"
+      },
+      {
+        "tag": "A",
+        "text": "X",
+        "aria": "Bagikan di X"
+      }
+    ],
+    "cardMeta": "Klien: PT Nusantara Manufaktur",
+    "cardSum": "Ringkasan hasil dan konteks proyek, maksimal dua baris.",
+    "cardCta": "Lihat detail →",
+    "h2": [
+      "Cakupan"
+    ],
+    "list": [
+      "Pemetaan dan uji kelayakan struktur",
+      "Penataan komposisi modal dan jaminan",
+      "Pendampingan hingga financial close"
+    ],
+    "scrollWidth": 360,
+    "footerPad": "80px",
+    "bodyFont": "Figtree, system-ui, -apple-system, sans-serif"
+  },
+  "390": {
+    "standfirst": {
+      "font": "22px",
+      "lh": "35.2px",
+      "color": "rgb(26, 37, 66)",
+      "cls": "",
+      "chars": 224,
+      "lines": 8,
+      "cpl": 28,
+      "w": 342
+    },
+    "second": {
+      "font": "18px",
+      "color": "rgb(15, 23, 42)",
+      "chars": 198,
+      "lines": 5,
+      "cpl": 39.6,
+      "w": 342
+    },
+    "h1": "36px",
+    "bandH2": "30px",
+    "rail": {
+      "w": 342,
+      "borderTop": "1px",
+      "gridCol": "1 / -1"
+    },
+    "dividers": 1,
+    "backLinks": [
+      "Layanan",
+      "← Kembali ke layanan",
+      "← Kembali ke layanan"
+    ],
+    "share": [
+      {
+        "tag": "A",
+        "text": "LinkedIn",
+        "aria": "Bagikan di LinkedIn"
+      },
+      {
+        "tag": "A",
+        "text": "X",
+        "aria": "Bagikan di X"
+      }
+    ],
+    "cardMeta": "Klien: PT Nusantara Manufaktur",
+    "cardSum": "Ringkasan hasil dan konteks proyek, maksimal dua baris.",
+    "cardCta": "Lihat detail →",
+    "h2": [
+      "Cakupan"
+    ],
+    "list": [
+      "Pemetaan dan uji kelayakan struktur",
+      "Penataan komposisi modal dan jaminan",
+      "Pendampingan hingga financial close"
+    ],
+    "scrollWidth": 390,
+    "footerPad": "80px",
+    "bodyFont": "Figtree, system-ui, -apple-system, sans-serif"
+  },
+  "768": {
+    "standfirst": {
+      "font": "22px",
+      "lh": "35.2px",
+      "color": "rgb(26, 37, 66)",
+      "cls": "",
+      "chars": 224,
+      "lines": 4,
+      "cpl": 56,
+      "w": 720
+    },
+    "second": {
+      "font": "18px",
+      "color": "rgb(15, 23, 42)",
+      "chars": 198,
+      "lines": 3,
+      "cpl": 66,
+      "w": 720
+    },
+    "h1": "40px",
+    "bandH2": "30px",
+    "rail": {
+      "w": 720,
+      "borderTop": "1px",
+      "gridCol": "1 / -1"
+    },
+    "dividers": 1,
+    "backLinks": [
+      "Layanan",
+      "← Kembali ke layanan",
+      "← Kembali ke layanan"
+    ],
+    "share": [
+      {
+        "tag": "A",
+        "text": "LinkedIn",
+        "aria": "Bagikan di LinkedIn"
+      },
+      {
+        "tag": "A",
+        "text": "X",
+        "aria": "Bagikan di X"
+      }
+    ],
+    "cardMeta": "Klien: PT Nusantara Manufaktur",
+    "cardSum": "Ringkasan hasil dan konteks proyek, maksimal dua baris.",
+    "cardCta": "Lihat detail →",
+    "h2": [
+      "Cakupan"
+    ],
+    "list": [
+      "Pemetaan dan uji kelayakan struktur",
+      "Penataan komposisi modal dan jaminan",
+      "Pendampingan hingga financial close"
+    ],
+    "scrollWidth": 768,
+    "footerPad": "80px",
+    "bodyFont": "Figtree, system-ui, -apple-system, sans-serif"
+  },
+  "1024": {
+    "standfirst": {
+      "font": "22px",
+      "lh": "35.2px",
+      "color": "rgb(26, 37, 66)",
+      "cls": "",
+      "chars": 224,
+      "lines": 4,
+      "cpl": 56,
+      "w": 635
+    },
+    "second": {
+      "font": "18px",
+      "color": "rgb(15, 23, 42)",
+      "chars": 198,
+      "lines": 3,
+      "cpl": 66,
+      "w": 635
+    },
+    "h1": "48px",
+    "bandH2": "40px",
+    "rail": {
+      "w": 293,
+      "borderTop": "1px",
+      "gridCol": "1 / span 4"
+    },
+    "dividers": 1,
+    "backLinks": [
+      "Layanan",
+      "← Kembali ke layanan",
+      "← Kembali ke layanan"
+    ],
+    "share": [
+      {
+        "tag": "A",
+        "text": "LinkedIn",
+        "aria": "Bagikan di LinkedIn"
+      },
+      {
+        "tag": "A",
+        "text": "X",
+        "aria": "Bagikan di X"
+      }
+    ],
+    "cardMeta": "Klien: PT Nusantara Manufaktur",
+    "cardSum": "Ringkasan hasil dan konteks proyek, maksimal dua baris.",
+    "cardCta": "Lihat detail →",
+    "h2": [
+      "Cakupan"
+    ],
+    "list": [
+      "Pemetaan dan uji kelayakan struktur",
+      "Penataan komposisi modal dan jaminan",
+      "Pendampingan hingga financial close"
+    ],
+    "scrollWidth": 1024,
+    "footerPad": "80px",
+    "bodyFont": "Figtree, system-ui, -apple-system, sans-serif"
+  },
+  "1440": {
+    "standfirst": {
+      "font": "22px",
+      "lh": "35.2px",
+      "color": "rgb(26, 37, 66)",
+      "cls": "",
+      "chars": 224,
+      "lines": 3,
+      "cpl": 74.7,
+      "w": 773
+    },
+    "second": {
+      "font": "19px",
+      "color": "rgb(15, 23, 42)",
+      "chars": 198,
+      "lines": 3,
+      "cpl": 66,
+      "w": 773
+    },
+    "h1": "56px",
+    "bandH2": "40px",
+    "rail": {
+      "w": 363,
+      "borderTop": "1px",
+      "gridCol": "1 / span 4"
+    },
+    "dividers": 1,
+    "backLinks": [
+      "Layanan",
+      "← Kembali ke layanan",
+      "← Kembali ke layanan"
+    ],
+    "share": [
+      {
+        "tag": "A",
+        "text": "LinkedIn",
+        "aria": "Bagikan di LinkedIn"
+      },
+      {
+        "tag": "A",
+        "text": "X",
+        "aria": "Bagikan di X"
+      }
+    ],
+    "cardMeta": "Klien: PT Nusantara Manufaktur",
+    "cardSum": "Ringkasan hasil dan konteks proyek, maksimal dua baris.",
+    "cardCta": "Lihat detail →",
+    "h2": [
+      "Cakupan"
+    ],
+    "list": [
+      "Pemetaan dan uji kelayakan struktur",
+      "Penataan komposisi modal dan jaminan",
+      "Pendampingan hingga financial close"
+    ],
+    "scrollWidth": 1440,
+    "footerPad": "80px",
+    "bodyFont": "Figtree, system-ui, -apple-system, sans-serif"
+  }
+}

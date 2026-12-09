@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module';
+const require = createRequire('/Users/mashendarto/WebApp/Quananta/app/package.json');
+const { chromium } = require('playwright');
+const browser = await chromium.launch();
+const page = await browser.newPage();
+const failed = [];
+page.on('response', r => { if (!r.ok()) failed.push([r.status(), r.url()]); });
+await page.goto('http://127.0.0.1:8123/service/structured-project-financing', { waitUntil: 'networkidle' });
+const imgs = await page.$$eval('[data-section="related-case-studies"] img', els => els.map(e => ({ src: e.currentSrc || e.src, w: e.naturalWidth, h: e.naturalHeight, box: [Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)] })));
+console.log(JSON.stringify({ imgs, failed }, null, 1));
+await browser.close();

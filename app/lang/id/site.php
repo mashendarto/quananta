@@ -50,6 +50,7 @@ return [
         'open_menu' => 'Buka menu',
         'close_menu' => 'Tutup menu',
         'menu_dialog' => 'Menu utama',
+        'breadcrumb' => 'Breadcrumb',
     ],
 
     'meta' => [
@@ -119,6 +120,8 @@ return [
         'share' => 'Bagikan',
         'share_linkedin' => 'Bagikan di LinkedIn',
         'share_x' => 'Bagikan di X',
+        // Accessible name for the sticky action rail on a service detail page.
+        'page_actions' => 'Aksi halaman',
     ],
     'case-studies' => [
         'title' => 'Studi Kasus',

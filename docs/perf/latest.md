@@ -1,14 +1,14 @@
 # Lighthouse baseline
 
-Run: 2026-12-09T05:15:55Z
+Run: 2026-12-09T12:00:38Z
 
 | | |
 |---|---|
-| Base URL | `http://127.0.0.1:57519` |
+| Base URL | `http://127.0.0.1:53991` |
 | Lighthouse | 13.0.1 |
 | Chrome | auto-detected |
 | Node | v26.13.1 |
-| Runs per page | 3 (median) |
+| Runs per page | 1 (median) |
 | Throttling | simulated mobile (412×823, 4x CPU) |
 | Mode | strict (budget **and** every audit must pass) |
 
@@ -16,12 +16,13 @@ Run: 2026-12-09T05:15:55Z
 
 | Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests | Failed audits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | 97 | 100 | 100 | 100 | 2426 ms | 0.000 | 0 ms | 235 kB | 11 | — |
-| `/services` | 97 | 100 | 100 | 100 | 2444 ms | 0.000 | 0 ms | 238 kB | 10 | — |
-| `/blog` | 99 | 100 | 100 | 100 | 1976 ms | 0.000 | 0 ms | 198 kB | 9 | — |
-| `/case-studies` | 99 | 100 | 100 | 100 | 1994 ms | 0.000 | 0 ms | 198 kB | 9 | — |
-| `/team` | 99 | 100 | 100 | 100 | 1974 ms | 0.000 | 0 ms | 198 kB | 9 | — |
-| `/about` | 99 | 100 | 100 | 100 | 1991 ms | 0.000 | 0 ms | 198 kB | 9 | — |
+| `/` | 98 | 100 | 100 | 100 | 2269 ms | 0.000 | 14 ms | 236 kB | 11 | — |
+| `/services` | 97 | 100 | 100 | 100 | 2442 ms | 0.000 | 0 ms | 239 kB | 10 | — |
+| `/service/structured-project-financing` | 97 | 100 | 100 | 100 | 2352 ms | 0.000 | 0 ms | 440 kB | 13 | — |
+| `/blog` | 99 | 100 | 100 | 100 | 1972 ms | 0.000 | 0 ms | 199 kB | 9 | — |
+| `/case-studies` | 92 | 100 | 100 | 100 | 3319 ms | 0.000 | 0 ms | 427 kB | 12 | — |
+| `/team` | 99 | 100 | 100 | 100 | 1974 ms | 0.000 | 0 ms | 199 kB | 9 | — |
+| `/about` | 99 | 100 | 100 | 100 | 1971 ms | 0.000 | 0 ms | 199 kB | 9 | — |
 
 ## Budgets
 
@@ -37,7 +38,12 @@ Run: 2026-12-09T05:15:55Z
 | cumulative-layout-shift | 0.050 |
 | total-byte-weight | 244 kB |
 
-**Result: every page is inside budget and every audit passes.**
+## Violations
+
+- `/service/structured-project-financing` — **total-byte-weight** 440 kB (limit 244 kB)
+- `/case-studies` — **performance** 92 (limit 95)
+- `/case-studies` — **largest-contentful-paint** 3319 ms (limit 2500 ms)
+- `/case-studies` — **total-byte-weight** 427 kB (limit 244 kB)
 
 ## LCP element
 
@@ -45,8 +51,9 @@ Run: 2026-12-09T05:15:55Z
 |---|---|
 | `/` | `Sosok eksekutif berdiri menghadap jendela kaca menara perkantoran Jakarta pada …` |
 | `/services` | `main#main > section.bg-paper > div.mx-auto > img.block` |
+| `/service/structured-project-financing` | `Kombinasi utang, ekuitas, dan modal mezzanine untuk proyek berskala kompleks.` |
 | `/blog` | `Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan` |
-| `/case-studies` | `Menata ulang struktur utang korporasi manufaktur nasional untuk memperpanjang t…` |
+| `/case-studies` | `Restrukturisasi Utang Korporasi` |
 | `/team` | `Profesional dengan pengalaman luas di industri perbankan dan keuangan.` |
 | `/about` | `Quananta adalah firma financial consulting yang berkomitmen membantu bisnis Ind…` |
 
@@ -54,6 +61,7 @@ Run: 2026-12-09T05:15:55Z
 
 - `/` — none
 - `/services` — none
+- `/service/structured-project-financing` — none
 - `/blog` — none
 - `/case-studies` — none
 - `/team` — none

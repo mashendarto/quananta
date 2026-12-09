@@ -50,6 +50,7 @@ return [
         'open_menu' => 'Open menu',
         'close_menu' => 'Close menu',
         'menu_dialog' => 'Main menu',
+        'breadcrumb' => 'Breadcrumb',
     ],
 
     'meta' => [
@@ -117,6 +118,8 @@ return [
         'share' => 'Share',
         'share_linkedin' => 'Share on LinkedIn',
         'share_x' => 'Share on X',
+        // Accessible name for the sticky action rail on a service detail page.
+        'page_actions' => 'Page actions',
     ],
     'case-studies' => [
         'title' => 'Case Studies',
