@@ -1,0 +1,340 @@
+{
+    "widths": {
+        "390": {
+            "documentHeight": 3186,
+            "overflow": true,
+            "sections": [
+                "page-hero",
+                "search",
+                "service-grid",
+                "empty-state"
+            ],
+            "h1": {
+                "top": 323,
+                "left": 48,
+                "width": 294,
+                "height": 130,
+                "fontSize": "60px",
+                "lineHeight": "64.8px",
+                "lines": 2,
+                "letterSpacing": "-1.2px"
+            },
+            "hero": {
+                "top": 235,
+                "left": 0,
+                "width": 390,
+                "height": 431
+            },
+            "heroPadding": "88px 0px 72px",
+            "search": {
+                "top": 666,
+                "left": 0,
+                "width": 390,
+                "height": 188
+            },
+            "searchPadding": "40px 0px",
+            "input": {
+                "top": 706,
+                "left": 48,
+                "width": 294,
+                "height": 48
+            },
+            "submit": {
+                "top": 766,
+                "left": 48,
+                "width": 92,
+                "height": 48
+            },
+            "gridSection": {
+                "top": 854,
+                "left": 0,
+                "width": 390,
+                "height": 1066
+            },
+            "gridSectionPadding": "96px 0px 120px",
+            "columns": 3,
+            "columnWidths": "141.234px 154.781px 114.094px",
+            "gap": "40px 32px",
+            "item": {
+                "top": 950,
+                "left": 48,
+                "width": 141,
+                "height": 355
+            },
+            "itemBorderTop": "1px",
+            "itemPaddingTop": "24px",
+            "titleFontSize": "24px",
+            "descFontSize": "16px",
+            "descWidth": 141,
+            "descLines": 5,
+            "linkMinHeight": "44px",
+            "serviceLinks": [
+                "/service/structured-project-financing",
+                "/service/bank-relationship-management",
+                "/service/credit-portfolio-advisory",
+                "/service/bank-instruments-guarantees",
+                "/service/international-trade-transactions",
+                "/service/risk-advisory"
+            ],
+            "emptyHidden": true,
+            "clearHidden": true,
+            "resultsHidden": true,
+            "form": {
+                "action": "/services",
+                "method": "get"
+            }
+        },
+        "768": {
+            "documentHeight": 2724,
+            "overflow": false,
+            "sections": [
+                "page-hero",
+                "search",
+                "service-grid",
+                "empty-state"
+            ],
+            "h1": {
+                "top": 225,
+                "left": 48,
+                "width": 672,
+                "height": 65,
+                "fontSize": "60px",
+                "lineHeight": "64.8px",
+                "lines": 1,
+                "letterSpacing": "-1.2px"
+            },
+            "hero": {
+                "top": 137,
+                "left": 0,
+                "width": 768,
+                "height": 334
+            },
+            "heroPadding": "88px 0px 72px",
+            "search": {
+                "top": 471,
+                "left": 0,
+                "width": 768,
+                "height": 128
+            },
+            "searchPadding": "40px 0px",
+            "input": {
+                "top": 511,
+                "left": 48,
+                "width": 420,
+                "height": 48
+            },
+            "submit": {
+                "top": 511,
+                "left": 480,
+                "width": 92,
+                "height": 48
+            },
+            "gridSection": {
+                "top": 599,
+                "left": 0,
+                "width": 768,
+                "height": 859
+            },
+            "gridSectionPadding": "96px 0px 120px",
+            "columns": 3,
+            "columnWidths": "202.656px 202.672px 202.672px",
+            "gap": "40px 32px",
+            "item": {
+                "top": 695,
+                "left": 48,
+                "width": 203,
+                "height": 302
+            },
+            "itemBorderTop": "1px",
+            "itemPaddingTop": "24px",
+            "titleFontSize": "24px",
+            "descFontSize": "16px",
+            "descWidth": 203,
+            "descLines": 3,
+            "linkMinHeight": "44px",
+            "serviceLinks": [
+                "/service/structured-project-financing",
+                "/service/bank-relationship-management",
+                "/service/credit-portfolio-advisory",
+                "/service/bank-instruments-guarantees",
+                "/service/international-trade-transactions",
+                "/service/risk-advisory"
+            ],
+            "emptyHidden": true,
+            "clearHidden": true,
+            "resultsHidden": true,
+            "form": {
+                "action": "/services",
+                "method": "get"
+            }
+        },
+        "1024": {
+            "documentHeight": 2205,
+            "overflow": false,
+            "sections": [
+                "page-hero",
+                "search",
+                "service-grid",
+                "empty-state"
+            ],
+            "h1": {
+                "top": 176,
+                "left": 48,
+                "width": 928,
+                "height": 65,
+                "fontSize": "60px",
+                "lineHeight": "64.8px",
+                "lines": 1,
+                "letterSpacing": "-1.2px"
+            },
+            "hero": {
+                "top": 88,
+                "left": 0,
+                "width": 1024,
+                "height": 334
+            },
+            "heroPadding": "88px 0px 72px",
+            "search": {
+                "top": 422,
+                "left": 0,
+                "width": 1024,
+                "height": 128
+            },
+            "searchPadding": "40px 0px",
+            "input": {
+                "top": 462,
+                "left": 48,
+                "width": 420,
+                "height": 48
+            },
+            "submit": {
+                "top": 462,
+                "left": 480,
+                "width": 92,
+                "height": 48
+            },
+            "gridSection": {
+                "top": 550,
+                "left": 0,
+                "width": 1024,
+                "height": 771
+            },
+            "gridSectionPadding": "96px 0px 120px",
+            "columns": 3,
+            "columnWidths": "288px 288px 288px",
+            "gap": "40px 32px",
+            "item": {
+                "top": 646,
+                "left": 48,
+                "width": 288,
+                "height": 271
+            },
+            "itemBorderTop": "1px",
+            "itemPaddingTop": "24px",
+            "titleFontSize": "24px",
+            "descFontSize": "16px",
+            "descWidth": 288,
+            "descLines": 3,
+            "linkMinHeight": "44px",
+            "serviceLinks": [
+                "/service/structured-project-financing",
+                "/service/bank-relationship-management",
+                "/service/credit-portfolio-advisory",
+                "/service/bank-instruments-guarantees",
+                "/service/international-trade-transactions",
+                "/service/risk-advisory"
+            ],
+            "emptyHidden": true,
+            "clearHidden": true,
+            "resultsHidden": true,
+            "form": {
+                "action": "/services",
+                "method": "get"
+            }
+        },
+        "1440": {
+            "documentHeight": 1883,
+            "overflow": false,
+            "sections": [
+                "page-hero",
+                "search",
+                "service-grid",
+                "empty-state"
+            ],
+            "h1": {
+                "top": 176,
+                "left": 128,
+                "width": 1184,
+                "height": 65,
+                "fontSize": "60px",
+                "lineHeight": "64.8px",
+                "lines": 1,
+                "letterSpacing": "-1.2px"
+            },
+            "hero": {
+                "top": 88,
+                "left": 0,
+                "width": 1440,
+                "height": 334
+            },
+            "heroPadding": "88px 0px 72px",
+            "search": {
+                "top": 422,
+                "left": 0,
+                "width": 1440,
+                "height": 128
+            },
+            "searchPadding": "40px 0px",
+            "input": {
+                "top": 462,
+                "left": 128,
+                "width": 420,
+                "height": 48
+            },
+            "submit": {
+                "top": 462,
+                "left": 560,
+                "width": 92,
+                "height": 48
+            },
+            "gridSection": {
+                "top": 550,
+                "left": 0,
+                "width": 1440,
+                "height": 713
+            },
+            "gridSectionPadding": "96px 0px 120px",
+            "columns": 3,
+            "columnWidths": "373.328px 373.328px 373.344px",
+            "gap": "40px 32px",
+            "item": {
+                "top": 646,
+                "left": 128,
+                "width": 373,
+                "height": 213
+            },
+            "itemBorderTop": "1px",
+            "itemPaddingTop": "24px",
+            "titleFontSize": "24px",
+            "descFontSize": "16px",
+            "descWidth": 349,
+            "descLines": 2,
+            "linkMinHeight": "44px",
+            "serviceLinks": [
+                "/service/structured-project-financing",
+                "/service/bank-relationship-management",
+                "/service/credit-portfolio-advisory",
+                "/service/bank-instruments-guarantees",
+                "/service/international-trade-transactions",
+                "/service/risk-advisory"
+            ],
+            "emptyHidden": true,
+            "clearHidden": true,
+            "resultsHidden": true,
+            "form": {
+                "action": "/services",
+                "method": "get"
+            }
+        }
+    }
+}

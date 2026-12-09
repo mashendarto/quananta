@@ -75,11 +75,16 @@ Catatan struktur:
 |---|---|---|---|
 | 1 | `page-hero` | WAJIB | H1 "Layanan Kami", subjudul |
 | 2 | `search` | WAJIB | input pencarian, tombol "Cari", tombol "Hapus pencarian" (kondisional), baris "Hasil untuk …" (`aria-live`) |
-| 3 | `service-grid` | WAJIB | kartu: judul, deskripsi singkat, tautan "Pelajari lebih lanjut" |
-| 4 | `empty-state` | WAJIB | pesan "Belum ada konten." |
+| 3 | `image-band` | WAJIB (BARU ronde 2) | satu foto arsitektur dekoratif, rasio 3:1 (16:9 di mobile), tanpa teks dan tanpa orang, `alt=""` |
+| 4 | `service-grid` | WAJIB | baris editorial: nomor, judul, deskripsi singkat, tautan "Pelajari lebih lanjut" |
+| 5 | `empty-state` | WAJIB | pesan "Belum ada konten." |
 
 State: default, hasil pencarian, hasil kosong. Tidak ada pagination.
 Jumlah item: 6.
+Catatan ronde 2: grid 3 kolom diganti **editorial rows** (kontrak §4.3) karena
+halaman utilitatif tanpa gambar terasa datar. Band gambar adalah satu-satunya
+gambar di halaman ini; ia dekoratif, tidak membawa informasi, dan tidak boleh
+menjadi elemen LCP di mobile (verifikasi saat porting).
 
 ---
 
