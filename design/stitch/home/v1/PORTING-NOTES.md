@@ -196,9 +196,10 @@ Home sudah di-port dan checklist §14 diverifikasi lewat render nyata; bukti dan
 angka lengkap ada di `design/qa/home-v1/README.md`. Tiga keputusan menyimpang
 dari catatan di atas, semuanya karena pengukuran, bukan selera:
 
-1. **Hero tanpa `fetchpriority="high"`.** Lighthouse menetapkan LCP Home pada
-   `<h1>`, bukan foto. A/B 3 run: dengan atribut 2.416 ms, tanpa 2.268 ms.
-   Foto tetap eager tanpa `loading="lazy"`.
+1. **Hero tanpa `fetchpriority="high"` saat metrik tampil.** Lighthouse
+   menetapkan LCP Home pada `<h1>`, bukan foto. A/B 3 run: dengan atribut
+   2.416 ms, tanpa 2.268 ms. Foto tetap eager tanpa `loading="lazy"`. Atribut
+   dipasang kembali secara bersyarat saat semua blok bukti mati — lihat §16.
 2. **CTA H2 `clamp(24px,6.9vw,30px)`.** Pada 26 px, "Anda?" menjadi baris
    ketiga di 360. Pada 24,84 px H2 dua baris di 360 dan 390, satu baris ≥1024.
    `text-wrap: balance` saja tidak cukup; `<br class="md:hidden">` tetap dipakai.
@@ -210,3 +211,27 @@ Selain itu, foto Home memakai aset statis di `public/images/home/` dan
 `config('site.home_media.*')`, bukan lampiran media model — melampirkan foto ke
 `CaseStudy`/`BlogPost` menaikkan `/blog` 212→293 kB dan `/case-studies`
 188→406 kB (LCP 2.184→3.242 ms), padahal kedua layar itu belum disetujui ulang.
+
+## 16. Addendum CMS (9 Des 2026)
+
+Tiga metrik hero dan strip mitra sekarang punya sakelar admin (**Beranda**) dan
+bawaannya mati: klaim itu belum boleh tayang sebelum terbukti. Bukti lengkap
+ada di `design/qa/home-settings-v1/README.md`. Aturan visual §4–§10 tidak
+berubah; yang berubah hanya apakah bloknya dirender.
+
+1. **Grid metrik mengikuti jumlah yang hidup.** 1 → 1 kolom, 2 → 2 kolom,
+   3 → 3 kolom di <768 dan ≥1025; 768–1024 tetap menumpuk seperti §5. Hairline
+   hanya dipasang saat ada lebih dari satu metrik, jadi satu metrik tidak
+   meninggalkan dua kolom kosong.
+2. **`fetchpriority="high"` bersyarat.** Aturan §15.1 hanya berlaku saat metrik
+   hidup (LCP = H1). Saat semua bukti mati — keadaan bawaan — foto menjadi
+   elemen LCP di ponsel dan audit `lcp-discovery-insight` gagal tanpa
+   petunjuk. Karena itu atribut dipasang `@if($metricCount === 0)`. A/B 3 run:
+   metrik hidup 2.715 ms tanpa petunjuk vs 2.862 ms dengan; bawaan mati
+   2.719 ms tanpa (audit gagal) vs 2.715 ms dengan (audit lolos). Keadaan
+   semua hidup kembali ke 2.267 ms, angka Gate 2.
+3. **Strip mitra hilang utuh saat mati.** Tidak ada border atau jarak yang
+   ditinggalkan; hero hanya berisi heading, subjudul, CTA, dan foto. Nama bank
+   dan judul strip tetap di `lang/{id,en}/site.php`, tidak diduplikasi ke
+   `settings`.
+

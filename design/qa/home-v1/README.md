@@ -106,6 +106,11 @@ LCP 2,1–2,3 s, CLS 0 — semua masih di dalam atau lebih baik.
 `/blog` dan `/case-studies` kembali ke ukuran baseline (≈202 kB, 0 gambar) dan
 LCP ≈2,0 s, sama seperti sebelum Gate 2.
 
+> Sejak 9 Des 2026 metrik hero dan strip mitra punya sakelar admin dan
+> bawaannya **mati**. Tabel di atas adalah keadaan semua blok hidup. Keadaan
+> bawaan diukur ulang — LCP berpindah ke foto, 97 / 2.421 ms / 240.739 B — di
+> `design/qa/home-settings-v1/README.md`.
+
 ## Verifikasi lain
 
 - `php artisan test`: **607 passed / 3.530 assertions**, termasuk 12 tes

@@ -1,7 +1,7 @@
 {
-  "stamp": "2026-12-09T02:43:19Z",
+  "stamp": "2026-12-09T03:26:06Z",
   "environment": {
-    "baseUrl": "http://127.0.0.1:62857",
+    "baseUrl": "http://127.0.0.1:52035",
     "lighthouse": "13.0.1",
     "chrome": "auto-detected",
     "node": "v26.13.1",
@@ -24,49 +24,49 @@
     {
       "path": "/",
       "scores": {
-        "performance": 98,
+        "performance": 97,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1667.228,
-        "largest-contentful-paint": 2267.228,
-        "total-blocking-time": 9,
+        "first-contentful-paint": 1670.544,
+        "largest-contentful-paint": 2420.544,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1667.228,
-        "total-byte-weight": 240754
+        "speed-index": 1670.544,
+        "total-byte-weight": 240739
       },
       "requests": 11,
       "lcpElement": {
-        "selector": "div.mx-auto > div.grid > div.flex > h1.mt-4",
-        "label": "Pembiayaan Proyek yang Terstruktur,\nTidak Hanya\nProduk Keuangan."
+        "selector": "div.mx-auto > div.grid > div.md:col-span-5 > img.block",
+        "label": "Sosok eksekutif berdiri menghadap jendela kaca menara perkantoran Jakarta pada …"
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 1.5454999999999472,
-        "largest-contentful-paint": 1.5455000000001746,
-        "total-blocking-time": 24.5,
+        "first-contentful-paint": 54.347999999999956,
+        "largest-contentful-paint": 204.34799999999996,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1.5454999999999472,
-        "total-byte-weight": 0
+        "speed-index": 54.347999999999956,
+        "total-byte-weight": 5
       }
     },
     {
       "path": "/services",
       "scores": {
-        "performance": 98,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1518.6060000000002,
-        "largest-contentful-paint": 2132.606,
+        "first-contentful-paint": 1519.5459999999998,
+        "largest-contentful-paint": 1985.324,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1518.6060000000002,
-        "total-byte-weight": 201856
+        "speed-index": 1519.5459999999998,
+        "total-byte-weight": 202261
       },
       "requests": 9,
       "lcpElement": {
@@ -75,12 +75,12 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 8.461900000000014,
-        "largest-contentful-paint": 156.4619,
+        "first-contentful-paint": 3.344000000000051,
+        "largest-contentful-paint": 133.4340000000002,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 8.461900000000014,
-        "total-byte-weight": 1
+        "speed-index": 3.344000000000051,
+        "total-byte-weight": 3
       }
     },
     {
@@ -92,12 +92,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1522.1839999999997,
-        "largest-contentful-paint": 1972.1839999999997,
+        "first-contentful-paint": 1522.536,
+        "largest-contentful-paint": 1973.66,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1522.1839999999997,
-        "total-byte-weight": 202333
+        "speed-index": 1522.536,
+        "total-byte-weight": 202737
       },
       "requests": 9,
       "lcpElement": {
@@ -106,11 +106,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 6.397999999999911,
-        "largest-contentful-paint": 6.397999999999911,
+        "first-contentful-paint": 2.3799999999998818,
+        "largest-contentful-paint": 148.74400000000014,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 6.397999999999911,
+        "speed-index": 2.3799999999998818,
         "total-byte-weight": 0
       }
     },
@@ -123,12 +123,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1523.102,
-        "largest-contentful-paint": 1993.5700000000002,
+        "first-contentful-paint": 1523.2419999999997,
+        "largest-contentful-paint": 1998.386,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1523.102,
-        "total-byte-weight": 201726
+        "speed-index": 1523.2419999999997,
+        "total-byte-weight": 202130
       },
       "requests": 9,
       "lcpElement": {
@@ -137,11 +137,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 7.947999999999865,
-        "largest-contentful-paint": 9.41599999999994,
-        "total-blocking-time": 0,
+        "first-contentful-paint": 14.038000000000011,
+        "largest-contentful-paint": 11.682000000000244,
+        "total-blocking-time": 5,
         "cumulative-layout-shift": 0,
-        "speed-index": 7.947999999999865,
+        "speed-index": 14.038000000000011,
         "total-byte-weight": 0
       }
     },
@@ -154,12 +154,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1518.768,
-        "largest-contentful-paint": 1968.768,
+        "first-contentful-paint": 1520.8359999999998,
+        "largest-contentful-paint": 1970.8359999999998,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1518.768,
-        "total-byte-weight": 202137
+        "speed-index": 1520.8359999999998,
+        "total-byte-weight": 202544
       },
       "requests": 9,
       "lcpElement": {
@@ -168,11 +168,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 6.570500000000266,
-        "largest-contentful-paint": 6.570500000000266,
+        "first-contentful-paint": 6.570000000000164,
+        "largest-contentful-paint": 6.570000000000164,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 6.570500000000266,
+        "speed-index": 6.570000000000164,
         "total-byte-weight": 0
       }
     },
@@ -185,12 +185,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1521.064,
-        "largest-contentful-paint": 1971.064,
+        "first-contentful-paint": 1521.078,
+        "largest-contentful-paint": 1971.078,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1521.064,
-        "total-byte-weight": 202083
+        "speed-index": 1521.078,
+        "total-byte-weight": 202487
       },
       "requests": 9,
       "lcpElement": {
@@ -199,11 +199,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 8.627999999999702,
-        "largest-contentful-paint": 8.627999999999702,
+        "first-contentful-paint": 6.110000000000127,
+        "largest-contentful-paint": 6.110000000000127,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 8.627999999999702,
+        "speed-index": 6.110000000000127,
         "total-byte-weight": 0
       }
     }

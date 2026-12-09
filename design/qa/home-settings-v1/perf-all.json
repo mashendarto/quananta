@@ -1,0 +1,213 @@
+{
+  "stamp": "2026-12-09T03:28:03Z",
+  "environment": {
+    "baseUrl": "http://127.0.0.1:52381",
+    "lighthouse": "13.0.1",
+    "chrome": "auto-detected",
+    "node": "v26.13.1",
+    "runs": 3,
+    "relax": 0,
+    "strict": true
+  },
+  "budgets": {
+    "performance": 95,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "first-contentful-paint": 2000,
+    "largest-contentful-paint": 2500,
+    "total-blocking-time": 200,
+    "cumulative-layout-shift": 0.05,
+    "total-byte-weight": 250000
+  },
+  "pages": [
+    {
+      "path": "/",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1667.2334,
+        "largest-contentful-paint": 2267.2334,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1667.2334,
+        "total-byte-weight": 241187
+      },
+      "requests": 11,
+      "lcpElement": {
+        "selector": "div.mx-auto > div.grid > div.flex > h1.mt-4",
+        "label": "Pembiayaan Proyek yang Terstruktur,\nTidak Hanya\nProduk Keuangan."
+      },
+      "failures": [],
+      "spread": {
+        "first-contentful-paint": 1.9119999999998072,
+        "largest-contentful-paint": 1.9119999999998072,
+        "total-blocking-time": 17,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1.9119999999998072,
+        "total-byte-weight": 4
+      }
+    },
+    {
+      "path": "/services",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1514.402,
+        "largest-contentful-paint": 1993.4900000000002,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1514.402,
+        "total-byte-weight": 202260
+      },
+      "requests": 9,
+      "lcpElement": {
+        "selector": "section.py-16 > div.max-w-7xl > div.text-center > p.text-slate-600",
+        "label": "Solusi keuangan komprehensif untuk pertumbuhan bisnis Anda."
+      },
+      "failures": [],
+      "spread": {
+        "first-contentful-paint": 5.586500000000342,
+        "largest-contentful-paint": 123.50149999999985,
+        "total-blocking-time": 1,
+        "cumulative-layout-shift": 0,
+        "speed-index": 5.586500000000342,
+        "total-byte-weight": 2
+      }
+    },
+    {
+      "path": "/blog",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1518.5660000000003,
+        "largest-contentful-paint": 2118.536,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1518.5660000000003,
+        "total-byte-weight": 202737
+      },
+      "requests": 9,
+      "lcpElement": {
+        "selector": "div.lg:col-span-3 > article.mb-12 > div.p-6 > h2.font-heading",
+        "label": "Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan"
+      },
+      "failures": [],
+      "spread": {
+        "first-contentful-paint": 4.673999999999978,
+        "largest-contentful-paint": 154.64399999999978,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 4.673999999999978,
+        "total-byte-weight": 0
+      }
+    },
+    {
+      "path": "/case-studies",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1524.3359999999998,
+        "largest-contentful-paint": 2001.4299999999998,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1524.3359999999998,
+        "total-byte-weight": 202130
+      },
+      "requests": 9,
+      "lcpElement": {
+        "selector": "div.grid > div.bg-slate-50 > div.p-6 > p.text-slate-600",
+        "label": "Menata ulang struktur utang korporasi manufaktur nasional untuk memperpanjang t…"
+      },
+      "failures": [],
+      "spread": {
+        "first-contentful-paint": 3.880000000000109,
+        "largest-contentful-paint": 152.52599999999984,
+        "total-blocking-time": 7,
+        "cumulative-layout-shift": 0,
+        "speed-index": 3.880000000000109,
+        "total-byte-weight": 0
+      }
+    },
+    {
+      "path": "/team",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1524.744,
+        "largest-contentful-paint": 1974.744,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1524.744,
+        "total-byte-weight": 202541
+      },
+      "requests": 9,
+      "lcpElement": {
+        "selector": "section.bg-primary > div.max-w-7xl > div.max-w-3xl > p.text-slate-300",
+        "label": "Profesional dengan pengalaman luas di industri perbankan dan keuangan."
+      },
+      "failures": [],
+      "spread": {
+        "first-contentful-paint": 9.322000000000116,
+        "largest-contentful-paint": 9.322000000000116,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 9.322000000000116,
+        "total-byte-weight": 0
+      }
+    },
+    {
+      "path": "/about",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1527.398,
+        "largest-contentful-paint": 1977.398,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1527.398,
+        "total-byte-weight": 202486
+      },
+      "requests": 9,
+      "lcpElement": {
+        "selector": "section.bg-primary > div.max-w-7xl > div.max-w-3xl > p.text-slate-300",
+        "label": "Quananta adalah firma financial consulting yang berkomitmen membantu bisnis Ind…"
+      },
+      "failures": [],
+      "spread": {
+        "first-contentful-paint": 5.965999999999667,
+        "largest-contentful-paint": 5.965999999999667,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 5.965999999999667,
+        "total-byte-weight": 0
+      }
+    }
+  ],
+  "violations": [],
+  "strictFailures": []
+}

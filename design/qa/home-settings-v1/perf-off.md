@@ -1,0 +1,62 @@
+# Lighthouse baseline
+
+Run: 2026-12-09T03:26:06Z
+
+| | |
+|---|---|
+| Base URL | `http://127.0.0.1:52035` |
+| Lighthouse | 13.0.1 |
+| Chrome | auto-detected |
+| Node | v26.13.1 |
+| Runs per page | 3 (median) |
+| Throttling | simulated mobile (412×823, 4x CPU) |
+| Mode | strict (budget **and** every audit must pass) |
+
+## Scores
+
+| Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests | Failed audits |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `/` | 97 | 100 | 100 | 100 | 2421 ms | 0.000 | 0 ms | 235 kB | 11 | — |
+| `/services` | 99 | 100 | 100 | 100 | 1985 ms | 0.000 | 0 ms | 198 kB | 9 | — |
+| `/blog` | 99 | 100 | 100 | 100 | 1974 ms | 0.000 | 0 ms | 198 kB | 9 | — |
+| `/case-studies` | 99 | 100 | 100 | 100 | 1998 ms | 0.000 | 0 ms | 197 kB | 9 | — |
+| `/team` | 99 | 100 | 100 | 100 | 1971 ms | 0.000 | 0 ms | 198 kB | 9 | — |
+| `/about` | 99 | 100 | 100 | 100 | 1971 ms | 0.000 | 0 ms | 198 kB | 9 | — |
+
+## Budgets
+
+| Metric | Limit |
+|---|---:|
+| performance | 95 |
+| accessibility | 100 |
+| best-practices | 100 |
+| seo | 100 |
+| first-contentful-paint | 2000 ms |
+| largest-contentful-paint | 2500 ms |
+| total-blocking-time | 200 ms |
+| cumulative-layout-shift | 0.050 |
+| total-byte-weight | 244 kB |
+
+**Result: every page is inside budget and every audit passes.**
+
+## LCP element
+
+| Page | Element |
+|---|---|
+| `/` | `Sosok eksekutif berdiri menghadap jendela kaca menara perkantoran Jakarta pada …` |
+| `/services` | `Solusi keuangan komprehensif untuk pertumbuhan bisnis Anda.` |
+| `/blog` | `Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan` |
+| `/case-studies` | `Menata ulang struktur utang korporasi manufaktur nasional untuk memperpanjang t…` |
+| `/team` | `Profesional dengan pengalaman luas di industri perbankan dan keuangan.` |
+| `/about` | `Quananta adalah firma financial consulting yang berkomitmen membantu bisnis Ind…` |
+
+## Failed audits
+
+- `/` — none
+- `/services` — none
+- `/blog` — none
+- `/case-studies` — none
+- `/team` — none
+- `/about` — none
+
+Raw JSON for this run: `docs/perf/latest.json`.
