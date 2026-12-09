@@ -341,6 +341,29 @@ Catatan port yang mengikat implementasi:
 Catatan: hanya ada **2** nilai. Jangan memaksakan grid 3 atau 4 kolom yang
 menyisakan lubang; desain harus terlihat utuh dengan 2 item.
 
+**Status: prompt v1 siap** — `design/prompts/about-v1.md` (blok A desktop).
+Layar belum digenerate; port menunggu skor ≥4,5.
+
+Keputusan yang mengikat prompt (dan port):
+
+- Cerita Kami adalah tiga paragraf dari CMS (copy deck §11), bukan fallback lama
+  yang mengulang subjudul hero. Paragraf pertama dirender sebagai lead 21 px.
+- Visi & Misi bukan panel: hairline atas 1 px + H2 22 px + pernyataan 20 px.
+- Nilai Kami dirender sebagai dua baris bernomor gaya metodologi Home (border
+  atas, nomor emas, judul 24 px), bukan dua kartu. Tidak ada item ketiga.
+- Tim preview memakai plat monogram yang sama dengan `/team` (4:5, ivory-deep,
+  inisial emas) tanpa tombol "Lihat profil" dan tanpa dialog; hanya satu tautan
+  "Lihat seluruh tim" di header section. Di ≤600 preview memakai 2 kolom supaya
+  halaman tidak menjadi empat plat setinggi direktori.
+- Strip mitra berbasis teks: lima nama bank kapital di antara dua hairline, tanpa
+  logo (tidak ada aset logo; mengarang logo dilarang).
+- Tanpa satu pun gambar di halaman ini.
+- CMS: seluruh teks halaman harus bisa diedit dari dashboard. Subjudul hero,
+  visi, dua nilai, intro tim, dan judul/subjudul/lima nama mitra mendapat layar
+  admin baru (`/admin/about-settings`, pola `HomeHeroSettings`, nilai `{id, en}`
+  di tabel `settings`, simpan → `ContentCache::bump()`). Cerita memakai blok
+  `text`. Semua wajib punya versi EN.
+
 ---
 
 ## 12. Kontak `/contact`

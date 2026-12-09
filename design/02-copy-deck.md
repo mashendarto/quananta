@@ -284,7 +284,16 @@ Angka dari `config/site.php` — **placeholder**, jangan diubah Stitch.
 - Sub: `Quananta adalah firma financial consulting yang berkomitmen membantu bisnis Indonesia mencapai tujuan keuangannya.`
   - ⚠ **USULAN** versi display (18 kata): `Firma financial consulting yang membantu bisnis Indonesia mencapai tujuan keuangannya melalui pembiayaan yang terstruktur.`
     Alasan: satu kalimat, lebih tegas. Butuh persetujuan.
-- H2: `Cerita Kami` (konten dari CMS)
+- H2: `Cerita Kami` (konten dari CMS — 3 paragraf, disetujui 10 Des 2026):
+  1. `Quananta bekerja pada satu titik yang sering terlewat: jarak antara rencana pertumbuhan dan akses pembiayaan. Banyak perusahaan tahu apa yang ingin dibangun, tetapi belum tentu tahu bagaimana menyusunnya agar bank bisa membiayainya.`
+  2. `Kami memetakan kemampuan finansial klien, menilai portofolio kredit, memilih instrumen dan institusi keuangan, lalu menyiapkan mitigasi risikonya. Rekomendasi kami berangkat dari angka klien, bukan dari katalog produk.`
+  3. `Pendekatan itu menuntut dua hal yang jarang berjalan bersama: analisis yang ketat dan relasi yang lama dengan bank. Keduanya kami bawa ke setiap penugasan.`
+  - EN:
+    1. `Quananta works on a point that is often missed: the gap between a growth plan and access to financing. Many companies know what they want to build, but not necessarily how to structure it so a bank can fund it.`
+    2. `We map the client's financial capacity, assess the credit portfolio, choose the instruments and financial institutions, then prepare the risk mitigation. Our recommendations start from the client's numbers, not from a product catalogue.`
+    3. `That approach demands two things that rarely travel together: rigorous analysis and long-standing relationships with banks. We bring both to every engagement.`
+  - Menggantikan fallback lama yang mengulang subjudul hero. Ketiga paragraf
+    adalah blok `text` di CMS, jadi admin bisa menggantinya.
 - H2: `Visi & Misi` — `Kami menghadirkan solusi keuangan yang terintegrasi, berkelanjutan, dan berbasis data.`
 - H2: `Nilai Kami`
   - Integritas — `Kami menempatkan integritas di atas transaksi. Setiap rekomendasi dibangun untuk kepentingan terbaik klien.`
