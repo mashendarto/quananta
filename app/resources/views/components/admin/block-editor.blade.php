@@ -1,15 +1,17 @@
 @props([
     'types' => [],
     'initialBlocks' => [],
+    'name' => 'content_blocks',
+    'previewUrl' => route('admin.pages.preview'),
 ])
 
 <div
-    x-data="blockEditor({{ Js::from($initialBlocks) }}, {{ Js::from($types) }}, {{ Js::from(['previewUrl' => route('admin.pages.preview')]) }})"
+    x-data="blockEditor({{ Js::from($initialBlocks) }}, {{ Js::from($types) }}, {{ Js::from(['previewUrl' => $previewUrl]) }})"
     data-block-editor
     class="space-y-4"
     x-effect="syncPayload(); schedulePreview()"
 >
-    <input type="hidden" name="content_blocks" x-ref="json" value="{{ json_encode($initialBlocks) }}">
+    <input type="hidden" name="{{ $name }}" x-ref="json" value="{{ json_encode($initialBlocks) }}">
 
     {{-- Palette: add new blocks, grouped by category --}}
     <div class="bg-gray-50 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-700 rounded-lg p-4">

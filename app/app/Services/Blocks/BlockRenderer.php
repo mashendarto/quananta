@@ -14,8 +14,13 @@ class BlockRenderer
     /**
      * Render a list of normalized blocks (['id', 'type', 'data']) into HTML.
      * Unknown types and malformed entries are skipped silently.
+     *
+     * A variant renders `blocks/{variant}/{type}` when that view exists and
+     * falls back to `blocks/{type}` otherwise. Detail pages use the "detail"
+     * variant, whose views emit bare content without the full-width section
+     * wrapper the standalone block views carry.
      */
-    public function render(array $blocks): string
+    public function render(array $blocks, string $variant = 'default'): string
     {
         $html = '';
 
@@ -37,6 +42,7 @@ class BlockRenderer
                 $type,
                 array_merge($definition['defaults'], $data),
                 is_string($block['id'] ?? null) ? $block['id'] : '',
+                $variant,
             );
         }
 
@@ -49,10 +55,14 @@ class BlockRenderer
      *
      * @param  array<string, mixed>  $data
      */
-    protected function renderBlock(string $type, array $data, string $id): string
+    protected function renderBlock(string $type, array $data, string $id, string $variant = 'default'): string
     {
         $data['blockId'] = $id;
 
-        return view('blocks.'.$type, $data)->render();
+        $view = $variant !== 'default' && view()->exists("blocks.{$variant}.{$type}")
+            ? "blocks.{$variant}.{$type}"
+            : 'blocks.'.$type;
+
+        return view($view, $data)->render();
     }
 }

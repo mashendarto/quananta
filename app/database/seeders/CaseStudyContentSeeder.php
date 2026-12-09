@@ -92,6 +92,14 @@ class CaseStudyContentSeeder extends Seeder
             ],
         ];
 
+        $featuredImages = [
+            'case-study-1' => 'images/home/case-1-hero.webp',
+            'case-study-2' => 'images/home/case-2-card.webp',
+            'case-study-3' => 'images/home/case-3-card.webp',
+        ];
+
+        $serviceIds = Service::query()->pluck('id')->all();
+
         foreach ($caseStudies as $attributes) {
             $serviceSlug = $attributes['service'];
             unset($attributes['service']);
@@ -111,6 +119,23 @@ class CaseStudyContentSeeder extends Seeder
 
             if ($serviceId !== null) {
                 $caseStudy->services()->syncWithoutDetaching([$serviceId]);
+            }
+
+            // Demo state: every case study is related to every service so each
+            // service detail page shows a full row of three cards. Replace these
+            // relations from the admin before publishing for real.
+            $caseStudy->services()->syncWithoutDetaching($serviceIds);
+
+            $image = $featuredImages[$attributes['slug']] ?? null;
+
+            if ($image !== null && ! $caseStudy->hasMedia('featured_image')) {
+                $path = public_path($image);
+
+                if (file_exists($path)) {
+                    $caseStudy->addMedia($path)
+                        ->preservingOriginal()
+                        ->toMediaCollection('featured_image');
+                }
             }
         }
     }

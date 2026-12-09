@@ -33,6 +33,28 @@ class BlockRegistry
                 ['name' => 'text', 'label' => 'Isi Teks', 'type' => 'textarea'],
             ],
         ],
+        'heading' => [
+            'label' => 'Subjudul',
+            'icon' => 'heroicons-o-hashtag',
+            'category' => 'Content',
+            'defaults' => ['text' => '', 'level' => '2'],
+            'rules' => ['text' => ['nullable', 'string', 'max:255'], 'level' => ['nullable', 'in:2,3']],
+            'fields' => [
+                ['name' => 'text', 'label' => 'Teks Subjudul', 'type' => 'text'],
+                ['name' => 'level', 'label' => 'Tingkat (2 atau 3)', 'type' => 'text'],
+            ],
+        ],
+        'list' => [
+            'label' => 'Daftar',
+            'icon' => 'heroicons-o-list-bullet',
+            'category' => 'Content',
+            'defaults' => ['items' => '', 'style' => 'unordered'],
+            'rules' => ['items' => ['nullable', 'string'], 'style' => ['nullable', 'in:unordered,ordered']],
+            'fields' => [
+                ['name' => 'items', 'label' => 'Satu item per baris', 'type' => 'textarea'],
+                ['name' => 'style', 'label' => 'unordered atau ordered', 'type' => 'text'],
+            ],
+        ],
         'image' => [
             'label' => 'Gambar',
             'icon' => 'heroicons-o-photo',

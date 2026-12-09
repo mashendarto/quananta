@@ -100,12 +100,11 @@
                     <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
                     <select id="status" name="status"
                             class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
-                        <option value="draft" {{ (old('status', $caseStudy->status ?? 'draft') === 'draft') ? 'selected' : '' }}>Draf</option>
-                        <option value="pending" {{ (old('status', $caseStudy->status ?? 'draft') === 'pending') ? 'selected' : '' }}>Menunggu</option>
-                        <option value="active" {{ (old('status', $caseStudy->status ?? 'draft') === 'active') ? 'selected' : '' }}>Aktif</option>
-                        <option value="inactive" {{ (old('status', $caseStudy->status ?? 'draft') === 'inactive') ? 'selected' : '' }}>Tidak Aktif</option>
-                        <option value="archived" {{ (old('status', $caseStudy->status ?? 'draft') === 'archived') ? 'selected' : '' }}>Diarsipkan</option>
-                        <option value="rejected" {{ (old('status', $caseStudy->status ?? 'draft') === 'rejected') ? 'selected' : '' }}>Ditolak</option>
+                        @foreach (\App\Enums\Status::cases() as $statusOption)
+                            <option value="{{ $statusOption->value }}" @selected(old('status', $caseStudy?->status?->value ?? 'draft') === $statusOption->value)>
+                                {{ $statusOption->label() }}
+                            </option>
+                        @endforeach
                     </select>
                     @error('status')
                         <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>

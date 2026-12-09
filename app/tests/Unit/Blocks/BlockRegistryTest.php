@@ -4,16 +4,18 @@ namespace Tests\Unit\Blocks;
 
 use App\Services\Blocks\BlockRegistry;
 
-test('block registry returns all 10 defined block types', function () {
+test('block registry returns all 12 defined block types', function () {
     $registry = new BlockRegistry;
 
     $blocks = $registry->getTypes();
 
     expect($blocks)->toBeArray()
-        ->toHaveCount(10)
+        ->toHaveCount(12)
         ->toHaveKeys([
             'hero',
             'text',
+            'heading',
+            'list',
             'image',
             'gallery',
             'cta',
@@ -40,6 +42,8 @@ test('each block definition has label, icon, default data, and validation rules'
 })->with([
     'hero',
     'text',
+    'heading',
+    'list',
     'image',
     'gallery',
     'cta',
@@ -73,6 +77,8 @@ test('each block definition declares a fields schema for the editor', function (
 })->with([
     'hero',
     'text',
+    'heading',
+    'list',
     'image',
     'gallery',
     'cta',
@@ -122,6 +128,8 @@ test('field defaults match declared fields', function (string $type) {
 })->with([
     'hero',
     'text',
+    'heading',
+    'list',
     'image',
     'gallery',
     'cta',

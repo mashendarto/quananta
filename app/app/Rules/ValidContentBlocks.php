@@ -22,7 +22,10 @@ class ValidContentBlocks implements ValidationRule
      */
     protected ?array $normalized = null;
 
-    public function __construct(protected BlockRegistry $registry = new BlockRegistry) {}
+    public function __construct(
+        protected BlockRegistry $registry = new BlockRegistry,
+        protected ?array $allowedTypes = null,
+    ) {}
 
     /**
      * @param  Closure(string): PotentiallyTranslatedString  $fail
@@ -71,6 +74,12 @@ class ValidContentBlocks implements ValidationRule
 
             if (! is_string($type) || ! $this->registry->has($type)) {
                 $fail('Tipe blok tidak dikenal.');
+
+                return;
+            }
+
+            if ($this->allowedTypes !== null && ! in_array($type, $this->allowedTypes, true)) {
+                $fail(sprintf('Blok #%d: tipe "%s" tidak tersedia di halaman ini.', $position, $type));
 
                 return;
             }

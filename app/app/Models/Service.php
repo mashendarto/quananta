@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Str;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Sluggable\HasSlug;
@@ -74,6 +75,32 @@ class Service extends Model
     public function caseStudies(): BelongsToMany
     {
         return $this->belongsToMany(CaseStudy::class, 'case_study_service');
+    }
+
+    /**
+     * Normalized content blocks from the translated `full_content` column.
+     *
+     * @return array<int, array{id: string, type: string, data: array<string, mixed>}>
+     */
+    public function contentBlocks(): array
+    {
+        $raw = $this->full_content;
+
+        if (is_string($raw)) {
+            $raw = json_decode($raw, true) ?: [];
+        }
+
+        return collect(is_array($raw) ? $raw : [])
+            ->filter(fn ($block) => is_array($block) && is_string($block['type'] ?? null) && $block['type'] !== '')
+            ->values()
+            ->map(fn (array $block) => [
+                'id' => is_string($block['id'] ?? null) && $block['id'] !== ''
+                    ? $block['id']
+                    : (string) Str::ulid(),
+                'type' => $block['type'],
+                'data' => is_array($block['data'] ?? null) ? $block['data'] : [],
+            ])
+            ->all();
     }
 
     public function getRouteKeyName(): string

@@ -113,6 +113,10 @@ Route::prefix('admin')
         Route::resource('services', ServiceController::class)
             ->names('services');
 
+        // Service block preview (detail-prose variant, same views as public)
+        Route::post('/services/preview', [ServiceController::class, 'preview'])
+            ->name('services.preview');
+
         // Team Members
         Route::resource('team-members', TeamMemberController::class)
             ->names('team-members');

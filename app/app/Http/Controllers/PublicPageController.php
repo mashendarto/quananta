@@ -208,7 +208,7 @@ class PublicPageController extends Controller
             abort(404);
         }
 
-        $renderedContent = app(BlockRenderer::class)->render($service->full_content ?? []);
+        $renderedContent = app(BlockRenderer::class)->render($service->contentBlocks(), 'detail');
 
         $relatedCaseStudies = CaseStudy::query()
             ->published()
