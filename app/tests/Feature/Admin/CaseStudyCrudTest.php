@@ -40,7 +40,7 @@ test('admin can save a new case study', function () {
             'title' => 'Proyek Pembiayaan Infrastruktur',
             'slug' => 'proyek-pembiayaan-infrastruktur',
             'description' => 'Studi kasus lengkap tentang pembiayaan infrastruktur tol.',
-            'results' => ['Mencapai dana Rp 500M', 'Restructuring utang berhasil'],
+            'results' => ['Penghematan biaya modal' => '22%', 'Waktu financial close' => '5 bulan'],
             'client_name' => 'PT Infrastruktur Nusantara',
             'project_duration' => '6 bulan',
             'project_value' => 'Rp 500 Miliar',
@@ -52,6 +52,31 @@ test('admin can save a new case study', function () {
     $this->assertDatabaseHas('case_studies', ['slug' => 'proyek-pembiayaan-infrastruktur']);
     $caseStudy = CaseStudy::where('slug', 'proyek-pembiayaan-infrastruktur')->first();
     $this->assertCount(2, $caseStudy->services);
+    expect($caseStudy->results)->toMatchArray([
+        'Penghematan biaya modal' => '22%',
+        'Waktu financial close' => '5 bulan',
+    ]);
+});
+
+test('admin can save results as a label/value JSON object', function () {
+    $this->actingAs($this->admin)
+        ->post(route('admin.case-studies.store'), [
+            'title' => 'Proyek dengan Hasil',
+            'slug' => 'proyek-dengan-hasil',
+            'description' => 'Deskripsi singkat.',
+            'summary' => 'Ringkasan hero.',
+            'body' => "Paragraf pertama.\n\nParagraf kedua.",
+            'results' => '{"Penghematan biaya modal": "22%", "Rasio utang terhadap ekuitas": "2,4×"}',
+            'status' => Status::ACTIVE->value,
+        ])
+        ->assertRedirect(route('admin.case-studies.index'));
+
+    $caseStudy = CaseStudy::where('slug', 'proyek-dengan-hasil')->firstOrFail();
+
+    expect($caseStudy->results)->toBe([
+        'Penghematan biaya modal' => '22%',
+        'Rasio utang terhadap ekuitas' => '2,4×',
+    ])->and($caseStudy->bodyParagraphs())->toBe(['Paragraf pertama.', 'Paragraf kedua.']);
 });
 
 test('admin can view case study show page', function () {
@@ -73,7 +98,7 @@ test('admin can edit case study', function () {
             'title' => 'Judul Baru',
             'slug' => 'judul-baru',
             'description' => 'Deskripsi diperbarui',
-            'results' => ['Hasil baru'],
+            'results' => ['Rasio utang terhadap ekuitas' => '2,4×'],
             'client_name' => 'Klien Baru',
             'project_duration' => '3 bulan',
             'project_value' => 'Rp 100 Miliar',
@@ -160,13 +185,13 @@ test('case study slug must be unique', function () {
         ->assertSessionHasErrors('slug');
 });
 
-test('case study results must be an array', function () {
+test('case study results must be a label/value object', function () {
     $this->actingAs($this->admin)
         ->post(route('admin.case-studies.store'), [
             'title' => 'Test',
             'slug' => 'test-results',
             'description' => 'Deskripsi',
-            'results' => 'not an array',
+            'results' => '["Hasil tanpa label"]',
             'status' => Status::ACTIVE->value,
         ])
         ->assertSessionHasErrors('results');
