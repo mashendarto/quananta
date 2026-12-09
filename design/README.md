@@ -1,9 +1,9 @@
 # Redesign Quananta — Dokumen Kerja Stitch → Blade
 
-Status: **Gate 0 (baseline) dan Gate 1 (token + chrome) selesai di branch
-`redesign/public-site`.** Berikutnya Gate 2: Home di Blade. Home A+B sudah beku
-(4,25 / 4,35). Prompt listing layanan sudah siap tetapi diparkir sampai Home
-lolos review.
+Status: **Gate 0 (baseline), Gate 1 (token + chrome), dan Gate 2 (Home + CMS)
+selesai di branch `redesign/public-site`.** Home A+B beku (4,25 / 4,35) dan
+sudah tayang di Blade. Listing Layanan v2 (A2) disetujui 4,45 dan sudah
+di-porting; buktinya di `qa/services-listing-v1/README.md`.
 
 Direktori ini adalah sumber acuan tunggal untuk redesign situs publik Quananta
 dengan Google Stitch sebagai mesin desain. Stitch **mengikuti** struktur dan copy
@@ -25,7 +25,8 @@ kita; ia hanya bebas pada visual.
 |---|---|---|
 | `prompts/chrome-v1.md` | Blok A (desktop 1440), B (mobile 390 tertutup), C (menu terbuka), D (dropdown desktop) | Selesai — 4/4 dijalankan |
 | `prompts/home-v1.md` | Blok A (desktop 1440, 7 section), B (mobile 390) | Selesai — A 4,25 · B 4,35, beku |
-| `prompts/listing-services-v1.md` | Blok A (desktop 1440), B (mobile 390; setelah A disetujui) | Siap dijalankan |
+| `prompts/listing-services-v1.md` | Blok A (desktop 1440), B (mobile 390; setelah A disetujui) | Superseded — v1 3,90, tidak di-porting |
+| `prompts/listing-services-v2.md` | Blok A2 (desktop 1440: editorial rows + image band), B mobile | A2 disetujui 4,45; B tidak dijalankan (porting menguji 390 langsung) |
 
 ## Hasil Stitch
 
@@ -37,6 +38,8 @@ kita; ia hanya bebas pada visual.
 | Chrome D — dropdown | `stitch/chrome/v1/dropdown.html` | 4,25 | Approved |
 | Home A — desktop 1440 | `stitch/home/v1/desktop.html` | 4,25 | **Approved** (style anchor) |
 | Home B — mobile 390 | `stitch/home/v1/mobile.html` | 4,35 | **Approved** |
+| Listing Layanan v1 — desktop 1440 | `stitch/listing-services/v1/desktop.html` | 3,90 | Ditolak (bukti saja) |
+| Listing Layanan v2 — desktop 1440 | `stitch/listing-services/v2/desktop.html` | 4,45 | **Approved** — di-porting |
 
 **`stitch/chrome/v1/PORTING-NOTES.md` adalah daftar wajib saat membangun
 header/footer di Blade.** Untuk Home, tambahannya ada di
@@ -52,8 +55,8 @@ Render acuan dengan gambar lokal: `render-1440.jpg` dan `render-390.jpg`
 |---|---|---|
 | 0 | Baseline: branch `redesign/public-site`, 30 screenshot, test, Lighthouse | **Selesai** — lihat `baseline/README.md` |
 | 1 | Token + chrome (header/nav/dropdown/mobile menu/footer) | **Selesai** — lihat `qa/chrome-v1/README.md` |
-| 2 | Home di Blade + media + responsif + dark mode | Berikutnya |
-| 3 | Review visual/a11y/perf + sign-off | Menunggu |
+| 2 | Home di Blade + media + responsif + dark mode | **Selesai** — `qa/home-settings-v1/README.md` |
+| 3 | Review visual/a11y/perf + sign-off per halaman | **Berjalan** — Layanan listing lolos; halaman lain menyusul |
 
 Temuan Gate 0: `/privacy` dan `/terms` masih **404** (hanya `about` yang ada di
 tabel `pages`). Gate 1 menutupnya dengan `LegalPageSeeder` (placeholder
@@ -71,10 +74,11 @@ alasannya dicatat di `qa/chrome-v1/README.md`.
 2. ~~Prompt chrome global → approve → freeze~~ (selesai: A–D).
 3. ~~Prompt **Home v1** → review rubrik → approve sebagai *style anchor*~~
    (selesai: A 4,25 · B 4,35; Home beku).
-4. Prompt tiap template family satu per satu: listing → arsip → detail → team → about → contact → page/legal.
-5. HTML hasil Stitch disimpan di `design/stitch/<template>/vN/` (html + screenshot + prompt + skor).
-6. Port ke Blade per halaman, di branch terpisah; chrome, route, i18n, SEO tidak diubah.
-7. QA 3 breakpoint + dark mode + a11y, lalu bandingkan dengan referensi Stitch.
+4. ~~Listing Layanan~~ (selesai: v1 3,90 ditolak; v2 4,45 disetujui + di-porting).
+5. Prompt tiap template family berikutnya: arsip → detail → team → about → contact → page/legal.
+6. HTML hasil Stitch disimpan di `design/stitch/<template>/vN/` (html + screenshot + prompt + skor).
+7. Port ke Blade per halaman, di branch terpisah; chrome, route, i18n, SEO tidak diubah.
+8. QA 3 breakpoint + dark mode + a11y, lalu bandingkan dengan referensi Stitch.
 
 ## Aturan tetap
 

@@ -1,0 +1,459 @@
+{
+    "widths": {
+        "390": {
+            "documentHeight": 4026,
+            "overflow": false,
+            "sections": [
+                {
+                    "id": "page-hero",
+                    "top": 235,
+                    "left": 0,
+                    "width": 390,
+                    "height": 318,
+                    "bottom": 553
+                },
+                {
+                    "id": "search",
+                    "top": 553,
+                    "left": 0,
+                    "width": 390,
+                    "height": 180,
+                    "bottom": 733
+                },
+                {
+                    "id": "image-band",
+                    "top": 733,
+                    "left": 0,
+                    "width": 390,
+                    "height": 256,
+                    "bottom": 990
+                },
+                {
+                    "id": "service-grid",
+                    "top": 990,
+                    "left": 0,
+                    "width": 390,
+                    "height": 1770,
+                    "bottom": 2760
+                },
+                {
+                    "id": "empty-state",
+                    "top": 0,
+                    "left": 0,
+                    "width": 0,
+                    "height": 0,
+                    "bottom": 0
+                }
+            ],
+            "h1": {
+                "top": 323,
+                "left": 24,
+                "width": 342,
+                "height": 43,
+                "bottom": 366,
+                "font": "40px",
+                "lh": "43.2px"
+            },
+            "sub": {
+                "top": 382,
+                "left": 24,
+                "width": 342,
+                "height": 58,
+                "bottom": 440,
+                "font": "20px"
+            },
+            "heroBottomDelta": -74,
+            "img": {
+                "top": 797,
+                "left": 24,
+                "width": 342,
+                "height": 192,
+                "bottom": 990,
+                "ratio": 1.78,
+                "alt": "",
+                "loading": "lazy"
+            },
+            "rowCount": 6,
+            "row": {
+                "top": 1062,
+                "left": 24,
+                "width": 342,
+                "height": 246,
+                "bottom": 1307,
+                "titleFont": "22px",
+                "titleH": 27,
+                "descWidth": 342,
+                "descFont": "17px",
+                "descLines": 2,
+                "descLeft": 24,
+                "linkTop": 1231
+            },
+            "rule": null,
+            "bodyFont": "Figtree, system-ui, -apple-system, sans-serif"
+        },
+        "768": {
+            "documentHeight": 3681,
+            "overflow": false,
+            "sections": [
+                {
+                    "id": "page-hero",
+                    "top": 137,
+                    "left": 0,
+                    "width": 768,
+                    "height": 317,
+                    "bottom": 454
+                },
+                {
+                    "id": "search",
+                    "top": 454,
+                    "left": 0,
+                    "width": 768,
+                    "height": 120,
+                    "bottom": 574
+                },
+                {
+                    "id": "image-band",
+                    "top": 574,
+                    "left": 0,
+                    "width": 768,
+                    "height": 304,
+                    "bottom": 878
+                },
+                {
+                    "id": "service-grid",
+                    "top": 878,
+                    "left": 0,
+                    "width": 768,
+                    "height": 1537,
+                    "bottom": 2415
+                },
+                {
+                    "id": "empty-state",
+                    "top": 0,
+                    "left": 0,
+                    "width": 0,
+                    "height": 0,
+                    "bottom": 0
+                }
+            ],
+            "h1": {
+                "top": 281,
+                "left": 24,
+                "width": 407,
+                "height": 60,
+                "bottom": 341,
+                "font": "56px",
+                "lh": "60.48px"
+            },
+            "sub": {
+                "top": 225,
+                "left": 525,
+                "width": 219,
+                "height": 116,
+                "bottom": 341,
+                "font": "20px"
+            },
+            "heroBottomDelta": 0,
+            "img": {
+                "top": 638,
+                "left": 24,
+                "width": 720,
+                "height": 240,
+                "bottom": 878,
+                "ratio": 3,
+                "alt": "",
+                "loading": "lazy"
+            },
+            "rowCount": 6,
+            "row": {
+                "top": 950,
+                "left": 24,
+                "width": 720,
+                "height": 211,
+                "bottom": 1161,
+                "titleFont": "26px",
+                "titleH": 63,
+                "descWidth": 344,
+                "descFont": "17px",
+                "descLines": 2,
+                "descLeft": 400,
+                "linkTop": 1085
+            },
+            "rule": null,
+            "bodyFont": "Figtree, system-ui, -apple-system, sans-serif"
+        },
+        "1024": {
+            "documentHeight": 3252,
+            "overflow": false,
+            "sections": [
+                {
+                    "id": "page-hero",
+                    "top": 88,
+                    "left": 0,
+                    "width": 1024,
+                    "height": 261,
+                    "bottom": 349
+                },
+                {
+                    "id": "search",
+                    "top": 349,
+                    "left": 0,
+                    "width": 1024,
+                    "height": 120,
+                    "bottom": 469
+                },
+                {
+                    "id": "image-band",
+                    "top": 469,
+                    "left": 0,
+                    "width": 1024,
+                    "height": 389,
+                    "bottom": 859
+                },
+                {
+                    "id": "service-grid",
+                    "top": 859,
+                    "left": 0,
+                    "width": 1024,
+                    "height": 1509,
+                    "bottom": 2367
+                },
+                {
+                    "id": "empty-state",
+                    "top": 0,
+                    "left": 0,
+                    "width": 0,
+                    "height": 0,
+                    "bottom": 0
+                }
+            ],
+            "h1": {
+                "top": 176,
+                "left": 24,
+                "width": 556,
+                "height": 60,
+                "bottom": 236,
+                "font": "56px",
+                "lh": "60.48px"
+            },
+            "sub": {
+                "top": 178,
+                "left": 696,
+                "width": 304,
+                "height": 58,
+                "bottom": 236,
+                "font": "20px"
+            },
+            "heroBottomDelta": 0,
+            "img": {
+                "top": 533,
+                "left": 24,
+                "width": 976,
+                "height": 325,
+                "bottom": 859,
+                "ratio": 3,
+                "alt": "",
+                "loading": "lazy"
+            },
+            "rowCount": 6,
+            "row": {
+                "top": 931,
+                "left": 24,
+                "width": 976,
+                "height": 211,
+                "bottom": 1142,
+                "titleFont": "26px",
+                "titleH": 32,
+                "descWidth": 472,
+                "descFont": "17px",
+                "descLines": 2,
+                "descLeft": 528,
+                "linkTop": 1066
+            },
+            "rule": null,
+            "bodyFont": "Figtree, system-ui, -apple-system, sans-serif"
+        },
+        "1280": {
+            "documentHeight": 3057,
+            "overflow": false,
+            "sections": [
+                {
+                    "id": "page-hero",
+                    "top": 88,
+                    "left": 0,
+                    "width": 1280,
+                    "height": 261,
+                    "bottom": 349
+                },
+                {
+                    "id": "search",
+                    "top": 349,
+                    "left": 0,
+                    "width": 1280,
+                    "height": 120,
+                    "bottom": 469
+                },
+                {
+                    "id": "image-band",
+                    "top": 469,
+                    "left": 0,
+                    "width": 1280,
+                    "height": 459,
+                    "bottom": 928
+                },
+                {
+                    "id": "service-grid",
+                    "top": 928,
+                    "left": 0,
+                    "width": 1280,
+                    "height": 1509,
+                    "bottom": 2437
+                },
+                {
+                    "id": "empty-state",
+                    "top": 0,
+                    "left": 0,
+                    "width": 0,
+                    "height": 0,
+                    "bottom": 0
+                }
+            ],
+            "h1": {
+                "top": 176,
+                "left": 48,
+                "width": 677,
+                "height": 60,
+                "bottom": 236,
+                "font": "56px",
+                "lh": "60.48px"
+            },
+            "sub": {
+                "top": 178,
+                "left": 859,
+                "width": 373,
+                "height": 58,
+                "bottom": 236,
+                "font": "20px"
+            },
+            "heroBottomDelta": 0,
+            "img": {
+                "top": 533,
+                "left": 48,
+                "width": 1184,
+                "height": 395,
+                "bottom": 928,
+                "ratio": 3,
+                "alt": "",
+                "loading": "lazy"
+            },
+            "rowCount": 6,
+            "row": {
+                "top": 1000,
+                "left": 48,
+                "width": 1184,
+                "height": 211,
+                "bottom": 1211,
+                "titleFont": "30px",
+                "titleH": 37,
+                "descWidth": 501,
+                "descFont": "17px",
+                "descLines": 2,
+                "descLeft": 664,
+                "linkTop": 1135
+            },
+            "rule": null,
+            "bodyFont": "Figtree, system-ui, -apple-system, sans-serif"
+        },
+        "1440": {
+            "documentHeight": 3057,
+            "overflow": false,
+            "sections": [
+                {
+                    "id": "page-hero",
+                    "top": 88,
+                    "left": 0,
+                    "width": 1440,
+                    "height": 261,
+                    "bottom": 349
+                },
+                {
+                    "id": "search",
+                    "top": 349,
+                    "left": 0,
+                    "width": 1440,
+                    "height": 120,
+                    "bottom": 469
+                },
+                {
+                    "id": "image-band",
+                    "top": 469,
+                    "left": 0,
+                    "width": 1440,
+                    "height": 459,
+                    "bottom": 928
+                },
+                {
+                    "id": "service-grid",
+                    "top": 928,
+                    "left": 0,
+                    "width": 1440,
+                    "height": 1509,
+                    "bottom": 2437
+                },
+                {
+                    "id": "empty-state",
+                    "top": 0,
+                    "left": 0,
+                    "width": 0,
+                    "height": 0,
+                    "bottom": 0
+                }
+            ],
+            "h1": {
+                "top": 176,
+                "left": 128,
+                "width": 677,
+                "height": 60,
+                "bottom": 236,
+                "font": "56px",
+                "lh": "60.48px"
+            },
+            "sub": {
+                "top": 178,
+                "left": 939,
+                "width": 373,
+                "height": 58,
+                "bottom": 236,
+                "font": "20px"
+            },
+            "heroBottomDelta": 0,
+            "img": {
+                "top": 533,
+                "left": 128,
+                "width": 1184,
+                "height": 395,
+                "bottom": 928,
+                "ratio": 3,
+                "alt": "",
+                "loading": "lazy"
+            },
+            "rowCount": 6,
+            "row": {
+                "top": 1000,
+                "left": 128,
+                "width": 1184,
+                "height": 211,
+                "bottom": 1211,
+                "titleFont": "30px",
+                "titleH": 37,
+                "descWidth": 501,
+                "descFont": "17px",
+                "descLines": 2,
+                "descLeft": 744,
+                "linkTop": 1135
+            },
+            "rule": null,
+            "bodyFont": "Figtree, system-ui, -apple-system, sans-serif"
+        }
+    }
+}
