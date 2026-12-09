@@ -17,7 +17,9 @@
     font-weight: 400;
     font-display: swap;
     src: url('/fonts/figtree-latin-400-normal.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -26,7 +28,9 @@
     font-weight: 500;
     font-display: swap;
     src: url('/fonts/figtree-latin-500-normal.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -35,7 +39,9 @@
     font-weight: 600;
     font-display: swap;
     src: url('/fonts/figtree-latin-600-normal.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -44,7 +50,9 @@
     font-weight: 700;
     font-display: swap;
     src: url('/fonts/figtree-latin-700-normal.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -53,7 +61,9 @@
     font-weight: 400;
     font-display: swap;
     src: url('/fonts/merriweather-latin-400-normal.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
@@ -62,7 +72,9 @@
     font-weight: 700;
     font-display: swap;
     src: url('/fonts/merriweather-latin-700-normal.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+        U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 /* Design System Tokens (Brandbook v1.1 & Task 2.1 Spec) */
@@ -77,18 +89,18 @@
     --color-primary-200: #b8bdd9;
     --color-primary-300: #9fa6c7;
     --color-primary-400: #868fb5;
-    --color-primary: #0F172A;
-    --color-primary-500: #0F172A;
+    --color-primary: #0f172a;
+    --color-primary-500: #0f172a;
     --color-primary-600: #1a2542;
     --color-primary-700: #253055;
     --color-primary-800: #303b6a;
-    --color-primary-900: #0F172A;
+    --color-primary-900: #0f172a;
 
     /* Accent Gold & Emerald */
     --color-accent-300: #ffdb99;
     --color-accent-400: #eab308;
-    --color-accent: #D4A843;
-    --color-accent-500: #D4A843;
+    --color-accent: #d4a843;
+    --color-accent-500: #d4a843;
     --color-accent-600: #b58900;
     --color-accent-700: #927c0c;
     /* Text-only gold. accent-700 is 3.93:1 on slate-50 and accent itself is
@@ -101,21 +113,31 @@
     /* Editorial chrome palette (design/01-design-contract.md §2).
        These are the only surfaces the public chrome uses. Keep the names
        semantic so a future rebrand changes one line, not every view. */
-    --color-ink: #0F172A;
-    --color-ink-soft: #1A2542;
-    --color-paper: #FFFFFF;
-    --color-ivory: #FAF8F3;
-    --color-ivory-deep: #F3F0E8;
-    --color-line: #E4E1D8;
-    --color-line-strong: #CFCBBD;
-    --color-muted: #5B6472;
-    --color-gold: #D4A843;
-    --color-gold-text: #7A6608;
-    --color-footer-text: #E8E6DF;
-    --color-footer-muted: #A3B0C2;
-    --color-footer-line: #24324D;
+    --color-ink: #0f172a;
+    --color-ink-soft: #1a2542;
+    --color-paper: #ffffff;
+    --color-ivory: #faf8f3;
+    --color-ivory-deep: #f3f0e8;
+    --color-line: #e4e1d8;
+    --color-line-strong: #cfcbbd;
+    --color-muted: #5b6472;
+    --color-gold: #d4a843;
+    --color-gold-text: #7a6608;
+    --color-footer-text: #e8e6df;
+    --color-footer-muted: #a3b0c2;
+    --color-footer-line: #24324d;
+    /* Decorative team monogram. Deliberately lighter than line-strong so an
+       empty frame still reads as a placeholder, not a broken image. */
+    --color-initials: #8a8370;
     /* Dark-mode canvas; the footer itself stays navy in both themes. */
-    --color-night: #0B1120;
+    --color-night: #0b1120;
+
+    /* Layout breakpoint from the design contract: the editorial chrome is
+       full-width at ≥1025px, and the content grids switch from stacked to
+       multi-column on exactly the same edge. Tailwind's built-in `lg` starts
+       at 1024, which would make 1024 a desktop page when the design still
+       stacks it. */
+    --breakpoint-desk: 64.0625rem; /* 1025px */
 
     /* Motion token duration */
     --duration-micro: 150ms;
@@ -146,8 +168,8 @@ body.menu-open {
     left: 50%;
     transform: translateX(-50%);
     padding: 0.5rem 1rem;
-    background: #0F172A;
-    color: #FFFFFF;
+    background: #0f172a;
+    color: #ffffff;
     font-weight: 600;
     border-radius: 0.375rem;
     z-index: 100;

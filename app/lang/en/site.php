@@ -65,8 +65,13 @@ return [
     /* Homepage — Task 2.2 (Persuade narrative) */
     'hero' => [
         'eyebrow' => 'Project Financing Consultancy',
+        // Plain sentence plus line-break parts, mirroring the Indonesian keys.
         'headline' => 'Structured Project Financing, Not Just Financial Products.',
-        'subheadline' => 'Quananta maps your financial challenges comprehensively before determining a financing scheme: financial capacity analysis, credit portfolio evaluation, instrument and institution selection, and risk mitigation.',
+        'headline_lead' => 'Structured Project',
+        'headline_emphasis' => 'Financing',
+        'headline_middle' => 'Not Just Financial',
+        'headline_last' => 'Products.',
+        'subheadline' => 'Quananta maps your financial challenges thoroughly before determining a financing scheme — from financial capacity analysis to risk mitigation.',
         'cta_primary' => 'Consult Project',
         'cta_secondary' => 'View Case Studies',
     ],
@@ -143,8 +148,15 @@ return [
         'bank_institutions' => 'Bank & Institution Partners',
         'approval_rate' => 'Application Approval Rate',
     ],
+    'home' => [
+        'case_studies' => [
+            'title' => 'Measurable Results',
+        ],
+    ],
     'cta-band' => [
         'heading' => 'Ready to structure your project financing?',
+        'heading_line1' => 'Ready to structure',
+        'heading_line2' => 'your project financing?',
         'subheadline' => 'Schedule a free consultation with the Quananta expert team and get a financing scheme suited for your business.',
         'button' => 'Free Consultation',
     ],

@@ -19,6 +19,7 @@ test('public pages load brand fonts from the local origin only', function () {
     expect($html)
         ->toContain('rel="preload"')
         ->toContain('as="font"')
+        ->toContain('/fonts/merriweather-latin-400-normal.woff2')
         ->toContain('/fonts/merriweather-latin-700-normal.woff2')
         ->toContain('/fonts/figtree-latin-400-normal.woff2');
 });

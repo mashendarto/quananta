@@ -65,8 +65,15 @@ return [
     /* Homepage — Task 2.2 (Persuade narrative) */
     'hero' => [
         'eyebrow' => 'Konsultansi Pembiayaan Proyek',
+        // `headline` is the plain canonical sentence; the parts below let the
+        // view set the approved line breaks and the bold "Terstruktur" without
+        // putting HTML in a translation string.
         'headline' => 'Pembiayaan Proyek yang Terstruktur, Tidak Hanya Produk Keuangan.',
-        'subheadline' => 'Quananta memetakan masalah finansial Anda secara menyeluruh sebelum menentukan skema pembiayaan: analisis kemampuan finansial, evaluasi portofolio kredit, penetapan instrumen dan institusi keuangan, hingga mitigasi risiko.',
+        'headline_lead' => 'Pembiayaan Proyek yang',
+        'headline_emphasis' => 'Terstruktur',
+        'headline_middle' => 'Tidak Hanya',
+        'headline_last' => 'Produk Keuangan.',
+        'subheadline' => 'Quananta memetakan masalah finansial Anda menyeluruh sebelum menentukan skema pembiayaan — dari analisis kemampuan finansial hingga mitigasi risiko.',
         'cta_primary' => 'Konsultasi Proyek',
         'cta_secondary' => 'Lihat Studi Kasus',
     ],
@@ -143,8 +150,19 @@ return [
         'bank_institutions' => 'Bank & Institusi Mitra',
         'approval_rate' => 'Tingkat Persetujuan Pengajuan',
     ],
+    'home' => [
+        // Home overrides two listing headings so the nav label does not double
+        // as a section title. The listing pages keep `case-studies.title`.
+        'case_studies' => [
+            'title' => 'Hasil yang Terukur',
+        ],
+    ],
     'cta-band' => [
         'heading' => 'Siap struktur pembiayaan proyek Anda?',
+        // Home splits the line before "pembiayaan" so "Anda?" never sits alone
+        // on a 360px screen. The <br> is mobile-only; other pages keep 'heading'.
+        'heading_line1' => 'Siap struktur',
+        'heading_line2' => 'pembiayaan proyek Anda?',
         'subheadline' => 'Jadwalkan konsultasi gratis dengan tim ahli Quananta dan dapatkan skema pembiayaan yang sesuai untuk bisnis Anda.',
         'button' => 'Konsultasi Gratis',
     ],
