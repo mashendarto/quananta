@@ -1,14 +1,14 @@
 # Lighthouse baseline
 
-Run: 2026-12-09T12:00:38Z
+Run: 2026-12-09T12:22:06Z
 
 | | |
 |---|---|
-| Base URL | `http://127.0.0.1:53991` |
+| Base URL | `http://127.0.0.1:56671` |
 | Lighthouse | 13.0.1 |
 | Chrome | auto-detected |
 | Node | v26.13.1 |
-| Runs per page | 1 (median) |
+| Runs per page | 3 (median) |
 | Throttling | simulated mobile (412×823, 4x CPU) |
 | Mode | strict (budget **and** every audit must pass) |
 
@@ -16,13 +16,13 @@ Run: 2026-12-09T12:00:38Z
 
 | Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests | Failed audits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | 98 | 100 | 100 | 100 | 2269 ms | 0.000 | 14 ms | 236 kB | 11 | — |
-| `/services` | 97 | 100 | 100 | 100 | 2442 ms | 0.000 | 0 ms | 239 kB | 10 | — |
-| `/service/structured-project-financing` | 97 | 100 | 100 | 100 | 2352 ms | 0.000 | 0 ms | 440 kB | 13 | — |
+| `/` | 97 | 100 | 100 | 100 | 2424 ms | 0.000 | 0 ms | 236 kB | 11 | — |
+| `/services` | 97 | 100 | 100 | 100 | 2448 ms | 0.000 | 0 ms | 239 kB | 10 | — |
+| `/service/structured-project-financing` | 97 | 100 | 100 | 100 | 2421 ms | 0.000 | 0 ms | 440 kB | 13 | — |
 | `/blog` | 99 | 100 | 100 | 100 | 1972 ms | 0.000 | 0 ms | 199 kB | 9 | — |
-| `/case-studies` | 92 | 100 | 100 | 100 | 3319 ms | 0.000 | 0 ms | 427 kB | 12 | — |
+| `/case-studies` | 96 | 100 | 100 | 100 | 2665 ms | 0.000 | 0 ms | 319 kB | 12 | — |
 | `/team` | 99 | 100 | 100 | 100 | 1974 ms | 0.000 | 0 ms | 199 kB | 9 | — |
-| `/about` | 99 | 100 | 100 | 100 | 1971 ms | 0.000 | 0 ms | 199 kB | 9 | — |
+| `/about` | 99 | 100 | 100 | 100 | 1977 ms | 0.000 | 0 ms | 199 kB | 9 | — |
 
 ## Budgets
 
@@ -38,12 +38,7 @@ Run: 2026-12-09T12:00:38Z
 | cumulative-layout-shift | 0.050 |
 | total-byte-weight | 244 kB |
 
-## Violations
-
-- `/service/structured-project-financing` — **total-byte-weight** 440 kB (limit 244 kB)
-- `/case-studies` — **performance** 92 (limit 95)
-- `/case-studies` — **largest-contentful-paint** 3319 ms (limit 2500 ms)
-- `/case-studies` — **total-byte-weight** 427 kB (limit 244 kB)
+**Result: every page is inside budget and every audit passes.**
 
 ## LCP element
 

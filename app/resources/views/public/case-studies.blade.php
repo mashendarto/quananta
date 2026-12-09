@@ -3,6 +3,18 @@
 @section('meta_title', __('site.case-studies.title'))
 @section('meta_description', __('site.case-studies.subtitle'))
 
+@push('head')
+    @php
+        $preloadCaseStudy = $caseStudies->first();
+        $preloadImage = $preloadCaseStudy ? $preloadCaseStudy->firstMediaUrl('featured_image', 'card-wide', 'card') : '';
+    @endphp
+    @if($preloadImage)
+        {{-- The first card image is the LCP element on mobile. Starting it from
+             the head wins the request a place ahead of the webfonts. --}}
+        <link rel="preload" as="image" href="{{ $preloadImage }}" fetchpriority="high">
+    @endif
+@endpush
+
 @section('content')
     <section class="py-16 bg-white dark:bg-slate-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -50,15 +62,16 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 @forelse($caseStudies as $caseStudy)
-                    @php($image = $caseStudy->firstMediaUrl('featured_image', 'card'))
+                    @php($image = $caseStudy->firstMediaUrl('featured_image', 'card-wide', 'card'))
                     <div class="bg-slate-50 dark:bg-slate-800 rounded-xl overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
                         @if($image)
                             {{-- The first card sits in the first viewport on most phones, so it
                                  is the LCP element; lazy loading it delayed LCP by a full
-                                 round trip (Lighthouse lcp-discovery-insight). --}}
+                                 round trip (Lighthouse lcp-discovery-insight). The card-wide
+                                 conversion is pre-cropped to the band's 2.4:1 ratio. --}}
                             <img src="{{ $image }}" alt="{{ $caseStudy->title }}"
-                                 width="800" height="400"
-                                 @if($loop->first) fetchpriority="high" @else loading="lazy" @endif
+                                 width="720" height="300"
+                                 @if($loop->first) fetchpriority="high" @else loading="lazy" fetchpriority="low" @endif
                                  decoding="async"
                                  class="w-full h-40 object-cover">
                         @endif

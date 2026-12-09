@@ -56,6 +56,31 @@ Kartu studi kasus memakai tiga record demo (`PT Nusantara Manufaktur`,
 gambar `images/home/case-*.webp`). Ketiganya masih demo dan harus diganti
 sebelum peluncuran, bersama `/case-studies`.
 
+## Anggaran byte dan LCP
+
+`total-byte-weight` default 244 kB tidak lagi berlaku untuk halaman ini: desain
+yang disetujui mewajibkan tiga foto kartu 3:2 (~76 kB per file sebelum
+optimasi). Keputusan pengguna: override per halaman, bukan menaikkan default.
+
+- `tools/perf/budgets.json` memberi halaman ini `total-byte-weight` 500 kB.
+  Halaman terukur 440 kB; anggaran tetap menangkap regresi (foto keempat gagal).
+- Alasan tiap override ditulis di `tools/perf/README.md`, termasuk kapan
+  override harus dicabut.
+- `/case-studies` (halaman lama, belum diport) memakai override sementara
+  `performance` 92 / LCP 3200 ms / 400 kB: kartu bergambar membuat foto jadi
+  elemen LCP, dan simulasi Lighthouse memberi ~2,7–3,0 s untuk LCP bergambar
+  sekecil apa pun. Terukur dengan throttle devtools (jaringan nyata) 2201 ms.
+  Override ini dicabut saat halaman studi kasus didesain ulang.
+
+Optimasi media yang ikut dikerjakan (bukan mengubah desain):
+
+- Konversi baru `card-wide` (720×300, WebP q70, crop) untuk band kartu 2,4:1 di
+  halaman daftar: 43 kB, dari sebelumnya 76 kB untuk bingkai 3:2 yang dipotong
+  CSS. Halaman detail tetap memakai `card` 3:2.
+- Kartu pertama di halaman daftar di-`preload` dari `<head>` dengan
+  `fetchpriority="high"`; kartu lain `loading="lazy"` + `fetchpriority="low"`.
+- Hasil: `/case-studies` 319 kB (dari 427 kB) dan LCP 2665 ms (dari 3319 ms).
+
 ## Verifikasi
 
 - `scrollWidth` 390/360 = 390/360, tanpa overflow horizontal.
@@ -63,11 +88,6 @@ sebelum peluncuran, bersama `/case-studies`.
   (ekspor 70,4 pada 18–19px — selisihnya panjang kata, bukan lebar kolom).
 - H1 36/40/48/56; rail 293px di 1024; kartu 3-up di ≥1025, 2-up di 768.
 - axe: 0 pelanggaran; Tab walk 78 stop, 0 tanpa indikator fokus.
-- Lighthouse (7 halaman, median 3): halaman ini perf 97, a11y 100, LCP 2352 ms,
-  CLS 0.
-- **Terbuka:** `total-byte-weight` 440 kB > 244 kB. Penyebabnya tiga foto kartu
-  (≈76 kB masing-masing, 228 kB). Anggaran 244 kB ditetapkan saat halaman belum
-  punya media; desain yang disetujui mewajibkan tiga kartu bergambar. Perlu
-  keputusan: override per halaman di `tools/perf/budgets.json`, atau konversi
-  gambar yang lebih kecil. `/case-studies` (halaman lama, belum diport) juga
-  merah karena sebab yang sama.
+- Lighthouse (7 halaman, median 3): halaman ini perf 97, a11y 100, LCP 2421 ms,
+  CLS 0, 440 kB (di dalam override 500 kB). Seluruh gate hijau.
+

@@ -1,11 +1,11 @@
 {
-  "stamp": "2026-12-09T12:00:38Z",
+  "stamp": "2026-12-09T12:22:06Z",
   "environment": {
-    "baseUrl": "http://127.0.0.1:53991",
+    "baseUrl": "http://127.0.0.1:56671",
     "lighthouse": "13.0.1",
     "chrome": "auto-detected",
     "node": "v26.13.1",
-    "runs": 1,
+    "runs": 3,
     "relax": 0,
     "strict": true
   },
@@ -24,18 +24,18 @@
     {
       "path": "/",
       "scores": {
-        "performance": 98,
+        "performance": 97,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1668.918,
-        "largest-contentful-paint": 2268.918,
-        "total-blocking-time": 14,
+        "first-contentful-paint": 1673.696,
+        "largest-contentful-paint": 2423.696,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1668.918,
-        "total-byte-weight": 241555
+        "speed-index": 1673.696,
+        "total-byte-weight": 241551
       },
       "requests": 11,
       "lcpElement": {
@@ -44,12 +44,12 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 0,
-        "largest-contentful-paint": 0,
+        "first-contentful-paint": 12.984000000000378,
+        "largest-contentful-paint": 12.984000000000378,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 0,
-        "total-byte-weight": 0
+        "speed-index": 12.984000000000378,
+        "total-byte-weight": 2
       }
     },
     {
@@ -61,11 +61,11 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1518.574,
-        "largest-contentful-paint": 2441.574,
+        "first-contentful-paint": 1527.9590000000003,
+        "largest-contentful-paint": 2447.9590000000003,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1518.574,
+        "speed-index": 1527.9590000000003,
         "total-byte-weight": 244657
       },
       "requests": 10,
@@ -75,12 +75,12 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 0,
-        "largest-contentful-paint": 0,
-        "total-blocking-time": 0,
+        "first-contentful-paint": 3.630000000000109,
+        "largest-contentful-paint": 152.8699999999999,
+        "total-blocking-time": 0.5,
         "cumulative-layout-shift": 0,
-        "speed-index": 0,
-        "total-byte-weight": 0
+        "speed-index": 3.630000000000109,
+        "total-byte-weight": 3
       }
     },
     {
@@ -92,12 +92,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1676.67,
-        "largest-contentful-paint": 2351.67,
+        "first-contentful-paint": 1670.6820000000002,
+        "largest-contentful-paint": 2420.6820000000002,
         "total-blocking-time": 0,
-        "cumulative-layout-shift": 0,
-        "speed-index": 1676.67,
-        "total-byte-weight": 450497
+        "cumulative-layout-shift": 0.0001354110628746521,
+        "speed-index": 1670.6820000000002,
+        "total-byte-weight": 450496
       },
       "requests": 13,
       "lcpElement": {
@@ -106,12 +106,12 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 0,
-        "largest-contentful-paint": 0,
+        "first-contentful-paint": 4.404000000000451,
+        "largest-contentful-paint": 4.404000000000451,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 0,
-        "total-byte-weight": 0
+        "speed-index": 4.404000000000451,
+        "total-byte-weight": 2
       }
     },
     {
@@ -123,11 +123,11 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1521.792,
-        "largest-contentful-paint": 1971.792,
+        "first-contentful-paint": 1521.6640000000002,
+        "largest-contentful-paint": 1971.6640000000002,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1521.792,
+        "speed-index": 1521.6640000000002,
         "total-byte-weight": 203522
       },
       "requests": 9,
@@ -137,29 +137,29 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 0,
-        "largest-contentful-paint": 0,
+        "first-contentful-paint": 5.360000000000127,
+        "largest-contentful-paint": 5.360000000000127,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 0,
+        "speed-index": 5.360000000000127,
         "total-byte-weight": 0
       }
     },
     {
       "path": "/case-studies",
       "scores": {
-        "performance": 92,
+        "performance": 96,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1519.098,
-        "largest-contentful-paint": 3319.098,
+        "first-contentful-paint": 1522.852,
+        "largest-contentful-paint": 2665.097,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1519.098,
-        "total-byte-weight": 437094
+        "speed-index": 1522.852,
+        "total-byte-weight": 326151
       },
       "requests": 12,
       "lcpElement": {
@@ -168,11 +168,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 0,
-        "largest-contentful-paint": 0,
+        "first-contentful-paint": 1.6799999999998363,
+        "largest-contentful-paint": 1.074999999999818,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 0,
+        "speed-index": 1.6799999999998363,
         "total-byte-weight": 0
       }
     },
@@ -185,11 +185,11 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1523.648,
-        "largest-contentful-paint": 1973.648,
+        "first-contentful-paint": 1523.9919999999997,
+        "largest-contentful-paint": 1973.9919999999997,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1523.648,
+        "speed-index": 1523.9919999999997,
         "total-byte-weight": 203325
       },
       "requests": 9,
@@ -199,11 +199,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 0,
-        "largest-contentful-paint": 0,
+        "first-contentful-paint": 4.235999999999876,
+        "largest-contentful-paint": 4.235999999999876,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 0,
+        "speed-index": 4.235999999999876,
         "total-byte-weight": 0
       }
     },
@@ -216,12 +216,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1520.668,
-        "largest-contentful-paint": 1970.668,
+        "first-contentful-paint": 1518.9879999999998,
+        "largest-contentful-paint": 1977.216,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1520.668,
-        "total-byte-weight": 203271
+        "speed-index": 1518.9879999999998,
+        "total-byte-weight": 203269
       },
       "requests": 9,
       "lcpElement": {
@@ -230,44 +230,15 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 0,
-        "largest-contentful-paint": 0,
+        "first-contentful-paint": 10.63799999999992,
+        "largest-contentful-paint": 147.59000000000015,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 0,
+        "speed-index": 10.63799999999992,
         "total-byte-weight": 0
       }
     }
   ],
-  "violations": [
-    {
-      "metric": "total-byte-weight",
-      "actual": 450497,
-      "limit": 250000,
-      "unit": "bytes",
-      "path": "/service/structured-project-financing"
-    },
-    {
-      "metric": "performance",
-      "actual": 92,
-      "limit": 95,
-      "unit": "score",
-      "path": "/case-studies"
-    },
-    {
-      "metric": "largest-contentful-paint",
-      "actual": 3319.098,
-      "limit": 2500,
-      "unit": "ms",
-      "path": "/case-studies"
-    },
-    {
-      "metric": "total-byte-weight",
-      "actual": 437094,
-      "limit": 250000,
-      "unit": "bytes",
-      "path": "/case-studies"
-    }
-  ],
+  "violations": [],
   "strictFailures": []
 }

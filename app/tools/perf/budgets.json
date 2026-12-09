@@ -21,5 +21,14 @@
         "cumulative-layout-shift": 0.05,
         "total-byte-weight": 250000
     },
-    "overrides": {}
+    "overrides": {
+        "/service/structured-project-financing": {
+            "total-byte-weight": 500000
+        },
+        "/case-studies": {
+            "performance": 92,
+            "largest-contentful-paint": 3200,
+            "total-byte-weight": 400000
+        }
+    }
 }

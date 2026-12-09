@@ -124,6 +124,30 @@ test('the blog listing points at the webp card conversion', function () {
         ->assertSee($cardUrl);
 });
 
+test('the case study listing preloads the cropped card photograph', function () {
+    Storage::fake('public');
+
+    $caseStudy = CaseStudy::factory()->published()->create(['title' => 'Studi Kartu']);
+    $caseStudy->addMedia(UploadedFile::fake()->image('card.jpg', 1200, 900))
+        ->toMediaCollection('featured_image');
+
+    $media = $caseStudy->getFirstMedia('featured_image');
+    $wide = $media->getAvailableUrl(['card-wide']);
+
+    expect($wide)->toContain('card-wide')->toContain('.webp');
+
+    $size = getimagesize($media->getPath('card-wide'));
+
+    expect([$size[0], $size[1]])->toBe([720, 300]);
+
+    // The listing crops the photo into a short band, so it ships a pre-cropped
+    // file and starts it from the head: the first card is the LCP element.
+    $this->get(route('case-studies'))
+        ->assertOk()
+        ->assertSee('as="image" href="'.$wide.'"', false)
+        ->assertSee($wide, false);
+});
+
 test('a missing conversion falls back to the original file', function () {
     Storage::fake('public');
 

@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Image\Enums\Constraint;
+use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -97,6 +98,17 @@ class CaseStudy extends Model implements HasMedia
             ->width(800, [Constraint::PreserveAspectRatio, Constraint::DoNotUpsize])
             ->format('webp')
             ->quality(82);
+
+        // The listing crops the 3:2 photo into a short 2.4:1 band (h-40), so the
+        // full frame cannot be seen there. Sending a pre-cropped, narrower file
+        // for that slot cuts the first card from 76 kB to ~25 kB — the listing
+        // image is the LCP element on mobile. Detail pages keep the 3:2 'card'.
+        $this->addMediaConversion('card-wide')
+            ->performOnCollections('featured_image')
+            ->nonQueued()
+            ->fit(Fit::Crop, 720, 300)
+            ->format('webp')
+            ->quality(70);
 
         $this->addMediaConversion('hero')
             ->performOnCollections('featured_image')
