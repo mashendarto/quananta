@@ -1,64 +1,118 @@
-{{-- Footer partial — Public Layout (Task 2.1) --}}
-<footer class="bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
-            
-            <!-- Brand -->
-            <div>
-                <a href="{{ localized_route('home') }}" class="flex items-center mb-6 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 dark:focus-visible:ring-accent">
-                    <img src="{{ asset('images/logo-primary.svg') }}" alt="{{ config('app.name') }}"
-                         width="1842" height="894" loading="lazy" decoding="async" class="h-12 w-auto max-h-12">
+{{-- Public footer — approved chrome v1 (5 columns desktop, 1 column mobile) --}}
+<footer id="site-footer" class="bg-ink pt-16 pb-8 text-footer-text lg:pt-20"
+        :inert="$store.chrome.mobileOpen">
+    <div class="mx-auto w-full max-w-[1280px] px-5 md:px-6 lg:px-12">
+
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-x-8 md:gap-y-10 xl:grid-cols-[1.7fr_1.6fr_1fr_1fr_1.1fr] xl:gap-8">
+
+            {{-- Brand --}}
+            <div class="md:col-span-2 xl:col-span-1">
+                <div class="mb-5 h-0.5 w-10 bg-gold" aria-hidden="true"></div>
+                <a href="{{ localized_route('home') }}"
+                   class="mb-4 inline-block font-heading text-[22px] font-bold leading-[1.2] tracking-[0.06em] text-ivory">
+                    {{ config('site.brand_name', 'Quananta') }}
                 </a>
-                <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                <p class="mb-4 max-w-[30ch] text-sm font-normal leading-[1.7] text-footer-text">
                     {{ __('site.footer.tagline') }}
                 </p>
+                <p class="text-[13px] leading-[1.5] text-footer-muted">{{ __('site.footer.location') }}</p>
             </div>
 
-            <!-- Layanan -->
+            {{-- Layanan --}}
             <div>
-                <h3 class="font-semibold text-slate-900 dark:text-white mb-4 text-sm tracking-wide uppercase">{{ __('site.footer.layanan') }}</h3>
-                <ul class="space-y-2">
-                    <li><a href="{{ localized_route('services') }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">{{ __('site.nav.services') }}</a></li>
-                    @foreach($footerServices as $footerService)
-                        <li><a href="{{ localized_route('services.show', $footerService) }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">{{ $footerService->title }}</a></li>
+                <h2 class="mb-5 font-sans text-xs font-semibold uppercase leading-[1.4] tracking-[0.14em] text-footer-muted">{{ __('site.footer.layanan') }}</h2>
+                <ul>
+                    <li>
+                        <a href="{{ localized_route('services') }}"
+                           class="inline-flex min-h-11 items-center text-sm font-semibold leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">
+                            {{ __('site.nav.all_services') }}
+                        </a>
+                    </li>
+                    @foreach ($footerServices as $footerService)
+                        <li>
+                            <a href="{{ localized_route('services.show', $footerService) }}"
+                               class="inline-flex min-h-11 items-center text-sm font-normal leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">
+                                {{ $footerService->title }}
+                            </a>
+                        </li>
                     @endforeach
                 </ul>
             </div>
 
-            <!-- Perusahaan -->
+            {{-- Perusahaan --}}
             <div>
-                <h3 class="font-semibold text-slate-900 dark:text-white mb-4 text-sm tracking-wide uppercase">{{ __('site.footer.perusahaan') }}</h3>
-                <ul class="space-y-2">
-                    <li><a href="{{ localized_route('about') }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">{{ __('site.nav.about') }}</a></li>
-                    <li><a href="{{ localized_route('team') }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">{{ __('site.nav.team') }}</a></li>
-                    <li><a href="{{ localized_route('case-studies') }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">{{ __('site.nav.case-studies') }}</a></li>
-                    <li><a href="{{ localized_route('blog') }}" class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary-400 transition-colors">{{ __('site.nav.blog') }}</a></li>
+                <h2 class="mb-5 font-sans text-xs font-semibold uppercase leading-[1.4] tracking-[0.14em] text-footer-muted">{{ __('site.footer.perusahaan') }}</h2>
+                <ul>
+                    <li>
+                        <a href="{{ localized_route('about') }}"
+                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">{{ __('site.nav.about_us') }}</a>
+                    </li>
+                    <li>
+                        <a href="{{ localized_route('team') }}"
+                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">{{ __('site.nav.team') }}</a>
+                    </li>
+                    <li>
+                        <a href="{{ localized_route('case-studies') }}"
+                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">{{ __('site.nav.case-studies') }}</a>
+                    </li>
                 </ul>
             </div>
 
-            <!-- Kontak -->
+            {{-- Wawasan --}}
             <div>
-                <h3 class="font-semibold text-slate-900 dark:text-white mb-4 text-sm tracking-wide uppercase">{{ __('site.footer.kontak') }}</h3>
-                <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
-                    <li>Email: info@quananta.com</li>
-                    <li>Phone: +62 21 1234 5678</li>
-                    <li><a href="{{ localized_route('contact') }}" class="text-primary dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">{{ __('site.nav.contact') }}</a></li>
+                <h2 class="mb-5 font-sans text-xs font-semibold uppercase leading-[1.4] tracking-[0.14em] text-footer-muted">{{ __('site.footer.wawasan') }}</h2>
+                <ul>
+                    <li>
+                        <a href="{{ localized_route('blog') }}"
+                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">{{ __('site.nav.all_insights') }}</a>
+                    </li>
+                    <li>
+                        <a href="{{ localized_route('blog') }}"
+                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">{{ __('site.nav.blog') }}</a>
+                    </li>
+                    <li>
+                        <a href="{{ localized_route('blog.rss') }}"
+                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">{{ __('site.nav.rss') }}</a>
+                    </li>
                 </ul>
             </div>
 
+            {{-- Kontak --}}
+            <div>
+                <h2 class="mb-5 font-sans text-xs font-semibold uppercase leading-[1.4] tracking-[0.14em] text-footer-muted">{{ __('site.footer.kontak') }}</h2>
+                <ul>
+                    <li>
+                        <a href="mailto:info@quananta.com"
+                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">info@quananta.com</a>
+                    </li>
+                    <li>
+                        <a href="tel:+622112345678"
+                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">+62 21 1234 5678</a>
+                    </li>
+                    <li>
+                        <span class="flex items-center py-[5px] text-sm leading-[1.45] text-footer-text">{{ __('site.footer.location') }}</span>
+                    </li>
+                    <li>
+                        <a href="{{ localized_route('contact') }}"
+                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">{{ __('site.cta.contact_us') }}</a>
+                    </li>
+                </ul>
+            </div>
         </div>
 
-        <div class="mt-12 border-t border-slate-200 dark:border-slate-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
-            <p>&copy; {{ date('Y') }} {{ config('app.name', 'Quananta') }}. {{ __('site.footer.rights') }}.</p>
-            
-            <!-- Social links -->
-            <div class="flex items-center gap-4">
-                <a href="#" aria-label="LinkedIn" class="rounded transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 dark:hover:text-white dark:focus-visible:ring-accent">
-                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016a5.22 5.22 0 0 1 .016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
-                </a>
-                <a href="#" aria-label="Instagram" class="rounded transition-colors hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-800 dark:hover:text-white dark:focus-visible:ring-accent">
-                    <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/></svg>
-                </a>
+        <div class="mt-12 border-t border-footer-line pb-6 pt-6 lg:mt-16 lg:flex lg:items-center lg:justify-between lg:gap-6">
+            <p class="text-[13px] leading-[1.5] text-footer-muted">
+                &copy; {{ date('Y') }} {{ config('site.brand_name', 'Quananta') }}. {{ __('site.footer.rights') }}
+            </p>
+
+            <div class="mt-3 flex flex-wrap items-center gap-2.5 text-[13px] leading-[1.5] text-footer-muted lg:mt-0">
+                <a href="{{ localized_route('pages.show', ['slug' => 'privacy']) }}"
+                   class="inline-flex min-h-8 items-center hover:text-gold hover:underline hover:decoration-gold hover:underline-offset-4">{{ __('site.footer.privacy') }}</a>
+                <span aria-hidden="true">&middot;</span>
+                <a href="{{ localized_route('pages.show', ['slug' => 'terms']) }}"
+                   class="inline-flex min-h-8 items-center hover:text-gold hover:underline hover:decoration-gold hover:underline-offset-4">{{ __('site.footer.terms') }}</a>
+                <span aria-hidden="true">&middot;</span>
+                <x-public.language-switcher variant="footer" />
             </div>
         </div>
     </div>

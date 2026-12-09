@@ -13,7 +13,9 @@
                     '@id' => url('/').'#organization',
                     'name' => config('app.name', 'Quananta'),
                     'url' => localized_route('home'),
-                    'logo' => url('/images/logo-primary.svg'),
+                    // No logo asset until the horizontal lockup exists; the
+                    // broken SVGs must not be advertised to search engines.
+                    'image' => url('/images/og-default.png'),
                     'description' => __('site.meta.default_description'),
                     'address' => [
                         '@type' => 'PostalAddress',

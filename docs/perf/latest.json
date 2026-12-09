@@ -1,7 +1,7 @@
 {
-  "stamp": "2026-12-09T01:13:28Z",
+  "stamp": "2026-12-09T01:36:19Z",
   "environment": {
-    "baseUrl": "http://127.0.0.1:8123",
+    "baseUrl": "http://127.0.0.1:53131",
     "lighthouse": "13.0.1",
     "chrome": "auto-detected",
     "node": "v26.13.1",
@@ -24,20 +24,20 @@
     {
       "path": "/",
       "scores": {
-        "performance": 97,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1961.08,
-        "largest-contentful-paint": 2261.08,
-        "total-blocking-time": 0,
+        "first-contentful-paint": 1657.2176,
+        "largest-contentful-paint": 1807.2176,
+        "total-blocking-time": 30,
         "cumulative-layout-shift": 0.0001660116105398408,
-        "speed-index": 1961.08,
-        "total-byte-weight": 223683
+        "speed-index": 1657.2176,
+        "total-byte-weight": 167806
       },
-      "requests": 10,
+      "requests": 9,
       "lcpElement": {
         "selector": "div.relative > div.grid > div.text-center > p.mt-6",
         "label": "Quananta memetakan masalah finansial Anda secara menyeluruh sebelum menentukan …"
@@ -55,20 +55,20 @@
     {
       "path": "/services",
       "scores": {
-        "performance": 98,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1810.306,
-        "largest-contentful-paint": 2110.306,
+        "first-contentful-paint": 1510.0297999999998,
+        "largest-contentful-paint": 1810.0297999999998,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1810.306,
-        "total-byte-weight": 190601
+        "speed-index": 1510.0297999999998,
+        "total-byte-weight": 151543
       },
-      "requests": 10,
+      "requests": 8,
       "lcpElement": {
         "selector": "section.py-16 > div.max-w-7xl > div.text-center > p.text-slate-600",
         "label": "Solusi keuangan komprehensif untuk pertumbuhan bisnis Anda."
@@ -86,20 +86,20 @@
     {
       "path": "/blog",
       "scores": {
-        "performance": 97,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1812.1259999999997,
-        "largest-contentful-paint": 2337.1259999999997,
+        "first-contentful-paint": 1517.698,
+        "largest-contentful-paint": 1967.698,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1812.1259999999997,
-        "total-byte-weight": 216796
+        "speed-index": 1517.698,
+        "total-byte-weight": 170991
       },
-      "requests": 13,
+      "requests": 11,
       "lcpElement": {
         "selector": "div.grid > div.lg:col-span-3 > article.mb-12 > img.w-full",
         "label": "Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan"
@@ -117,20 +117,20 @@
     {
       "path": "/case-studies",
       "scores": {
-        "performance": 98,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1809.292,
-        "largest-contentful-paint": 2184.292,
+        "first-contentful-paint": 1504.4050000000002,
+        "largest-contentful-paint": 1879.4050000000002,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1809.292,
-        "total-byte-weight": 192529
+        "speed-index": 1504.4050000000002,
+        "total-byte-weight": 153703
       },
-      "requests": 13,
+      "requests": 11,
       "lcpElement": {
         "selector": "div.max-w-7xl > div.grid > div.bg-slate-50 > img.w-full",
         "label": "Restrukturisasi Utang Korporasi"
@@ -148,20 +148,20 @@
     {
       "path": "/team",
       "scores": {
-        "performance": 98,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1803.7131999999997,
-        "largest-contentful-paint": 2178.7131999999997,
+        "first-contentful-paint": 1511.94,
+        "largest-contentful-paint": 1886.94,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1803.7131999999997,
-        "total-byte-weight": 198783
+        "speed-index": 1511.94,
+        "total-byte-weight": 154389
       },
-      "requests": 14,
+      "requests": 12,
       "lcpElement": {
         "selector": "section.bg-primary > div.max-w-7xl > div.max-w-3xl > p.text-slate-300",
         "label": "Profesional dengan pengalaman luas di industri perbankan dan keuangan."
@@ -179,20 +179,20 @@
     {
       "path": "/about",
       "scores": {
-        "performance": 98,
+        "performance": 99,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1805.593,
-        "largest-contentful-paint": 2105.593,
+        "first-contentful-paint": 1512.272,
+        "largest-contentful-paint": 1887.272,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1805.593,
-        "total-byte-weight": 193885
+        "speed-index": 1512.272,
+        "total-byte-weight": 154333
       },
-      "requests": 14,
+      "requests": 12,
       "lcpElement": {
         "selector": "section.bg-primary > div.max-w-7xl > div.max-w-3xl > p.text-slate-300",
         "label": "Quananta adalah firma financial consulting yang berkomitmen membantu bisnis Ind…"

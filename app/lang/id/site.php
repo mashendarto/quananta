@@ -10,7 +10,12 @@ return [
         'team' => 'Tim',
         'case-studies' => 'Studi Kasus',
         'blog' => 'Blog',
+        'insights' => 'Wawasan',
         'contact' => 'Kontak',
+        'all_services' => 'Semua Layanan',
+        'about_us' => 'Tentang Kami',
+        'all_insights' => 'Semua Wawasan',
+        'rss' => 'RSS',
     ],
 
     'footer' => [
@@ -18,7 +23,11 @@ return [
         'rights' => 'Hak cipta dilindungi undang-undang.',
         'layanan' => 'Layanan',
         'perusahaan' => 'Perusahaan',
+        'wawasan' => 'Wawasan',
         'kontak' => 'Kontak',
+        'location' => 'Jakarta, Indonesia',
+        'privacy' => 'Kebijakan Privasi',
+        'terms' => 'Syarat & Ketentuan',
     ],
     'partners' => [
         'subtitle' => 'Dipercaya oleh bank mitra strategis',
@@ -38,6 +47,9 @@ return [
         'required' => 'wajib diisi',
         'error_summary' => 'Formulir belum bisa dikirim. Periksa isian berikut:',
         'main_navigation_mobile' => 'Navigasi utama (seluler)',
+        'open_menu' => 'Buka menu',
+        'close_menu' => 'Tutup menu',
+        'menu_dialog' => 'Menu utama',
     ],
 
     'meta' => [

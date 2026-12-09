@@ -17,7 +17,8 @@ test('a visitor can go from the homepage to a service and send the contact form'
 
     $page->assertSee('Quananta')
         ->assertNoJavaScriptErrors()
-        ->click('Layanan')
+        ->click('button[aria-controls="menu-layanan"]')
+        ->click('#menu-layanan a:has-text("Semua Layanan")')
         ->assertPathIs('/services')
         ->assertSee('Risk Advisory')
         ->click('a:has-text("Pelajari lebih lanjut")')

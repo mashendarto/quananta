@@ -10,7 +10,12 @@ return [
         'team' => 'Team',
         'case-studies' => 'Case Studies',
         'blog' => 'Blog',
+        'insights' => 'Insights',
         'contact' => 'Contact',
+        'all_services' => 'All Services',
+        'about_us' => 'About Us',
+        'all_insights' => 'All Insights',
+        'rss' => 'RSS',
     ],
 
     'footer' => [
@@ -18,7 +23,11 @@ return [
         'rights' => 'All rights reserved.',
         'layanan' => 'Services',
         'perusahaan' => 'Company',
+        'wawasan' => 'Insights',
         'kontak' => 'Contact',
+        'location' => 'Jakarta, Indonesia',
+        'privacy' => 'Privacy Policy',
+        'terms' => 'Terms & Conditions',
     ],
     'partners' => [
         'subtitle' => 'Trusted by strategic partner banks',
@@ -38,6 +47,9 @@ return [
         'required' => 'required',
         'error_summary' => 'The form could not be sent. Please check the following:',
         'main_navigation_mobile' => 'Main navigation (mobile)',
+        'open_menu' => 'Open menu',
+        'close_menu' => 'Close menu',
+        'menu_dialog' => 'Main menu',
     ],
 
     'meta' => [

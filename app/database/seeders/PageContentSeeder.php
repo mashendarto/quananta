@@ -56,5 +56,7 @@ class PageContentSeeder extends Seeder
                 'author_id' => $authorId,
             ]
         );
+
+        $this->call(LegalPageSeeder::class);
     }
 }

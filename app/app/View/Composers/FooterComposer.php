@@ -29,6 +29,6 @@ class FooterComposer
         $view->with('footerServices', $this->cache->remember('services', static fn () => Service::query()
             ->published()
             ->ordered()
-            ->get())->take(3));
+            ->get()));
     }
 }

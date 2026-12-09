@@ -98,6 +98,25 @@
     --color-accent-800: #7a6608;
     --color-emerald-brand: #059669;
 
+    /* Editorial chrome palette (design/01-design-contract.md §2).
+       These are the only surfaces the public chrome uses. Keep the names
+       semantic so a future rebrand changes one line, not every view. */
+    --color-ink: #0F172A;
+    --color-ink-soft: #1A2542;
+    --color-paper: #FFFFFF;
+    --color-ivory: #FAF8F3;
+    --color-ivory-deep: #F3F0E8;
+    --color-line: #E4E1D8;
+    --color-line-strong: #CFCBBD;
+    --color-muted: #5B6472;
+    --color-gold: #D4A843;
+    --color-gold-text: #7A6608;
+    --color-footer-text: #E8E6DF;
+    --color-footer-muted: #A3B0C2;
+    --color-footer-line: #24324D;
+    /* Dark-mode canvas; the footer itself stays navy in both themes. */
+    --color-night: #0B1120;
+
     /* Motion token duration */
     --duration-micro: 150ms;
     --duration-macro: 300ms;
@@ -111,6 +130,13 @@
 :focus-visible {
     outline: 2px solid var(--color-accent-800);
     outline-offset: 2px;
+}
+
+/* Mobile menu scroll lock — only while the dialog is open. A global
+   overflow:hidden on body (as the Stitch export had) would break scrolling
+   on every page. */
+body.menu-open {
+    overflow: hidden;
 }
 
 /* Skip to main content link (accessibility) */

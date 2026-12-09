@@ -2,6 +2,13 @@
 
 return [
     /*
+     * Short display name used by the typographic wordmark and the copyright
+     * line. The legal/app name can be longer ("Quananta Financial Consulting");
+     * the chrome lockup is always the first word.
+     */
+    'brand_name' => env('SITE_BRAND_NAME', 'Quananta'),
+
+    /*
      * Homepage hero metrics.
      *
      * PLACEHOLDER values — pending client sign-off. Do not change these

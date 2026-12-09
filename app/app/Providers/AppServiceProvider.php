@@ -9,6 +9,7 @@ use App\Models\Service;
 use App\Models\TeamMember;
 use App\Observers\ContentCacheObserver;
 use App\View\Composers\FooterComposer;
+use App\View\Composers\HeaderComposer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Events\DiagnosingHealth;
 use Illuminate\Http\Request;
@@ -48,6 +49,10 @@ class AppServiceProvider extends ServiceProvider
         // Footer service links are shared from a composer instead of a query
         // inside the Blade template (one query per request, not per render).
         View::composer('partials.footer', FooterComposer::class);
+
+        // The header dropdown and the mobile dialog list the same services; the
+        // composer reuses the controller's collection or the footer's cache entry.
+        View::composer(['partials.header', 'partials.mobile-menu'], HeaderComposer::class);
 
         // Any content or media change invalidates the cached public fragments.
         foreach ([Service::class, CaseStudy::class, BlogPost::class, TeamMember::class, Page::class, Media::class] as $model) {

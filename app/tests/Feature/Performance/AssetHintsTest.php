@@ -60,24 +60,23 @@ test('every image on the home page declares intrinsic dimensions', function () {
     }
 });
 
-test('the header logo is eager because it is above the fold', function () {
+test('the chrome uses a text wordmark instead of a logo image', function () {
     $html = $this->get(route('home'))->assertOk()->getContent();
 
-    $headerLogo = collect(imgTags($html))
-        ->first(fn (string $img) => str_contains($img, 'logo-primary.svg'));
+    // The shipped SVG files are broken (missing letters) and the primary file
+    // is a stacked lockup with a third of its canvas empty. The approved chrome
+    // sets the name in Merriweather instead.
+    expect($html)
+        ->not->toContain('logo-primary.svg')
+        ->not->toContain('logo-white.svg')
+        ->not->toContain('logo-gold.svg');
 
-    expect($headerLogo)->not->toBeNull()
-        ->and($headerLogo)->not->toContain('loading="lazy"');
-});
+    [$header] = explode('</header>', $html);
+    preg_match('/<footer\b.*?<\/footer>/s', $html, $footerMatch);
+    $footer = $footerMatch[0];
 
-test('the footer logo is lazy because it sits at the end of the page', function () {
-    $html = $this->get(route('home'))->assertOk()->getContent();
-
-    $footerLogos = collect(imgTags($html))
-        ->filter(fn (string $img) => str_contains($img, 'logo-primary.svg'));
-
-    // Header + footer both render the logo; the last one is the footer.
-    expect($footerLogos->last())->toContain('loading="lazy"');
+    expect(substr_count($header, 'tracking-[0.06em]'))->toBe(1)
+        ->and(substr_count($footer, 'tracking-[0.06em]'))->toBe(1);
 });
 
 test('the featured blog image is prioritized and the rest are lazy', function () {
@@ -90,8 +89,7 @@ test('the featured blog image is prioritized and the rest are lazy', function ()
     expect($prioritized)->toHaveCount(1)
         ->and($prioritized->first())->not->toContain('loading="lazy"');
 
-    $cardImages = $images->reject(fn (string $img) => str_contains($img, 'logo-primary.svg'))
-        ->reject(fn (string $img) => str_contains($img, 'fetchpriority="high"'));
+    $cardImages = $images->reject(fn (string $img) => str_contains($img, 'fetchpriority="high"'));
 
     foreach ($cardImages as $image) {
         expect($image)->toContain('loading="lazy"');
@@ -122,8 +120,7 @@ test('the blog post cover is prioritized', function () {
 test('team photos are lazy and dimensioned', function () {
     seedImages();
 
-    $images = collect(imgTags($this->get(route('team'))->assertOk()->getContent()))
-        ->reject(fn (string $img) => str_contains($img, 'logo-primary.svg'));
+    $images = collect(imgTags($this->get(route('team'))->assertOk()->getContent()));
 
     expect($images)->not->toBeEmpty();
 
@@ -137,8 +134,7 @@ test('team photos are lazy and dimensioned', function () {
 test('the first case study card is prioritized and the rest are lazy', function () {
     seedImages();
 
-    $images = collect(imgTags($this->get(route('case-studies'))->assertOk()->getContent()))
-        ->reject(fn (string $img) => str_contains($img, 'logo-primary.svg'));
+    $images = collect(imgTags($this->get(route('case-studies'))->assertOk()->getContent()));
 
     // The first card sits in the first viewport on a phone and is the LCP
     // element; lazy loading it cost a full round trip in the Lighthouse run.

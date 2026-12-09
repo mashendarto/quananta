@@ -52,18 +52,24 @@
     <!-- Skip to main content link (accessibility) -->
     <a href="#main" class="skip-link">{{ __('site.a11y.skip_to_content') }}</a>
 
-    <div class="flex flex-col min-h-full">
+    <div class="flex flex-col min-h-full" x-data
+         @keydown.escape.window="$store.chrome.closeAll()"
+         @click="if (! $event.target.closest('.nav-item')) $store.chrome.closeMenu()">
 
         <!-- Header -->
         @include('partials.header')
 
         <!-- Main Content -->
-        <main id="main" class="flex-grow" role="main" tabindex="-1">
+        <main id="main" class="flex-grow" role="main" tabindex="-1"
+              :inert="$store.chrome.mobileOpen">
             @yield('content')
         </main>
 
         <!-- Footer -->
         @include('partials.footer')
+
+        <!-- Mobile navigation dialog -->
+        @include('partials.mobile-menu')
 
     </div>
 

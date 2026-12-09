@@ -468,7 +468,11 @@ test('services listing filters by search term', function () {
     Service::factory()->published()->create(['title' => 'Beta Capital Y2', 'short_description' => 'Capital']);
 
     $content = $this->get(route('services', ['q' => 'Alpha']))->assertOk()->getContent();
-    [$main] = explode('<footer', $content);
+
+    // The header dropdown lists every service, so the search assertion has to
+    // look at <main> only.
+    preg_match('/<main\b.*?<\/main>/s', $content, $matches);
+    $main = $matches[0];
 
     expect($main)->toContain('Alpha Advisory X1')
         ->not->toContain('Beta Capital Y2');

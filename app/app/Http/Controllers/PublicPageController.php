@@ -126,7 +126,7 @@ class PublicPageController extends Controller
         return view('public.home', $data + [
             // Reuse the already-loaded services for the footer instead of
             // running a second, near-identical query on every request.
-            'footerServices' => $data['services']->take(3),
+            'footerServices' => $data['services'],
         ]);
     }
 
@@ -172,9 +172,9 @@ class PublicPageController extends Controller
             ->ordered()
             ->get());
 
-        // Capture the footer subset before the in-memory search filter narrows
-        // the listing, so the footer always shows the first three services.
-        $footerServices = $services->take(3);
+        // The footer and the navigation need the unfiltered list; only the
+        // listing itself narrows to the search term.
+        $allServices = $services;
 
         if ($search !== '') {
             $needle = mb_strtolower($search);
@@ -189,8 +189,9 @@ class PublicPageController extends Controller
 
         return view('public.services', [
             'services' => $services,
+            'navServices' => $allServices,
             'search' => $search,
-            'footerServices' => $footerServices,
+            'footerServices' => $allServices,
         ]);
     }
 
@@ -292,7 +293,7 @@ class PublicPageController extends Controller
             'services' => $services,
             'search' => $search,
             'serviceFilter' => $serviceFilter,
-            'footerServices' => $services->take(3),
+            'footerServices' => $services,
         ]);
     }
 
@@ -505,7 +506,7 @@ class PublicPageController extends Controller
 
         return view('public.contact', [
             'services' => $services,
-            'footerServices' => $services->take(3),
+            'footerServices' => $services,
         ]);
     }
 
