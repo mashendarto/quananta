@@ -29,6 +29,11 @@ return [
      * and the listing pages stay photo-free until their own gate decides how
      * those cards carry images (responsive sources, AVIF, aspect ratios).
      */
+    /* Decorative band between the services search strip and the index.
+       Swappable without touching the view; must stay a 3:1 crop with no
+       people or readable text. */
+    'services_index_band' => 'images/services/index-band.webp',
+
     'home_media' => [
         'case_studies' => [
             ['hero' => 'images/home/case-1-hero.webp', 'card' => 'images/home/case-1-hero.webp'],
