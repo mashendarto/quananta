@@ -123,13 +123,14 @@ visual.
 | **Total** | 100% | | **4,61 / 5** | | |
 
 **Lolos ambang 4,5.** Rekomendasi: port sekarang, dengan dua port fix responsif
-di atas dan kontrak CMS yang sudah dicatat di prompt — cerita sebagai blok `text`,
-lima kelompok teks lain lewat layar admin "Tentang".
+di atas dan kontrak CMS yang sudah dicatat di prompt — cerita dan lima kelompok
+teks lain lewat layar admin "Tentang".
 
 Keputusan implementasi yang dibawa ke port:
 
-- **Cerita dari CMS, bukan hardcode.** Tiga blok `text` per locale; paragraf
-  pertama dirender sebagai lead.
+- **Cerita dari CMS, bukan hardcode.** Tiga paragraf di `about.story` (satu
+  entri `{id, en}` per paragraf, fallback `site.about.story`); paragraf pertama
+  dirender sebagai lead.
 - **Layar admin `/admin/about-settings`** untuk subjudul hero, visi, dua nilai,
   intro tim, dan judul/subjudul/lima nama mitra (pola `HomeHeroSettings`, nilai
   `{id, en}` di tabel `settings`, simpan → `ContentCache::bump()`).

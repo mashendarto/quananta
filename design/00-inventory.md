@@ -331,18 +331,18 @@ Catatan port yang mengikat implementasi:
 
 | # | `data-section` | Status | Slot |
 |---|---|---|---|
-| 1 | `page-hero` | WAJIB | garis aksen, H1 (dari CMS atau i18n), subjudul |
-| 2 | `story-vision` | WAJIB | kolom 2/3: H2 "Cerita Kami" + konten CMS; kolom 1/3: H2 "Visi & Misi" + pernyataan |
-| 3 | `values` | WAJIB | H2 "Nilai Kami", 2 kartu nilai (Integritas, Excellence) |
-| 4 | `team-preview` | WAJIB | H2 "Tim Kami", intro, tautan "Lihat seluruh tim", 4 orang |
-| 5 | `partner-band` | WAJIB | H2 "Dipercaya Oleh Mitra Strategis", 5 nama bank |
+| 1 | `page-hero` | WAJIB | H1 (dari CMS atau i18n), subjudul, hairline; tanpa bar emas |
+| 2 | `story-vision` | WAJIB | kolom 2/3: H2 "Cerita Kami" + tiga paragraf cerita; kolom 1/3: H2 "Visi & Misi" + pernyataan |
+| 3 | `values` | WAJIB | H2 "Nilai Kami", 2 baris bernomor (Integritas, Excellence) |
+| 4 | `team-preview` | WAJIB | H2 "Tim Kami", intro, tautan "Lihat seluruh tim", 4 plat monogram |
+| 5 | `partner-band` | WAJIB | H2 "Dipercaya Oleh Mitra Strategis", subjudul, 5 nama bank |
 | 6 | `cta-band` | WAJIB | H2, subjudul, tombol |
 
 Catatan: hanya ada **2** nilai. Jangan memaksakan grid 3 atau 4 kolom yang
 menyisakan lubang; desain harus terlihat utuh dengan 2 item.
 
-**Status: prompt v1 siap** — `design/prompts/about-v1.md` (blok A desktop).
-Layar belum digenerate; port menunggu skor ≥4,5.
+**Status: diport** (disetujui 4,61) — `design/stitch/about/v1` →
+`public/about.blade.php`.
 
 Keputusan yang mengikat prompt (dan port):
 
@@ -359,10 +359,36 @@ Keputusan yang mengikat prompt (dan port):
   logo (tidak ada aset logo; mengarang logo dilarang).
 - Tanpa satu pun gambar di halaman ini.
 - CMS: seluruh teks halaman harus bisa diedit dari dashboard. Subjudul hero,
-  visi, dua nilai, intro tim, dan judul/subjudul/lima nama mitra mendapat layar
-  admin baru (`/admin/about-settings`, pola `HomeHeroSettings`, nilai `{id, en}`
-  di tabel `settings`, simpan → `ContentCache::bump()`). Cerita memakai blok
-  `text`. Semua wajib punya versi EN.
+  cerita, visi, dua nilai, intro tim, dan judul/subjudul/lima nama mitra
+  diedit dari layar admin `Tentang` (`/admin/about-settings`, pola
+  `HomeHeroSettings`, nilai `{id, en}` di tabel `settings`, simpan →
+  `ContentCache::bump()`). Cerita ikut di layar ini — bukan blok halaman —
+  supaya versi ID dan EN bisa disunting dari satu tempat. Semua wajib punya
+  versi EN, dengan fallback `lang/site.php` saat kolom dikosongkan.
+
+Catatan port yang mengikat implementasi:
+
+- Hero memakai masthead 7/5 yang sama dengan Tim dan Layanan; H1 36/40/48/56/64,
+  subjudul 20 px rata bawah, hairline `footer-line` 48 px di bawah blok. H1
+  diambil dari `pages.title`, subjudul dari `about.hero_subtitle`.
+- Cerita: tiga paragraf `about.story` (fallback `site.about.story`), paragraf
+  pertama 19/21 px sebagai lead dan dua sisanya 17 px, kolom dibatasi 64ch.
+  Visi adalah aside dengan hairline atas 1 px, bukan panel.
+- Nilai: dua baris `<li>` bernomor `01`/`02` (bukan kartu, bukan grid 3 kolom),
+  border atas 1 px, nomor `gold-text`, judul 22/24 px, deskripsi 17 px.
+- Tim preview: empat plat monogram 4:5 tanpa foto, nama/jabatan tanpa tombol
+  "Lihat profil" dan tanpa dialog; hanya tautan "Lihat seluruh tim" di header.
+  Grid 2 kolom di bawah 1025 (bukan 1) supaya tidak menjadi empat plat setinggi
+  direktori; inisial memakai `clamp(32px, 17.5cqw, 88px)` lewat
+  `.team-preview-initials`. Bila belum ada anggota terbit, grid diganti
+  `site.common.empty`.
+- Mitra: lima nama sebagai `<li>` kapital di antara dua hairline, 2 kolom di
+  ponsel, 3 di 768–1024, 5 di ≥1025. Tanpa logo atau tautan.
+- Semua teks halaman dapat disunting dari admin: `Tentang` untuk subjudul hero,
+  cerita, visi, dua nilai, intro tim, dan strip mitra (ID + EN); `Halaman` untuk
+  H1/meta; `Tim` untuk nama dan jabatan.
+- Perf: `/about` 99 / LCP 1.992 ms / CLS 0, lolos budget default tanpa override.
+  axe 0 dan Tab walk 0 tanpa indikator fokus di 1440–360.
 
 ---
 

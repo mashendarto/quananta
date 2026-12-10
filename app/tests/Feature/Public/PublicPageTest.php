@@ -6,6 +6,8 @@ use App\Models\Page;
 use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\User;
+use App\Support\AboutSettings;
+use App\Support\ContentCache;
 use Illuminate\Http\UploadedFile;
 
 // ============================================================================
@@ -510,17 +512,32 @@ test('all public routes are accessible', function () {
 // CMS & I18N REGRESSION TESTS
 // ============================================================================
 
-test('about page renders CMS content when an about page exists', function () {
-    Page::factory()->published()->create([
-        'slug' => 'about',
-        'content_blocks' => [
-            ['type' => 'text', 'data' => ['text' => 'Konten CMS tentang kami.']],
+test('about page renders the story from the about settings in both locales', function () {
+    AboutSettings::save([
+        'story' => [
+            ['id' => 'Paragraf pertama dari CMS.', 'en' => 'First paragraph from the CMS.'],
+            ['id' => 'Paragraf kedua dari CMS.', 'en' => 'Second paragraph from the CMS.'],
+            ['id' => 'Paragraf ketiga dari CMS.', 'en' => 'Third paragraph from the CMS.'],
         ],
     ]);
+    app(ContentCache::class)->bump();
 
     $this->get(route('about'))
         ->assertOk()
-        ->assertSee('Konten CMS tentang kami.');
+        ->assertSee('Paragraf pertama dari CMS.')
+        ->assertSee('Paragraf ketiga dari CMS.');
+
+    $this->get('/en/about')
+        ->assertOk()
+        ->assertSee('First paragraph from the CMS.')
+        ->assertSee('Third paragraph from the CMS.');
+});
+
+test('about page falls back to the approved story when settings are empty', function () {
+    $this->get(route('about'))
+        ->assertOk()
+        ->assertSee(__('site.about.story.0'))
+        ->assertSee(__('site.about.story.2'));
 });
 
 test('public listing pages render english copy under en locale', function () {

@@ -8,11 +8,11 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 
 /**
- * Bilingual CMS content for the About page.
+ * Bilingual CMS shell for the About page.
  *
- * The About view falls back to the site translation files when no page exists,
- * so this seeder makes the story section editable from the admin panel without
- * changing the rendered copy.
+ * The title and meta live on the page; every other string on /about is edited
+ * from the Tentang screen (App\Support\AboutSettings) and falls back to
+ * lang/site.php. firstOrCreate keeps re-runs from overwriting admin edits.
  *
  * Not registered in DatabaseSeeder — run explicitly when demo data is needed:
  *   php artisan db:seed --class=PageContentSeeder
@@ -29,22 +29,10 @@ class PageContentSeeder extends Seeder
             return;
         }
 
-        $block = fn (string $text) => ['type' => 'text', 'data' => ['text' => $text]];
-
-        Page::query()->updateOrCreate(
+        Page::query()->firstOrCreate(
             ['slug' => 'about'],
             [
                 'title' => ['id' => 'Tentang Quananta', 'en' => 'About Quananta'],
-                'content_blocks' => [
-                    'id' => [
-                        $block('Quananta adalah firma financial consulting yang berkomitmen membantu bisnis Indonesia mencapai tujuan keuangannya.'),
-                        $block('Tim kami terdiri dari profesional dengan pengalaman puluhan tahun di bidang keuangan, investasi, dan manajemen risiko.'),
-                    ],
-                    'en' => [
-                        $block('We are a financial consulting firm committed to helping Indonesian businesses reach their financial goals.'),
-                        $block('Our team consists of professionals with decades of experience in finance, investment, and risk management.'),
-                    ],
-                ],
                 'meta_title' => ['id' => 'Tentang Quananta', 'en' => 'About Quananta'],
                 'meta_description' => [
                     'id' => 'Quananta adalah firma financial consulting yang berkomitmen membantu bisnis Indonesia mencapai tujuan keuangannya.',

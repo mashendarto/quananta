@@ -6,6 +6,7 @@ use App\Models\CaseStudy;
 use App\Models\Page;
 use App\Models\Service;
 use App\Models\User;
+use App\Support\AboutSettings;
 use Database\Seeders\BlogPostContentSeeder;
 use Database\Seeders\CaseStudyContentSeeder;
 use Database\Seeders\PageContentSeeder;
@@ -77,10 +78,24 @@ test('the about page is seeded as active, bilingual, and editable', function () 
         ->and($page->getTranslation('title', 'id'))->toBe('Tentang Quananta')
         ->and($page->getTranslation('title', 'en'))->toBe('About Quananta');
 
-    expect($page->contentBlocks())->not->toBeEmpty();
-
     foreach (['id', 'en'] as $locale) {
         expect($page->getTranslation('meta_title', $locale))->not->toBeEmpty()
             ->and($page->getTranslation('meta_description', $locale))->not->toBeEmpty();
     }
+
+    // The story is edited from the Tentang screen, with lang/site.php as the
+    // fallback, so the seeded page needs no blocks to render the approved copy.
+    expect(AboutSettings::forLocale('id')['story'])->toHaveCount(3)
+        ->and(AboutSettings::forLocale('en')['story'])->toHaveCount(3);
+});
+
+test('re-running the about seeder keeps admin edits', function () {
+    $page = Page::query()->where('slug', 'about')->firstOrFail();
+    $page->setTranslation('title', 'id', 'Tentang Kami');
+    $page->save();
+
+    $this->seed(PageContentSeeder::class);
+
+    expect(Page::query()->where('slug', 'about')->firstOrFail()->getTranslation('title', 'id'))
+        ->toBe('Tentang Kami');
 });

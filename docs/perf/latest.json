@@ -1,7 +1,7 @@
 {
-  "stamp": "2026-12-09T23:39:34Z",
+  "stamp": "2026-12-10T00:21:30Z",
   "environment": {
-    "baseUrl": "http://127.0.0.1:54173",
+    "baseUrl": "http://127.0.0.1:56830",
     "lighthouse": "13.0.1",
     "chrome": "auto-detected",
     "node": "v26.13.1",
@@ -30,12 +30,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1678.29,
-        "largest-contentful-paint": 2428.29,
+        "first-contentful-paint": 1667.8160000000003,
+        "largest-contentful-paint": 2417.8160000000003,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1678.29,
-        "total-byte-weight": 242566
+        "speed-index": 1667.8160000000003,
+        "total-byte-weight": 242719
       },
       "requests": 11,
       "lcpElement": {
@@ -44,12 +44,12 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 18.82800000000043,
-        "largest-contentful-paint": 18.82800000000043,
+        "first-contentful-paint": 3.19399999999996,
+        "largest-contentful-paint": 153.19399999999996,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 18.82800000000043,
-        "total-byte-weight": 2
+        "speed-index": 3.19399999999996,
+        "total-byte-weight": 1
       }
     },
     {
@@ -61,12 +61,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1519.235,
-        "largest-contentful-paint": 2443.935,
-        "total-blocking-time": 0.5,
+        "first-contentful-paint": 1517.4470000000001,
+        "largest-contentful-paint": 2443.947,
+        "total-blocking-time": 1.5,
         "cumulative-layout-shift": 0,
-        "speed-index": 1519.235,
-        "total-byte-weight": 245644
+        "speed-index": 1517.4470000000001,
+        "total-byte-weight": 245795
       },
       "requests": 10,
       "lcpElement": {
@@ -75,12 +75,12 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 7.970000000000255,
-        "largest-contentful-paint": 147.82999999999993,
-        "total-blocking-time": 0.5,
+        "first-contentful-paint": 1.933999999999969,
+        "largest-contentful-paint": 1.5659999999998035,
+        "total-blocking-time": 2,
         "cumulative-layout-shift": 0,
-        "speed-index": 7.970000000000255,
-        "total-byte-weight": 3
+        "speed-index": 1.933999999999969,
+        "total-byte-weight": 2
       }
     },
     {
@@ -92,12 +92,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1666.61,
-        "largest-contentful-paint": 2416.6099999999997,
+        "first-contentful-paint": 1666.2959999999998,
+        "largest-contentful-paint": 2416.296,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0.0001354110628746521,
-        "speed-index": 1666.61,
-        "total-byte-weight": 451518
+        "speed-index": 1666.2959999999998,
+        "total-byte-weight": 451670
       },
       "requests": 13,
       "lcpElement": {
@@ -106,11 +106,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 12.893999999999778,
-        "largest-contentful-paint": 12.893999999999778,
+        "first-contentful-paint": 10.220000000000027,
+        "largest-contentful-paint": 10.220000000000255,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0.0001354110628746521,
-        "speed-index": 12.893999999999778,
+        "speed-index": 10.220000000000027,
         "total-byte-weight": 2
       }
     },
@@ -123,12 +123,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1657.484,
-        "largest-contentful-paint": 2557.484,
+        "first-contentful-paint": 1664.707,
+        "largest-contentful-paint": 2639.7070000000003,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1657.484,
-        "total-byte-weight": 309746
+        "speed-index": 1664.707,
+        "total-byte-weight": 309899
       },
       "requests": 14,
       "lcpElement": {
@@ -137,11 +137,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 14.097000000000207,
-        "largest-contentful-paint": 89.09700000000021,
+        "first-contentful-paint": 2.8780000000001564,
+        "largest-contentful-paint": 2.8780000000001564,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 14.097000000000207,
+        "speed-index": 2.8780000000001564,
         "total-byte-weight": 0
       }
     },
@@ -154,12 +154,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1671.2599999999998,
-        "largest-contentful-paint": 2496.2599999999998,
+        "first-contentful-paint": 1667.638,
+        "largest-contentful-paint": 2492.638,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1671.2599999999998,
-        "total-byte-weight": 278505
+        "speed-index": 1667.638,
+        "total-byte-weight": 278658
       },
       "requests": 13,
       "lcpElement": {
@@ -168,11 +168,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 6.0779999999999745,
-        "largest-contentful-paint": 6.078000000000429,
-        "total-blocking-time": 18,
+        "first-contentful-paint": 2.995999999999867,
+        "largest-contentful-paint": 2.9960000000000946,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 6.0779999999999745,
+        "speed-index": 2.995999999999867,
         "total-byte-weight": 0
       }
     },
@@ -185,12 +185,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1660.2580000000003,
-        "largest-contentful-paint": 2882.9219999999996,
+        "first-contentful-paint": 1670.804,
+        "largest-contentful-paint": 2885.836,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1660.2580000000003,
-        "total-byte-weight": 351871
+        "speed-index": 1670.804,
+        "total-byte-weight": 352021
       },
       "requests": 13,
       "lcpElement": {
@@ -199,11 +199,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 1.9099999999998545,
-        "largest-contentful-paint": 1.7539999999999054,
-        "total-blocking-time": 1,
+        "first-contentful-paint": 3.16800000000012,
+        "largest-contentful-paint": 1.300000000000182,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1.9099999999998545,
+        "speed-index": 3.16800000000012,
         "total-byte-weight": 0
       }
     },
@@ -216,12 +216,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1666.958,
-        "largest-contentful-paint": 2342.984,
+        "first-contentful-paint": 1667.254,
+        "largest-contentful-paint": 2417.254,
         "total-blocking-time": 0,
-        "cumulative-layout-shift": 0,
-        "speed-index": 1666.958,
-        "total-byte-weight": 423081
+        "cumulative-layout-shift": 0.0001017491166437351,
+        "speed-index": 1667.254,
+        "total-byte-weight": 423232
       },
       "requests": 13,
       "lcpElement": {
@@ -230,11 +230,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 2.2839999999996508,
-        "largest-contentful-paint": 148.7420000000002,
+        "first-contentful-paint": 1.5100000000002183,
+        "largest-contentful-paint": 1.5100000000002183,
         "total-blocking-time": 0,
-        "cumulative-layout-shift": 0.0001017491166437351,
-        "speed-index": 2.2839999999996508,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1.5100000000002183,
         "total-byte-weight": 1
       }
     },
@@ -247,12 +247,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1666.335,
-        "largest-contentful-paint": 2141.823,
-        "total-blocking-time": 7,
+        "first-contentful-paint": 1666.1730000000002,
+        "largest-contentful-paint": 2138.6730000000002,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1666.335,
-        "total-byte-weight": 216859
+        "speed-index": 1666.1730000000002,
+        "total-byte-weight": 217012
       },
       "requests": 10,
       "lcpElement": {
@@ -261,11 +261,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 20.24799999999982,
-        "largest-contentful-paint": 32.235999999999876,
-        "total-blocking-time": 25,
+        "first-contentful-paint": 9.858600000000024,
+        "largest-contentful-paint": 2.358600000000024,
+        "total-blocking-time": 8,
         "cumulative-layout-shift": 0,
-        "speed-index": 20.24799999999982,
+        "speed-index": 9.858600000000024,
         "total-byte-weight": 0
       }
     },
@@ -278,25 +278,25 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1518.016,
-        "largest-contentful-paint": 1968.016,
+        "first-contentful-paint": 1518.478,
+        "largest-contentful-paint": 1991.8920000000003,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1518.016,
-        "total-byte-weight": 204253
+        "speed-index": 1518.478,
+        "total-byte-weight": 205449
       },
       "requests": 9,
       "lcpElement": {
-        "selector": "section.bg-primary > div.max-w-7xl > div.max-w-3xl > p.text-slate-300",
-        "label": "Quananta adalah firma financial consulting yang berkomitmen membantu bisnis Ind…"
+        "selector": "div.grid > div.desk:col-span-8 > div.mt-6 > p.text-[19px]",
+        "label": "Quananta bekerja pada satu titik yang sering terlewat: jarak antara rencana per…"
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 5.248099999999795,
-        "largest-contentful-paint": 5.248099999999795,
+        "first-contentful-paint": 0.2899999999999636,
+        "largest-contentful-paint": 127.29599999999982,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 5.248099999999795,
+        "speed-index": 0.2899999999999636,
         "total-byte-weight": 0
       }
     },
@@ -309,12 +309,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1666.411,
-        "largest-contentful-paint": 2791.411,
+        "first-contentful-paint": 1668.4230000000002,
+        "largest-contentful-paint": 2793.423,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1666.411,
-        "total-byte-weight": 343974
+        "speed-index": 1668.4230000000002,
+        "total-byte-weight": 344128
       },
       "requests": 14,
       "lcpElement": {
@@ -323,12 +323,12 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 1.1579999999999018,
-        "largest-contentful-paint": 1.157999999999447,
+        "first-contentful-paint": 1.0210000000001855,
+        "largest-contentful-paint": 1.0209999999997308,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1.1579999999999018,
-        "total-byte-weight": 0
+        "speed-index": 1.0210000000001855,
+        "total-byte-weight": 4
       }
     }
   ],

@@ -13,6 +13,7 @@ use App\Models\Page;
 use App\Models\Service;
 use App\Models\TeamMember;
 use App\Services\Blocks\BlockRenderer;
+use App\Support\AboutSettings;
 use App\Support\ContentCache;
 use App\Support\HomeHeroSettings;
 use App\Support\Translations;
@@ -151,15 +152,14 @@ class PublicPageController extends Controller
                 ->with('media')
                 ->limit(4)
                 ->get(),
+            // Every editable string on the page, already resolved for this
+            // locale; the cache key carries the locale.
+            'about' => AboutSettings::forLocale(),
         ]);
-
-        $renderedContent = $data['page']
-            ? app(BlockRenderer::class)->render($data['page']->contentBlocks())
-            : '';
 
         return view('public.about', [
             'page' => $data['page'],
-            'renderedContent' => $renderedContent,
+            'about' => $data['about'],
             'teamMembers' => $data['teamMembers'],
         ]);
     }

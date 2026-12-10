@@ -194,6 +194,11 @@ return [
         'title' => 'About Quananta',
         'subtitle' => 'We are a financial consulting firm committed to helping Indonesian businesses reach their financial goals.',
         'story_title' => 'Our Story',
+        'story' => [
+            'Quananta works on a point that is often missed: the gap between a growth plan and access to financing. Many companies know what they want to build, but not necessarily how to structure it so a bank can fund it.',
+            'We map the client\'s financial capacity, assess the credit portfolio, choose the instruments and financial institutions, then prepare the risk mitigation. Our recommendations start from the client\'s numbers, not from a product catalogue.',
+            'That approach demands two things that rarely travel together: rigorous analysis and long-standing relationships with banks. We bring both to every engagement.',
+        ],
         'vision_title' => 'Vision & Mission',
         'vision' => 'We deliver integrated, sustainable, and data-driven financial solutions.',
         'values_title' => 'Our Values',

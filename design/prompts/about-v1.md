@@ -20,8 +20,9 @@ Dropdown tertutup di layar, jadi state itu hanya ada di markup.
 1. **Cerita Kami adalah konten CMS tiga paragraf.** Konten CMS halaman ini
    kosong, dan fallback lama mengulang subjudul hero tepat di bawah hero. Tiga
    paragraf cerita sudah disetujui; paragraf pertama diperlakukan sebagai lead
-   (21 px) dan dua sisanya sebagai badan (17 px). Di port, ketiganya menjadi blok
-   `text` di CMS, jadi admin bisa mengganti kalimatnya tanpa menyentuh kode.
+   (21 px) dan dua sisanya sebagai badan (17 px). Di port, ketiganya disimpan
+   sebagai `about.story` di CMS, jadi admin bisa mengganti kalimatnya tanpa
+   menyentuh kode.
 2. **Visi & Misi bukan kartu.** Panel abu-abu membulat dihapus; diganti kolom
    samping dengan hairline atas 1 px, H2 22 px, lalu pernyataan 20 px. Tidak ada
    latar, border penuh, atau padding panel.
@@ -385,25 +386,25 @@ Halaman ini harus sepenuhnya bisa diedit dari dashboard. Pemetaan sumber data:
 |---|---|---|
 | H1, meta title, meta description | `pages.title`, `meta_title`, `meta_description` | sudah ada (Pages) |
 | Subjudul hero | `about.hero_subtitle` (settings) → fallback `site.about.subtitle` | **baru** |
-| Cerita Kami 3 paragraf | blok `text` di `pages.content_blocks` | sudah ada (block editor) |
+| Cerita Kami 3 paragraf | `about.story` (settings) → fallback `site.about.story` | **baru** |
 | Visi & Misi | `about.vision` (settings) → fallback `site.about.vision` | **baru** |
 | Nilai Kami (2 × judul+deskripsi) | `about.values` (settings) → fallback `site.about.values` | **baru** |
 | Intro Tim Kami | `about.team_intro` (settings) → fallback `site.about.team_intro` | **baru** |
 | Nama 4 anggota | `TeamMember` (published, ordered, limit 4) | sudah ada |
-| Judul + subjudul mitra | `about.partners` (settings) → fallback `site.trust.*` | **baru** |
+| Judul + subjudul mitra | `about.partners.title` / `about.partners.subtitle` (settings) → fallback `site.trust.*` | **baru** |
 | Lima nama bank | `about.partners.names` (settings) → fallback `site.partners.*` | **baru** |
 | CTA band | `site.cta-band.*` | sudah ada |
 
 - Layar admin baru **"Tentang"** (`/admin/about-settings`) mengedit subjudul hero,
-  visi, dua nilai, intro tim, dan judul/subjudul/lima nama mitra — masing-masing
-  dengan input ID dan EN. Mengikuti pola `HomeSettingsController` +
+  cerita, visi, dua nilai, intro tim, dan judul/subjudul/lima nama mitra —
+  masing-masing dengan input ID dan EN. Mengikuti pola `HomeSettingsController` +
   `HomeHeroSettings`: nilai disimpan di tabel `settings` sebagai JSON
   `{id, en}`, kosong berarti memakai fallback lang, dan menyimpan wajib
-  `ContentCache::bump()`.
-- Cerita memakai blok `text` (bukan `paragraph`: blok itu dibuang renderer),
-  satu blok per paragraf, diterjemahkan per locale. Paragraf pertama dirender
-  sebagai lead.
+  `ContentCache::bump()`. Cerita berada di layar ini, bukan di blok halaman,
+  supaya admin dapat menyunting versi ID dan EN dari satu tempat (editor blok
+  halaman belum punya tab locale).
 - Semua string di atas wajib punya versi EN; `/en/about` tidak boleh menampilkan
   teks Indonesia.
-- Seed demo mengisi cerita dan nilai-nilai itu sekali, idempoten, dan tidak
-  menimpa konten yang sudah diedit admin.
+- Seed demo hanya membuat baris halaman (`pages`) bila belum ada — idempoten,
+  dan tidak menimpa suntingan admin. Cerita dan nilai memakai fallback
+  `lang/site.php` sampai admin menyuntingnya di layar Tentang.

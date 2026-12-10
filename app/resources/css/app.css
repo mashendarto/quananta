@@ -304,6 +304,24 @@ body.menu-open {
     }
 }
 
+/* About team preview (design/stitch/about/v1, approved).
+   The preview is two columns on phones, so the plate can be as narrow as
+   ~167px. The same 17.5cqw ratio applies, but the floor drops to 32px so the
+   initials do not crowd a small plate. At 1440 it still resolves to 48px. */
+.team-preview-member {
+    container-type: inline-size;
+}
+
+.team-preview-initials {
+    font-size: 32px;
+}
+
+@supports (container-type: inline-size) {
+    .team-preview-initials {
+        font-size: clamp(32px, 17.5cqw, 88px);
+    }
+}
+
 @media (prefers-color-scheme: dark) {
     .article-prose a:hover {
         color: var(--color-gold);
