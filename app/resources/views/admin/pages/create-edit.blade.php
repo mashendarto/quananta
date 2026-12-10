@@ -104,36 +104,7 @@
                         </p>
                     </div>
 
-                    <div
-                        role="tablist"
-                        aria-label="Bahasa konten"
-                        class="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-1 dark:border-gray-600 dark:bg-gray-900/40"
-                    >
-                        @foreach ($locales as $locale)
-                            <button
-                                type="button"
-                                role="tab"
-                                id="tab-{{ $locale }}"
-                                aria-controls="panel-{{ $locale }}"
-                                @if ($locale === 'en') x-ref="tabEn" @endif
-                                :aria-selected="tab === '{{ $locale }}'"
-                                :tabindex="tab === '{{ $locale }}' ? 0 : -1"
-                                @click="tab = '{{ $locale }}'"
-                                @keydown.arrow-right.prevent="tab = 'en'; $refs.tabEn.focus()"
-                                @keydown.arrow-left.prevent="tab = 'id'; $refs.tabId.focus()"
-                                @if ($locale === 'id') x-ref="tabId" @endif
-                                :class="tab === '{{ $locale }}'
-                                    ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-white'
-                                    : 'text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white'"
-                                class="inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                            >
-                                {{ $languageNames[$locale] }}
-                                <span class="rounded bg-gray-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:bg-gray-800 dark:text-gray-400">
-                                    {{ strtoupper($locale) }}
-                                </span>
-                            </button>
-                        @endforeach
-                    </div>
+                    <x-admin.locale-tabs label="Bahasa konten halaman" />
                 </div>
 
                 <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">

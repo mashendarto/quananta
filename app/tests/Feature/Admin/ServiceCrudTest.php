@@ -83,7 +83,7 @@ test('service edit form keeps the active status and shows the block editor', fun
         ->get(route('admin.services.edit', $service))
         ->assertOk()
         ->assertSee('data-block-editor', false)
-        ->assertSee('name="content_blocks"', false)
+        ->assertSee('name="content_blocks[id]"', false)
         ->assertSee('value="active" selected', false)
         ->assertSee('Isi lama.')
         ->assertDontSee('value="published"', false);
@@ -117,7 +117,7 @@ test('service content rejects block types the detail page cannot render', functi
             ]),
         ])
         ->assertRedirect(route('admin.services.edit', $service))
-        ->assertSessionHasErrors('content_blocks');
+        ->assertSessionHasErrors('content_blocks.id');
 });
 
 test('service status rejects a value outside the status enum', function () {

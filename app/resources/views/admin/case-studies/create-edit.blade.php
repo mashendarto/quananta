@@ -1,6 +1,19 @@
 <x-admin-layout :breadcrumbs="[['label' => 'Dashboard', 'url' => route('admin.dashboard')], ['label' => 'Studi Kasus', 'url' => route('admin.case-studies.index')], ['label' => $caseStudy ? 'Edit' : 'Tambah', 'url' => null]]">
     <x-slot:title>{{ $caseStudy ? 'Edit Studi Kasus' : 'Tambah Studi Kasus' }}</x-slot:title>
 
+    @php
+        $locales = \App\Support\Translations::LOCALES;
+        $languageNames = ['id' => 'Bahasa Indonesia', 'en' => 'English'];
+        $inputClasses = 'w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors';
+        $titles = $caseStudy?->getTranslations('title') ?? [];
+        $descriptions = $caseStudy?->getTranslations('description') ?? [];
+        $summaries = $caseStudy?->getTranslations('summary') ?? [];
+        $bodies = $caseStudy?->getTranslations('body') ?? [];
+        $resultMaps = $caseStudy?->getTranslations('results') ?? [];
+        $metaTitles = $caseStudy?->getTranslations('meta_title') ?? [];
+        $metaDescriptions = $caseStudy?->getTranslations('meta_description') ?? [];
+    @endphp
+
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ $caseStudy ? 'Edit Studi Kasus' : 'Tambah Studi Kasus' }}</h1>
         <p class="text-gray-600 dark:text-gray-400 mt-1">{{ $caseStudy ? 'Perbarui informasi studi kasus' : 'Buat studi kasus baru' }}</p>
@@ -25,74 +38,152 @@
             @endif
 
             <div>
-                <label for="title" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Judul <span class="text-red-500">*</span></label>
-                <input type="text" id="title" name="title" value="{{ old('title', $caseStudy->title ?? '') }}" required
-                       class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
-                       placeholder="Contoh: Proyek Pembiayaan Infrastruktur Toll Jakarta">
-                @error('title')
-                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
                 <label for="slug" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Slug (URL) <span class="text-red-500">*</span></label>
                 <input type="text" id="slug" name="slug" value="{{ old('slug', $caseStudy->slug ?? '') }}" required
-                       class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                       class="{{ $inputClasses }}"
                        placeholder="proyek-pembiayaan-infrastruktur-toll-jakarta">
                 @error('slug')
                     <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
                 @enderror
             </div>
 
-            <div>
-                <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Deskripsi singkat (SEO &amp; kartu) <span class="text-red-500">*</span></label>
-                <textarea id="description" name="description" rows="3" required
-                          class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
-                          placeholder="Satu kalimat untuk meta description dan ringkasan kartu.">{{ old('description', $caseStudy->description ?? '') }}</textarea>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Dipakai untuk meta description dan ringkasan di kartu daftar.</p>
-                @error('description')
-                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+            {{-- Everything inside this block has its own copy per language. --}}
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-6" x-data="{ tab: 'id' }">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <h3 class="text-base font-semibold text-gray-900 dark:text-white">Konten</h3>
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                            Judul, deskripsi, cerita, hasil, dan meta punya versi sendiri untuk tiap bahasa.
+                        </p>
+                    </div>
+
+                    <x-admin.locale-tabs label="Bahasa konten studi kasus" />
+                </div>
+
+                <p class="mt-3 text-sm text-gray-500 dark:text-gray-400">
+                    Tab <span class="font-medium">EN</span> yang dikosongkan memakai versi Indonesia di
+                    <span class="font-medium">/en</span>. Isi keduanya supaya tidak ada halaman yang tercampur bahasa.
+                </p>
+
+                @error('title')
+                    <p class="mt-2 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
                 @enderror
+
+                @foreach ($locales as $locale)
+                    <div
+                        id="panel-{{ $locale }}"
+                        role="tabpanel"
+                        aria-labelledby="tab-{{ $locale }}"
+                        tabindex="0"
+                        x-show="tab === '{{ $locale }}'"
+                        x-cloak
+                        class="mt-4 space-y-6 focus:outline-none"
+                    >
+                        <div>
+                            <label for="title-{{ $locale }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Judul {{ $languageNames[$locale] }} @if ($locale === 'id')<span class="text-red-500">*</span>@endif
+                            </label>
+                            <input type="text" id="title-{{ $locale }}" name="title[{{ $locale }}]"
+                                   value="{{ old('title.'.$locale, $titles[$locale] ?? '') }}"
+                                   @if ($locale === 'id') required @endif
+                                   class="{{ $inputClasses }}"
+                                   placeholder="Contoh: Proyek Pembiayaan Infrastruktur Toll Jakarta">
+                            @error('title.'.$locale)
+                                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="description-{{ $locale }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Deskripsi singkat (SEO &amp; kartu) {{ $languageNames[$locale] }} @if ($locale === 'id')<span class="text-red-500">*</span>@endif
+                            </label>
+                            <textarea id="description-{{ $locale }}" name="description[{{ $locale }}]" rows="3"
+                                      @if ($locale === 'id') required @endif
+                                      class="{{ $inputClasses }}"
+                                      placeholder="Satu kalimat untuk meta description dan ringkasan kartu.">{{ old('description.'.$locale, $descriptions[$locale] ?? '') }}</textarea>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Dipakai untuk meta description dan ringkasan di kartu daftar.</p>
+                            @error('description.'.$locale)
+                                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="summary-{{ $locale }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Ringkasan hero {{ $languageNames[$locale] }}
+                            </label>
+                            <textarea id="summary-{{ $locale }}" name="summary[{{ $locale }}]" rows="3" maxlength="220"
+                                      class="{{ $inputClasses }}"
+                                      placeholder="Kosongkan untuk memakai deskripsi singkat.">{{ old('summary.'.$locale, $summaries[$locale] ?? '') }}</textarea>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Tampil di bawah judul. Maksimal 220 karakter; bila kosong, deskripsi singkat dipakai.</p>
+                            @error('summary.'.$locale)
+                                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="body-{{ $locale }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Isi studi kasus {{ $languageNames[$locale] }}
+                            </label>
+                            <textarea id="body-{{ $locale }}" name="body[{{ $locale }}]" rows="12"
+                                      class="{{ $inputClasses }}"
+                                      placeholder="Tulis cerita studi kasus. Pisahkan paragraf dengan satu baris kosong.">{{ old('body.'.$locale, $bodies[$locale] ?? '') }}</textarea>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Teks polos; baris kosong memisahkan paragraf. Bila kosong, halaman menampilkan “Belum ada konten.”</p>
+                            @error('body.'.$locale)
+                                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="results-{{ $locale }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Hasil (label dan nilai) {{ $languageNames[$locale] }}
+                            </label>
+                            <textarea id="results-{{ $locale }}" name="results[{{ $locale }}]" rows="6"
+                                      class="{{ $inputClasses }} font-mono text-sm"
+                                      placeholder='{"Penghematan biaya modal": "22%", "Rasio utang terhadap ekuitas": "2,4×", "Waktu financial close": "5 bulan"}'>{{ old('results.'.$locale, is_array($resultMaps[$locale] ?? null) ? json_encode($resultMaps[$locale], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : '') }}</textarea>
+                            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Objek JSON berpasangan label dan nilai. Label tampil sebagai judul metrik, nilai sebagai angka besar. Contoh: <code class="bg-gray-100 dark:bg-gray-800 px-1 rounded">{"Penghematan biaya modal": "22%"}</code></p>
+                            @error('results.'.$locale)
+                                <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                            @enderror
+                        </div>
+
+                        <div class="border-t border-gray-100 dark:border-gray-700 pt-6">
+                            <details class="group">
+                                <summary class="cursor-pointer text-sm font-medium text-gray-700 dark:text-gray-300 select-none">
+                                    Meta &amp; SEO {{ strtoupper($locale) }} (opsional)
+                                </summary>
+                                <div class="mt-4 space-y-4">
+                                    <div>
+                                        <label for="meta_title-{{ $locale }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Meta Title {{ strtoupper($locale) }}</label>
+                                        <input type="text" id="meta_title-{{ $locale }}" name="meta_title[{{ $locale }}]" maxlength="255"
+                                               value="{{ old('meta_title.'.$locale, $metaTitles[$locale] ?? '') }}"
+                                               class="{{ $inputClasses }}">
+                                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Kosongkan untuk memakai judul studi kasus.</p>
+                                        @error('meta_title.'.$locale)
+                                            <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                        @enderror
+                                    </div>
+
+                                    <div>
+                                        <label for="meta_description-{{ $locale }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Meta Description {{ strtoupper($locale) }}</label>
+                                        <textarea id="meta_description-{{ $locale }}" name="meta_description[{{ $locale }}]" rows="3"
+                                                  class="{{ $inputClasses }}">{{ old('meta_description.'.$locale, $metaDescriptions[$locale] ?? '') }}</textarea>
+                                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Kosongkan untuk memakai deskripsi singkat.</p>
+                                        @error('meta_description.'.$locale)
+                                            <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                @endforeach
             </div>
 
-            <div>
-                <label for="summary" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Ringkasan hero</label>
-                <textarea id="summary" name="summary" rows="3" maxlength="220"
-                          class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
-                          placeholder="Kosongkan untuk memakai deskripsi singkat.">{{ old('summary', $caseStudy->summary ?? '') }}</textarea>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Tampil di bawah judul. Maksimal 220 karakter; bila kosong, deskripsi singkat dipakai.</p>
-                @error('summary')
-                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="body" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Isi studi kasus</label>
-                <textarea id="body" name="body" rows="12"
-                          class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
-                          placeholder="Tulis cerita studi kasus. Pisahkan paragraf dengan satu baris kosong.">{{ old('body', $caseStudy->body ?? '') }}</textarea>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Teks polos; baris kosong memisahkan paragraf. Bila kosong, halaman menampilkan “Belum ada konten.”</p>
-                @error('body')
-                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div>
-                <label for="results" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Hasil (label dan nilai)</label>
-                <textarea id="results" name="results" rows="6"
-                          class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors font-mono text-sm"
-                          placeholder='{"Penghematan biaya modal": "22%", "Rasio utang terhadap ekuitas": "2,4×", "Waktu financial close": "5 bulan"}'>{{ old('results', is_array($caseStudy->results ?? null) ? json_encode($caseStudy->results, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : ($caseStudy->results ?? '')) }}</textarea>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Objek JSON berpasangan label dan nilai. Label tampil sebagai judul metrik, nilai sebagai angka besar. Contoh: <code class="bg-gray-100 dark:bg-gray-800 px-1 rounded">{"Penghematan biaya modal": "22%"}</code></p>
-                @error('results')
-                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
                     <label for="client_name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Klien</label>
                     <input type="text" id="client_name" name="client_name" value="{{ old('client_name', $caseStudy->client_name ?? '') }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                           class="{{ $inputClasses }}"
                            placeholder="Contoh: PT Infrastruktur Nusantara">
                     @error('client_name')
                         <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
@@ -101,7 +192,7 @@
                 <div>
                     <label for="project_duration" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Durasi Proyek</label>
                     <input type="text" id="project_duration" name="project_duration" value="{{ old('project_duration', $caseStudy->project_duration ?? '') }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                           class="{{ $inputClasses }}"
                            placeholder="Contoh: 6 bulan">
                     @error('project_duration')
                         <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
@@ -110,7 +201,7 @@
                 <div>
                     <label for="project_value" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nilai Proyek</label>
                     <input type="text" id="project_value" name="project_value" value="{{ old('project_value', $caseStudy->project_value ?? '') }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                           class="{{ $inputClasses }}"
                            placeholder="Contoh: Rp 500 Miliar">
                     @error('project_value')
                         <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
@@ -121,8 +212,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
-                    <select id="status" name="status"
-                            class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                    <select id="status" name="status" class="{{ $inputClasses }}">
                         @foreach (\App\Enums\Status::cases() as $statusOption)
                             <option value="{{ $statusOption->value }}" @selected(old('status', $caseStudy?->status?->value ?? 'draft') === $statusOption->value)>
                                 {{ $statusOption->label() }}
@@ -136,7 +226,7 @@
                 <div>
                     <label for="published_at" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tanggal Terbit</label>
                     <input type="datetime-local" id="published_at" name="published_at" value="{{ old('published_at', $caseStudy?->published_at ? $caseStudy->published_at->format('Y-m-d\TH:i') : '') }}"
-                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                           class="{{ $inputClasses }}">
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Kosongkan jika belum dipublikasikan.</p>
                     @error('published_at')
                         <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>

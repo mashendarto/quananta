@@ -6,6 +6,7 @@ use App\Enums\Status;
 use App\Models\Concerns\HasContentStatus;
 use App\Models\Concerns\HasOrdering;
 use App\Models\Concerns\HasTranslatable;
+use App\Support\Translations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -84,10 +85,44 @@ class Service extends Model
      */
     public function contentBlocks(): array
     {
-        // full_content is cast to array and translated by Spatie, so the
-        // attribute is always a decoded array here — never a JSON string.
-        $raw = $this->full_content ?? [];
+        // full_content is translated, so read the translation map and unwrap
+        // the active locale. An empty map (every language cleared) decodes to
+        // an empty list, which is a valid "no blocks" state.
+        $raw = Translations::unwrap($this->getTranslations('full_content'));
 
+        return is_array($raw) ? $this->normalizeContentBlocks($raw) : [];
+    }
+
+    /**
+     * Blocks stored for one locale, without the fallback.
+     *
+     * The admin editor needs to know what is actually saved for English: an
+     * empty tab means "not translated yet" and must stay empty instead of
+     * showing the Indonesian blocks the public page would fall back to.
+     *
+     * @return array<int, array{id: string, type: string, data: array<string, mixed>}>
+     */
+    public function contentBlocksFor(string $locale): array
+    {
+        $translations = $this->getTranslations('full_content');
+
+        if (array_is_list($translations)) {
+            return $locale === config('app.locale')
+                ? $this->normalizeContentBlocks($translations)
+                : [];
+        }
+
+        $raw = $translations[$locale] ?? [];
+
+        return $this->normalizeContentBlocks(is_array($raw) ? $raw : []);
+    }
+
+    /**
+     * @param  array<int, mixed>  $raw
+     * @return array<int, array{id: string, type: string, data: array<string, mixed>}>
+     */
+    private function normalizeContentBlocks(array $raw): array
+    {
         return collect($raw)
             ->filter(fn ($block) => is_array($block) && is_string($block['type'] ?? null) && $block['type'] !== '')
             ->values()

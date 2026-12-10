@@ -125,7 +125,7 @@ test('the blog editor is the shared block editor, not a JSON textarea', function
         ->get(route('admin.blog-posts.edit', $blogPost))
         ->assertOk()
         ->assertSee('data-block-editor', false)
-        ->assertSee('name="content"', false)
+        ->assertSee('name="content[id]"', false)
         ->assertSee('previewUrl', false)
         ->assertDontSee('<textarea id="content"', false);
 });
@@ -255,7 +255,7 @@ test('blog post content must be an array', function () {
             'content' => 'not an array',
             'status' => Status::ACTIVE->value,
         ])
-        ->assertSessionHasErrors('content');
+        ->assertSessionHasErrors('content.id');
 });
 
 test('blog post tags must be an array', function () {

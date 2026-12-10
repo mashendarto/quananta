@@ -9,6 +9,8 @@ use App\Models\User;
 use App\Rules\ValidContentBlocks;
 use App\Services\Blocks\BlockRegistry;
 use App\Services\Blocks\BlockRenderer;
+use App\Support\LocaleForm;
+use App\Support\Translations;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
@@ -22,6 +24,12 @@ class BlogPostController extends Controller
      */
     private const CONTENT_BLOCKS = ['text', 'heading', 'list', 'image', 'divider', 'accordion', 'stats'];
 
+    /**
+     * Columns edited in one tab per language. The body (`content`) is handled
+     * separately because it is a block payload.
+     */
+    private const LOCALIZED_FIELDS = ['title', 'excerpt', 'category', 'meta_title', 'meta_description'];
+
     public function index()
     {
         $blogPosts = BlogPost::with('author')->ordered()->paginate(15);
@@ -34,7 +42,7 @@ class BlogPostController extends Controller
         return view('admin.blog-posts.create-edit', [
             'blogPost' => null,
             'types' => $this->blockTypes(),
-            'initialBlocks' => $this->oldBlocks(),
+            'blocks' => $this->oldBlocks(),
             'authors' => $this->authors(),
         ]);
     }
@@ -42,28 +50,23 @@ class BlogPostController extends Controller
     public function store(Request $request)
     {
         $this->normalizeTags($request);
+        LocaleForm::normalize($request, [...self::LOCALIZED_FIELDS, 'content']);
 
-        $blocksRule = new ValidContentBlocks(allowedTypes: self::CONTENT_BLOCKS);
+        $rules = $this->blockRules();
 
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'slug' => 'required|string|max:255|unique:blog_posts,slug',
-            'excerpt' => 'nullable|string',
-            'content' => ['nullable', $blocksRule],
-            'tags' => 'nullable|array',
-            'tags.*' => 'string|max:100',
-            'category' => 'nullable|string|max:255',
-            'meta_title' => 'nullable|string|max:255',
-            'meta_description' => 'nullable|string|max:500',
-            'author_id' => ['nullable', 'integer', 'exists:users,id'],
-            'status' => ['nullable', Rule::enum(Status::class)],
-            'published_at' => 'nullable|date|before_or_now',
-        ]);
+        $validated = $request->validate($this->rules($rules));
 
-        $validated['author_id'] = $validated['author_id'] ?? auth()->id();
-        $validated['content'] = $blocksRule->normalized() ?? [];
+        $blogPost = new BlogPost(collect($validated)->only(['slug', 'tags', 'published_at'])->all());
 
-        BlogPost::create($validated);
+        $blogPost->title = LocaleForm::filled($validated['title'])['id'];
+        $blogPost->author_id = $validated['author_id'] ?? auth()->id();
+
+        if (isset($validated['status'])) {
+            $blogPost->status = $validated['status'];
+        }
+
+        $this->applyTranslations($blogPost, $validated, $rules, $request);
+        $blogPost->save();
 
         return redirect()->route('admin.blog-posts.index')
             ->with('success', 'Postingan blog berhasil dibuat.');
@@ -81,7 +84,7 @@ class BlogPostController extends Controller
         return view('admin.blog-posts.create-edit', [
             'blogPost' => $blogPost,
             'types' => $this->blockTypes(),
-            'initialBlocks' => $this->oldBlocks() ?: $blogPost->contentBlocks(),
+            'blocks' => $this->oldBlocks($blogPost),
             'authors' => $this->authors(),
         ]);
     }
@@ -89,31 +92,24 @@ class BlogPostController extends Controller
     public function update(Request $request, BlogPost $blogPost)
     {
         $this->normalizeTags($request);
+        LocaleForm::normalize($request, [...self::LOCALIZED_FIELDS, 'content']);
 
-        $blocksRule = new ValidContentBlocks(allowedTypes: self::CONTENT_BLOCKS);
+        $rules = $this->blockRules();
 
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'slug' => 'required|string|max:255|unique:blog_posts,slug,'.$blogPost->id,
-            'excerpt' => 'nullable|string',
-            'content' => ['nullable', $blocksRule],
-            'tags' => 'nullable|array',
-            'tags.*' => 'string|max:100',
-            'category' => 'nullable|string|max:255',
-            'meta_title' => 'nullable|string|max:255',
-            'meta_description' => 'nullable|string|max:500',
-            'author_id' => ['nullable', 'integer', 'exists:users,id'],
-            'status' => ['nullable', Rule::enum(Status::class)],
-            'published_at' => 'nullable|date|before_or_now',
-        ]);
+        $validated = $request->validate($this->rules($rules, $blogPost));
 
-        if (empty($validated['author_id'])) {
-            unset($validated['author_id']);
+        $blogPost->fill(collect($validated)->only(['slug', 'tags', 'published_at'])->all());
+
+        if (! empty($validated['author_id'])) {
+            $blogPost->author_id = $validated['author_id'];
         }
 
-        $validated['content'] = $blocksRule->normalized() ?? [];
+        if (isset($validated['status'])) {
+            $blogPost->status = $validated['status'];
+        }
 
-        $blogPost->update($validated);
+        $this->applyTranslations($blogPost, $validated, $rules, $request);
+        $blogPost->save();
 
         return redirect()->route('admin.blog-posts.index')
             ->with('success', 'Postingan blog berhasil diperbarui.');
@@ -147,6 +143,77 @@ class BlogPostController extends Controller
         return response()->json([
             'html' => app(BlockRenderer::class)->render($blocksRule->normalized() ?? [], 'detail'),
         ]);
+    }
+
+    /**
+     * One validation rule per locale, so a malformed block in the English tab
+     * reports against that tab and cannot borrow the Indonesian payload.
+     *
+     * @return array<string, ValidContentBlocks>
+     */
+    private function blockRules(): array
+    {
+        $rules = [];
+
+        foreach (Translations::LOCALES as $locale) {
+            $rules[$locale] = new ValidContentBlocks(allowedTypes: self::CONTENT_BLOCKS);
+        }
+
+        return $rules;
+    }
+
+    /**
+     * @param  array<string, ValidContentBlocks>  $blocks
+     * @return array<string, mixed>
+     */
+    private function rules(array $blocks, ?BlogPost $blogPost = null): array
+    {
+        $rules = [
+            'title' => ['required', 'array:id,en'],
+            'title.id' => ['required', 'string', 'max:255'],
+            'title.en' => ['nullable', 'string', 'max:255'],
+            'slug' => ['required', 'string', 'max:255', Rule::unique('blog_posts', 'slug')->ignore($blogPost?->id)],
+            'excerpt' => ['nullable', 'array:id,en'],
+            'excerpt.*' => ['nullable', 'string', 'max:600'],
+            'content' => ['nullable', 'array:id,en'],
+            'tags' => ['nullable', 'array'],
+            'tags.*' => ['string', 'max:100'],
+            'category' => ['nullable', 'array:id,en'],
+            'category.*' => ['nullable', 'string', 'max:255'],
+            'meta_title' => ['nullable', 'array:id,en'],
+            'meta_title.*' => ['nullable', 'string', 'max:255'],
+            'meta_description' => ['nullable', 'array:id,en'],
+            'meta_description.*' => ['nullable', 'string', 'max:500'],
+            'author_id' => ['nullable', 'integer', 'exists:users,id'],
+            'status' => ['nullable', Rule::enum(Status::class)],
+            'published_at' => ['nullable', 'date', 'before_or_now'],
+        ];
+
+        foreach ($blocks as $locale => $rule) {
+            $rules['content.'.$locale] = ['nullable', $rule];
+        }
+
+        return $rules;
+    }
+
+    /**
+     * Write the translatable columns for both locales. Blank values are
+     * dropped so the fallback locale serves the missing language.
+     *
+     * @param  array<string, mixed>  $validated
+     * @param  array<string, ValidContentBlocks>  $blocks
+     */
+    private function applyTranslations(BlogPost $blogPost, array $validated, array $blocks, Request $request): void
+    {
+        foreach (self::LOCALIZED_FIELDS as $field) {
+            if ($request->has($field)) {
+                $blogPost->setTranslations($field, LocaleForm::filled($validated[$field] ?? []));
+            }
+        }
+
+        if ($request->has('content')) {
+            $blogPost->setTranslations('content', LocaleForm::blockMap($request, $blocks, 'content'));
+        }
     }
 
     /**
@@ -191,21 +258,34 @@ class BlogPostController extends Controller
     }
 
     /**
-     * Initial blocks for the editor: the flashed payload first (so a failed
-     * save keeps the editor state), then the stored post body.
+     * Initial blocks per locale: the flashed payload first (so a failed save
+     * keeps the editor state), then what is actually stored for that language.
      *
-     * @return array<int, array{id?: string, type: string, data: array<string, mixed>}>
+     * @return array<string, array<int, array{id?: string, type: string, data: array<string, mixed>}>>
      */
-    private function oldBlocks(): array
+    private function oldBlocks(?BlogPost $blogPost = null): array
     {
-        $old = old('content');
+        $blocks = [];
 
-        if (is_string($old) && $old !== '') {
-            $decoded = json_decode($old, true);
+        foreach (Translations::LOCALES as $locale) {
+            $old = old('content.'.$locale);
 
-            return is_array($decoded) ? array_values($decoded) : [];
+            if (is_string($old) && $old !== '') {
+                $decoded = json_decode($old, true);
+                $blocks[$locale] = is_array($decoded) ? array_values($decoded) : [];
+
+                continue;
+            }
+
+            if (is_array($old)) {
+                $blocks[$locale] = array_values($old);
+
+                continue;
+            }
+
+            $blocks[$locale] = $blogPost?->contentBlocksFor($locale) ?? [];
         }
 
-        return is_array($old) ? array_values($old) : [];
+        return $blocks;
     }
 }

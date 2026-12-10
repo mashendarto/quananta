@@ -87,6 +87,39 @@ class BlogPost extends Model implements HasMedia
             return [];
         }
 
+        return $this->normalizeContentBlocks($raw);
+    }
+
+    /**
+     * Blocks stored for one locale, without the fallback.
+     *
+     * The English tab of the editor starts empty when nothing has been saved
+     * for English, instead of showing the Indonesian body the public page
+     * would fall back to.
+     *
+     * @return array<int, array{id: string, type: string, data: array<string, mixed>}>
+     */
+    public function contentBlocksFor(string $locale): array
+    {
+        $translations = $this->getTranslations('content');
+
+        if (array_is_list($translations)) {
+            return $locale === config('app.locale')
+                ? $this->normalizeContentBlocks($translations)
+                : [];
+        }
+
+        $raw = $translations[$locale] ?? [];
+
+        return $this->normalizeContentBlocks(is_array($raw) ? $raw : []);
+    }
+
+    /**
+     * @param  array<int, mixed>  $raw
+     * @return array<int, array{id: string, type: string, data: array<string, mixed>}>
+     */
+    private function normalizeContentBlocks(array $raw): array
+    {
         return array_values(array_map(function ($block): array {
             $block = is_array($block) ? $block : [];
 

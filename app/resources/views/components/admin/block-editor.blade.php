@@ -283,6 +283,15 @@
         </template>
     </div>
 
+    @php
+        // `content_blocks[id]` reports as `content_blocks.id`, and so on.
+        $errorKey = str_replace(['[', ']'], ['.', ''], $name);
+    @endphp
+
+    @error($errorKey)
+        <p class="text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+    @enderror
+
     @error('content_blocks')
         <p class="text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
     @enderror
