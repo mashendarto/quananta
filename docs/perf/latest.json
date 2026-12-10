@@ -1,7 +1,7 @@
 {
-  "stamp": "2026-12-10T10:30:09Z",
+  "stamp": "2026-12-10T11:15:20Z",
   "environment": {
-    "baseUrl": "http://127.0.0.1:54953",
+    "baseUrl": "http://127.0.0.1:59601",
     "lighthouse": "13.0.1",
     "chrome": "auto-detected",
     "node": "v26.13.1",
@@ -24,20 +24,20 @@
     {
       "path": "/",
       "scores": {
-        "performance": 98,
+        "performance": 97,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1559.5587,
-        "largest-contentful-paint": 2289.1174,
-        "total-blocking-time": 19.5,
+        "first-contentful-paint": 1672.207,
+        "largest-contentful-paint": 2422.207,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1559.5587,
-        "total-byte-weight": 243706
+        "speed-index": 1672.207,
+        "total-byte-weight": 246689
       },
-      "requests": 11,
+      "requests": 12,
       "lcpElement": {
         "selector": "div.mx-auto > div.grid > div.md:col-span-5 > img.block",
         "label": "Sosok eksekutif berdiri menghadap jendela kaca menara perkantoran Jakarta pada …"
@@ -61,14 +61,14 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1518.264,
-        "largest-contentful-paint": 2441.764,
+        "first-contentful-paint": 1518.5120000000002,
+        "largest-contentful-paint": 2433.512,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1518.264,
-        "total-byte-weight": 246791
+        "speed-index": 1518.5120000000002,
+        "total-byte-weight": 249791
       },
-      "requests": 10,
+      "requests": 11,
       "lcpElement": {
         "selector": "main#main > section.bg-paper > div.mx-auto > img.block",
         "label": "main#main > section.bg-paper > div.mx-auto > img.block"
@@ -92,14 +92,14 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1669.076,
-        "largest-contentful-paint": 2419.076,
+        "first-contentful-paint": 1666.273,
+        "largest-contentful-paint": 2416.273,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0.0001354110628746521,
-        "speed-index": 1669.076,
-        "total-byte-weight": 452658
+        "speed-index": 1666.273,
+        "total-byte-weight": 455645
       },
-      "requests": 13,
+      "requests": 14,
       "lcpElement": {
         "selector": "div.mx-auto > div.grid > div.min-[769px]:col-span-8 > p.max-w-[58ch]",
         "label": "Kombinasi utang, ekuitas, dan modal mezzanine untuk proyek berskala kompleks."
@@ -123,14 +123,14 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1674.6169999999997,
-        "largest-contentful-paint": 2124.6169999999997,
+        "first-contentful-paint": 1673.806,
+        "largest-contentful-paint": 2273.806,
         "total-blocking-time": 0,
-        "cumulative-layout-shift": 0.0001050394090081447,
-        "speed-index": 1674.6169999999997,
-        "total-byte-weight": 218082
+        "cumulative-layout-shift": 0,
+        "speed-index": 1673.806,
+        "total-byte-weight": 221116
       },
-      "requests": 10,
+      "requests": 11,
       "lcpElement": {
         "selector": "div.grid > div.min-w-0 > section.pb-16 > h2.mt-6",
         "label": "Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan"
@@ -154,14 +154,14 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1675.813,
-        "largest-contentful-paint": 2125.813,
+        "first-contentful-paint": 1671.322,
+        "largest-contentful-paint": 2121.322,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1675.813,
-        "total-byte-weight": 217212
+        "speed-index": 1671.322,
+        "total-byte-weight": 220236
       },
-      "requests": 10,
+      "requests": 11,
       "lcpElement": {
         "selector": "main#main > section.bg-ink > div.mx-auto > h1.mt-7",
         "label": "Topik: manajemen-risiko"
@@ -185,14 +185,14 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1672.4919999999997,
-        "largest-contentful-paint": 2811.9919999999997,
+        "first-contentful-paint": 1668.567,
+        "largest-contentful-paint": 2887.567,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1672.4919999999997,
-        "total-byte-weight": 353017
+        "speed-index": 1668.567,
+        "total-byte-weight": 356001
       },
-      "requests": 13,
+      "requests": 14,
       "lcpElement": {
         "selector": "div.mx-auto > div.grid > article.flex > img.mb-5",
         "label": "Restrukturisasi Utang Korporasi"
@@ -216,14 +216,14 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1670.254,
-        "largest-contentful-paint": 2420.254,
+        "first-contentful-paint": 1665.352,
+        "largest-contentful-paint": 2415.352,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0.0001017491166437351,
-        "speed-index": 1670.254,
-        "total-byte-weight": 424226
+        "speed-index": 1665.352,
+        "total-byte-weight": 427232
       },
-      "requests": 13,
+      "requests": 14,
       "lcpElement": {
         "selector": "div.mx-auto > div.grid > div.min-[769px]:col-span-8 > p.max-w-[58ch]",
         "label": "Menata ulang struktur utang korporasi manufaktur nasional untuk memperpanjang t…"
@@ -247,14 +247,14 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1673.926,
-        "largest-contentful-paint": 2145.426,
-        "total-blocking-time": 0,
+        "first-contentful-paint": 1665.0739,
+        "largest-contentful-paint": 2292.5739000000003,
+        "total-blocking-time": 4.999999999999773,
         "cumulative-layout-shift": 0,
-        "speed-index": 1673.926,
-        "total-byte-weight": 218014
+        "speed-index": 1665.0739,
+        "total-byte-weight": 221037
       },
-      "requests": 10,
+      "requests": 11,
       "lcpElement": {
         "selector": "section.bg-ink > div.mx-auto > div.grid > p.max-w-[46ch]",
         "label": "Profesional dengan pengalaman luas di industri perbankan dan keuangan."
@@ -278,14 +278,14 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1523.194,
-        "largest-contentful-paint": 1993.694,
+        "first-contentful-paint": 1516.716,
+        "largest-contentful-paint": 1988.716,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1523.194,
-        "total-byte-weight": 206442
+        "speed-index": 1516.716,
+        "total-byte-weight": 209428
       },
-      "requests": 9,
+      "requests": 10,
       "lcpElement": {
         "selector": "div.grid > div.desk:col-span-8 > div.mt-6 > p.text-[19px]",
         "label": "Quananta bekerja pada satu titik yang sering terlewat: jarak antara rencana per…"
@@ -309,14 +309,14 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1521.928,
-        "largest-contentful-paint": 1971.928,
+        "first-contentful-paint": 1517.926,
+        "largest-contentful-paint": 2117.926,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1521.928,
-        "total-byte-weight": 206892
+        "speed-index": 1517.926,
+        "total-byte-weight": 209895
       },
-      "requests": 9,
+      "requests": 10,
       "lcpElement": {
         "selector": "section.bg-ink > div.mx-auto > div.grid > p.max-w-[46ch]",
         "label": "Hubungi kami untuk konsultasi gratis atau pertanyaan lebih lanjut."
@@ -340,14 +340,14 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1668.264,
-        "largest-contentful-paint": 2118.264,
+        "first-contentful-paint": 1672.198,
+        "largest-contentful-paint": 2122.198,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1668.264,
-        "total-byte-weight": 218011
+        "speed-index": 1672.198,
+        "total-byte-weight": 221032
       },
-      "requests": 10,
+      "requests": 11,
       "lcpElement": {
         "selector": "main#main > section.bg-ink > div.mx-auto > h1.mb-6",
         "label": "Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan"
@@ -371,14 +371,14 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1670.395,
-        "largest-contentful-paint": 2120.395,
+        "first-contentful-paint": 1672.1039999999998,
+        "largest-contentful-paint": 2122.104,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1670.395,
-        "total-byte-weight": 217226
+        "speed-index": 1672.1039999999998,
+        "total-byte-weight": 220390
       },
-      "requests": 10,
+      "requests": 11,
       "lcpElement": {
         "selector": "main#main > section.bg-ink > div.mx-auto > p.mt-3",
         "label": "[RINGKASAN 1–2 KALIMAT — DIISI OLEH PENASIHAT HUKUM]"
@@ -402,14 +402,14 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1668.038,
-        "largest-contentful-paint": 2118.038,
+        "first-contentful-paint": 1668.206,
+        "largest-contentful-paint": 2118.206,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1668.038,
-        "total-byte-weight": 217067
+        "speed-index": 1668.206,
+        "total-byte-weight": 220249
       },
-      "requests": 10,
+      "requests": 11,
       "lcpElement": {
         "selector": "main#main > section.bg-ink > div.mx-auto > p.mt-3",
         "label": "[RINGKASAN 1–2 KALIMAT — DIISI OLEH PENASIHAT HUKUM]"

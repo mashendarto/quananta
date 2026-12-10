@@ -127,13 +127,14 @@ test('the footer renders four h2 link columns, no social icons, and the legal li
         ->and($footer)->not->toContain('linkedin.com');
 });
 
-test('the wordmark is text, never one of the broken logo files', function () {
+test('the header uses the approved logo lockup, not a typed wordmark', function () {
     $html = $this->get(route('home'))->assertOk()->getContent();
 
-    expect($html)->not->toContain('logo-primary.svg')
+    expect($html)->toContain('images/logo-primary.svg')
         ->and($html)->not->toContain('logo-white.svg')
         ->and($html)->not->toContain('logo-gold.svg')
-        ->and($html)->toContain(config('site.brand_name'));
+        // The link, not the image, carries the accessible brand name.
+        ->and($html)->toContain('aria-label="'.config('site.brand_name').' —');
 });
 
 test('the legal seeder publishes privacy and terms with a counsel placeholder', function () {

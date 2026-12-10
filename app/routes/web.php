@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\ContactSettingsController;
 use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HomeSettingsController;
+use App\Http\Controllers\Admin\MainMenuController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Admin\PageController;
@@ -94,6 +95,15 @@ Route::prefix('admin')
             ->name('contact-settings.edit');
         Route::put('/contact-settings', [ContactSettingsController::class, 'update'])
             ->name('contact-settings.update');
+
+        // Main navigation (header dropdowns + mobile dialog) — one structure
+        // rendered by both surfaces. Reset deletes the row, restoring defaults.
+        Route::get('/main-menu', [MainMenuController::class, 'edit'])
+            ->name('main-menu.edit');
+        Route::put('/main-menu', [MainMenuController::class, 'update'])
+            ->name('main-menu.update');
+        Route::delete('/main-menu', [MainMenuController::class, 'reset'])
+            ->name('main-menu.reset');
 
         // Profile (stub — full profile management comes later)
         Route::get('/profile', fn () => view('admin.profile'))

@@ -66,6 +66,19 @@ yang ditandai **kode**.
 - Bila byline diganti ke user baru, periksa ulang `/blog` dan halaman artikel:
   nama penulis diambil dari relasi `author`.
 
+- **Logo header** memakai `app/public/images/logo-primary.svg` (salinan
+  teroptimasi dari `brand-identity/logo/logo-primary.svg`; koordinat dibulatkan
+  ke satuan dan ditulis relatif, tampilannya identik). Untuk mengganti logo,
+  ganti berkas itu — teks alternatif tetap dipegang `aria-label` tautan, jadi
+  jangan menambahkan `alt` pada gambar. Tidak ada logo khusus mode gelap: situs
+  publik tidak punya sakelar tema, dan `<img>` tersembunyi tetap diunduh.
+- **Menu utama** diedit dari `/admin/main-menu`: label ID/EN per item, tautan
+  (halaman situs, halaman CMS, URL luar, atau daftar layanan otomatis), sub-menu
+  satu tingkat, dan urutan. Header desktop dan dialog mobile membaca struktur
+  yang sama. "Kembalikan menu bawaan" menghapus baris kustom sehingga menu
+  bawaan (Beranda, Layanan, Studi Kasus, Wawasan, Tentang) kembali. Bila tidak
+  ada baris tersimpan, situs memakai menu bawaan itu.
+
 ## 4. Checklist rilis teknis
 
 1. `php artisan migrate` — menambah `pages.excerpt` dan tabel `media_assets`.

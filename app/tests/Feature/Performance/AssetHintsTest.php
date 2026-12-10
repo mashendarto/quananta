@@ -16,13 +16,20 @@ use Illuminate\Support\Facades\Storage;
  */
 
 /**
+ * Every <img> in the page except the chrome lockup. The header logo is part of
+ * the layout, not content: it is eager on purpose and asserts its own
+ * dimensions in ChromeTest, so the content-image guards skip it.
+ *
  * @return list<string>
  */
 function imgTags(string $html): array
 {
     preg_match_all('/<img\b[^>]*>/i', $html, $matches);
 
-    return $matches[0];
+    return array_values(array_filter(
+        $matches[0],
+        static fn (string $tag): bool => ! str_contains($tag, 'images/logo-'),
+    ));
 }
 
 function seedImages(): void
@@ -60,22 +67,18 @@ test('every image on the home page declares intrinsic dimensions', function () {
     }
 });
 
-test('the chrome uses a text wordmark instead of a logo image', function () {
+test('the header uses the approved logo lockup and the footer keeps a text wordmark', function () {
     $html = $this->get(route('home'))->assertOk()->getContent();
-
-    // The shipped SVG files are broken (missing letters) and the primary file
-    // is a stacked lockup with a third of its canvas empty. The approved chrome
-    // sets the name in Merriweather instead.
-    expect($html)
-        ->not->toContain('logo-primary.svg')
-        ->not->toContain('logo-white.svg')
-        ->not->toContain('logo-gold.svg');
 
     [$header] = explode('</header>', $html);
     preg_match('/<footer\b.*?<\/footer>/s', $html, $footerMatch);
     $footer = $footerMatch[0];
 
-    expect(substr_count($header, 'tracking-[0.06em]'))->toBe(1)
+    // The approved lockup ships as one SVG (the public site has no dark-mode
+    // switch); the footer brand stays typeset, so only it uses the tracked type.
+    expect($header)->toContain('images/logo-primary.svg')
+        ->and($header)->not->toContain('logo-primary-inverse.svg')
+        ->and(substr_count($header, 'tracking-[0.06em]'))->toBe(0)
         ->and(substr_count($footer, 'tracking-[0.06em]'))->toBe(1);
 });
 

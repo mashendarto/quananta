@@ -5,9 +5,16 @@
     <div class="mx-auto flex h-full w-full max-w-[1280px] items-center justify-between gap-5 px-5 md:px-6 lg:gap-8 lg:px-12">
 
         <div class="flex min-w-0 items-center gap-7 lg:gap-14">
+            {{-- Brand lockup: the approved Quananta logo, not a typed wordmark.
+                 One file: the public site has no dark-mode switch, and a hidden
+                 second <img> would still download ~13 kB on every page. --}}
             <a href="{{ localized_route('home') }}"
-               class="shrink-0 whitespace-nowrap font-heading text-[18px] font-bold leading-none tracking-[0.06em] text-ink dark:text-slate-100 lg:text-[22px]">
-                {{ config('site.brand_name', 'Quananta') }}
+               aria-label="{{ config('site.brand_name', 'Quananta') }} — {{ __('site.nav.home') }}"
+               class="shrink-0 inline-flex items-center">
+                <img src="{{ asset('images/logo-primary.svg') }}"
+                     alt=""
+                     width="1248" height="832"
+                     class="h-10 w-auto md:h-12 lg:h-16">
             </a>
 
             @include('partials.navigation')
