@@ -21,9 +21,9 @@ describe('Block editor persistence via PageController', function () {
         ]);
 
         $response = $this->actingAs($this->admin)->post(route('admin.pages.store'), [
-            'title' => 'Tentang Kami',
+            'title' => ['id' => 'Tentang Kami'],
             'slug' => 'tentang-kami',
-            'content_blocks' => $payload,
+            'content_blocks' => ['id' => $payload],
         ]);
 
         $response->assertRedirect(route('admin.pages.index'));
@@ -43,9 +43,9 @@ describe('Block editor persistence via PageController', function () {
         ]);
 
         $this->actingAs($this->admin)->post(route('admin.pages.store'), [
-            'title' => 'Halaman Tanpa ID',
+            'title' => ['id' => 'Halaman Tanpa ID'],
             'slug' => 'halaman-tanpa-id',
-            'content_blocks' => $payload,
+            'content_blocks' => ['id' => $payload],
         ]);
 
         $page = Page::where('slug', 'halaman-tanpa-id')->first();
@@ -57,23 +57,23 @@ describe('Block editor persistence via PageController', function () {
 
     test('store rejects malformed content_blocks JSON with a validation error', function () {
         $response = $this->actingAs($this->admin)->post(route('admin.pages.store'), [
-            'title' => 'Halaman Rusak',
+            'title' => ['id' => 'Halaman Rusak'],
             'slug' => 'halaman-rusak',
-            'content_blocks' => '{not-valid-json',
+            'content_blocks' => ['id' => '{not-valid-json'],
         ]);
 
-        $response->assertSessionHasErrors('content_blocks');
+        $response->assertSessionHasErrors('content_blocks.id');
         expect(Page::where('slug', 'halaman-rusak')->exists())->toBeFalse();
     });
 
     test('store rejects content_blocks that is not a JSON array', function () {
         $response = $this->actingAs($this->admin)->post(route('admin.pages.store'), [
-            'title' => 'Halaman Salah Tipe',
+            'title' => ['id' => 'Halaman Salah Tipe'],
             'slug' => 'halaman-salah-tipe',
-            'content_blocks' => json_encode('hanya string'),
+            'content_blocks' => ['id' => json_encode('hanya string')],
         ]);
 
-        $response->assertSessionHasErrors('content_blocks');
+        $response->assertSessionHasErrors('content_blocks.id');
     });
 
     test('store rejects blocks with unknown type', function () {
@@ -82,12 +82,12 @@ describe('Block editor persistence via PageController', function () {
         ]);
 
         $response = $this->actingAs($this->admin)->post(route('admin.pages.store'), [
-            'title' => 'Tipe Aneh',
+            'title' => ['id' => 'Tipe Aneh'],
             'slug' => 'tipe-aneh',
-            'content_blocks' => $payload,
+            'content_blocks' => ['id' => $payload],
         ]);
 
-        $response->assertSessionHasErrors('content_blocks');
+        $response->assertSessionHasErrors('content_blocks.id');
         expect(Page::where('slug', 'tipe-aneh')->exists())->toBeFalse();
     });
 
@@ -97,12 +97,12 @@ describe('Block editor persistence via PageController', function () {
         ]);
 
         $response = $this->actingAs($this->admin)->post(route('admin.pages.store'), [
-            'title' => 'Data Aneh',
+            'title' => ['id' => 'Data Aneh'],
             'slug' => 'data-aneh',
-            'content_blocks' => $payload,
+            'content_blocks' => ['id' => $payload],
         ]);
 
-        $response->assertSessionHasErrors('content_blocks');
+        $response->assertSessionHasErrors('content_blocks.id');
     });
 
     test('store rejects block data violating per-type registry rules', function () {
@@ -111,15 +111,15 @@ describe('Block editor persistence via PageController', function () {
         ]);
 
         $response = $this->actingAs($this->admin)->post(route('admin.pages.store'), [
-            'title' => 'Heading Kepanjangan',
+            'title' => ['id' => 'Heading Kepanjangan'],
             'slug' => 'heading-kepanjangan',
-            'content_blocks' => $payload,
+            'content_blocks' => ['id' => $payload],
         ]);
 
-        $response->assertSessionHasErrors('content_blocks');
+        $response->assertSessionHasErrors('content_blocks.id');
         expect(Page::where('slug', 'heading-kepanjangan')->exists())->toBeFalse();
 
-        $message = session('errors')->get('content_blocks')[0] ?? '';
+        $message = session('errors')->get('content_blocks.id')[0] ?? '';
         expect($message)->toContain('Blok #1')->toContain('Hero');
     });
 
@@ -129,9 +129,9 @@ describe('Block editor persistence via PageController', function () {
         ]);
 
         $this->actingAs($this->admin)->post(route('admin.pages.store'), [
-            'title' => 'Halaman Bersih',
+            'title' => ['id' => 'Halaman Bersih'],
             'slug' => 'halaman-bersih',
-            'content_blocks' => $payload,
+            'content_blocks' => ['id' => $payload],
         ]);
 
         $page = Page::where('slug', 'halaman-bersih')->first();
@@ -141,7 +141,7 @@ describe('Block editor persistence via PageController', function () {
 
     test('store allows pages without content_blocks (nullable)', function () {
         $response = $this->actingAs($this->admin)->post(route('admin.pages.store'), [
-            'title' => 'Halaman Polos',
+            'title' => ['id' => 'Halaman Polos'],
             'slug' => 'halaman-polos',
         ]);
 
@@ -154,7 +154,7 @@ describe('Block editor persistence via PageController', function () {
 
     test('update replaces content_blocks with new JSON', function () {
         $page = Page::factory()->create([
-            'title' => 'Halaman Lama',
+            'title' => ['id' => 'Halaman Lama'],
             'slug' => 'halaman-lama',
             'content_blocks' => [['type' => 'text', 'data' => ['text' => 'Lama']]],
         ]);
@@ -164,9 +164,9 @@ describe('Block editor persistence via PageController', function () {
         ]);
 
         $response = $this->actingAs($this->admin)->put(route('admin.pages.update', $page), [
-            'title' => 'Halaman Lama',
+            'title' => ['id' => 'Halaman Lama'],
             'slug' => 'halaman-lama',
-            'content_blocks' => $newBlocks,
+            'content_blocks' => ['id' => $newBlocks],
         ]);
 
         $response->assertRedirect(route('admin.pages.index'));

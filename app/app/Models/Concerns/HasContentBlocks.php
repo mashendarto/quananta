@@ -26,6 +26,39 @@ trait HasContentBlocks
         // atau nilai legacy (plain list) dengan aman.
         $raw = Translations::unwrap($this->getTranslations('content_blocks')) ?? [];
 
+        return $this->normalizeBlocks(is_array($raw) ? $raw : []);
+    }
+
+    /**
+     * Blocks stored for one locale, without the fallback.
+     *
+     * The admin editor needs to know what is actually saved for English: an
+     * empty tab means "not translated yet" and must stay empty instead of
+     * showing the Indonesian blocks it would fall back to on the site.
+     *
+     * A legacy plain list belongs to the default locale.
+     *
+     * @return array<int, array{id: string, type: string, data: array<string, mixed>}>
+     */
+    public function contentBlocksFor(string $locale): array
+    {
+        $translations = $this->getTranslations('content_blocks');
+
+        if (array_is_list($translations)) {
+            return $locale === config('app.locale') ? $this->normalizeBlocks($translations) : [];
+        }
+
+        $raw = $translations[$locale] ?? [];
+
+        return $this->normalizeBlocks(is_array($raw) ? $raw : []);
+    }
+
+    /**
+     * @param  array<int, mixed>  $raw
+     * @return array<int, array{id: string, type: string, data: array<string, mixed>}>
+     */
+    protected function normalizeBlocks(array $raw): array
+    {
         return array_values(array_map(function ($block): array {
             $block = is_array($block) ? $block : [];
 

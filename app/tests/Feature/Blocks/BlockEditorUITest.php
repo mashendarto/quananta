@@ -51,7 +51,8 @@ describe('Block editor UI rendering', function () {
 
         $content = $response->getContent();
 
-        expect($content)->toContain('name="content_blocks"')
+        expect($content)->toContain('name="content_blocks[id]"')
+            ->and($content)->toContain('name="content_blocks[en]"')
             ->and($content)->toContain('data-block-editor');
     });
 

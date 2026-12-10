@@ -25,7 +25,7 @@ test('admin can view pages index', function () {
 test('admin can save a new page', function () {
     $this->actingAs($this->admin)
         ->post(route('admin.pages.store'), [
-            'title' => 'Halaman Baru',
+            'title' => ['id' => 'Halaman Baru'],
             'slug' => 'halaman-baru',
             'status' => Status::ACTIVE->value,
         ])
@@ -55,9 +55,9 @@ test('admin can view page show page', function () {
 test('admin can save and update the page summary', function () {
     $this->actingAs($this->admin)
         ->post(route('admin.pages.store'), [
-            'title' => 'Halaman Ringkas',
+            'title' => ['id' => 'Halaman Ringkas'],
             'slug' => 'halaman-ringkas',
-            'excerpt' => 'Ringkasan singkat halaman.',
+            'excerpt' => ['id' => 'Ringkasan singkat halaman.'],
             'status' => Status::ACTIVE->value,
         ])
         ->assertRedirect(route('admin.pages.index'));
@@ -67,9 +67,9 @@ test('admin can save and update the page summary', function () {
 
     $this->actingAs($this->admin)
         ->put(route('admin.pages.update', $page), [
-            'title' => 'Halaman Ringkas',
+            'title' => ['id' => 'Halaman Ringkas'],
             'slug' => 'halaman-ringkas',
-            'excerpt' => 'Ringkasan yang diperbarui.',
+            'excerpt' => ['id' => 'Ringkasan yang diperbarui.'],
             'status' => Status::ACTIVE->value,
         ])
         ->assertRedirect(route('admin.pages.index'));
@@ -83,6 +83,6 @@ test('the page form exposes the summary field', function () {
     $this->actingAs($this->admin)
         ->get(route('admin.pages.edit', $page))
         ->assertOk()
-        ->assertSee('name="excerpt"', false)
+        ->assertSee('name="excerpt[id]"', false)
         ->assertSee('Ringkasan lama.');
 });
