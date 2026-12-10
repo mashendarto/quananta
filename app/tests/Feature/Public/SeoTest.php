@@ -34,6 +34,21 @@ test('sitemap excludes unpublished content', function () {
     expect($content)->not->toContain(route('services.show', $draft));
 });
 
+test('sitemap lists published cms pages but not the about/contact shells', function () {
+    Page::factory()->published()->create(['slug' => 'privacy', 'title' => ['id' => 'Privasi', 'en' => 'Privacy']]);
+    Page::factory()->published()->create(['slug' => 'about', 'title' => ['id' => 'Tentang', 'en' => 'About']]);
+    Page::factory()->draft()->create(['slug' => 'draft-page', 'title' => ['id' => 'Draf', 'en' => 'Draft']]);
+
+    $content = $this->get('/sitemap.xml')->assertOk()->getContent();
+
+    expect($content)->toContain('<loc>'.url('/privacy').'</loc>')
+        ->toContain('<loc>'.url('/en/privacy').'</loc>')
+        ->not->toContain('draft-page');
+
+    // The named about route already adds /about; the CMS shell must not add it twice.
+    expect(substr_count($content, '<loc>'.url('/about').'</loc>'))->toBe(1);
+});
+
 test('robots.txt points to the sitemap and blocks admin', function () {
     $this->get('/robots.txt')
         ->assertOk()

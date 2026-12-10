@@ -72,6 +72,21 @@ class PublicPageController extends Controller
             $add('blog.show', [$post], $post->updated_at?->toDateString(), '0.7');
         }
 
+        // CMS pages (privacy, terms, and any page an editor adds later). The
+        // named routes above already cover about/contact, so skip their shell
+        // rows to avoid listing the same URL twice.
+        $namedPageSlugs = ['about', 'contact', 'services', 'team', 'case-studies', 'blog'];
+
+        foreach (
+            Page::query()
+                ->published()
+                ->whereNotIn('slug', $namedPageSlugs)
+                ->orderByDesc('updated_at')
+                ->get() as $page
+        ) {
+            $add('pages.show', [$page->slug], $page->updated_at?->toDateString(), '0.5');
+        }
+
         return response()
             ->view('public.sitemap', ['entries' => $entries])
             ->header('Content-Type', 'application/xml; charset=UTF-8');
