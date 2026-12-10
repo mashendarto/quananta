@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AboutSettingsController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\CaseStudyController;
@@ -77,6 +78,13 @@ Route::prefix('admin')
             ->name('home-settings.edit');
         Route::put('/home-settings', [HomeSettingsController::class, 'update'])
             ->name('home-settings.update');
+
+        // About page copy (hero subtitle, story, vision, values, team intro,
+        // partner band) — title and meta stay in Pages, the roster in Team.
+        Route::get('/about-settings', [AboutSettingsController::class, 'edit'])
+            ->name('about-settings.edit');
+        Route::put('/about-settings', [AboutSettingsController::class, 'update'])
+            ->name('about-settings.update');
 
         // Profile (stub — full profile management comes later)
         Route::get('/profile', fn () => view('admin.profile'))
