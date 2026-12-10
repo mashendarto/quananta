@@ -69,12 +69,16 @@ yang ditandai **kode**.
 ## 4. Checklist rilis teknis
 
 1. `php artisan migrate` — menambah `pages.excerpt` dan tabel `media_assets`.
-2. `npm run build` — aset admin & publik.
-3. `php artisan view:clear && php artisan config:clear`.
-4. Seeder demo **tidak** dijalankan di produksi. `DatabaseSeeder` hanya memanggil
+2. `php artisan db:seed --class=LegalPageSeeder` — membuat baris halaman
+   Privasi & Syarat. Saat ini halaman itu hanya ada di DB pengembangan, jadi
+   tanpa seeder ini `/privacy` dan `/terms` akan 404 di produksi. Isinya tetap
+   placeholder `[ISI OLEH PENASIHAT HUKUM]` sampai teks final masuk.
+3. `npm run build` — aset admin & publik.
+4. `php artisan view:clear && php artisan config:clear`.
+5. Seeder demo **tidak** dijalankan di produksi. `DatabaseSeeder` hanya memanggil
    `LocalAdminSeeder`, dan seeder itu berhenti sendiri di luar `local`/`testing`.
-5. Periksa `/sitemap.xml` dan `/robots.txt` setelah slug final.
-6. Jalankan suite (`php artisan test`) dan audit performa sebelum merge ke
+6. Periksa `/sitemap.xml` dan `/robots.txt` setelah slug final.
+7. Jalankan suite (`php artisan test`) dan audit performa sebelum merge ke
    `main`.
 
 ## 5. Keputusan yang menunggu klien

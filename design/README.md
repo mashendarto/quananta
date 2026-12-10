@@ -3,7 +3,9 @@
 Status: **Gate 0 (baseline), Gate 1 (token + chrome), dan Gate 2 (Home + CMS)
 selesai di branch `redesign/public-site`.** Home A+B beku (4,25 / 4,35) dan
 sudah tayang di Blade. Listing Layanan v2 (A2) disetujui 4,45 dan sudah
-di-porting; buktinya di `qa/services-listing-v1/README.md`.
+di-porting; buktinya di `qa/services-listing-v1/README.md`. Semua family
+halaman publik (Home, Layanan, Studi Kasus, Tim, Blog, Tentang, Kontak, Legal)
+sudah di-porting, dan CMS kini mengedit tiap tipe konten per bahasa (tab ID/EN).
 
 Direktori ini adalah sumber acuan tunggal untuk redesign situs publik Quananta
 dengan Google Stitch sebagai mesin desain. Stitch **mengikuti** struktur dan copy
@@ -56,7 +58,7 @@ Render acuan dengan gambar lokal: `render-1440.jpg` dan `render-390.jpg`
 | 0 | Baseline: branch `redesign/public-site`, 30 screenshot, test, Lighthouse | **Selesai** — lihat `baseline/README.md` |
 | 1 | Token + chrome (header/nav/dropdown/mobile menu/footer) | **Selesai** — lihat `qa/chrome-v1/README.md` |
 | 2 | Home di Blade + media + responsif + dark mode | **Selesai** — `qa/home-settings-v1/README.md` |
-| 3 | Review visual/a11y/perf + sign-off per halaman | **Berjalan** — Layanan listing lolos; halaman lain menyusul |
+| 3 | Review visual/a11y/perf + sign-off per halaman | **Berjalan** — semua family halaman sudah di-porting; audit akhir dan sign-off rilis menyusul |
 
 Temuan Gate 0: `/privacy` dan `/terms` masih **404** (hanya `about` yang ada di
 tabel `pages`). Gate 1 menutupnya dengan `LegalPageSeeder` (placeholder

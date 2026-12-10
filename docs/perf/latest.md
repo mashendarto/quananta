@@ -1,10 +1,10 @@
 # Lighthouse baseline
 
-Run: 2026-12-10T07:08:06Z
+Run: 2026-12-10T10:30:09Z
 
 | | |
 |---|---|
-| Base URL | `http://127.0.0.1:53359` |
+| Base URL | `http://127.0.0.1:54953` |
 | Lighthouse | 13.0.1 |
 | Chrome | auto-detected |
 | Node | v26.13.1 |
@@ -16,19 +16,19 @@ Run: 2026-12-10T07:08:06Z
 
 | Page | Perf | A11y | Best practices | SEO | LCP | CLS | TBT | Weight | Requests | Failed audits |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/` | 97 | 100 | 100 | 100 | 2426 ms | 0.000 | 0 ms | 238 kB | 11 | — |
-| `/services` | 97 | 100 | 100 | 100 | 2448 ms | 0.000 | 0 ms | 241 kB | 10 | — |
-| `/service/structured-project-financing` | 97 | 100 | 100 | 100 | 2421 ms | 0.000 | 0 ms | 442 kB | 13 | — |
-| `/blog` | 98 | 100 | 100 | 100 | 2127 ms | 0.000 | 0 ms | 213 kB | 10 | — |
-| `/blog/tag/manajemen-risiko` | 98 | 100 | 100 | 100 | 2154 ms | 0.000 | 0 ms | 212 kB | 10 | — |
-| `/case-studies` | 95 | 100 | 100 | 100 | 2885 ms | 0.000 | 0 ms | 344 kB | 13 | — |
-| `/case-studies/case-study-1` | 97 | 100 | 100 | 100 | 2421 ms | 0.000 | 0 ms | 414 kB | 13 | — |
-| `/team` | 98 | 100 | 100 | 100 | 2140 ms | 0.000 | 0 ms | 213 kB | 10 | — |
-| `/about` | 99 | 100 | 100 | 100 | 1991 ms | 0.000 | 0 ms | 201 kB | 9 | — |
-| `/contact` | 99 | 100 | 100 | 100 | 1968 ms | 0.000 | 0 ms | 202 kB | 9 | — |
-| `/blog/membaca-siklus-suku-bunga-pembiayaan` | 98 | 100 | 100 | 100 | 2120 ms | 0.000 | 0 ms | 213 kB | 10 | — |
-| `/privacy` | 98 | 100 | 100 | 100 | 2112 ms | 0.000 | 0 ms | 212 kB | 10 | — |
-| `/terms` | 98 | 100 | 100 | 100 | 2120 ms | 0.000 | 0 ms | 212 kB | 10 | — |
+| `/` | 98 | 100 | 100 | 100 | 2289 ms | 0.000 | 20 ms | 238 kB | 11 | — |
+| `/services` | 97 | 100 | 100 | 100 | 2442 ms | 0.000 | 0 ms | 241 kB | 10 | — |
+| `/service/structured-project-financing` | 97 | 100 | 100 | 100 | 2419 ms | 0.000 | 0 ms | 442 kB | 13 | — |
+| `/blog` | 98 | 100 | 100 | 100 | 2125 ms | 0.000 | 0 ms | 213 kB | 10 | — |
+| `/blog/tag/manajemen-risiko` | 98 | 100 | 100 | 100 | 2126 ms | 0.000 | 0 ms | 212 kB | 10 | — |
+| `/case-studies` | 95 | 100 | 100 | 100 | 2812 ms | 0.000 | 0 ms | 345 kB | 13 | — |
+| `/case-studies/case-study-1` | 97 | 100 | 100 | 100 | 2420 ms | 0.000 | 0 ms | 414 kB | 13 | — |
+| `/team` | 98 | 100 | 100 | 100 | 2145 ms | 0.000 | 0 ms | 213 kB | 10 | — |
+| `/about` | 99 | 100 | 100 | 100 | 1994 ms | 0.000 | 0 ms | 202 kB | 9 | — |
+| `/contact` | 99 | 100 | 100 | 100 | 1972 ms | 0.000 | 0 ms | 202 kB | 9 | — |
+| `/blog/membaca-siklus-suku-bunga-pembiayaan` | 98 | 100 | 100 | 100 | 2118 ms | 0.000 | 0 ms | 213 kB | 10 | — |
+| `/privacy` | 98 | 100 | 100 | 100 | 2120 ms | 0.000 | 0 ms | 212 kB | 10 | — |
+| `/terms` | 98 | 100 | 100 | 100 | 2118 ms | 0.000 | 0 ms | 212 kB | 10 | — |
 
 ## Budgets
 
