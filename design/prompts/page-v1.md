@@ -16,7 +16,7 @@ yang mahal tidak perlu diulang untuk menghapus tiga elemen.
 1. **Header ringkas satu kolom**, sama dengan legal: H1, ringkasan, hairline.
    Tanpa tanggal, tanpa eyebrow, tanpa masthead 7/5.
 2. **TOC hanya bila halaman punya tiga heading atau lebih.** Tanpa heading,
-   badan tetap satu kolom baca selebar ±760 px (68ch) dan rata kiri — bukan
+   badan tetap satu kolom baca selebar ±780 px (68ch) dan rata kiri — bukan
    melebar ke 1184 px.
 3. **Tanpa CTA band, tanpa gambar dekoratif, tanpa breadcrumb.** Halaman berakhir
    setelah blok terakhir yang dibuat editor.
@@ -94,7 +94,7 @@ below the H1 instead of 36px.
 SECTION 2 — data-section="page-body"  (paper #FFFFFF)
 
 88px top padding, 112px bottom padding. **No table of contents.** The body is a
-single column starting at column 1, width 760px (columns 1–8 of the 12-column
+single column starting at column 1, width 779px (columns 1–8 of the 12-column
 grid), with columns 9–12 empty. Do not stretch the text to the container.
 
 - Two sections in this order, each starting with a 1px top hairline in line
@@ -139,7 +139,7 @@ LAYOUT
 
 1. Simpan HTML ke `design/stitch/page/v1/desktop.html` dan `mobile.html`.
 2. Screenshot penuh 1440 dan 390.
-3. Ukur: tidak ada date line, tidak ada TOC, body 760 px di desktop dan penuh di
+3. Ukur: tidak ada date line, tidak ada TOC, body 779 px di desktop dan penuh di
    mobile, dua section dengan hairline, tanpa overflow di 360.
 4. Skor dengan rubrik 7 dimensi; ambang 4,5; maksimal 3 putaran.
 5. Jangan port sebelum skor ≥4,5.
@@ -147,7 +147,7 @@ LAYOUT
 ## Checklist cepat sebelum kirim
 
 - [ ] Tidak ada baris tanggal, TOC, dan band kontak.
-- [ ] Body satu kolom 760 px di desktop, bukan selebar container.
+- [ ] Body satu kolom 779 px di desktop, bukan selebar container.
 - [ ] Dua section bernomor dengan placeholder persis, tampil sebagai paragraf.
 - [ ] Header dan footer identik dengan layar legal yang disetujui.
 - [ ] Tanpa CTA band dan tanpa overflow di 390/360.

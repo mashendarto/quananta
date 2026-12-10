@@ -474,22 +474,30 @@ Catatan port yang mengikat implementasi:
 Struktur sekarang hanya satu kolom konten tanpa hero. Untuk konsistensi chrome,
 kita tambahkan header halaman ringkas.
 
+Header ringkas satu kolom (bukan masthead 7/5), badan satu kolom baca 68ch.
+
 | # | `data-section` | Status | Slot |
 |---|---|---|---|
-| 1 | `page-header` | WAJIB (baru) | H1, excerpt/ringkasan, hairline |
-| 2 | `page-body` | WAJIB | konten prose (lebar baca) |
-| 3 | `page-toc` | OPSIONAL | daftar isi sticky (dipakai template legal) |
+| 1 | `page-hero` | WAJIB | H1, excerpt/ringkasan, hairline |
+| 2 | `page-body` | WAJIB | konten prose, measure 68ch |
+| 3 | `page-toc` | OPSIONAL | daftar isi di dalam `page-body`, muncul bila ≥3 heading, sticky ≥1025 |
 
 ### Varian legal (Privacy / Terms)
 
 | # | `data-section` | Status | Slot |
 |---|---|---|---|
-| 1 | `legal-header` | WAJIB | H1, "Terakhir diperbarui: …", ringkasan 1–2 kalimat |
-| 2 | `legal-toc` | WAJIB | daftar isi 5–6 bagian |
-| 3 | `legal-body` | WAJIB | bagian bernomor: Informasi yang Kami Kumpulkan, Dasar & Tujuan Pemrosesan, Retensi, Hak Anda, Cookie & Analitik, Kontak |
-| 4 | `legal-contact` | WAJIB | kontak pertanyaan privasi |
+| 1 | `legal-header` | WAJIB | H1, "Terakhir diperbarui: …", ringkasan 1–2 kalimat, hairline |
+| 2 | `legal-content` | WAJIB | band putih berisi TOC + dokumen |
+| 3 | `legal-toc` | WAJIB | `nav` 8 tautan bernomor, sticky ≥1025, datar di bawahnya |
+| 4 | `legal-document` | WAJIB | 8 bagian bernomor: Ruang Lingkup, Informasi yang Kami Kumpulkan, Dasar dan Tujuan Pemrosesan, Retensi Data, Hak Anda sebagai Subjek Data, Cookie dan Analitik, Perubahan Kebijakan, Hubungi Kami |
+| 5 | `legal-contact` | WAJIB | band ivory, satu kalimat + email dari `ContactSettings` |
 
 Isi legal **placeholder** — bukan teks final. Jangan mengarang kewajiban hukum.
+
+**Status: A disetujui 4,70** — `design/stitch/legal/v1/score-a.md`. Blok B
+(mobile 390) belum dijalankan. Body 779 px (kolom 5–12), measure 741 px (68ch),
+sticky mati di ≤1024. `/terms` memakai layar yang sama; hanya judul dan bagian
+yang berbeda.
 
 **Prompt: `design/prompts/legal-v1.md`** (satu layar untuk `/privacy` dan
 `/terms`); halaman CMS non-legal memakai turunannya, `page-v1.md`. Port memakai

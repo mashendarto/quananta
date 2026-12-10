@@ -1,7 +1,7 @@
 # Prompt 10 — Legal v1 (`/privacy`, `/terms`)
 
-**Status: belum dijalankan.** Induk struktur untuk halaman CMS satu kolom;
-`page-v1` adalah turunannya tanpa tanggal, TOC wajib, dan blok kontak.
+**Status: A disetujui 4,70** — skor `design/stitch/legal/v1/score-a.md`.
+Blok B (mobile 390) belum dijalankan.
 
 Dua halaman memakai template ini: `/privacy` (Kebijakan Privasi) dan `/terms`
 (Syarat & Ketentuan). Isi badan **placeholder** — bukan teks final. Stitch hanya
@@ -122,7 +122,7 @@ SECTION 2 — data-section="legal-content"  (paper #FFFFFF)
 88px top padding, 112px bottom padding. 12-column grid with a 32px gutter. The
 sticky table of contents (a <nav data-section="legal-toc">) occupies columns
 1–3, column 4 stays empty, and the body (<article data-section="legal-document">)
-occupies columns 5–12 (760px on the 1184px content row). The 96px of air between
+occupies columns 5–12 (779px on the 1184px content row). The 96px of air between
 them is deliberate. No vertical rule between the two, no box around either.
 
 - Table of contents, inside a <nav aria-label="Daftar isi">:
@@ -233,7 +233,7 @@ LAYOUT
 1. Simpan HTML ke `design/stitch/legal/v1/desktop.html` dan `mobile.html`.
 2. Screenshot penuh 1440 (A) dan 390 (B).
 3. Ukur sebelum menilai: H1/date/summary satu kolom, TOC kolom 1–3 dengan kolom
-   4 kosong, body 760 px dengan measure 68ch, hairline 1 px, jarak antar section
+   4 kosong, body 779 px dengan measure 68ch, hairline 1 px, jarak antar section
    48 px, band kontak ivory selebar container, tanpa overflow di 390/360.
 4. Skor dengan rubrik 7 dimensi. Ambang minimum 4,5. Maksimal 3 putaran, 5
    catatan per putaran.
