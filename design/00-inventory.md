@@ -491,6 +491,12 @@ kita tambahkan header halaman ringkas.
 
 Isi legal **placeholder** — bukan teks final. Jangan mengarang kewajiban hukum.
 
+**Prompt: `design/prompts/legal-v1.md`** (satu layar untuk `/privacy` dan
+`/terms`); halaman CMS non-legal memakai turunannya, `page-v1.md`. Port memakai
+satu view (`public/page.blade.php`): varian legal dikenali dari daftar slug, TOC
+dibangun dari blok `heading`, dan tanggal "Terakhir diperbarui" dari
+`pages.updated_at` — tidak ada kolom baru.
+
 ---
 
 ## 14. Inventaris slot gambar
@@ -528,6 +534,8 @@ muted navy/ivory; konteks bisnis Indonesia; hindari klise jabat tangan/teamwork.
 10. `team-v1`
 11. `about-v1`
 12. `contact-v1` (termasuk seluruh state)
-13. `page-v1` + `legal-v1`
+13. `legal-v1` — `/privacy` + `/terms` dalam satu layar.
+14. `page-v1` — turunan layar legal; hanya dijalankan bila ada halaman CMS
+    non-legal (menghapus tanggal, TOC, dan band kontak).
 
-Total 13 prompt, 12 layar inti + chrome. Bukan 20+.
+Total 14 prompt, 13 layar inti + chrome. Bukan 20+.
