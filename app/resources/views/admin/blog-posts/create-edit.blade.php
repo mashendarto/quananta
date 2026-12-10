@@ -77,6 +77,44 @@
                 @enderror
             </div>
 
+            <div>
+                <label for="author_id" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Penulis</label>
+                <select id="author_id" name="author_id"
+                        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
+                    @foreach ($authors ?? [] as $author)
+                        <option value="{{ $author['id'] }}" {{ (string) old('author_id', $blogPost->author_id ?? auth()->id()) === (string) $author['id'] ? 'selected' : '' }}>
+                            {{ $author['name'] }}
+                        </option>
+                    @endforeach
+                </select>
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Nama ini yang tampil sebagai byline di halaman artikel.</p>
+                @error('author_id')
+                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="meta_title" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Judul SEO</label>
+                    <input type="text" id="meta_title" name="meta_title" value="{{ old('meta_title', $blogPost->meta_title ?? '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                           placeholder="Kosongkan untuk memakai judul artikel">
+                    @error('meta_title')
+                        <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="meta_description" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Deskripsi SEO</label>
+                    <input type="text" id="meta_description" name="meta_description" value="{{ old('meta_description', $blogPost->meta_description ?? '') }}"
+                           class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
+                           placeholder="Kosongkan untuk memakai ringkasan artikel">
+                    @error('meta_description')
+                        <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <label for="tags" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tags (Array JSON)</label>
@@ -93,12 +131,12 @@
                     <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
                     <select id="status" name="status"
                             class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
-                        <option value="draft" {{ (old('status', $blogPost->status ?? 'draft') === 'draft') ? 'selected' : '' }}>Draf</option>
-                        <option value="pending" {{ (old('status', $blogPost->status ?? 'draft') === 'pending') ? 'selected' : '' }}>Menunggu</option>
-                        <option value="active" {{ (old('status', $blogPost->status ?? 'draft') === 'active') ? 'selected' : '' }}>Aktif</option>
-                        <option value="inactive" {{ (old('status', $blogPost->status ?? 'draft') === 'inactive') ? 'selected' : '' }}>Tidak Aktif</option>
-                        <option value="archived" {{ (old('status', $blogPost->status ?? 'draft') === 'archived') ? 'selected' : '' }}>Diarsipkan</option>
-                        <option value="rejected" {{ (old('status', $blogPost->status ?? 'draft') === 'rejected') ? 'selected' : '' }}>Ditolak</option>
+                        <option value="draft" {{ (old('status', $blogPost->status?->value ?? 'draft') === 'draft') ? 'selected' : '' }}>Draf</option>
+                        <option value="pending" {{ (old('status', $blogPost->status?->value ?? 'draft') === 'pending') ? 'selected' : '' }}>Menunggu</option>
+                        <option value="active" {{ (old('status', $blogPost->status?->value ?? 'draft') === 'active') ? 'selected' : '' }}>Aktif</option>
+                        <option value="inactive" {{ (old('status', $blogPost->status?->value ?? 'draft') === 'inactive') ? 'selected' : '' }}>Tidak Aktif</option>
+                        <option value="archived" {{ (old('status', $blogPost->status?->value ?? 'draft') === 'archived') ? 'selected' : '' }}>Diarsipkan</option>
+                        <option value="rejected" {{ (old('status', $blogPost->status?->value ?? 'draft') === 'rejected') ? 'selected' : '' }}>Ditolak</option>
                     </select>
                     @error('status')
                         <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>

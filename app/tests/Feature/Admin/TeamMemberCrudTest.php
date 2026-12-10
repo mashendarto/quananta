@@ -47,6 +47,17 @@ test('admin can save a new team member', function () {
     $this->assertDatabaseHas('team_members', ['slug' => 'budi-santoso']);
 });
 
+test('the team member form preselects the saved status', function () {
+    $teamMember = TeamMember::factory()->create([
+        'status' => Status::ACTIVE->value,
+    ]);
+
+    $this->actingAs($this->admin)
+        ->get(route('admin.team-members.edit', $teamMember))
+        ->assertOk()
+        ->assertSee('value="active" selected', false);
+});
+
 test('admin can view team member show page', function () {
     $teamMember = TeamMember::factory()->create();
 

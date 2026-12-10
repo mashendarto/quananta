@@ -52,6 +52,72 @@ test('admin can save a new blog post', function () {
         ->and($post->content[0]['data']['text'])->toBe('Isi artikel');
 });
 
+test('the blog form lets an editor pick the byline and write the SEO copy', function () {
+    $otherAuthor = User::factory()->create(['name' => 'Penulis Kedua']);
+
+    $this->actingAs($this->admin)
+        ->post(route('admin.blog-posts.store'), [
+            'title' => 'Artikel Berbyline',
+            'slug' => 'artikel-berbyline',
+            'author_id' => $otherAuthor->id,
+            'meta_title' => 'Judul SEO Khusus',
+            'meta_description' => 'Deskripsi SEO khusus untuk mesin pencari.',
+            'status' => Status::ACTIVE->value,
+        ])
+        ->assertRedirect(route('admin.blog-posts.index'));
+
+    $post = BlogPost::query()->where('slug', 'artikel-berbyline')->firstOrFail();
+
+    expect($post->author_id)->toBe($otherAuthor->id)
+        ->and($post->meta_title)->toBe('Judul SEO Khusus')
+        ->and($post->meta_description)->toBe('Deskripsi SEO khusus untuk mesin pencari.');
+});
+
+test('the blog form renders the author choices', function () {
+    $blogPost = BlogPost::factory()->create(['author_id' => $this->admin->id]);
+    $otherAuthor = User::factory()->create(['name' => 'Penulis Kedua']);
+
+    $this->actingAs($this->admin)
+        ->get(route('admin.blog-posts.edit', $blogPost))
+        ->assertOk()
+        ->assertSee('Penulis Kedua')
+        ->assertSee($this->admin->name);
+});
+
+test('the blog form preselects the saved status', function () {
+    $blogPost = BlogPost::factory()->create([
+        'status' => Status::ACTIVE->value,
+        'author_id' => $this->admin->id,
+    ]);
+
+    $this->actingAs($this->admin)
+        ->get(route('admin.blog-posts.edit', $blogPost))
+        ->assertOk()
+        ->assertSee('value="active" selected', false);
+});
+
+test('the blog form saves tags submitted as a JSON string', function () {
+    $blogPost = BlogPost::factory()->create([
+        'author_id' => $this->admin->id,
+        'tags' => ['lama'],
+    ]);
+
+    $this->actingAs($this->admin)
+        ->put(route('admin.blog-posts.update', $blogPost), [
+            'title' => 'Judul Baru',
+            'slug' => $blogPost->slug,
+            'tags' => json_encode(['baru', 'kedua']),
+            'content' => json_encode([
+                ['type' => 'text', 'data' => ['text' => 'Isi baru']],
+            ]),
+            'status' => Status::ACTIVE->value,
+        ])
+        ->assertRedirect(route('admin.blog-posts.index'))
+        ->assertSessionHasNoErrors();
+
+    expect($blogPost->fresh()->tags)->toBe(['baru', 'kedua']);
+});
+
 test('the blog editor is the shared block editor, not a JSON textarea', function () {
     $blogPost = BlogPost::factory()->create(['author_id' => $this->admin->id]);
 

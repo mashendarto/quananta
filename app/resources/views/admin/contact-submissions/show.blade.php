@@ -78,12 +78,12 @@
                             <label for="status" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status <span class="text-red-500">*</span></label>
                             <select id="status" name="status" required
                                     class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors">
-                                <option value="new" {{ (old('status', $contactSubmission->status ?? 'new') === 'new') ? 'selected' : '' }}>Baru</option>
-                                <option value="contacted" {{ (old('status', $contactSubmission->status ?? 'new') === 'contacted') ? 'selected' : '' }}>Dihubungi</option>
-                                <option value="qualified" {{ (old('status', $contactSubmission->status ?? 'new') === 'qualified') ? 'selected' : '' }}>Terkualifikasi</option>
-                                <option value="proposal" {{ (old('status', $contactSubmission->status ?? 'new') === 'proposal') ? 'selected' : '' }}>Proposal</option>
-                                <option value="won" {{ (old('status', $contactSubmission->status ?? 'new') === 'won') ? 'selected' : '' }}>Menang</option>
-                                <option value="lost" {{ (old('status', $contactSubmission->status ?? 'new') === 'lost') ? 'selected' : '' }}>Kalah</option>
+                                <option value="new" {{ (old('status', $contactSubmission->status?->value ?? 'new') === 'new') ? 'selected' : '' }}>Baru</option>
+                                <option value="contacted" {{ (old('status', $contactSubmission->status?->value ?? 'new') === 'contacted') ? 'selected' : '' }}>Dihubungi</option>
+                                <option value="qualified" {{ (old('status', $contactSubmission->status?->value ?? 'new') === 'qualified') ? 'selected' : '' }}>Terkualifikasi</option>
+                                <option value="proposal" {{ (old('status', $contactSubmission->status?->value ?? 'new') === 'proposal') ? 'selected' : '' }}>Proposal</option>
+                                <option value="won" {{ (old('status', $contactSubmission->status?->value ?? 'new') === 'won') ? 'selected' : '' }}>Menang</option>
+                                <option value="lost" {{ (old('status', $contactSubmission->status?->value ?? 'new') === 'lost') ? 'selected' : '' }}>Kalah</option>
                             </select>
                             @error('status')
                                 <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
