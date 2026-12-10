@@ -1,11 +1,11 @@
 {
-  "stamp": "2026-12-10T01:38:18Z",
+  "stamp": "2026-12-10T07:08:06Z",
   "environment": {
-    "baseUrl": "http://127.0.0.1:62953",
+    "baseUrl": "http://127.0.0.1:53359",
     "lighthouse": "13.0.1",
     "chrome": "auto-detected",
     "node": "v26.13.1",
-    "runs": 3,
+    "runs": 1,
     "relax": 0,
     "strict": true
   },
@@ -30,12 +30,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1679.2800000000002,
-        "largest-contentful-paint": 2429.28,
+        "first-contentful-paint": 1675.79,
+        "largest-contentful-paint": 2425.79,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1679.2800000000002,
-        "total-byte-weight": 243190
+        "speed-index": 1675.79,
+        "total-byte-weight": 243448
       },
       "requests": 11,
       "lcpElement": {
@@ -44,12 +44,12 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 8.894000000000005,
-        "largest-contentful-paint": 8.893999999999778,
-        "total-blocking-time": 13,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 8.894000000000005,
-        "total-byte-weight": 3
+        "speed-index": 0,
+        "total-byte-weight": 0
       }
     },
     {
@@ -61,12 +61,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1522.165,
-        "largest-contentful-paint": 2448.165,
-        "total-blocking-time": 1,
+        "first-contentful-paint": 1523.1619999999998,
+        "largest-contentful-paint": 2448.162,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1522.165,
-        "total-byte-weight": 246264
+        "speed-index": 1523.1619999999998,
+        "total-byte-weight": 246530
       },
       "requests": 10,
       "lcpElement": {
@@ -75,12 +75,12 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 2.808600000000297,
-        "largest-contentful-paint": 10.808600000000297,
-        "total-blocking-time": 2,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 2.808600000000297,
-        "total-byte-weight": 2
+        "speed-index": 0,
+        "total-byte-weight": 0
       }
     },
     {
@@ -92,12 +92,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1670.694,
-        "largest-contentful-paint": 2420.694,
+        "first-contentful-paint": 1670.63,
+        "largest-contentful-paint": 2420.63,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0.0001354110628746521,
-        "speed-index": 1670.694,
-        "total-byte-weight": 452142
+        "speed-index": 1670.63,
+        "total-byte-weight": 452397
       },
       "requests": 13,
       "lcpElement": {
@@ -106,73 +106,73 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 2.2299999999995634,
-        "largest-contentful-paint": 2.230000000000473,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 2.2299999999995634,
-        "total-byte-weight": 3
+        "speed-index": 0,
+        "total-byte-weight": 0
       }
     },
     {
       "path": "/blog",
       "scores": {
-        "performance": 96,
+        "performance": 98,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1669.273,
-        "largest-contentful-paint": 2644.273,
+        "first-contentful-paint": 1676.5570000000002,
+        "largest-contentful-paint": 2126.5570000000002,
         "total-blocking-time": 0,
-        "cumulative-layout-shift": 0,
-        "speed-index": 1669.273,
-        "total-byte-weight": 310370
+        "cumulative-layout-shift": 0.0001050394090081447,
+        "speed-index": 1676.5570000000002,
+        "total-byte-weight": 217822
       },
-      "requests": 14,
+      "requests": 10,
       "lcpElement": {
-        "selector": "div.min-w-0 > section.pb-16 > a.block > img.block",
+        "selector": "div.grid > div.min-w-0 > section.pb-16 > h2.mt-6",
         "label": "Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan"
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 3.2599999999997635,
-        "largest-contentful-paint": 3.2600000000002183,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 3.2599999999997635,
+        "speed-index": 0,
         "total-byte-weight": 0
       }
     },
     {
       "path": "/blog/tag/manajemen-risiko",
       "scores": {
-        "performance": 97,
+        "performance": 98,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1667.6460000000002,
-        "largest-contentful-paint": 2492.646,
+        "first-contentful-paint": 1704.11,
+        "largest-contentful-paint": 2154.1099999999997,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1667.6460000000002,
-        "total-byte-weight": 279128
+        "speed-index": 1704.11,
+        "total-byte-weight": 216949
       },
-      "requests": 13,
+      "requests": 10,
       "lcpElement": {
-        "selector": "div.grid > article.flex > a.block > img.block",
-        "label": "Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan"
+        "selector": "main#main > section.bg-ink > div.mx-auto > h1.mt-7",
+        "label": "Topik: manajemen-risiko"
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 11.610099999999875,
-        "largest-contentful-paint": 161.61009999999987,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 11.610099999999875,
+        "speed-index": 0,
         "total-byte-weight": 0
       }
     },
@@ -185,12 +185,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1671.11,
-        "largest-contentful-paint": 2810.1099999999997,
+        "first-contentful-paint": 1670.426,
+        "largest-contentful-paint": 2884.9260000000004,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1671.11,
-        "total-byte-weight": 352494
+        "speed-index": 1670.426,
+        "total-byte-weight": 352753
       },
       "requests": 13,
       "lcpElement": {
@@ -199,11 +199,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 14.4683,
-        "largest-contentful-paint": 304.46829999999954,
-        "total-blocking-time": 1.5,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 14.4683,
+        "speed-index": 0,
         "total-byte-weight": 0
       }
     },
@@ -216,12 +216,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1666.382,
-        "largest-contentful-paint": 2419.8599999999997,
+        "first-contentful-paint": 1670.884,
+        "largest-contentful-paint": 2420.884,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0.0001017491166437351,
-        "speed-index": 1666.382,
-        "total-byte-weight": 423703
+        "speed-index": 1670.884,
+        "total-byte-weight": 423960
       },
       "requests": 13,
       "lcpElement": {
@@ -230,12 +230,12 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 13.426400000000058,
-        "largest-contentful-paint": 65.05160000000024,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
         "total-blocking-time": 0,
-        "cumulative-layout-shift": 0.0001017491166437351,
-        "speed-index": 13.426400000000058,
-        "total-byte-weight": 1
+        "cumulative-layout-shift": 0,
+        "speed-index": 0,
+        "total-byte-weight": 0
       }
     },
     {
@@ -247,12 +247,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1666.515,
-        "largest-contentful-paint": 2139.5150000000003,
+        "first-contentful-paint": 1668.3849999999998,
+        "largest-contentful-paint": 2139.8849999999998,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1666.515,
-        "total-byte-weight": 217482
+        "speed-index": 1668.3849999999998,
+        "total-byte-weight": 217749
       },
       "requests": 10,
       "lcpElement": {
@@ -261,11 +261,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 4.939199999999801,
-        "largest-contentful-paint": 3.5608000000001994,
-        "total-blocking-time": 8,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 4.939199999999801,
+        "speed-index": 0,
         "total-byte-weight": 0
       }
     },
@@ -278,12 +278,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1520.962,
-        "largest-contentful-paint": 1992.462,
+        "first-contentful-paint": 1521.098,
+        "largest-contentful-paint": 1991.098,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1520.962,
-        "total-byte-weight": 205919
+        "speed-index": 1521.098,
+        "total-byte-weight": 206182
       },
       "requests": 9,
       "lcpElement": {
@@ -292,11 +292,11 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 1.4359999999999218,
-        "largest-contentful-paint": 5.935999999999922,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1.4359999999999218,
+        "speed-index": 0,
         "total-byte-weight": 0
       }
     },
@@ -309,12 +309,12 @@
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1518.314,
-        "largest-contentful-paint": 1968.314,
+        "first-contentful-paint": 1517.5499999999997,
+        "largest-contentful-paint": 1967.5499999999997,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1518.314,
-        "total-byte-weight": 206366
+        "speed-index": 1517.5499999999997,
+        "total-byte-weight": 206632
       },
       "requests": 9,
       "lcpElement": {
@@ -323,43 +323,105 @@
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 4.298000000000002,
-        "largest-contentful-paint": 4.298000000000002,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 4.298000000000002,
-        "total-byte-weight": 1
+        "speed-index": 0,
+        "total-byte-weight": 0
       }
     },
     {
       "path": "/blog/membaca-siklus-suku-bunga-pembiayaan",
       "scores": {
-        "performance": 95,
+        "performance": 98,
         "accessibility": 100,
         "best-practices": 100,
         "seo": 100
       },
       "metrics": {
-        "first-contentful-paint": 1667.399,
-        "largest-contentful-paint": 2792.3990000000003,
+        "first-contentful-paint": 1669.58,
+        "largest-contentful-paint": 2119.58,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 1667.399,
-        "total-byte-weight": 344599
+        "speed-index": 1669.58,
+        "total-byte-weight": 217746
       },
-      "requests": 14,
+      "requests": 10,
       "lcpElement": {
-        "selector": "section.bg-paper > div.mx-auto > div.mx-auto > img.block",
-        "label": "Arsitektur kolonade gedung keuangan"
+        "selector": "main#main > section.bg-ink > div.mx-auto > h1.mb-6",
+        "label": "Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan"
       },
       "failures": [],
       "spread": {
-        "first-contentful-paint": 8.419999999999845,
-        "largest-contentful-paint": 8.420000000000073,
-        "total-blocking-time": 1,
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
+        "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 8.419999999999845,
-        "total-byte-weight": 2
+        "speed-index": 0,
+        "total-byte-weight": 0
+      }
+    },
+    {
+      "path": "/privacy",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1661.9688,
+        "largest-contentful-paint": 2111.9688,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1661.9688,
+        "total-byte-weight": 216965
+      },
+      "requests": 10,
+      "lcpElement": {
+        "selector": "main#main > section.bg-ink > div.mx-auto > p.mt-3",
+        "label": "[RINGKASAN 1–2 KALIMAT — DIISI OLEH PENASIHAT HUKUM]"
+      },
+      "failures": [],
+      "spread": {
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 0,
+        "total-byte-weight": 0
+      }
+    },
+    {
+      "path": "/terms",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1670.2620000000002,
+        "largest-contentful-paint": 2120.262,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1670.2620000000002,
+        "total-byte-weight": 216807
+      },
+      "requests": 10,
+      "lcpElement": {
+        "selector": "main#main > section.bg-ink > div.mx-auto > p.mt-3",
+        "label": "[RINGKASAN 1–2 KALIMAT — DIISI OLEH PENASIHAT HUKUM]"
+      },
+      "failures": [],
+      "spread": {
+        "first-contentful-paint": 0,
+        "largest-contentful-paint": 0,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 0,
+        "total-byte-weight": 0
       }
     }
   ],

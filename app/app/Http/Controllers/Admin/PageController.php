@@ -36,6 +36,7 @@ class PageController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:pages,slug',
+            'excerpt' => 'nullable|string|max:600',
             'status' => ['nullable', Rule::enum(Status::class)],
             'published_at' => 'nullable|date',
             'content_blocks' => ['nullable', 'string', $blocksRule],
@@ -75,6 +76,7 @@ class PageController extends Controller
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:pages,slug,'.$page->id,
+            'excerpt' => 'nullable|string|max:600',
             'status' => ['nullable', Rule::enum(Status::class)],
             'published_at' => 'nullable|date',
             'content_blocks' => ['nullable', 'string', $blocksRule],

@@ -51,3 +51,38 @@ test('admin can view page show page', function () {
         ->get(route('admin.pages.show', $page))
         ->assertOk();
 });
+
+test('admin can save and update the page summary', function () {
+    $this->actingAs($this->admin)
+        ->post(route('admin.pages.store'), [
+            'title' => 'Halaman Ringkas',
+            'slug' => 'halaman-ringkas',
+            'excerpt' => 'Ringkasan singkat halaman.',
+            'status' => Status::ACTIVE->value,
+        ])
+        ->assertRedirect(route('admin.pages.index'));
+
+    $page = Page::query()->where('slug', 'halaman-ringkas')->firstOrFail();
+    expect($page->excerpt)->toBe('Ringkasan singkat halaman.');
+
+    $this->actingAs($this->admin)
+        ->put(route('admin.pages.update', $page), [
+            'title' => 'Halaman Ringkas',
+            'slug' => 'halaman-ringkas',
+            'excerpt' => 'Ringkasan yang diperbarui.',
+            'status' => Status::ACTIVE->value,
+        ])
+        ->assertRedirect(route('admin.pages.index'));
+
+    expect($page->fresh()->excerpt)->toBe('Ringkasan yang diperbarui.');
+});
+
+test('the page form exposes the summary field', function () {
+    $page = Page::factory()->create(['excerpt' => 'Ringkasan lama.']);
+
+    $this->actingAs($this->admin)
+        ->get(route('admin.pages.edit', $page))
+        ->assertOk()
+        ->assertSee('name="excerpt"', false)
+        ->assertSee('Ringkasan lama.');
+});

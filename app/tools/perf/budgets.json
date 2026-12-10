@@ -10,7 +10,9 @@
         "/team",
         "/about",
         "/contact",
-        "/blog/membaca-siklus-suku-bunga-pembiayaan"
+        "/blog/membaca-siklus-suku-bunga-pembiayaan",
+        "/privacy",
+        "/terms"
     ],
     "runs": 3,
     "strict": true,

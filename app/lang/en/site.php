@@ -244,6 +244,11 @@ return [
             'captcha' => 'Security verification failed. Please try again.',
         ],
     ],
+    'legal' => [
+        'updated' => 'Last updated: :date',
+        'toc_label' => 'On this page',
+        'contact_prefix' => 'Questions about privacy can be sent to',
+    ],
     'analytics' => [
         'region_label' => 'Analytics consent',
         'message' => 'We would like to use Google Analytics to understand how this site is used. Data is only sent if you agree.',

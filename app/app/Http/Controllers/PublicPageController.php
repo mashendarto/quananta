@@ -17,6 +17,7 @@ use App\Support\AboutSettings;
 use App\Support\ContactSettings;
 use App\Support\ContentCache;
 use App\Support\HomeHeroSettings;
+use App\Support\PageOutline;
 use App\Support\Translations;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -543,18 +544,28 @@ class PublicPageController extends Controller
     /**
      * Display a dynamic page by slug.
      */
-    public function show(string $slug): View
+    public function show(string $slug, ContentCache $cache): View
     {
         $page = Page::query()
             ->published()
             ->where('slug', $slug)
             ->firstOrFail();
 
-        $renderedContent = app(BlockRenderer::class)->render($page->contentBlocks());
+        $outline = PageOutline::split($page->contentBlocks());
+
+        // Legal pages only need the email for the closing band. It is the same
+        // cached contact-info entry the footer reads, so a warm cache adds no
+        // query and the two can never show different addresses.
+        $contactEmail = $page->isLegal()
+            ? $cache->remember('contact-info', static fn () => ContactSettings::forLocale())['email']
+            : null;
 
         return view('public.page', [
             'page' => $page,
-            'renderedContent' => $renderedContent,
+            'sections' => $outline['sections'],
+            'toc' => PageOutline::toc($outline['sections']),
+            'renderedContent' => app(BlockRenderer::class)->render($outline['rest'], 'detail'),
+            'contactEmail' => $contactEmail,
         ]);
     }
 

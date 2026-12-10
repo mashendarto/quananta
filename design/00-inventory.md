@@ -494,7 +494,7 @@ Header ringkas satu kolom (bukan masthead 7/5), badan satu kolom baca 68ch.
 
 Isi legal **placeholder** — bukan teks final. Jangan mengarang kewajiban hukum.
 
-**Status: disetujui** (A 4,70 · B 4,80) — `design/stitch/legal/v1` →
+**Status: diport** (A 4,70 · B 4,80) — `design/stitch/legal/v1` →
 `public/page.blade.php`. Body 779 px (kolom 5–12), measure 741 px (68ch), sticky
 mati di ≤1024; mobile padding 20 px, H1 36 px, TOC datar 44 px. `/terms` memakai
 layar yang sama; hanya judul dan bagian yang berbeda.
@@ -502,8 +502,10 @@ layar yang sama; hanya judul dan bagian yang berbeda.
 **Prompt: `design/prompts/legal-v1.md`** (satu layar untuk `/privacy` dan
 `/terms`); halaman CMS non-legal memakai turunannya, `page-v1.md`. Port memakai
 satu view (`public/page.blade.php`): varian legal dikenali dari daftar slug, TOC
-dibangun dari blok `heading`, dan tanggal "Terakhir diperbarui" dari
-`pages.updated_at` — tidak ada kolom baru.
+dibangun dari pasangan blok `heading` (level 2) + `text` lewat `PageOutline`,
+dan tanggal "Terakhir diperbarui" dari `pages.updated_at`. Ringkasan memakai
+kolom baru `pages.excerpt` (translatable) yang juga tampil di halaman generik
+dan dapat diedit dari form halaman di admin; meta description tetap terpisah.
 
 ---
 
@@ -542,7 +544,7 @@ muted navy/ivory; konteks bisnis Indonesia; hindari klise jabat tangan/teamwork.
 10. `team-v1`
 11. `about-v1`
 12. `contact-v1` (termasuk seluruh state)
-13. `legal-v1` — `/privacy` + `/terms` dalam satu layar.
+13. `legal-v1` — `/privacy` + `/terms` dalam satu layar. **Diport.**
 14. `page-v1` — turunan layar legal; hanya dijalankan bila ada halaman CMS
     non-legal (menghapus tanggal, TOC, dan band kontak).
 

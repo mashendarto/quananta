@@ -1,7 +1,8 @@
 # Prompt 10 — Legal v1 (`/privacy`, `/terms`)
 
-**Status: disetujui** (A 4,70 · B 4,80) — skor
-`design/stitch/legal/v1/score-a.md` dan `score-b.md`. Siap diport.
+**Status: diport** (A 4,70 · B 4,80) — skor
+`design/stitch/legal/v1/score-a.md` dan `score-b.md`; port di
+`public/page.blade.php` dengan `PageOutline` dan `LegalPageSeeder`.
 
 Dua halaman memakai template ini: `/privacy` (Kebijakan Privasi) dan `/terms`
 (Syarat & Ketentuan). Isi badan **placeholder** — bukan teks final. Stitch hanya

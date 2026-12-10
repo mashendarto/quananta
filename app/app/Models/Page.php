@@ -17,13 +17,22 @@ use Spatie\Sluggable\SlugOptions;
 
 class Page extends Model implements HasMedia
 {
+    /**
+     * Pages that use the legal template (date line, table of contents, contact
+     * band). Kept in one place so adding a policy page never forks the view.
+     *
+     * @var list<string>
+     */
+    public const LEGAL_SLUGS = ['privacy', 'terms'];
+
     use HasContentBlocks, HasContentStatus, HasFactory, HasOrdering, HasSlug, HasTranslatable, InteractsWithMedia;
 
-    public $translatable = ['title', 'meta_title', 'meta_description', 'content_blocks'];
+    public $translatable = ['title', 'excerpt', 'meta_title', 'meta_description', 'content_blocks'];
 
     protected $fillable = [
         'title',
         'slug',
+        'excerpt',
         'content_blocks',
         'meta_title',
         'meta_description',
@@ -50,6 +59,11 @@ class Page extends Model implements HasMedia
             ->saveSlugsTo('slug')
             ->preventOverwrite()
             ->usingLanguage('id');
+    }
+
+    public function isLegal(): bool
+    {
+        return in_array($this->slug, self::LEGAL_SLUGS, true);
     }
 
     public function getSeoTitleAttribute(): string

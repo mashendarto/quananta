@@ -63,34 +63,48 @@ test('archived pages are not visible to the public', function () {
     $response->assertNotFound();
 });
 
-test('public page render matches shared BlockRenderer output (admin preview consistency)', function () {
+test('public page render reuses the shared block views for non-outline blocks', function () {
+    // Blocks other than heading/text pass straight through BlockRenderer, so a
+    // static page can still hold an image, quote, or stat row below its outline.
     $page = Page::factory()->published()->create([
         'slug' => 'match-test',
         'title' => 'Tes Kesesuaian',
         'content_blocks' => [
-            ['id' => 'block-a', 'type' => 'hero', 'data' => ['heading' => 'Judul Utama', 'subheading' => 'Subjudul contoh']],
-            ['id' => 'block-b', 'type' => 'text', 'data' => ['text' => 'Isi teks paragraf.']],
+            ['id' => 'block-a', 'type' => 'text', 'data' => ['text' => 'Isi teks paragraf.']],
             ['id' => 'block-c', 'type' => 'stats', 'data' => ['title' => '100+ Saran']],
         ],
     ]);
 
-    // Public page response
-    $publicResponse = $this->get('/match-test');
-    $publicHtml = $publicResponse->getContent();
+    $publicHtml = $this->get('/match-test')->assertOk()->getContent();
 
-    // Rendered via the same BlockRenderer that admin preview uses
-    $renderer = app(BlockRenderer::class);
-    $renderedHtml = $renderer->render($page->contentBlocks());
+    // Detail variant: bare content inside the article column, no section chrome.
+    $renderedHtml = app(BlockRenderer::class)->render($page->contentBlocks(), 'detail');
 
-    // The rendered block HTML must appear intact in the public page.
-    // This proves the public page uses the exact same render path as admin preview.
-    expect($publicHtml)->toContain('Judul Utama')
-        ->and($publicHtml)->toContain('Subjudul contoh')
-        ->and($publicHtml)->toContain('Isi teks paragraf.')
-        ->and($publicHtml)->toContain('100+ Saran')
-        ->and($renderedHtml)->toContain('Judul Utama')
-        ->and($renderedHtml)->toContain('Subjudul contoh')
-        ->and($renderedHtml)->toContain('Isi teks paragraf.')
+    expect($renderedHtml)->toContain('Isi teks paragraf.')
         ->and($renderedHtml)->toContain('100+ Saran')
         ->and(str_contains($publicHtml, $renderedHtml))->toBeTrue();
+});
+
+test('heading and text pairs become numbered sections with stable anchors', function () {
+    Page::factory()->published()->create([
+        'slug' => 'outline-test',
+        'title' => 'Tes Kerangka',
+        'content_blocks' => [
+            ['id' => 'h1', 'type' => 'heading', 'data' => ['text' => 'Bagian Satu', 'level' => '2']],
+            ['id' => 'p1', 'type' => 'text', 'data' => ['text' => 'Isi bagian satu.']],
+            ['id' => 'h2', 'type' => 'heading', 'data' => ['text' => 'Sub Bagian', 'level' => '3']],
+            ['id' => 'p2', 'type' => 'text', 'data' => ['text' => 'Isi sub bagian.']],
+            ['id' => 'h3', 'type' => 'heading', 'data' => ['text' => 'Bagian Dua', 'level' => '2']],
+            ['id' => 'p3', 'type' => 'text', 'data' => ['text' => 'Isi bagian dua.']],
+        ],
+    ]);
+
+    $html = $this->get('/outline-test')->assertOk()->getContent();
+
+    // Level-3 headings are sub-labels: they neither get a number nor consume one.
+    expect($html)->toContain('id="bagian-01"')
+        ->and($html)->toContain('id="bagian-02"')
+        ->and($html)->not->toContain('id="bagian-03"')
+        ->and($html)->toContain('Sub Bagian')
+        ->and($html)->toContain('Isi sub bagian.');
 });

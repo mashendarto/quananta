@@ -253,6 +253,11 @@ return [
             'captcha' => 'Verifikasi keamanan gagal. Silakan coba lagi.',
         ],
     ],
+    'legal' => [
+        'updated' => 'Terakhir diperbarui: :date',
+        'toc_label' => 'Di halaman ini',
+        'contact_prefix' => 'Pertanyaan tentang privasi dapat dikirim ke',
+    ],
     'analytics' => [
         'region_label' => 'Persetujuan analitik',
         'message' => 'Kami ingin memakai Google Analytics untuk memahami bagaimana situs ini digunakan. Data hanya dikirim jika Anda menyetujui.',
