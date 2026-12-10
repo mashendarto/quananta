@@ -1,0 +1,71 @@
+{
+ "360": {
+  "violations": []
+ },
+ "390": {
+  "violations": []
+ },
+ "tab": {
+  "stops": 39,
+  "withoutIndicator": [
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false
+   },
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false
+   },
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false
+   },
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false
+   },
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false
+   },
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false
+   }
+  ]
+ },
+ "error": {
+  "hidden": false,
+  "w": 350,
+  "h": 141,
+  "x": 20,
+  "messages": [
+   "Nama wajib diisi.",
+   "Email wajib diisi.",
+   "Pesan wajib diisi."
+  ],
+  "invalidFields": 3,
+  "inputRule": "rgb(155, 44, 44) 0px -2px 0px 0px inset"
+ },
+ "toast": {
+  "x": 16,
+  "y": 818,
+  "w": 358,
+  "h": 66,
+  "right": 16,
+  "bottom": 16,
+  "close": [
+   44,
+   44
+  ]
+ },
+ "menu": {
+  "violations": []
+ }
+}
