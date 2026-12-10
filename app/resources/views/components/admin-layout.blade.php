@@ -6,8 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'Quananta Admin') }} | {{ $title ?? 'Dashboard' }}</title>
 
-    {{-- Early dark mode init (prevents flash of wrong theme) --}}
-    <script>
+    {{-- Early dark mode init (prevents flash of wrong theme). The nonce keeps
+         it past the CSP, which ignores 'unsafe-inline' when a nonce is set. --}}
+    <script nonce="{{ $cspNonce }}">
         if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
         }

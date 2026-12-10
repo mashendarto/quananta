@@ -13,7 +13,8 @@
                     Edit
                 </a>
                 <form action="{{ route('admin.blog-posts.destroy', $blogPost) }}" method="POST" class="inline"
-                      onsubmit="return confirm('Yakin ingin menghapus postingan ini?')">
+                      x-data
+                      @submit="if (!confirm('Yakin ingin menghapus postingan ini?')) $event.preventDefault()">
                     @csrf
                     @method('DELETE')
                     <button type="submit"

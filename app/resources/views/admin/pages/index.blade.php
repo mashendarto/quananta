@@ -52,7 +52,8 @@
                                     Edit
                                 </a>
                                 <form action="{{ route('admin.pages.destroy', $page) }}" method="POST" class="inline"
-                                      onsubmit="return confirm('Yakin ingin menghapus halaman ini?')">
+                                      x-data
+                                      @submit="if (!confirm('Yakin ingin menghapus halaman ini?')) $event.preventDefault()">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"

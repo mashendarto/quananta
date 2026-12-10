@@ -21,7 +21,8 @@
                         Update Status
                     </a>
                     <form action="{{ route('admin.contact-submissions.destroy', $contactSubmission) }}" method="POST" class="inline"
-                          onsubmit="return confirm('Yakin ingin menghapus pemuasan ini?')">
+                          x-data
+                          @submit="if (!confirm('Yakin ingin menghapus pemuasan ini?')) $event.preventDefault()">
                         @csrf
                         @method('DELETE')
                         <button type="submit"

@@ -83,7 +83,8 @@
                                     Edit
                                 </a>
                                 <form action="{{ route('admin.case-studies.destroy', $caseStudy) }}" method="POST" class="inline"
-                                      onsubmit="return confirm('Yakin ingin menghapus studi kasus ini?')">
+                                      x-data
+                                      @submit="if (!confirm('Yakin ingin menghapus studi kasus ini?')) $event.preventDefault()">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"

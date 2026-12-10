@@ -24,7 +24,8 @@
                 <img src="{{ $previewUrl }}" alt=""
                      class="h-24 w-24 rounded-lg object-cover border border-gray-200 dark:border-gray-700">
                 <form action="{{ route('admin.media.destroy', $media) }}" method="POST"
-                      onsubmit="return confirm('Hapus gambar ini?')">
+                      x-data
+                      @submit="if (!confirm('Hapus gambar ini?')) $event.preventDefault()">
                     @csrf
                     @method('DELETE')
                     <button type="submit"
