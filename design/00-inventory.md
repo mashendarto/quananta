@@ -405,8 +405,33 @@ Catatan port yang mengikat implementasi:
 State yang harus digambar: default, error validasi (ringkasan + 2 field error),
 sukses, dan Turnstile aktif. Tanpa state, hasil Stitch hanya happy path.
 
-Perubahan yang perlu disepakati: **consent checkbox** untuk UU PDP. Ini tambahan
-field, bukan perubahan visual — perlu masuk sebelum form difinalkan.
+**Status: prompt v1 siap** — `design/prompts/contact-v1.md` (A desktop, B mobile,
+C state). Layar belum digenerate; port menunggu skor ≥4,5.
+
+Keputusan yang mengikat prompt (dan port):
+
+- Hero memakai masthead 7/5 yang sama dengan Tim dan Tentang: H1 di kolom 1–7,
+  subjudul rata bawah di kolom 9–12, hairline `footer-line` 48 px. Catatan
+  "terpusat" di tabel di atas adalah sisa layout lama; halaman ini tidak boleh
+  menjadi satu-satunya hero tengah. Copy tidak berubah.
+- Halaman berakhir setelah form dan rail info — **tanpa CTA band**, karena
+  halaman ini sendiri adalah ajakan dan band penutup akan menambah copy baru.
+- Formulir tetap delapan kontrol yang sama, urutan dan namanya tidak berubah.
+  Input berupa garis bawah 1 px; hanya textarea pesan dan frame peta yang
+  berbingkai penuh. Tidak ada kartu, panel, atau kotak ikon.
+- Rail kanan: empat baris definisi (Alamat, Email, Telepon, Jam Kerja) dengan
+  hairline, lalu peta OpenStreetMap 4:3 dengan filter grayscale. Tanpa pin,
+  tanpa tautan "Buka di peta".
+- State error, sukses, dan mengirim adalah bagian dari desain (blok C), bukan
+  detail implementasi yang muncul belakangan.
+- **Consent checkbox ditunda** sampai halaman Kebijakan Privasi berisi teks
+  nyata; menambahkannya sekarang berarti mengarang teks legal. Ini pekerjaan
+  terbuka, dicatat di prompt dan bukan lupa.
+- CMS: H1 dan meta lewat `pages` (seed slug `contact`); subjudul hero, alamat,
+  email, telepon, jam kerja, dan judul peta lewat layar admin **Kontak**
+  (`/admin/contact-settings`, pola `AboutSettings`, JSON `{id, en}`, simpan →
+  `ContentCache::bump()`). Email dan telepon dipakai juga oleh JSON-LD
+  `ContactPage`. Bbox peta tetap di kode.
 
 ---
 
