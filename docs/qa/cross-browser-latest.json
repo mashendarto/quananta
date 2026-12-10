@@ -1,0 +1,1724 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-08T03:12:28.197Z",
+    "engines": [
+      "Chromium (Chrome/Edge engine)",
+      "Firefox (Gecko)",
+      "WebKit (Safari engine)"
+    ],
+    "viewports": [
+      320,
+      375,
+      768,
+      1024,
+      1440,
+      1920
+    ],
+    "pages": [
+      "/",
+      "/about",
+      "/services",
+      "/blog",
+      "/case-studies",
+      "/team",
+      "/contact",
+      "/admin/login"
+    ],
+    "pageRuns": 144,
+    "failures": []
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "width": 375,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "width": 1024,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "width": 1920,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "width": 320,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "width": 375,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "width": 768,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "width": 1024,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "width": 1440,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "width": 1920,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "width": 375,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": true,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "width": 1024,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "width": 1920,
+      "pages": {
+        "home": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "about": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "services": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "blog": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "case-studies": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "team": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "contact": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 1,
+          "h1": 1,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": true,
+          "consoleErrors": [],
+          "jsErrors": []
+        },
+        "admin-login": {
+          "status": 200,
+          "overflow": 0,
+          "mainLandmarks": 0,
+          "h1": 0,
+          "brokenImages": [],
+          "menuVisible": false,
+          "desktopNavVisible": false,
+          "consoleErrors": [],
+          "jsErrors": []
+        }
+      }
+    }
+  ]
+}

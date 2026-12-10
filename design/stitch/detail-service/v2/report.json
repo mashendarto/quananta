@@ -1,0 +1,827 @@
+{
+  "file": "desktop.render.html",
+  "widths": {
+    "360": {
+      "documentHeight": 5487,
+      "overflow": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 235,
+          "left": 0,
+          "w": 360,
+          "h": 591
+        },
+        {
+          "id": "rich-content",
+          "top": 826,
+          "left": 0,
+          "w": 360,
+          "h": 1244
+        },
+        {
+          "id": "related-case-studies",
+          "top": 2069,
+          "left": 0,
+          "w": 360,
+          "h": 1637
+        },
+        {
+          "id": "cta-band",
+          "top": 3706,
+          "left": 0,
+          "w": 360,
+          "h": 495
+        }
+      ],
+      "h1": {
+        "top": 463,
+        "left": 24,
+        "w": 312,
+        "h": 117,
+        "font": "36px",
+        "lh": "38.88px",
+        "lines": 3
+      },
+      "intro": {
+        "top": 604,
+        "left": 24,
+        "w": 312,
+        "h": 93,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 3,
+        "text": "Kombinasi utang, ekuitas, dan modal mezzanine untuk proyek berskala kompleks."
+      },
+      "prose": {
+        "top": 1023,
+        "left": 24,
+        "w": 312,
+        "h": 946,
+        "font": "22px",
+        "lh": "35.2px",
+        "align": "left",
+        "maxWidth": "none",
+        "paraCount": 3,
+        "h2Count": 1,
+        "h3Count": 0,
+        "liCount": 3
+      },
+      "proseCol": {
+        "top": 1023,
+        "left": 24,
+        "w": 312,
+        "h": 966
+      },
+      "ch68": 517,
+      "gridColumns": "312px",
+      "rail": {
+        "top": "120px",
+        "left": 24,
+        "w": 312,
+        "h": 101,
+        "position": "static",
+        "width": 312
+      },
+      "railCta": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none",
+        "label": "Konsultasi Gratis"
+      },
+      "railDividers": [
+        {
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none"
+        }
+      ],
+      "cards": 0,
+      "card": {
+        "gapLeft": null
+      },
+      "cardImg": {
+        "top": 2272,
+        "left": 24,
+        "w": 312,
+        "h": 208,
+        "ratio": 1.5
+      },
+      "band": {
+        "top": 3706,
+        "left": 0,
+        "w": 360,
+        "h": 495,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "30px",
+        "h2Text": "Siap struktur pembiayaan proyek Anda?",
+        "btnLabel": "Konsultasi Gratis",
+        "btnH": 48
+      },
+      "trigger": {
+        "exists": true,
+        "cls": "nav-trigger nav-trigger--active",
+        "ariaCurrent": null,
+        "underline": "underline"
+      },
+      "shellMinHeight": "1024px",
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      },
+      "focusRule": 1
+    },
+    "390": {
+      "documentHeight": 5248,
+      "overflow": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 235,
+          "left": 0,
+          "w": 390,
+          "h": 508
+        },
+        {
+          "id": "rich-content",
+          "top": 743,
+          "left": 0,
+          "w": 390,
+          "h": 1118
+        },
+        {
+          "id": "related-case-studies",
+          "top": 1860,
+          "left": 0,
+          "w": 390,
+          "h": 1626
+        },
+        {
+          "id": "cta-band",
+          "top": 3486,
+          "left": 0,
+          "w": 390,
+          "h": 495
+        }
+      ],
+      "h1": {
+        "top": 419,
+        "left": 24,
+        "w": 342,
+        "h": 78,
+        "font": "36px",
+        "lh": "38.88px",
+        "lines": 2
+      },
+      "intro": {
+        "top": 521,
+        "left": 24,
+        "w": 342,
+        "h": 93,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 3,
+        "text": "Kombinasi utang, ekuitas, dan modal mezzanine untuk proyek berskala kompleks."
+      },
+      "prose": {
+        "top": 940,
+        "left": 24,
+        "w": 342,
+        "h": 820,
+        "font": "22px",
+        "lh": "35.2px",
+        "align": "left",
+        "maxWidth": "none",
+        "paraCount": 3,
+        "h2Count": 1,
+        "h3Count": 0,
+        "liCount": 3
+      },
+      "proseCol": {
+        "top": 940,
+        "left": 24,
+        "w": 342,
+        "h": 840
+      },
+      "ch68": 517,
+      "gridColumns": "342px",
+      "rail": {
+        "top": "120px",
+        "left": 24,
+        "w": 342,
+        "h": 101,
+        "position": "static",
+        "width": 342
+      },
+      "railCta": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none",
+        "label": "Konsultasi Gratis"
+      },
+      "railDividers": [
+        {
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none"
+        }
+      ],
+      "cards": 0,
+      "card": {
+        "gapLeft": null
+      },
+      "cardImg": {
+        "top": 2022,
+        "left": 24,
+        "w": 342,
+        "h": 228,
+        "ratio": 1.5
+      },
+      "band": {
+        "top": 3486,
+        "left": 0,
+        "w": 390,
+        "h": 495,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "30px",
+        "h2Text": "Siap struktur pembiayaan proyek Anda?",
+        "btnLabel": "Konsultasi Gratis",
+        "btnH": 48
+      },
+      "trigger": {
+        "exists": true,
+        "cls": "nav-trigger nav-trigger--active",
+        "ariaCurrent": null,
+        "underline": "underline"
+      },
+      "shellMinHeight": "1024px",
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      },
+      "focusRule": 1
+    },
+    "768": {
+      "documentHeight": 4205,
+      "overflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 137,
+          "left": 0,
+          "w": 768,
+          "h": 411
+        },
+        {
+          "id": "rich-content",
+          "top": 548,
+          "left": 0,
+          "w": 768,
+          "h": 851
+        },
+        {
+          "id": "related-case-studies",
+          "top": 1399,
+          "left": 0,
+          "w": 768,
+          "h": 1172
+        },
+        {
+          "id": "cta-band",
+          "top": 2571,
+          "left": 0,
+          "w": 768,
+          "h": 368
+        }
+      ],
+      "h1": {
+        "top": 321,
+        "left": 24,
+        "w": 720,
+        "h": 43,
+        "font": "40px",
+        "lh": "43.2px",
+        "lines": 1
+      },
+      "intro": {
+        "top": 388,
+        "left": 24,
+        "w": 720,
+        "h": 31,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 1,
+        "text": "Kombinasi utang, ekuitas, dan modal mezzanine untuk proyek berskala kompleks."
+      },
+      "prose": {
+        "top": 746,
+        "left": 24,
+        "w": 720,
+        "h": 554,
+        "font": "22px",
+        "lh": "35.2px",
+        "align": "left",
+        "maxWidth": "none",
+        "paraCount": 3,
+        "h2Count": 1,
+        "h3Count": 0,
+        "liCount": 3
+      },
+      "proseCol": {
+        "top": 746,
+        "left": 24,
+        "w": 720,
+        "h": 574
+      },
+      "ch68": 517,
+      "gridColumns": "720px",
+      "rail": {
+        "top": "120px",
+        "left": 24,
+        "w": 720,
+        "h": 101,
+        "position": "static",
+        "width": 720
+      },
+      "railCta": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none",
+        "label": "Konsultasi Gratis"
+      },
+      "railDividers": [
+        {
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none"
+        }
+      ],
+      "cards": 0,
+      "card": {
+        "gapLeft": null
+      },
+      "cardImg": {
+        "top": 1561,
+        "left": 24,
+        "w": 344,
+        "h": 229,
+        "ratio": 1.5
+      },
+      "band": {
+        "top": 2571,
+        "left": 0,
+        "w": 768,
+        "h": 368,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "30px",
+        "h2Text": "Siap struktur pembiayaan proyek Anda?",
+        "btnLabel": "Konsultasi Gratis",
+        "btnH": 48
+      },
+      "trigger": {
+        "exists": true,
+        "cls": "nav-trigger nav-trigger--active",
+        "ariaCurrent": null,
+        "underline": "underline"
+      },
+      "shellMinHeight": "1024px",
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      },
+      "focusRule": 1
+    },
+    "1024": {
+      "documentHeight": 3360,
+      "overflow": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1024,
+          "h": 503
+        },
+        {
+          "id": "rich-content",
+          "top": 591,
+          "left": 0,
+          "w": 1024,
+          "h": 773
+        },
+        {
+          "id": "related-case-studies",
+          "top": 1363,
+          "left": 0,
+          "w": 1024,
+          "h": 687
+        },
+        {
+          "id": "cta-band",
+          "top": 2050,
+          "left": 0,
+          "w": 1024,
+          "h": 426
+        }
+      ],
+      "h1": {
+        "top": 272,
+        "left": 24,
+        "w": 640,
+        "h": 104,
+        "font": "48px",
+        "lh": "51.84px",
+        "lines": 2
+      },
+      "intro": {
+        "top": 400,
+        "left": 24,
+        "w": 640,
+        "h": 62,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 2,
+        "text": "Kombinasi utang, ekuitas, dan modal mezzanine untuk proyek berskala kompleks."
+      },
+      "prose": {
+        "top": 671,
+        "left": 365,
+        "w": 635,
+        "h": 561,
+        "font": "22px",
+        "lh": "35.2px",
+        "align": "left",
+        "maxWidth": "none",
+        "paraCount": 3,
+        "h2Count": 1,
+        "h3Count": 0,
+        "liCount": 3
+      },
+      "proseCol": {
+        "top": 671,
+        "left": 365,
+        "w": 635,
+        "h": 581
+      },
+      "ch68": 517,
+      "gridColumns": "37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px",
+      "rail": {
+        "top": "120px",
+        "left": 24,
+        "w": 293,
+        "h": 282,
+        "position": "sticky",
+        "width": 293
+      },
+      "railCta": {
+        "top": 845,
+        "left": 24,
+        "w": 293,
+        "h": 48,
+        "display": "flex",
+        "label": "Konsultasi Gratis"
+      },
+      "railDividers": [
+        {
+          "top": 812,
+          "left": 24,
+          "w": 293,
+          "h": 1,
+          "display": "block"
+        }
+      ],
+      "cards": 0,
+      "card": {
+        "gapLeft": null
+      },
+      "cardImg": {
+        "top": 1525,
+        "left": 24,
+        "w": 304,
+        "h": 203,
+        "ratio": 1.5
+      },
+      "band": {
+        "top": 2050,
+        "left": 0,
+        "w": 1024,
+        "h": 426,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "40px",
+        "h2Text": "Siap struktur pembiayaan proyek Anda?",
+        "btnLabel": "Konsultasi Gratis",
+        "btnH": 48
+      },
+      "trigger": {
+        "exists": true,
+        "cls": "nav-trigger nav-trigger--active",
+        "ariaCurrent": null,
+        "underline": "underline"
+      },
+      "shellMinHeight": "1024px",
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      },
+      "focusRule": 1
+    },
+    "1280": {
+      "documentHeight": 3083,
+      "overflow": false,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1280,
+          "h": 489
+        },
+        {
+          "id": "rich-content",
+          "top": 577,
+          "left": 0,
+          "w": 1280,
+          "h": 752
+        },
+        {
+          "id": "related-case-studies",
+          "top": 1329,
+          "left": 0,
+          "w": 1280,
+          "h": 709
+        },
+        {
+          "id": "cta-band",
+          "top": 2038,
+          "left": 0,
+          "w": 1280,
+          "h": 426
+        }
+      ],
+      "h1": {
+        "top": 272,
+        "left": 48,
+        "w": 779,
+        "h": 121,
+        "font": "56px",
+        "lh": "60.48px",
+        "lines": 2
+      },
+      "intro": {
+        "top": 417,
+        "left": 48,
+        "w": 743,
+        "h": 31,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 1,
+        "text": "Kombinasi utang, ekuitas, dan modal mezzanine untuk proyek berskala kompleks."
+      },
+      "prose": {
+        "top": 657,
+        "left": 459,
+        "w": 773,
+        "h": 540,
+        "font": "22px",
+        "lh": "35.2px",
+        "align": "left",
+        "maxWidth": "none",
+        "paraCount": 3,
+        "h2Count": 1,
+        "h3Count": 0,
+        "liCount": 3
+      },
+      "proseCol": {
+        "top": 657,
+        "left": 459,
+        "w": 773,
+        "h": 560
+      },
+      "ch68": 517,
+      "gridColumns": "54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px",
+      "rail": {
+        "top": "120px",
+        "left": 48,
+        "w": 363,
+        "h": 282,
+        "position": "sticky",
+        "width": 363
+      },
+      "railCta": {
+        "top": 831,
+        "left": 48,
+        "w": 363,
+        "h": 48,
+        "display": "flex",
+        "label": "Konsultasi Gratis"
+      },
+      "railDividers": [
+        {
+          "top": 798,
+          "left": 48,
+          "w": 363,
+          "h": 1,
+          "display": "block"
+        }
+      ],
+      "cards": 0,
+      "card": {
+        "gapLeft": null
+      },
+      "cardImg": {
+        "top": 1490,
+        "left": 48,
+        "w": 373,
+        "h": 249,
+        "ratio": 1.5
+      },
+      "band": {
+        "top": 2038,
+        "left": 0,
+        "w": 1280,
+        "h": 426,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "40px",
+        "h2Text": "Siap struktur pembiayaan proyek Anda?",
+        "btnLabel": "Konsultasi Gratis",
+        "btnH": 48
+      },
+      "trigger": {
+        "exists": true,
+        "cls": "nav-trigger nav-trigger--active",
+        "ariaCurrent": null,
+        "underline": "underline"
+      },
+      "shellMinHeight": "1024px",
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      },
+      "focusRule": 1
+    },
+    "1440": {
+      "documentHeight": 3083,
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1440,
+          "h": 489
+        },
+        {
+          "id": "rich-content",
+          "top": 577,
+          "left": 0,
+          "w": 1440,
+          "h": 752
+        },
+        {
+          "id": "related-case-studies",
+          "top": 1329,
+          "left": 0,
+          "w": 1440,
+          "h": 709
+        },
+        {
+          "id": "cta-band",
+          "top": 2038,
+          "left": 0,
+          "w": 1440,
+          "h": 426
+        }
+      ],
+      "h1": {
+        "top": 272,
+        "left": 128,
+        "w": 779,
+        "h": 121,
+        "font": "56px",
+        "lh": "60.48px",
+        "lines": 2
+      },
+      "intro": {
+        "top": 417,
+        "left": 128,
+        "w": 743,
+        "h": 31,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 1,
+        "text": "Kombinasi utang, ekuitas, dan modal mezzanine untuk proyek berskala kompleks."
+      },
+      "prose": {
+        "top": 657,
+        "left": 539,
+        "w": 773,
+        "h": 540,
+        "font": "22px",
+        "lh": "35.2px",
+        "align": "left",
+        "maxWidth": "none",
+        "paraCount": 3,
+        "h2Count": 1,
+        "h3Count": 0,
+        "liCount": 3
+      },
+      "proseCol": {
+        "top": 657,
+        "left": 539,
+        "w": 773,
+        "h": 560
+      },
+      "ch68": 517,
+      "gridColumns": "54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px",
+      "rail": {
+        "top": "120px",
+        "left": 128,
+        "w": 363,
+        "h": 282,
+        "position": "sticky",
+        "width": 363
+      },
+      "railCta": {
+        "top": 831,
+        "left": 128,
+        "w": 363,
+        "h": 48,
+        "display": "flex",
+        "label": "Konsultasi Gratis"
+      },
+      "railDividers": [
+        {
+          "top": 798,
+          "left": 128,
+          "w": 363,
+          "h": 1,
+          "display": "block"
+        }
+      ],
+      "cards": 0,
+      "card": {
+        "gapLeft": null
+      },
+      "cardImg": {
+        "top": 1490,
+        "left": 128,
+        "w": 373,
+        "h": 249,
+        "ratio": 1.5
+      },
+      "band": {
+        "top": 2038,
+        "left": 0,
+        "w": 1440,
+        "h": 426,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "40px",
+        "h2Text": "Siap struktur pembiayaan proyek Anda?",
+        "btnLabel": "Konsultasi Gratis",
+        "btnH": 48
+      },
+      "trigger": {
+        "exists": true,
+        "cls": "nav-trigger nav-trigger--active",
+        "ariaCurrent": null,
+        "underline": "underline"
+      },
+      "shellMinHeight": "1024px",
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      },
+      "focusRule": 1
+    }
+  }
+}

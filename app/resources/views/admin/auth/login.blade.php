@@ -12,7 +12,6 @@
             </div>
             <form class="mt-8 space-y-6" method="POST" action="{{ route('admin.login') }}">
                 @csrf
-                <input type="hidden" name="remember" value="1">
 
                 <div class="rounded-md shadow-sm -space-y-px">
                     <div>
@@ -48,6 +47,7 @@
                             id="remember"
                             name="remember"
                             type="checkbox"
+                            value="1"
                             class="h-4 w-4 rounded focus:ring-indigo-500 color-indigo-500 focus:outline-none"
                         />
                         <label for="remember" class="ml-2 text-sm text-gray-600">

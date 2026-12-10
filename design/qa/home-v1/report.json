@@ -1,0 +1,680 @@
+{
+  "capturedAt": "2026-12-09T02:48:42.691Z",
+  "base": "http://127.0.0.1:8123",
+  "widths": {
+    "360": {
+      "sections": [
+        "hero",
+        "methodology",
+        "services",
+        "case-studies",
+        "team",
+        "insights",
+        "cta-band"
+      ],
+      "sectionPaddingTop": {
+        "hero": 64,
+        "methodology": 64,
+        "services": 64,
+        "case-studies": 64,
+        "team": 64,
+        "insights": 64,
+        "cta-band": 64
+      },
+      "documentHeight": 10155,
+      "overflow": false,
+      "scrollWidth": 360,
+      "h1Lines": 4,
+      "h1Text": "Pembiayaan Proyek yang Terstruktur, Tidak HanyaProduk Keuangan.",
+      "ctaH2Lines": 2,
+      "ctaH2Width": 320,
+      "heroImage": {
+        "width": 320,
+        "height": 400,
+        "ratio": 0.8,
+        "priority": null,
+        "natural": "800x1071"
+      },
+      "metricLabels": [
+        {
+          "text": "Total Pembiayaan Terstruktur",
+          "lines": 3,
+          "size": "9.5px"
+        },
+        {
+          "text": "Bank & Institusi Mitra",
+          "lines": 2,
+          "size": "9.5px"
+        },
+        {
+          "text": "Tingkat Persetujuan Pengajuan",
+          "lines": 3,
+          "size": "9.5px"
+        }
+      ],
+      "cards": {
+        "services": 6,
+        "caseStudies": 3,
+        "team": 4,
+        "insights": 3
+      },
+      "lazyImages": [
+        {
+          "src": "hero-office-window.webp",
+          "loading": null,
+          "width": "800",
+          "height": "1071",
+          "loaded": true
+        },
+        {
+          "src": "case-1-hero.webp",
+          "loading": "lazy",
+          "width": "900",
+          "height": "600",
+          "loaded": true
+        },
+        {
+          "src": "case-2-card.webp",
+          "loading": "lazy",
+          "width": "720",
+          "height": "480",
+          "loaded": true
+        },
+        {
+          "src": "case-3-card.webp",
+          "loading": "lazy",
+          "width": "720",
+          "height": "480",
+          "loaded": true
+        },
+        {
+          "src": "insight-1-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        },
+        {
+          "src": "insight-2-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        },
+        {
+          "src": "insight-3-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        }
+      ],
+      "consoleErrors": []
+    },
+    "390": {
+      "sections": [
+        "hero",
+        "methodology",
+        "services",
+        "case-studies",
+        "team",
+        "insights",
+        "cta-band"
+      ],
+      "sectionPaddingTop": {
+        "hero": 64,
+        "methodology": 64,
+        "services": 64,
+        "case-studies": 64,
+        "team": 64,
+        "insights": 64,
+        "cta-band": 64
+      },
+      "documentHeight": 10104,
+      "overflow": false,
+      "scrollWidth": 390,
+      "h1Lines": 4,
+      "h1Text": "Pembiayaan Proyek yang Terstruktur, Tidak HanyaProduk Keuangan.",
+      "ctaH2Lines": 2,
+      "ctaH2Width": 350,
+      "heroImage": {
+        "width": 350,
+        "height": 438,
+        "ratio": 0.8,
+        "priority": null,
+        "natural": "800x1071"
+      },
+      "metricLabels": [
+        {
+          "text": "Total Pembiayaan Terstruktur",
+          "lines": 2,
+          "size": "9.5px"
+        },
+        {
+          "text": "Bank & Institusi Mitra",
+          "lines": 2,
+          "size": "9.5px"
+        },
+        {
+          "text": "Tingkat Persetujuan Pengajuan",
+          "lines": 3,
+          "size": "9.5px"
+        }
+      ],
+      "cards": {
+        "services": 6,
+        "caseStudies": 3,
+        "team": 4,
+        "insights": 3
+      },
+      "lazyImages": [
+        {
+          "src": "hero-office-window.webp",
+          "loading": null,
+          "width": "800",
+          "height": "1071",
+          "loaded": true
+        },
+        {
+          "src": "case-1-hero.webp",
+          "loading": "lazy",
+          "width": "900",
+          "height": "600",
+          "loaded": true
+        },
+        {
+          "src": "case-2-card.webp",
+          "loading": "lazy",
+          "width": "720",
+          "height": "480",
+          "loaded": true
+        },
+        {
+          "src": "case-3-card.webp",
+          "loading": "lazy",
+          "width": "720",
+          "height": "480",
+          "loaded": true
+        },
+        {
+          "src": "insight-1-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        },
+        {
+          "src": "insight-2-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        },
+        {
+          "src": "insight-3-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        }
+      ],
+      "consoleErrors": []
+    },
+    "768": {
+      "sections": [
+        "hero",
+        "methodology",
+        "services",
+        "case-studies",
+        "team",
+        "insights",
+        "cta-band"
+      ],
+      "sectionPaddingTop": {
+        "hero": 88,
+        "methodology": 120,
+        "services": 120,
+        "case-studies": 120,
+        "team": 120,
+        "insights": 120,
+        "cta-band": 80
+      },
+      "documentHeight": 11411,
+      "overflow": false,
+      "scrollWidth": 768,
+      "h1Lines": 4,
+      "h1Text": "Pembiayaan Proyek yang Terstruktur, Tidak HanyaProduk Keuangan.",
+      "ctaH2Lines": 2,
+      "ctaH2Width": 720,
+      "heroImage": {
+        "width": 272,
+        "height": 340,
+        "ratio": 0.8,
+        "priority": null,
+        "natural": "800x1071"
+      },
+      "metricLabels": [
+        {
+          "text": "Total Pembiayaan Terstruktur",
+          "lines": 1,
+          "size": "12px"
+        },
+        {
+          "text": "Bank & Institusi Mitra",
+          "lines": 1,
+          "size": "12px"
+        },
+        {
+          "text": "Tingkat Persetujuan Pengajuan",
+          "lines": 1,
+          "size": "12px"
+        }
+      ],
+      "cards": {
+        "services": 6,
+        "caseStudies": 3,
+        "team": 4,
+        "insights": 3
+      },
+      "lazyImages": [
+        {
+          "src": "hero-office-window.webp",
+          "loading": null,
+          "width": "800",
+          "height": "1071",
+          "loaded": true
+        },
+        {
+          "src": "case-1-hero.webp",
+          "loading": "lazy",
+          "width": "900",
+          "height": "600",
+          "loaded": true
+        },
+        {
+          "src": "case-2-card.webp",
+          "loading": "lazy",
+          "width": "720",
+          "height": "480",
+          "loaded": true
+        },
+        {
+          "src": "case-3-card.webp",
+          "loading": "lazy",
+          "width": "720",
+          "height": "480",
+          "loaded": true
+        },
+        {
+          "src": "insight-1-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        },
+        {
+          "src": "insight-2-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        },
+        {
+          "src": "insight-3-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        }
+      ],
+      "consoleErrors": []
+    },
+    "1024": {
+      "sections": [
+        "hero",
+        "methodology",
+        "services",
+        "case-studies",
+        "team",
+        "insights",
+        "cta-band"
+      ],
+      "sectionPaddingTop": {
+        "hero": 88,
+        "methodology": 120,
+        "services": 120,
+        "case-studies": 120,
+        "team": 120,
+        "insights": 120,
+        "cta-band": 80
+      },
+      "documentHeight": 12359,
+      "overflow": false,
+      "scrollWidth": 1024,
+      "h1Lines": 4,
+      "h1Text": "Pembiayaan Proyek yang Terstruktur, Tidak HanyaProduk Keuangan.",
+      "ctaH2Lines": 1,
+      "ctaH2Width": 976,
+      "heroImage": {
+        "width": 379,
+        "height": 473,
+        "ratio": 0.8,
+        "priority": null,
+        "natural": "800x1071"
+      },
+      "metricLabels": [
+        {
+          "text": "Total Pembiayaan Terstruktur",
+          "lines": 1,
+          "size": "12px"
+        },
+        {
+          "text": "Bank & Institusi Mitra",
+          "lines": 1,
+          "size": "12px"
+        },
+        {
+          "text": "Tingkat Persetujuan Pengajuan",
+          "lines": 1,
+          "size": "12px"
+        }
+      ],
+      "cards": {
+        "services": 6,
+        "caseStudies": 3,
+        "team": 4,
+        "insights": 3
+      },
+      "lazyImages": [
+        {
+          "src": "hero-office-window.webp",
+          "loading": null,
+          "width": "800",
+          "height": "1071",
+          "loaded": true
+        },
+        {
+          "src": "case-1-hero.webp",
+          "loading": "lazy",
+          "width": "900",
+          "height": "600",
+          "loaded": true
+        },
+        {
+          "src": "case-2-card.webp",
+          "loading": "lazy",
+          "width": "720",
+          "height": "480",
+          "loaded": true
+        },
+        {
+          "src": "case-3-card.webp",
+          "loading": "lazy",
+          "width": "720",
+          "height": "480",
+          "loaded": true
+        },
+        {
+          "src": "insight-1-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        },
+        {
+          "src": "insight-2-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        },
+        {
+          "src": "insight-3-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        }
+      ],
+      "consoleErrors": []
+    },
+    "1280": {
+      "sections": [
+        "hero",
+        "methodology",
+        "services",
+        "case-studies",
+        "team",
+        "insights",
+        "cta-band"
+      ],
+      "sectionPaddingTop": {
+        "hero": 88,
+        "methodology": 120,
+        "services": 120,
+        "case-studies": 120,
+        "team": 120,
+        "insights": 120,
+        "cta-band": 80
+      },
+      "documentHeight": 6969,
+      "overflow": false,
+      "scrollWidth": 1280,
+      "h1Lines": 4,
+      "h1Text": "Pembiayaan Proyek yang Terstruktur, Tidak HanyaProduk Keuangan.",
+      "ctaH2Lines": 1,
+      "ctaH2Width": 1184,
+      "heroImage": {
+        "width": 465,
+        "height": 582,
+        "ratio": 0.8,
+        "priority": null,
+        "natural": "800x1071"
+      },
+      "metricLabels": [
+        {
+          "text": "Total Pembiayaan Terstruktur",
+          "lines": 2,
+          "size": "12px"
+        },
+        {
+          "text": "Bank & Institusi Mitra",
+          "lines": 2,
+          "size": "12px"
+        },
+        {
+          "text": "Tingkat Persetujuan Pengajuan",
+          "lines": 2,
+          "size": "12px"
+        }
+      ],
+      "cards": {
+        "services": 6,
+        "caseStudies": 3,
+        "team": 4,
+        "insights": 3
+      },
+      "lazyImages": [
+        {
+          "src": "hero-office-window.webp",
+          "loading": null,
+          "width": "800",
+          "height": "1071",
+          "loaded": true
+        },
+        {
+          "src": "case-1-hero.webp",
+          "loading": "lazy",
+          "width": "900",
+          "height": "600",
+          "loaded": true
+        },
+        {
+          "src": "case-2-card.webp",
+          "loading": "lazy",
+          "width": "720",
+          "height": "480",
+          "loaded": true
+        },
+        {
+          "src": "case-3-card.webp",
+          "loading": "lazy",
+          "width": "720",
+          "height": "480",
+          "loaded": true
+        },
+        {
+          "src": "insight-1-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        },
+        {
+          "src": "insight-2-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        },
+        {
+          "src": "insight-3-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        }
+      ],
+      "consoleErrors": []
+    },
+    "1440": {
+      "sections": [
+        "hero",
+        "methodology",
+        "services",
+        "case-studies",
+        "team",
+        "insights",
+        "cta-band"
+      ],
+      "sectionPaddingTop": {
+        "hero": 88,
+        "methodology": 120,
+        "services": 120,
+        "case-studies": 120,
+        "team": 120,
+        "insights": 120,
+        "cta-band": 80
+      },
+      "documentHeight": 6969,
+      "overflow": false,
+      "scrollWidth": 1440,
+      "h1Lines": 4,
+      "h1Text": "Pembiayaan Proyek yang Terstruktur, Tidak HanyaProduk Keuangan.",
+      "ctaH2Lines": 1,
+      "ctaH2Width": 1184,
+      "heroImage": {
+        "width": 465,
+        "height": 582,
+        "ratio": 0.8,
+        "priority": null,
+        "natural": "800x1071"
+      },
+      "metricLabels": [
+        {
+          "text": "Total Pembiayaan Terstruktur",
+          "lines": 2,
+          "size": "12px"
+        },
+        {
+          "text": "Bank & Institusi Mitra",
+          "lines": 2,
+          "size": "12px"
+        },
+        {
+          "text": "Tingkat Persetujuan Pengajuan",
+          "lines": 2,
+          "size": "12px"
+        }
+      ],
+      "cards": {
+        "services": 6,
+        "caseStudies": 3,
+        "team": 4,
+        "insights": 3
+      },
+      "lazyImages": [
+        {
+          "src": "hero-office-window.webp",
+          "loading": null,
+          "width": "800",
+          "height": "1071",
+          "loaded": true
+        },
+        {
+          "src": "case-1-hero.webp",
+          "loading": "lazy",
+          "width": "900",
+          "height": "600",
+          "loaded": true
+        },
+        {
+          "src": "case-2-card.webp",
+          "loading": "lazy",
+          "width": "720",
+          "height": "480",
+          "loaded": true
+        },
+        {
+          "src": "case-3-card.webp",
+          "loading": "lazy",
+          "width": "720",
+          "height": "480",
+          "loaded": true
+        },
+        {
+          "src": "insight-1-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        },
+        {
+          "src": "insight-2-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        },
+        {
+          "src": "insight-3-card.webp",
+          "loading": "lazy",
+          "width": "640",
+          "height": "360",
+          "loaded": true
+        }
+      ],
+      "consoleErrors": []
+    }
+  },
+  "dark": {
+    "390": {
+      "body": "oklch(0.21 0.034 264.665)",
+      "method": "rgb(11, 17, 32)",
+      "services": "rgb(15, 23, 42)",
+      "insights": "rgb(11, 17, 32)",
+      "overflow": false
+    },
+    "1440": {
+      "body": "oklch(0.21 0.034 264.665)",
+      "method": "rgb(11, 17, 32)",
+      "services": "rgb(15, 23, 42)",
+      "insights": "rgb(11, 17, 32)",
+      "overflow": false
+    }
+  },
+  "contrast": {
+    "light": [],
+    "dark": []
+  }
+}

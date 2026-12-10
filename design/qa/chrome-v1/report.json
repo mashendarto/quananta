@@ -1,0 +1,152 @@
+{
+  "capturedAt": "2026-12-09T01:40:36.087Z",
+  "base": "http://127.0.0.1:8123",
+  "widths": {
+    "360": {
+      "headerHeight": 64,
+      "footerHeight": 1433,
+      "documentHeight": 11418,
+      "overflow": false,
+      "navVisible": false,
+      "menuButtonVisible": true,
+      "footerColumns": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "wrappedFooterLinks": [],
+      "wordmark": "Quananta",
+      "consoleErrors": []
+    },
+    "390": {
+      "headerHeight": 64,
+      "footerHeight": 1413,
+      "documentHeight": 11187,
+      "overflow": false,
+      "navVisible": false,
+      "menuButtonVisible": true,
+      "footerColumns": [
+        350,
+        350,
+        350,
+        350,
+        350
+      ],
+      "wrappedFooterLinks": [],
+      "wordmark": "Quananta",
+      "consoleErrors": [],
+      "menuOpen": {
+        "bodyLocked": true,
+        "headerInert": true,
+        "mainInert": true,
+        "footerInert": true,
+        "focused": "Tutup menu",
+        "servicesInSubmenu": 7
+      }
+    },
+    "768": {
+      "headerHeight": 72,
+      "footerHeight": 1028,
+      "documentHeight": 7562,
+      "overflow": false,
+      "navVisible": false,
+      "menuButtonVisible": true,
+      "footerColumns": [
+        720,
+        344,
+        344,
+        344,
+        344
+      ],
+      "wrappedFooterLinks": [],
+      "wordmark": "Quananta",
+      "consoleErrors": [],
+      "menuOpen": {
+        "bodyLocked": true,
+        "headerInert": true,
+        "mainInert": true,
+        "footerInert": true,
+        "focused": "Tutup menu",
+        "servicesInSubmenu": 7
+      }
+    },
+    "1024": {
+      "headerHeight": 88,
+      "footerHeight": 891,
+      "documentHeight": 6483,
+      "overflow": false,
+      "navVisible": true,
+      "menuButtonVisible": false,
+      "footerColumns": [
+        928,
+        448,
+        448,
+        448,
+        448
+      ],
+      "wrappedFooterLinks": [],
+      "wordmark": "Quananta",
+      "consoleErrors": []
+    },
+    "1280": {
+      "headerHeight": 88,
+      "footerHeight": 506,
+      "documentHeight": 5941,
+      "overflow": false,
+      "navVisible": true,
+      "menuButtonVisible": false,
+      "footerColumns": [
+        281,
+        264,
+        165,
+        165,
+        182
+      ],
+      "wrappedFooterLinks": [],
+      "wordmark": "Quananta",
+      "consoleErrors": []
+    },
+    "1440": {
+      "headerHeight": 88,
+      "footerHeight": 506,
+      "documentHeight": 5941,
+      "overflow": false,
+      "navVisible": true,
+      "menuButtonVisible": false,
+      "footerColumns": [
+        281,
+        264,
+        165,
+        165,
+        182
+      ],
+      "wrappedFooterLinks": [],
+      "wordmark": "Quananta",
+      "consoleErrors": []
+    }
+  },
+  "pages": {
+    "privacy": {
+      "status": 200,
+      "h1": "Kebijakan Privasi",
+      "text": "Kebijakan Privasi\n                                                \n                    \n    [ISI OLEH PENASIHAT HUKUM]"
+    },
+    "terms": {
+      "status": 200,
+      "h1": "Syarat & Ketentuan",
+      "text": "Syarat & Ketentuan\n                                                \n                    \n    [ISI OLEH PENASIHAT HUKUM]"
+    },
+    "en": {
+      "status": 200,
+      "header": "\n    \n\n        \n            \n                Quananta\n            \n\n            \n    \n        Home\n    \n\n    \n    \n        \n            Services\n            \n                \n            \n        \n\n        \n            \n                \n                    All Services\n                \n                                    \n                        Structured Project Financing\n                    \n                                    \n                        Bank Relationship Management\n                    \n                                    \n                        Credit Portfolio Advisory\n                    \n                                    \n                        Bank Instruments & Guarantees\n                    \n                                    \n                        International Trade Transactions\n                    \n                                    \n                        Risk Advisory\n                    \n                            \n        \n    \n\n    \n        Case Studies\n    \n\n    \n    \n        \n            Insights\n            \n                \n            \n        \n\n        \n            \n                \n                    All Insights\n                \n                \n                    Blog\n                \n                \n                    RSS\n                \n            \n        \n    \n\n    \n    \n        \n            About\n            \n                \n            \n        \n\n        \n            \n                \n                    About Us\n                \n                \n                    Team\n                \n            \n        \n    \n        \n\n        \n            \n            \n                \n                    \n            ID\n        \n                    /\n                            \n            EN\n        \n                        \n\n            \n\n            \n                Contact Us\n            \n\n            \n                \n                    \n                    \n                \n            \n        \n    \n"
+    }
+  },
+  "dark": {
+    "header": {
+      "background": "rgb(11, 17, 32)",
+      "wordmark": "oklch(0.968 0.007 247.896)"
+    }
+  }
+}

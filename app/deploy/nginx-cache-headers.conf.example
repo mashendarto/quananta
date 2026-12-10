@@ -1,0 +1,60 @@
+# Nginx cache headers — Quananta (Task 3.2)
+#
+# Template for the production server block. Include it inside the `server { }`
+# that serves the app's `public/` directory, before the `location /` PHP block:
+#
+#     include /etc/nginx/snippets/quananta-cache.conf;
+#
+# Mirrors public/.htaccess (which only applies when Apache serves assets).
+#
+# GOTCHA — add_header inheritance (Task 3.4, residual risk A):
+# `add_header` inside a `location` cancels every `add_header` inherited from the
+# enclosing `server` block. Do NOT put these headers at `server` level: PHP
+# responses already carry a CSP from the SecurityHeaders middleware, and a
+# second CSP from Nginx is intersected by the browser — `default-src 'none'`
+# at server level would blank out every page. Keep the sandbox CSP inside
+# `location ^~ /storage/` only. Single-valued duplicates (nosniff) are safe.
+
+# Vite build output is content-hashed: safe to cache forever.
+location ^~ /build/ {
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    # Static files bypass the PHP middleware, so nosniff must come from Nginx.
+    add_header X-Content-Type-Options "nosniff" always;
+    try_files $uri =404;
+}
+
+# Self-hosted woff2 typefaces (public/fonts/).
+location ^~ /fonts/ {
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    add_header X-Content-Type-Options "nosniff" always;
+    try_files $uri =404;
+}
+
+# Brand images, favicon, default Open Graph image (public/images/).
+location ^~ /images/ {
+    add_header Cache-Control "public, max-age=2592000";
+    add_header X-Content-Type-Options "nosniff" always;
+    try_files $uri =404;
+}
+
+# Media Library uploads served through the public storage symlink.
+# Uploads are not content-hashed, so keep the window short and revalidate.
+# They are user-supplied bytes from our own origin: sandbox them so that even
+# if one were interpreted as HTML it could not run script or load anything.
+location ^~ /storage/ {
+    add_header Cache-Control "public, max-age=604800";
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Content-Security-Policy "default-src 'none'; sandbox" always;
+    try_files $uri =404;
+}
+
+# HTML and API responses must always revalidate so content edits appear at once.
+location / {
+    add_header Cache-Control "no-cache, must-revalidate";
+    # Root-level static files (favicon.ico, stray .txt/.html) are served here,
+    # not by the ^~ locations above, so nosniff has to be repeated. On PHP
+    # responses this duplicates the middleware value, which is harmless for a
+    # single-valued header; CSP is what must never be duplicated.
+    add_header X-Content-Type-Options "nosniff" always;
+    try_files $uri $uri/ /index.php?$query_string;
+}

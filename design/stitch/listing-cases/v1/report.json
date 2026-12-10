@@ -1,0 +1,1715 @@
+{
+  "file": "desktop.render.html",
+  "widths": {
+    "360": {
+      "documentHeight": 3720,
+      "overflow": false,
+      "scrollWidth": 360,
+      "innerWidth": 360,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 235,
+          "left": 0,
+          "w": 360,
+          "h": 298,
+          "hidden": false
+        },
+        {
+          "id": "filter-bar",
+          "top": 533,
+          "left": 0,
+          "w": 360,
+          "h": 248,
+          "hidden": false
+        },
+        {
+          "id": "case-grid",
+          "top": 781,
+          "left": 0,
+          "w": 360,
+          "h": 1654,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        }
+      ],
+      "h1": {
+        "top": 299,
+        "left": 24,
+        "w": 312,
+        "h": 39,
+        "font": "36px",
+        "lh": "38.88px",
+        "lines": 1,
+        "text": "Studi Kasus"
+      },
+      "sub": {
+        "top": 358,
+        "left": 24,
+        "w": 312,
+        "h": 62,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 2,
+        "maxWidth": "680px"
+      },
+      "hero": {
+        "padTop": "64px",
+        "padBottom": "56px",
+        "rule": {
+          "top": 476,
+          "left": 24,
+          "w": 312,
+          "h": 1,
+          "marginTop": "56px",
+          "color": "rgb(36, 50, 77)"
+        }
+      },
+      "filter": {
+        "input": {
+          "top": 573,
+          "left": 24,
+          "w": 312,
+          "h": 48
+        },
+        "select": {
+          "top": 633,
+          "left": 24,
+          "w": 312,
+          "h": 48
+        },
+        "submit": {
+          "top": 693,
+          "left": 24,
+          "w": 312,
+          "h": 48
+        },
+        "gap": "12px",
+        "clearHidden": true,
+        "resultsHidden": true,
+        "formAction": "/case-studies",
+        "formMethod": "get",
+        "labels": [
+          "Cari studi kasus...",
+          "Filter berdasarkan layanan"
+        ],
+        "selectOptions": [
+          "Semua layanan",
+          "Pembiayaan Proyek Terstruktur",
+          "Manajemen Relasi Bank",
+          "Advisory Portofolio Kredit",
+          "Instrumen Bank & Penjaminan",
+          "Transaksi Perdagangan Internasional",
+          "Risk Advisory"
+        ]
+      },
+      "grid": {
+        "columns": "312px",
+        "columnGap": "32px",
+        "rowGap": "48px",
+        "count": 3,
+        "linksAligned": false,
+        "linkTops": [
+          1269,
+          1786,
+          2303
+        ],
+        "items": [
+          {
+            "top": 845,
+            "left": 24,
+            "w": 312,
+            "h": 469,
+            "img": {
+              "top": 845,
+              "left": 24,
+              "w": 312,
+              "h": 208,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Nusantara Manufaktur",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Restrukturisasi Utang Korporasi",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 2
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1269,
+              "left": 24,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 425,
+            "linkBottom": 1313
+          },
+          {
+            "top": 1361,
+            "left": 24,
+            "w": 312,
+            "h": 469,
+            "img": {
+              "top": 1361,
+              "left": 24,
+              "w": 312,
+              "h": 208,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Arunika Pangan Sejahtera",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Pendanaan Ekspansi Pabrik",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 2
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1786,
+              "left": 24,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 425,
+            "linkBottom": 1830
+          },
+          {
+            "top": 1878,
+            "left": 24,
+            "w": 312,
+            "h": 469,
+            "img": {
+              "top": 1878,
+              "left": 24,
+              "w": 312,
+              "h": 208,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Cakrawala Niaga",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Optimasi Portofolio Kredit",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 2
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 2303,
+              "left": 24,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 425,
+            "linkBottom": 2347
+          }
+        ]
+      },
+      "empty": {
+        "hidden": true,
+        "text": "Belum ada konten."
+      },
+      "pagination": {
+        "hidden": true,
+        "labels": [
+          "Sebelumnya",
+          "1",
+          "2",
+          "Berikutnya →"
+        ]
+      },
+      "nav": {
+        "active": "Studi Kasus",
+        "href": "/case-studies",
+        "weight": "600",
+        "decoration": "underline",
+        "color": "rgb(212, 168, 67)",
+        "thickness": "2px",
+        "offset": "6px",
+        "otherActive": 1
+      },
+      "footer": {
+        "boxes": [
+          {
+            "top": 2515,
+            "left": 24,
+            "w": 312,
+            "h": 147
+          }
+        ],
+        "serviceLinks": []
+      },
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      }
+    },
+    "390": {
+      "documentHeight": 3728,
+      "overflow": false,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 235,
+          "left": 0,
+          "w": 390,
+          "h": 298,
+          "hidden": false
+        },
+        {
+          "id": "filter-bar",
+          "top": 533,
+          "left": 0,
+          "w": 390,
+          "h": 248,
+          "hidden": false
+        },
+        {
+          "id": "case-grid",
+          "top": 781,
+          "left": 0,
+          "w": 390,
+          "h": 1681,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        }
+      ],
+      "h1": {
+        "top": 299,
+        "left": 24,
+        "w": 342,
+        "h": 39,
+        "font": "36px",
+        "lh": "38.88px",
+        "lines": 1,
+        "text": "Studi Kasus"
+      },
+      "sub": {
+        "top": 358,
+        "left": 24,
+        "w": 342,
+        "h": 62,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 2,
+        "maxWidth": "680px"
+      },
+      "hero": {
+        "padTop": "64px",
+        "padBottom": "56px",
+        "rule": {
+          "top": 476,
+          "left": 24,
+          "w": 342,
+          "h": 1,
+          "marginTop": "56px",
+          "color": "rgb(36, 50, 77)"
+        }
+      },
+      "filter": {
+        "input": {
+          "top": 573,
+          "left": 24,
+          "w": 342,
+          "h": 48
+        },
+        "select": {
+          "top": 633,
+          "left": 24,
+          "w": 342,
+          "h": 48
+        },
+        "submit": {
+          "top": 693,
+          "left": 24,
+          "w": 342,
+          "h": 48
+        },
+        "gap": "12px",
+        "clearHidden": true,
+        "resultsHidden": true,
+        "formAction": "/case-studies",
+        "formMethod": "get",
+        "labels": [
+          "Cari studi kasus...",
+          "Filter berdasarkan layanan"
+        ],
+        "selectOptions": [
+          "Semua layanan",
+          "Pembiayaan Proyek Terstruktur",
+          "Manajemen Relasi Bank",
+          "Advisory Portofolio Kredit",
+          "Instrumen Bank & Penjaminan",
+          "Transaksi Perdagangan Internasional",
+          "Risk Advisory"
+        ]
+      },
+      "grid": {
+        "columns": "342px",
+        "columnGap": "32px",
+        "rowGap": "48px",
+        "count": 3,
+        "linksAligned": false,
+        "linkTops": [
+          1289,
+          1826,
+          2330
+        ],
+        "items": [
+          {
+            "top": 845,
+            "left": 24,
+            "w": 342,
+            "h": 489,
+            "img": {
+              "top": 845,
+              "left": 24,
+              "w": 342,
+              "h": 228,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Nusantara Manufaktur",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Restrukturisasi Utang Korporasi",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 2
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1289,
+              "left": 24,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 445,
+            "linkBottom": 1333
+          },
+          {
+            "top": 1381,
+            "left": 24,
+            "w": 342,
+            "h": 489,
+            "img": {
+              "top": 1381,
+              "left": 24,
+              "w": 342,
+              "h": 228,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Arunika Pangan Sejahtera",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Pendanaan Ekspansi Pabrik",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 2
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1826,
+              "left": 24,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 445,
+            "linkBottom": 1870
+          },
+          {
+            "top": 1918,
+            "left": 24,
+            "w": 342,
+            "h": 456,
+            "img": {
+              "top": 1918,
+              "left": 24,
+              "w": 342,
+              "h": 228,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Cakrawala Niaga",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Optimasi Portofolio Kredit",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 1
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 2330,
+              "left": 24,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 412,
+            "linkBottom": 2374
+          }
+        ]
+      },
+      "empty": {
+        "hidden": true,
+        "text": "Belum ada konten."
+      },
+      "pagination": {
+        "hidden": true,
+        "labels": [
+          "Sebelumnya",
+          "1",
+          "2",
+          "Berikutnya →"
+        ]
+      },
+      "nav": {
+        "active": "Studi Kasus",
+        "href": "/case-studies",
+        "weight": "600",
+        "decoration": "underline",
+        "color": "rgb(212, 168, 67)",
+        "thickness": "2px",
+        "offset": "6px",
+        "otherActive": 1
+      },
+      "footer": {
+        "boxes": [
+          {
+            "top": 2542,
+            "left": 24,
+            "w": 342,
+            "h": 147
+          }
+        ],
+        "serviceLinks": []
+      },
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      }
+    },
+    "768": {
+      "documentHeight": 3018,
+      "overflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 137,
+          "left": 0,
+          "w": 768,
+          "h": 271,
+          "hidden": false
+        },
+        {
+          "id": "filter-bar",
+          "top": 408,
+          "left": 0,
+          "w": 768,
+          "h": 188,
+          "hidden": false
+        },
+        {
+          "id": "case-grid",
+          "top": 596,
+          "left": 0,
+          "w": 768,
+          "h": 1155,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        }
+      ],
+      "h1": {
+        "top": 201,
+        "left": 24,
+        "w": 720,
+        "h": 43,
+        "font": "40px",
+        "lh": "43.2px",
+        "lines": 1,
+        "text": "Studi Kasus"
+      },
+      "sub": {
+        "top": 264,
+        "left": 24,
+        "w": 680,
+        "h": 31,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 1,
+        "maxWidth": "680px"
+      },
+      "hero": {
+        "padTop": "64px",
+        "padBottom": "56px",
+        "rule": {
+          "top": 351,
+          "left": 24,
+          "w": 720,
+          "h": 1,
+          "marginTop": "56px",
+          "color": "rgb(36, 50, 77)"
+        }
+      },
+      "filter": {
+        "input": {
+          "top": 448,
+          "left": 24,
+          "w": 360,
+          "h": 48
+        },
+        "select": {
+          "top": 448,
+          "left": 396,
+          "w": 280,
+          "h": 48
+        },
+        "submit": {
+          "top": 508,
+          "left": 24,
+          "w": 92,
+          "h": 48
+        },
+        "gap": "12px",
+        "clearHidden": true,
+        "resultsHidden": true,
+        "formAction": "/case-studies",
+        "formMethod": "get",
+        "labels": [
+          "Cari studi kasus...",
+          "Filter berdasarkan layanan"
+        ],
+        "selectOptions": [
+          "Semua layanan",
+          "Pembiayaan Proyek Terstruktur",
+          "Manajemen Relasi Bank",
+          "Advisory Portofolio Kredit",
+          "Instrumen Bank & Penjaminan",
+          "Transaksi Perdagangan Internasional",
+          "Risk Advisory"
+        ]
+      },
+      "grid": {
+        "columns": "344px 344px",
+        "columnGap": "32px",
+        "rowGap": "56px",
+        "count": 3,
+        "linksAligned": false,
+        "linkTops": [
+          1106,
+          1106,
+          1620
+        ],
+        "items": [
+          {
+            "top": 660,
+            "left": 24,
+            "w": 344,
+            "h": 490,
+            "img": {
+              "top": 660,
+              "left": 24,
+              "w": 344,
+              "h": 229,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Nusantara Manufaktur",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Restrukturisasi Utang Korporasi",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 2
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1106,
+              "left": 24,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 446,
+            "linkBottom": 1150
+          },
+          {
+            "top": 660,
+            "left": 400,
+            "w": 344,
+            "h": 490,
+            "img": {
+              "top": 660,
+              "left": 400,
+              "w": 344,
+              "h": 229,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Arunika Pangan Sejahtera",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Pendanaan Ekspansi Pabrik",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 2
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1106,
+              "left": 400,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 446,
+            "linkBottom": 1150
+          },
+          {
+            "top": 1206,
+            "left": 24,
+            "w": 344,
+            "h": 457,
+            "img": {
+              "top": 1206,
+              "left": 24,
+              "w": 344,
+              "h": 229,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Cakrawala Niaga",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Optimasi Portofolio Kredit",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 1
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1620,
+              "left": 24,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 413,
+            "linkBottom": 1664
+          }
+        ]
+      },
+      "empty": {
+        "hidden": true,
+        "text": "Belum ada konten."
+      },
+      "pagination": {
+        "hidden": true,
+        "labels": [
+          "Sebelumnya",
+          "1",
+          "2",
+          "Berikutnya →"
+        ]
+      },
+      "nav": {
+        "active": "Studi Kasus",
+        "href": "/case-studies",
+        "weight": "600",
+        "decoration": "underline",
+        "color": "rgb(212, 168, 67)",
+        "thickness": "2px",
+        "offset": "6px",
+        "otherActive": 1
+      },
+      "footer": {
+        "boxes": [
+          {
+            "top": 1832,
+            "left": 24,
+            "w": 720,
+            "h": 147
+          }
+        ],
+        "serviceLinks": []
+      },
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      }
+    },
+    "1024": {
+      "documentHeight": 2726,
+      "overflow": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1024,
+          "h": 320,
+          "hidden": false
+        },
+        {
+          "id": "filter-bar",
+          "top": 408,
+          "left": 0,
+          "w": 1024,
+          "h": 128,
+          "hidden": false
+        },
+        {
+          "id": "case-grid",
+          "top": 536,
+          "left": 0,
+          "w": 1024,
+          "h": 1306,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        }
+      ],
+      "h1": {
+        "top": 176,
+        "left": 24,
+        "w": 976,
+        "h": 52,
+        "font": "48px",
+        "lh": "51.84px",
+        "lines": 1,
+        "text": "Studi Kasus"
+      },
+      "sub": {
+        "top": 248,
+        "left": 24,
+        "w": 680,
+        "h": 31,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 1,
+        "maxWidth": "680px"
+      },
+      "hero": {
+        "padTop": "88px",
+        "padBottom": "72px",
+        "rule": {
+          "top": 335,
+          "left": 24,
+          "w": 976,
+          "h": 1,
+          "marginTop": "56px",
+          "color": "rgb(36, 50, 77)"
+        }
+      },
+      "filter": {
+        "input": {
+          "top": 448,
+          "left": 24,
+          "w": 360,
+          "h": 48
+        },
+        "select": {
+          "top": 448,
+          "left": 396,
+          "w": 280,
+          "h": 48
+        },
+        "submit": {
+          "top": 448,
+          "left": 688,
+          "w": 92,
+          "h": 48
+        },
+        "gap": "12px",
+        "clearHidden": true,
+        "resultsHidden": true,
+        "formAction": "/case-studies",
+        "formMethod": "get",
+        "labels": [
+          "Cari studi kasus...",
+          "Filter berdasarkan layanan"
+        ],
+        "selectOptions": [
+          "Semua layanan",
+          "Pembiayaan Proyek Terstruktur",
+          "Manajemen Relasi Bank",
+          "Advisory Portofolio Kredit",
+          "Instrumen Bank & Penjaminan",
+          "Transaksi Perdagangan Internasional",
+          "Risk Advisory"
+        ]
+      },
+      "grid": {
+        "columns": "472px 472px",
+        "columnGap": "32px",
+        "rowGap": "56px",
+        "count": 3,
+        "linksAligned": false,
+        "linkTops": [
+          1105,
+          1105,
+          1678
+        ],
+        "items": [
+          {
+            "top": 632,
+            "left": 24,
+            "w": 472,
+            "h": 517,
+            "img": {
+              "top": 632,
+              "left": 24,
+              "w": 472,
+              "h": 315,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Nusantara Manufaktur",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Restrukturisasi Utang Korporasi",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 1
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 2
+            },
+            "link": {
+              "top": 1105,
+              "left": 24,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 473,
+            "linkBottom": 1149
+          },
+          {
+            "top": 632,
+            "left": 528,
+            "w": 472,
+            "h": 517,
+            "img": {
+              "top": 632,
+              "left": 528,
+              "w": 472,
+              "h": 315,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Arunika Pangan Sejahtera",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Pendanaan Ekspansi Pabrik",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 1
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 2
+            },
+            "link": {
+              "top": 1105,
+              "left": 528,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 473,
+            "linkBottom": 1149
+          },
+          {
+            "top": 1205,
+            "left": 24,
+            "w": 472,
+            "h": 517,
+            "img": {
+              "top": 1205,
+              "left": 24,
+              "w": 472,
+              "h": 315,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Cakrawala Niaga",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Optimasi Portofolio Kredit",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 1
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 2
+            },
+            "link": {
+              "top": 1678,
+              "left": 24,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 473,
+            "linkBottom": 1722
+          }
+        ]
+      },
+      "empty": {
+        "hidden": true,
+        "text": "Belum ada konten."
+      },
+      "pagination": {
+        "hidden": true,
+        "labels": [
+          "Sebelumnya",
+          "1",
+          "2",
+          "Berikutnya →"
+        ]
+      },
+      "nav": {
+        "active": "Studi Kasus",
+        "href": "/case-studies",
+        "weight": "600",
+        "decoration": "underline",
+        "color": "rgb(212, 168, 67)",
+        "thickness": "2px",
+        "offset": "6px",
+        "otherActive": 1
+      },
+      "footer": {
+        "boxes": [
+          {
+            "top": 1922,
+            "left": 24,
+            "w": 976,
+            "h": 147
+          }
+        ],
+        "serviceLinks": []
+      },
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      }
+    },
+    "1280": {
+      "documentHeight": 1899,
+      "overflow": false,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1280,
+          "h": 337,
+          "hidden": false
+        },
+        {
+          "id": "filter-bar",
+          "top": 425,
+          "left": 0,
+          "w": 1280,
+          "h": 128,
+          "hidden": false
+        },
+        {
+          "id": "case-grid",
+          "top": 553,
+          "left": 0,
+          "w": 1280,
+          "h": 725,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        }
+      ],
+      "h1": {
+        "top": 176,
+        "left": 48,
+        "w": 1184,
+        "h": 69,
+        "font": "64px",
+        "lh": "69.12px",
+        "lines": 1,
+        "text": "Studi Kasus"
+      },
+      "sub": {
+        "top": 265,
+        "left": 48,
+        "w": 680,
+        "h": 31,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 1,
+        "maxWidth": "680px"
+      },
+      "hero": {
+        "padTop": "88px",
+        "padBottom": "72px",
+        "rule": {
+          "top": 352,
+          "left": 48,
+          "w": 1184,
+          "h": 1,
+          "marginTop": "56px",
+          "color": "rgb(36, 50, 77)"
+        }
+      },
+      "filter": {
+        "input": {
+          "top": 465,
+          "left": 48,
+          "w": 360,
+          "h": 48
+        },
+        "select": {
+          "top": 465,
+          "left": 420,
+          "w": 280,
+          "h": 48
+        },
+        "submit": {
+          "top": 465,
+          "left": 712,
+          "w": 92,
+          "h": 48
+        },
+        "gap": "12px",
+        "clearHidden": true,
+        "resultsHidden": true,
+        "formAction": "/case-studies",
+        "formMethod": "get",
+        "labels": [
+          "Cari studi kasus...",
+          "Filter berdasarkan layanan"
+        ],
+        "selectOptions": [
+          "Semua layanan",
+          "Pembiayaan Proyek Terstruktur",
+          "Manajemen Relasi Bank",
+          "Advisory Portofolio Kredit",
+          "Instrumen Bank & Penjaminan",
+          "Transaksi Perdagangan Internasional",
+          "Risk Advisory"
+        ]
+      },
+      "grid": {
+        "columns": "373.328px 373.328px 373.344px",
+        "columnGap": "32px",
+        "rowGap": "56px",
+        "count": 3,
+        "linksAligned": false,
+        "linkTops": [
+          1115,
+          1082,
+          1082
+        ],
+        "items": [
+          {
+            "top": 649,
+            "left": 48,
+            "w": 373,
+            "h": 509,
+            "img": {
+              "top": 649,
+              "left": 48,
+              "w": 373,
+              "h": 249,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Nusantara Manufaktur",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Restrukturisasi Utang Korporasi",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 2
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1115,
+              "left": 48,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 465,
+            "linkBottom": 1159
+          },
+          {
+            "top": 649,
+            "left": 453,
+            "w": 373,
+            "h": 477,
+            "img": {
+              "top": 649,
+              "left": 453,
+              "w": 373,
+              "h": 249,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Arunika Pangan Sejahtera",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Pendanaan Ekspansi Pabrik",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 1
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1082,
+              "left": 453,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 433,
+            "linkBottom": 1126
+          },
+          {
+            "top": 649,
+            "left": 859,
+            "w": 373,
+            "h": 477,
+            "img": {
+              "top": 649,
+              "left": 859,
+              "w": 373,
+              "h": 249,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Cakrawala Niaga",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Optimasi Portofolio Kredit",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 1
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1082,
+              "left": 859,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 433,
+            "linkBottom": 1126
+          }
+        ]
+      },
+      "empty": {
+        "hidden": true,
+        "text": "Belum ada konten."
+      },
+      "pagination": {
+        "hidden": true,
+        "labels": [
+          "Sebelumnya",
+          "1",
+          "2",
+          "Berikutnya →"
+        ]
+      },
+      "nav": {
+        "active": "Studi Kasus",
+        "href": "/case-studies",
+        "weight": "600",
+        "decoration": "underline",
+        "color": "rgb(212, 168, 67)",
+        "thickness": "2px",
+        "offset": "6px",
+        "otherActive": 1
+      },
+      "footer": {
+        "boxes": [
+          {
+            "top": 1359,
+            "left": 48,
+            "w": 341,
+            "h": 147
+          }
+        ],
+        "serviceLinks": []
+      },
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      }
+    },
+    "1440": {
+      "documentHeight": 1899,
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1440,
+          "h": 337,
+          "hidden": false
+        },
+        {
+          "id": "filter-bar",
+          "top": 425,
+          "left": 0,
+          "w": 1440,
+          "h": 128,
+          "hidden": false
+        },
+        {
+          "id": "case-grid",
+          "top": 553,
+          "left": 0,
+          "w": 1440,
+          "h": 725,
+          "hidden": false
+        },
+        {
+          "id": "pagination",
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "hidden": true
+        }
+      ],
+      "h1": {
+        "top": 176,
+        "left": 128,
+        "w": 1184,
+        "h": 69,
+        "font": "64px",
+        "lh": "69.12px",
+        "lines": 1,
+        "text": "Studi Kasus"
+      },
+      "sub": {
+        "top": 265,
+        "left": 128,
+        "w": 680,
+        "h": 31,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 1,
+        "maxWidth": "680px"
+      },
+      "hero": {
+        "padTop": "88px",
+        "padBottom": "72px",
+        "rule": {
+          "top": 352,
+          "left": 128,
+          "w": 1184,
+          "h": 1,
+          "marginTop": "56px",
+          "color": "rgb(36, 50, 77)"
+        }
+      },
+      "filter": {
+        "input": {
+          "top": 465,
+          "left": 128,
+          "w": 360,
+          "h": 48
+        },
+        "select": {
+          "top": 465,
+          "left": 500,
+          "w": 280,
+          "h": 48
+        },
+        "submit": {
+          "top": 465,
+          "left": 792,
+          "w": 92,
+          "h": 48
+        },
+        "gap": "12px",
+        "clearHidden": true,
+        "resultsHidden": true,
+        "formAction": "/case-studies",
+        "formMethod": "get",
+        "labels": [
+          "Cari studi kasus...",
+          "Filter berdasarkan layanan"
+        ],
+        "selectOptions": [
+          "Semua layanan",
+          "Pembiayaan Proyek Terstruktur",
+          "Manajemen Relasi Bank",
+          "Advisory Portofolio Kredit",
+          "Instrumen Bank & Penjaminan",
+          "Transaksi Perdagangan Internasional",
+          "Risk Advisory"
+        ]
+      },
+      "grid": {
+        "columns": "373.328px 373.328px 373.344px",
+        "columnGap": "32px",
+        "rowGap": "56px",
+        "count": 3,
+        "linksAligned": false,
+        "linkTops": [
+          1115,
+          1082,
+          1082
+        ],
+        "items": [
+          {
+            "top": 649,
+            "left": 128,
+            "w": 373,
+            "h": 509,
+            "img": {
+              "top": 649,
+              "left": 128,
+              "w": 373,
+              "h": 249,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Nusantara Manufaktur",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Restrukturisasi Utang Korporasi",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 2
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1115,
+              "left": 128,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 465,
+            "linkBottom": 1159
+          },
+          {
+            "top": 649,
+            "left": 533,
+            "w": 373,
+            "h": 477,
+            "img": {
+              "top": 649,
+              "left": 533,
+              "w": 373,
+              "h": 249,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Arunika Pangan Sejahtera",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Pendanaan Ekspansi Pabrik",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 1
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1082,
+              "left": 533,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 433,
+            "linkBottom": 1126
+          },
+          {
+            "top": 649,
+            "left": 939,
+            "w": 373,
+            "h": 477,
+            "img": {
+              "top": 649,
+              "left": 939,
+              "w": 373,
+              "h": 249,
+              "ratio": 1.5,
+              "border": "1px",
+              "radius": "0px"
+            },
+            "client": {
+              "text": "Klien: PT Cakrawala Niaga",
+              "font": "12px",
+              "color": "rgb(122, 102, 8)",
+              "tracking": "1.92px"
+            },
+            "title": {
+              "text": "Optimasi Portofolio Kredit",
+              "font": "26px",
+              "lh": "32.5px",
+              "lines": 1
+            },
+            "summary": {
+              "font": "16px",
+              "lines": 3
+            },
+            "link": {
+              "top": 1082,
+              "left": 939,
+              "w": 94,
+              "h": 44,
+              "underline": "1px",
+              "offset": "4px"
+            },
+            "linkTopRelativeToImage": 433,
+            "linkBottom": 1126
+          }
+        ]
+      },
+      "empty": {
+        "hidden": true,
+        "text": "Belum ada konten."
+      },
+      "pagination": {
+        "hidden": true,
+        "labels": [
+          "Sebelumnya",
+          "1",
+          "2",
+          "Berikutnya →"
+        ]
+      },
+      "nav": {
+        "active": "Studi Kasus",
+        "href": "/case-studies",
+        "weight": "600",
+        "decoration": "underline",
+        "color": "rgb(212, 168, 67)",
+        "thickness": "2px",
+        "offset": "6px",
+        "otherActive": 1
+      },
+      "footer": {
+        "boxes": [
+          {
+            "top": 1359,
+            "left": 128,
+            "w": 341,
+            "h": 147
+          }
+        ],
+        "serviceLinks": []
+      },
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      }
+    }
+  }
+}

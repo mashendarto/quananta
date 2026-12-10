@@ -43,21 +43,26 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">{{ $service->slug }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium
-                                    @if($service->status === 'published')
+                                    @if($service->status === \App\Enums\Status::ACTIVE)
                                         bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-200
                                     @else
                                         bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-200
                                     @endif">
-                                    {{ ucfirst($service->status) }}
+                                    {{ $service->status?->label() }}
                                 </span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 text-center">
+                                <a href="{{ route('admin.services.show', $service) }}"
+                                   class="text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200 mr-4">
+                                    Detail
+                                </a>
                                 <a href="{{ route('admin.services.edit', $service) }}"
                                    class="text-indigo-600 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 mr-4">
                                     Edit
                                 </a>
                                 <form action="{{ route('admin.services.destroy', $service) }}" method="POST" class="inline"
-                                      onsubmit="return confirm('Yakin ingin menghapus layanan ini?')">
+                                      x-data
+                                      @submit="if (!confirm('Yakin ingin menghapus layanan ini?')) $event.preventDefault()">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit"

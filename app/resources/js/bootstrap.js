@@ -19,4 +19,7 @@ Alpine.plugin(persist);
 
 window.Alpine = Alpine;
 
-Alpine.start();
+// Note: do NOT call Alpine.start() here. Entry points (resources/js/app.js,
+// resources/js/admin/app.js) import this file first and must register their
+// Alpine components (e.g. blockEditor) before starting Alpine. Starting here
+// would process the DOM before those registrations land.

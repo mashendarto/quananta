@@ -1,12 +1,12 @@
 # Module 3: Audience
 
 ## Primary Personas
-> **Dideferasikan** — akan diisi saat Phase 2 (Public Website) butuh *copy & messaging* yang spesifik per persona. Saat ini cukup definisikan *decision maker*.
+> **Deferred** — akan diisi saat Phase 2 (Public Website) butuh *copy & messaging* yang spesifik per persona. Saat ini cukup definisikan *decision maker*.
 
 ---
 
 ## Jobs-to-be-Done (JTBD)
-> **Dideferasikan** — akan diekstrak saat butuh *landing page copy*, *case study framework*, atau *sales enablement materials*.
+> **Deferred** — akan diekstrak saat butuh *landing page copy*, *case study framework*, atau *sales enablement materials*.
 
 ---
 

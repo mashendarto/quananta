@@ -1,0 +1,2165 @@
+{
+  "path": "/__stitch/team/v1/desktop.html",
+  "widths": {
+    "360": {
+      "documentHeight": 4764,
+      "overflow": false,
+      "scrollWidth": 360,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 235,
+          "left": 0,
+          "w": 360,
+          "h": 334,
+          "bottom": 569,
+          "hidden": false
+        },
+        {
+          "id": "team-grid",
+          "top": 569,
+          "left": 0,
+          "w": 360,
+          "h": 2415,
+          "bottom": 2984,
+          "hidden": false
+        },
+        {
+          "id": "cta-band",
+          "top": 2984,
+          "left": 0,
+          "w": 360,
+          "h": 495,
+          "bottom": 3479,
+          "hidden": false
+        }
+      ],
+      "hero": {
+        "top": 235,
+        "left": 0,
+        "w": 360,
+        "h": 334,
+        "bottom": 569,
+        "padding": "56px 0px 48px",
+        "h1": {
+          "top": 291,
+          "left": 24,
+          "w": 312,
+          "h": 78,
+          "bottom": 369,
+          "font": "36px",
+          "lh": "38.88px",
+          "ls": "-0.72px",
+          "color": "rgb(250, 248, 243)",
+          "lines": 2
+        },
+        "sub": {
+          "top": 385,
+          "left": 24,
+          "w": 312,
+          "h": 87,
+          "bottom": 472,
+          "font": "20px",
+          "lh": "29px",
+          "color": "rgb(232, 230, 223)",
+          "maxW": "589.567px",
+          "lines": 3
+        },
+        "rule": {
+          "top": 520,
+          "left": 24,
+          "w": 312,
+          "h": 1,
+          "bottom": 521
+        },
+        "h1ToSubTop": 16,
+        "ruleGap": 48
+      },
+      "grid": {
+        "top": 617,
+        "left": 24,
+        "w": 312,
+        "h": 2295,
+        "bottom": 2912,
+        "columns": "312px",
+        "columnGap": "32px",
+        "rowGap": "48px"
+      },
+      "members": [
+        {
+          "top": 617,
+          "left": 24,
+          "w": 312,
+          "h": 538,
+          "bottom": 1154,
+          "plate": {
+            "top": 617,
+            "left": 24,
+            "w": 312,
+            "h": 390,
+            "bottom": 1007,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "AR",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Aulia Rahayu",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 1031,
+            "left": 24,
+            "w": 152,
+            "h": 31,
+            "bottom": 1062
+          },
+          "role": {
+            "text": "Chief Financing Officer",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 1068,
+            "left": 24,
+            "w": 156,
+            "h": 23,
+            "bottom": 1090
+          },
+          "action": {
+            "top": 1110,
+            "left": 24,
+            "w": 92,
+            "h": 44,
+            "bottom": 1154,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 1202,
+          "left": 24,
+          "w": 312,
+          "h": 538,
+          "bottom": 1740,
+          "plate": {
+            "top": 1202,
+            "left": 24,
+            "w": 312,
+            "h": 390,
+            "bottom": 1592,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "BS",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Budi Santoso",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 1616,
+            "left": 24,
+            "w": 151,
+            "h": 31,
+            "bottom": 1648
+          },
+          "role": {
+            "text": "Managing Partner",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 1654,
+            "left": 24,
+            "w": 118,
+            "h": 23,
+            "bottom": 1676
+          },
+          "action": {
+            "top": 1696,
+            "left": 24,
+            "w": 92,
+            "h": 44,
+            "bottom": 1740,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 1788,
+          "left": 24,
+          "w": 312,
+          "h": 538,
+          "bottom": 2326,
+          "plate": {
+            "top": 1788,
+            "left": 24,
+            "w": 312,
+            "h": 390,
+            "bottom": 2178,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "CD",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Citra Dewi",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 2202,
+            "left": 24,
+            "w": 121,
+            "h": 31,
+            "bottom": 2233
+          },
+          "role": {
+            "text": "Senior Credit Analyst",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 2239,
+            "left": 24,
+            "w": 142,
+            "h": 23,
+            "bottom": 2262
+          },
+          "action": {
+            "top": 2282,
+            "left": 24,
+            "w": 92,
+            "h": 44,
+            "bottom": 2326,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 2374,
+          "left": 24,
+          "w": 312,
+          "h": 538,
+          "bottom": 2912,
+          "plate": {
+            "top": 2374,
+            "left": 24,
+            "w": 312,
+            "h": 390,
+            "bottom": 2764,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "DL",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Dewi Lestari",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 2788,
+            "left": 24,
+            "w": 146,
+            "h": 31,
+            "bottom": 2819
+          },
+          "role": {
+            "text": "Advisory Partner",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 2825,
+            "left": 24,
+            "w": 111,
+            "h": 23,
+            "bottom": 2848
+          },
+          "action": {
+            "top": 2868,
+            "left": 24,
+            "w": 92,
+            "h": 44,
+            "bottom": 2912,
+            "font": "15px",
+            "minH": "44px"
+          }
+        }
+      ],
+      "actionTops": [
+        1110,
+        1696,
+        2282,
+        2868
+      ],
+      "cta": {
+        "top": 2984,
+        "left": 0,
+        "w": 360,
+        "h": 495,
+        "bottom": 3479,
+        "padding": "88px 0px",
+        "h2": {
+          "top": 3072,
+          "left": 24,
+          "w": 312,
+          "h": 104,
+          "bottom": 3175,
+          "font": "30px"
+        },
+        "sub": {
+          "top": 3195,
+          "left": 24,
+          "w": 312,
+          "h": 116,
+          "bottom": 3311,
+          "font": "17px",
+          "color": "rgb(232, 230, 223)",
+          "lines": 4
+        },
+        "btn": {
+          "top": 3343,
+          "left": 99,
+          "w": 163,
+          "h": "48px",
+          "bottom": 3391,
+          "bg": "rgb(212, 168, 67)",
+          "color": "rgb(15, 23, 42)",
+          "radius": "2px"
+        },
+        "subOverflowPx": -168
+      },
+      "footer": {
+        "top": 3479,
+        "left": 0,
+        "w": 360,
+        "h": 1286,
+        "bottom": 4764
+      },
+      "gapCtaToFooter": 0,
+      "navActive": {
+        "text": "Tentang",
+        "color": "rgb(15, 23, 42)",
+        "font": "600",
+        "deco": "underline rgb(212, 168, 67) 2px off 6px"
+      },
+      "dialog": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "display": "none",
+        "open": false,
+        "width": "320px"
+      },
+      "emptyHidden": true,
+      "h1Count": 1
+    },
+    "390": {
+      "documentHeight": 4798,
+      "overflow": false,
+      "scrollWidth": 390,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 235,
+          "left": 0,
+          "w": 390,
+          "h": 266,
+          "bottom": 501,
+          "hidden": false
+        },
+        {
+          "id": "team-grid",
+          "top": 501,
+          "left": 0,
+          "w": 390,
+          "h": 2565,
+          "bottom": 3066,
+          "hidden": false
+        },
+        {
+          "id": "cta-band",
+          "top": 3066,
+          "left": 0,
+          "w": 390,
+          "h": 466,
+          "bottom": 3532,
+          "hidden": false
+        }
+      ],
+      "hero": {
+        "top": 235,
+        "left": 0,
+        "w": 390,
+        "h": 266,
+        "bottom": 501,
+        "padding": "56px 0px 48px",
+        "h1": {
+          "top": 291,
+          "left": 24,
+          "w": 342,
+          "h": 39,
+          "bottom": 330,
+          "font": "36px",
+          "lh": "38.88px",
+          "ls": "-0.72px",
+          "color": "rgb(250, 248, 243)",
+          "lines": 1
+        },
+        "sub": {
+          "top": 346,
+          "left": 24,
+          "w": 342,
+          "h": 58,
+          "bottom": 404,
+          "font": "20px",
+          "lh": "29px",
+          "color": "rgb(232, 230, 223)",
+          "maxW": "589.567px",
+          "lines": 2
+        },
+        "rule": {
+          "top": 452,
+          "left": 24,
+          "w": 342,
+          "h": 1,
+          "bottom": 453
+        },
+        "h1ToSubTop": 16,
+        "ruleGap": 48
+      },
+      "grid": {
+        "top": 549,
+        "left": 24,
+        "w": 342,
+        "h": 2445,
+        "bottom": 2994,
+        "columns": "342px",
+        "columnGap": "32px",
+        "rowGap": "48px"
+      },
+      "members": [
+        {
+          "top": 549,
+          "left": 24,
+          "w": 342,
+          "h": 575,
+          "bottom": 1124,
+          "plate": {
+            "top": 549,
+            "left": 24,
+            "w": 342,
+            "h": 428,
+            "bottom": 976,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "AR",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Aulia Rahayu",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 1000,
+            "left": 24,
+            "w": 152,
+            "h": 31,
+            "bottom": 1032
+          },
+          "role": {
+            "text": "Chief Financing Officer",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 1038,
+            "left": 24,
+            "w": 156,
+            "h": 23,
+            "bottom": 1060
+          },
+          "action": {
+            "top": 1080,
+            "left": 24,
+            "w": 92,
+            "h": 44,
+            "bottom": 1124,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 1172,
+          "left": 24,
+          "w": 342,
+          "h": 575,
+          "bottom": 1747,
+          "plate": {
+            "top": 1172,
+            "left": 24,
+            "w": 342,
+            "h": 428,
+            "bottom": 1600,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "BS",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Budi Santoso",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 1624,
+            "left": 24,
+            "w": 151,
+            "h": 31,
+            "bottom": 1655
+          },
+          "role": {
+            "text": "Managing Partner",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 1661,
+            "left": 24,
+            "w": 118,
+            "h": 23,
+            "bottom": 1683
+          },
+          "action": {
+            "top": 1703,
+            "left": 24,
+            "w": 92,
+            "h": 44,
+            "bottom": 1747,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 1795,
+          "left": 24,
+          "w": 342,
+          "h": 575,
+          "bottom": 2370,
+          "plate": {
+            "top": 1795,
+            "left": 24,
+            "w": 342,
+            "h": 428,
+            "bottom": 2223,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "CD",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Citra Dewi",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 2247,
+            "left": 24,
+            "w": 121,
+            "h": 31,
+            "bottom": 2278
+          },
+          "role": {
+            "text": "Senior Credit Analyst",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 2284,
+            "left": 24,
+            "w": 142,
+            "h": 23,
+            "bottom": 2306
+          },
+          "action": {
+            "top": 2326,
+            "left": 24,
+            "w": 92,
+            "h": 44,
+            "bottom": 2370,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 2418,
+          "left": 24,
+          "w": 342,
+          "h": 575,
+          "bottom": 2994,
+          "plate": {
+            "top": 2418,
+            "left": 24,
+            "w": 342,
+            "h": 428,
+            "bottom": 2846,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "DL",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Dewi Lestari",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 2870,
+            "left": 24,
+            "w": 146,
+            "h": 31,
+            "bottom": 2901
+          },
+          "role": {
+            "text": "Advisory Partner",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 2907,
+            "left": 24,
+            "w": 111,
+            "h": 23,
+            "bottom": 2930
+          },
+          "action": {
+            "top": 2950,
+            "left": 24,
+            "w": 92,
+            "h": 44,
+            "bottom": 2994,
+            "font": "15px",
+            "minH": "44px"
+          }
+        }
+      ],
+      "actionTops": [
+        1080,
+        1703,
+        2326,
+        2950
+      ],
+      "cta": {
+        "top": 3066,
+        "left": 0,
+        "w": 390,
+        "h": 466,
+        "bottom": 3532,
+        "padding": "88px 0px",
+        "h2": {
+          "top": 3154,
+          "left": 24,
+          "w": 342,
+          "h": 104,
+          "bottom": 3257,
+          "font": "30px"
+        },
+        "sub": {
+          "top": 3277,
+          "left": 24,
+          "w": 342,
+          "h": 87,
+          "bottom": 3364,
+          "font": "17px",
+          "color": "rgb(232, 230, 223)",
+          "lines": 3
+        },
+        "btn": {
+          "top": 3396,
+          "left": 114,
+          "w": 163,
+          "h": "48px",
+          "bottom": 3444,
+          "bg": "rgb(212, 168, 67)",
+          "color": "rgb(15, 23, 42)",
+          "radius": "2px"
+        },
+        "subOverflowPx": -168
+      },
+      "footer": {
+        "top": 3532,
+        "left": 0,
+        "w": 390,
+        "h": 1266,
+        "bottom": 4798
+      },
+      "gapCtaToFooter": 0,
+      "navActive": {
+        "text": "Tentang",
+        "color": "rgb(15, 23, 42)",
+        "font": "600",
+        "deco": "underline rgb(212, 168, 67) 2px off 6px"
+      },
+      "dialog": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "display": "none",
+        "open": false,
+        "width": "350px"
+      },
+      "emptyHidden": true,
+      "h1Count": 1
+    },
+    "768": {
+      "documentHeight": 3484,
+      "overflow": false,
+      "scrollWidth": 768,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 137,
+          "left": 0,
+          "w": 768,
+          "h": 325,
+          "bottom": 462,
+          "hidden": false
+        },
+        {
+          "id": "team-grid",
+          "top": 462,
+          "left": 0,
+          "w": 768,
+          "h": 1387,
+          "bottom": 1849,
+          "hidden": false
+        },
+        {
+          "id": "cta-band",
+          "top": 1849,
+          "left": 0,
+          "w": 768,
+          "h": 368,
+          "bottom": 2218,
+          "hidden": false
+        }
+      ],
+      "hero": {
+        "top": 137,
+        "left": 0,
+        "w": 768,
+        "h": 325,
+        "bottom": 462,
+        "padding": "88px 0px 72px",
+        "h1": {
+          "top": 298,
+          "left": 24,
+          "w": 407,
+          "h": 43,
+          "bottom": 341,
+          "font": "40px",
+          "lh": "43.2px",
+          "ls": "-0.8px",
+          "color": "rgb(250, 248, 243)",
+          "lines": 1
+        },
+        "sub": {
+          "top": 225,
+          "left": 525,
+          "w": 219,
+          "h": 116,
+          "bottom": 341,
+          "font": "20px",
+          "lh": "29px",
+          "color": "rgb(232, 230, 223)",
+          "maxW": "589.567px",
+          "lines": 4
+        },
+        "rule": {
+          "top": 389,
+          "left": 24,
+          "w": 720,
+          "h": 1,
+          "bottom": 390
+        },
+        "h1ToSubTop": -116,
+        "ruleGap": 48
+      },
+      "grid": {
+        "top": 534,
+        "left": 24,
+        "w": 720,
+        "h": 1203,
+        "bottom": 1737,
+        "columns": "344px 344px",
+        "columnGap": "32px",
+        "rowGap": "48px"
+      },
+      "members": [
+        {
+          "top": 534,
+          "left": 24,
+          "w": 344,
+          "h": 578,
+          "bottom": 1112,
+          "plate": {
+            "top": 534,
+            "left": 24,
+            "w": 344,
+            "h": 430,
+            "bottom": 964,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "AR",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Aulia Rahayu",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 988,
+            "left": 24,
+            "w": 152,
+            "h": 31,
+            "bottom": 1019
+          },
+          "role": {
+            "text": "Chief Financing Officer",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 1025,
+            "left": 24,
+            "w": 156,
+            "h": 23,
+            "bottom": 1048
+          },
+          "action": {
+            "top": 1068,
+            "left": 24,
+            "w": 92,
+            "h": 44,
+            "bottom": 1112,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 534,
+          "left": 400,
+          "w": 344,
+          "h": 578,
+          "bottom": 1112,
+          "plate": {
+            "top": 534,
+            "left": 400,
+            "w": 344,
+            "h": 430,
+            "bottom": 964,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "BS",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Budi Santoso",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 988,
+            "left": 400,
+            "w": 151,
+            "h": 31,
+            "bottom": 1019
+          },
+          "role": {
+            "text": "Managing Partner",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 1025,
+            "left": 400,
+            "w": 118,
+            "h": 23,
+            "bottom": 1048
+          },
+          "action": {
+            "top": 1068,
+            "left": 400,
+            "w": 92,
+            "h": 44,
+            "bottom": 1112,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 1160,
+          "left": 24,
+          "w": 344,
+          "h": 578,
+          "bottom": 1737,
+          "plate": {
+            "top": 1160,
+            "left": 24,
+            "w": 344,
+            "h": 430,
+            "bottom": 1590,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "CD",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Citra Dewi",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 1614,
+            "left": 24,
+            "w": 121,
+            "h": 31,
+            "bottom": 1645
+          },
+          "role": {
+            "text": "Senior Credit Analyst",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 1651,
+            "left": 24,
+            "w": 142,
+            "h": 23,
+            "bottom": 1673
+          },
+          "action": {
+            "top": 1693,
+            "left": 24,
+            "w": 92,
+            "h": 44,
+            "bottom": 1737,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 1160,
+          "left": 400,
+          "w": 344,
+          "h": 578,
+          "bottom": 1737,
+          "plate": {
+            "top": 1160,
+            "left": 400,
+            "w": 344,
+            "h": 430,
+            "bottom": 1590,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "DL",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Dewi Lestari",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 1614,
+            "left": 400,
+            "w": 146,
+            "h": 31,
+            "bottom": 1645
+          },
+          "role": {
+            "text": "Advisory Partner",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 1651,
+            "left": 400,
+            "w": 111,
+            "h": 23,
+            "bottom": 1673
+          },
+          "action": {
+            "top": 1693,
+            "left": 400,
+            "w": 92,
+            "h": 44,
+            "bottom": 1737,
+            "font": "15px",
+            "minH": "44px"
+          }
+        }
+      ],
+      "actionTops": [
+        1068,
+        1068,
+        1693,
+        1693
+      ],
+      "cta": {
+        "top": 1849,
+        "left": 0,
+        "w": 768,
+        "h": 368,
+        "bottom": 2218,
+        "padding": "88px 0px",
+        "h2": {
+          "top": 1937,
+          "left": 96,
+          "w": 576,
+          "h": 35,
+          "bottom": 1972,
+          "font": "30px"
+        },
+        "sub": {
+          "top": 1992,
+          "left": 79,
+          "w": 610,
+          "h": 58,
+          "bottom": 2050,
+          "font": "17px",
+          "color": "rgb(232, 230, 223)",
+          "lines": 2
+        },
+        "btn": {
+          "top": 2082,
+          "left": 303,
+          "w": 163,
+          "h": "48px",
+          "bottom": 2130,
+          "bg": "rgb(212, 168, 67)",
+          "color": "rgb(15, 23, 42)",
+          "radius": "2px"
+        },
+        "subOverflowPx": -168
+      },
+      "footer": {
+        "top": 2218,
+        "left": 0,
+        "w": 768,
+        "h": 1266,
+        "bottom": 3484
+      },
+      "gapCtaToFooter": 0,
+      "navActive": {
+        "text": "Tentang",
+        "color": "rgb(15, 23, 42)",
+        "font": "600",
+        "deco": "underline rgb(212, 168, 67) 2px off 6px"
+      },
+      "dialog": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "display": "none",
+        "open": false,
+        "width": "560px"
+      },
+      "emptyHidden": true,
+      "h1Count": 1
+    },
+    "1024": {
+      "documentHeight": 3356,
+      "overflow": false,
+      "scrollWidth": 1024,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1024,
+          "h": 296,
+          "bottom": 384,
+          "hidden": false
+        },
+        {
+          "id": "team-grid",
+          "top": 384,
+          "left": 0,
+          "w": 1024,
+          "h": 1707,
+          "bottom": 2091,
+          "hidden": false
+        },
+        {
+          "id": "cta-band",
+          "top": 2091,
+          "left": 0,
+          "w": 1024,
+          "h": 380,
+          "bottom": 2471,
+          "hidden": false
+        }
+      ],
+      "hero": {
+        "top": 88,
+        "left": 0,
+        "w": 1024,
+        "h": 296,
+        "bottom": 384,
+        "padding": "88px 0px 72px",
+        "h1": {
+          "top": 211,
+          "left": 24,
+          "w": 556,
+          "h": 52,
+          "bottom": 263,
+          "font": "48px",
+          "lh": "51.84px",
+          "ls": "-0.96px",
+          "color": "rgb(250, 248, 243)",
+          "lines": 1
+        },
+        "sub": {
+          "top": 176,
+          "left": 696,
+          "w": 304,
+          "h": 87,
+          "bottom": 263,
+          "font": "20px",
+          "lh": "29px",
+          "color": "rgb(232, 230, 223)",
+          "maxW": "589.567px",
+          "lines": 3
+        },
+        "rule": {
+          "top": 311,
+          "left": 24,
+          "w": 976,
+          "h": 1,
+          "bottom": 312
+        },
+        "h1ToSubTop": -87,
+        "ruleGap": 48
+      },
+      "grid": {
+        "top": 456,
+        "left": 24,
+        "w": 976,
+        "h": 1523,
+        "bottom": 1979,
+        "columns": "472px 472px",
+        "columnGap": "32px",
+        "rowGap": "48px"
+      },
+      "members": [
+        {
+          "top": 456,
+          "left": 24,
+          "w": 472,
+          "h": 738,
+          "bottom": 1194,
+          "plate": {
+            "top": 456,
+            "left": 24,
+            "w": 472,
+            "h": 590,
+            "bottom": 1046,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "AR",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Aulia Rahayu",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 1070,
+            "left": 24,
+            "w": 152,
+            "h": 31,
+            "bottom": 1101
+          },
+          "role": {
+            "text": "Chief Financing Officer",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 1107,
+            "left": 24,
+            "w": 156,
+            "h": 23,
+            "bottom": 1130
+          },
+          "action": {
+            "top": 1150,
+            "left": 24,
+            "w": 92,
+            "h": 44,
+            "bottom": 1194,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 456,
+          "left": 528,
+          "w": 472,
+          "h": 738,
+          "bottom": 1194,
+          "plate": {
+            "top": 456,
+            "left": 528,
+            "w": 472,
+            "h": 590,
+            "bottom": 1046,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "BS",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Budi Santoso",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 1070,
+            "left": 528,
+            "w": 151,
+            "h": 31,
+            "bottom": 1101
+          },
+          "role": {
+            "text": "Managing Partner",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 1107,
+            "left": 528,
+            "w": 118,
+            "h": 23,
+            "bottom": 1130
+          },
+          "action": {
+            "top": 1150,
+            "left": 528,
+            "w": 92,
+            "h": 44,
+            "bottom": 1194,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 1242,
+          "left": 24,
+          "w": 472,
+          "h": 738,
+          "bottom": 1979,
+          "plate": {
+            "top": 1242,
+            "left": 24,
+            "w": 472,
+            "h": 590,
+            "bottom": 1832,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "CD",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Citra Dewi",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 1856,
+            "left": 24,
+            "w": 121,
+            "h": 31,
+            "bottom": 1887
+          },
+          "role": {
+            "text": "Senior Credit Analyst",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 1893,
+            "left": 24,
+            "w": 142,
+            "h": 23,
+            "bottom": 1915
+          },
+          "action": {
+            "top": 1935,
+            "left": 24,
+            "w": 92,
+            "h": 44,
+            "bottom": 1979,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 1242,
+          "left": 528,
+          "w": 472,
+          "h": 738,
+          "bottom": 1979,
+          "plate": {
+            "top": 1242,
+            "left": 528,
+            "w": 472,
+            "h": 590,
+            "bottom": 1832,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "DL",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Dewi Lestari",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 1856,
+            "left": 528,
+            "w": 146,
+            "h": 31,
+            "bottom": 1887
+          },
+          "role": {
+            "text": "Advisory Partner",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 1893,
+            "left": 528,
+            "w": 111,
+            "h": 23,
+            "bottom": 1915
+          },
+          "action": {
+            "top": 1935,
+            "left": 528,
+            "w": 92,
+            "h": 44,
+            "bottom": 1979,
+            "font": "15px",
+            "minH": "44px"
+          }
+        }
+      ],
+      "actionTops": [
+        1150,
+        1150,
+        1935,
+        1935
+      ],
+      "cta": {
+        "top": 2091,
+        "left": 0,
+        "w": 1024,
+        "h": 380,
+        "bottom": 2471,
+        "padding": "88px 0px",
+        "h2": {
+          "top": 2179,
+          "left": 128,
+          "w": 769,
+          "h": 46,
+          "bottom": 2225,
+          "font": "40px"
+        },
+        "sub": {
+          "top": 2245,
+          "left": 207,
+          "w": 610,
+          "h": 58,
+          "bottom": 2303,
+          "font": "17px",
+          "color": "rgb(232, 230, 223)",
+          "lines": 2
+        },
+        "btn": {
+          "top": 2335,
+          "left": 431,
+          "w": 163,
+          "h": "48px",
+          "bottom": 2383,
+          "bg": "rgb(212, 168, 67)",
+          "color": "rgb(15, 23, 42)",
+          "radius": "2px"
+        },
+        "subOverflowPx": -168
+      },
+      "footer": {
+        "top": 2471,
+        "left": 0,
+        "w": 1024,
+        "h": 884,
+        "bottom": 3356
+      },
+      "gapCtaToFooter": 0,
+      "navActive": {
+        "text": "Tentang",
+        "color": "rgb(15, 23, 42)",
+        "font": "600",
+        "deco": "underline rgb(212, 168, 67) 2px off 6px"
+      },
+      "dialog": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "display": "none",
+        "open": false,
+        "width": "560px"
+      },
+      "emptyHidden": true,
+      "h1Count": 1
+    },
+    "1280": {
+      "documentHeight": 2038,
+      "overflow": false,
+      "scrollWidth": 1280,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1280,
+          "h": 278,
+          "bottom": 366,
+          "hidden": false
+        },
+        {
+          "id": "team-grid",
+          "top": 366,
+          "left": 0,
+          "w": 1280,
+          "h": 672,
+          "bottom": 1038,
+          "hidden": false
+        },
+        {
+          "id": "cta-band",
+          "top": 1038,
+          "left": 0,
+          "w": 1280,
+          "h": 380,
+          "bottom": 1418,
+          "hidden": false
+        }
+      ],
+      "hero": {
+        "top": 88,
+        "left": 0,
+        "w": 1280,
+        "h": 278,
+        "bottom": 366,
+        "padding": "88px 0px 72px",
+        "h1": {
+          "top": 176,
+          "left": 48,
+          "w": 677,
+          "h": 69,
+          "bottom": 245,
+          "font": "64px",
+          "lh": "69.12px",
+          "ls": "-1.28px",
+          "color": "rgb(250, 248, 243)",
+          "lines": 1
+        },
+        "sub": {
+          "top": 187,
+          "left": 859,
+          "w": 373,
+          "h": 58,
+          "bottom": 245,
+          "font": "20px",
+          "lh": "29px",
+          "color": "rgb(232, 230, 223)",
+          "maxW": "589.567px",
+          "lines": 2
+        },
+        "rule": {
+          "top": 293,
+          "left": 48,
+          "w": 1184,
+          "h": 1,
+          "bottom": 294
+        },
+        "h1ToSubTop": -58,
+        "ruleGap": 48
+      },
+      "grid": {
+        "top": 438,
+        "left": 48,
+        "w": 1184,
+        "h": 488,
+        "bottom": 926,
+        "columns": "272px 272px 272px 272px",
+        "columnGap": "32px",
+        "rowGap": "48px"
+      },
+      "members": [
+        {
+          "top": 438,
+          "left": 48,
+          "w": 272,
+          "h": 488,
+          "bottom": 926,
+          "plate": {
+            "top": 438,
+            "left": 48,
+            "w": 272,
+            "h": 340,
+            "bottom": 778,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "AR",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Aulia Rahayu",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 802,
+            "left": 48,
+            "w": 152,
+            "h": 31,
+            "bottom": 833
+          },
+          "role": {
+            "text": "Chief Financing Officer",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 839,
+            "left": 48,
+            "w": 156,
+            "h": 23,
+            "bottom": 862
+          },
+          "action": {
+            "top": 882,
+            "left": 48,
+            "w": 92,
+            "h": 44,
+            "bottom": 926,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 438,
+          "left": 352,
+          "w": 272,
+          "h": 488,
+          "bottom": 926,
+          "plate": {
+            "top": 438,
+            "left": 352,
+            "w": 272,
+            "h": 340,
+            "bottom": 778,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "BS",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Budi Santoso",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 802,
+            "left": 352,
+            "w": 151,
+            "h": 31,
+            "bottom": 833
+          },
+          "role": {
+            "text": "Managing Partner",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 839,
+            "left": 352,
+            "w": 118,
+            "h": 23,
+            "bottom": 862
+          },
+          "action": {
+            "top": 882,
+            "left": 352,
+            "w": 92,
+            "h": 44,
+            "bottom": 926,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 438,
+          "left": 656,
+          "w": 272,
+          "h": 488,
+          "bottom": 926,
+          "plate": {
+            "top": 438,
+            "left": 656,
+            "w": 272,
+            "h": 340,
+            "bottom": 778,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "CD",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Citra Dewi",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 802,
+            "left": 656,
+            "w": 121,
+            "h": 31,
+            "bottom": 833
+          },
+          "role": {
+            "text": "Senior Credit Analyst",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 839,
+            "left": 656,
+            "w": 142,
+            "h": 23,
+            "bottom": 862
+          },
+          "action": {
+            "top": 882,
+            "left": 656,
+            "w": 92,
+            "h": 44,
+            "bottom": 926,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 438,
+          "left": 960,
+          "w": 272,
+          "h": 488,
+          "bottom": 926,
+          "plate": {
+            "top": 438,
+            "left": 960,
+            "w": 272,
+            "h": 340,
+            "bottom": 778,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "DL",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Dewi Lestari",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 802,
+            "left": 960,
+            "w": 146,
+            "h": 31,
+            "bottom": 833
+          },
+          "role": {
+            "text": "Advisory Partner",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 839,
+            "left": 960,
+            "w": 111,
+            "h": 23,
+            "bottom": 862
+          },
+          "action": {
+            "top": 882,
+            "left": 960,
+            "w": 92,
+            "h": 44,
+            "bottom": 926,
+            "font": "15px",
+            "minH": "44px"
+          }
+        }
+      ],
+      "actionTops": [
+        882,
+        882,
+        882,
+        882
+      ],
+      "cta": {
+        "top": 1038,
+        "left": 0,
+        "w": 1280,
+        "h": 380,
+        "bottom": 1418,
+        "padding": "88px 0px",
+        "h2": {
+          "top": 1126,
+          "left": 256,
+          "w": 769,
+          "h": 46,
+          "bottom": 1172,
+          "font": "40px"
+        },
+        "sub": {
+          "top": 1192,
+          "left": 335,
+          "w": 610,
+          "h": 58,
+          "bottom": 1250,
+          "font": "17px",
+          "color": "rgb(232, 230, 223)",
+          "lines": 2
+        },
+        "btn": {
+          "top": 1282,
+          "left": 559,
+          "w": 163,
+          "h": "48px",
+          "bottom": 1330,
+          "bg": "rgb(212, 168, 67)",
+          "color": "rgb(15, 23, 42)",
+          "radius": "2px"
+        },
+        "subOverflowPx": -168
+      },
+      "footer": {
+        "top": 1418,
+        "left": 0,
+        "w": 1280,
+        "h": 620,
+        "bottom": 2038
+      },
+      "gapCtaToFooter": 0,
+      "navActive": {
+        "text": "Tentang",
+        "color": "rgb(15, 23, 42)",
+        "font": "600",
+        "deco": "underline rgb(212, 168, 67) 2px off 6px"
+      },
+      "dialog": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "display": "none",
+        "open": false,
+        "width": "560px"
+      },
+      "emptyHidden": true,
+      "h1Count": 1
+    },
+    "1440": {
+      "documentHeight": 2038,
+      "overflow": false,
+      "scrollWidth": 1440,
+      "sections": [
+        {
+          "id": "page-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1440,
+          "h": 278,
+          "bottom": 366,
+          "hidden": false
+        },
+        {
+          "id": "team-grid",
+          "top": 366,
+          "left": 0,
+          "w": 1440,
+          "h": 672,
+          "bottom": 1038,
+          "hidden": false
+        },
+        {
+          "id": "cta-band",
+          "top": 1038,
+          "left": 0,
+          "w": 1440,
+          "h": 380,
+          "bottom": 1418,
+          "hidden": false
+        }
+      ],
+      "hero": {
+        "top": 88,
+        "left": 0,
+        "w": 1440,
+        "h": 278,
+        "bottom": 366,
+        "padding": "88px 0px 72px",
+        "h1": {
+          "top": 176,
+          "left": 128,
+          "w": 677,
+          "h": 69,
+          "bottom": 245,
+          "font": "64px",
+          "lh": "69.12px",
+          "ls": "-1.28px",
+          "color": "rgb(250, 248, 243)",
+          "lines": 1
+        },
+        "sub": {
+          "top": 187,
+          "left": 939,
+          "w": 373,
+          "h": 58,
+          "bottom": 245,
+          "font": "20px",
+          "lh": "29px",
+          "color": "rgb(232, 230, 223)",
+          "maxW": "589.567px",
+          "lines": 2
+        },
+        "rule": {
+          "top": 293,
+          "left": 128,
+          "w": 1184,
+          "h": 1,
+          "bottom": 294
+        },
+        "h1ToSubTop": -58,
+        "ruleGap": 48
+      },
+      "grid": {
+        "top": 438,
+        "left": 128,
+        "w": 1184,
+        "h": 488,
+        "bottom": 926,
+        "columns": "272px 272px 272px 272px",
+        "columnGap": "32px",
+        "rowGap": "48px"
+      },
+      "members": [
+        {
+          "top": 438,
+          "left": 128,
+          "w": 272,
+          "h": 488,
+          "bottom": 926,
+          "plate": {
+            "top": 438,
+            "left": 128,
+            "w": 272,
+            "h": 340,
+            "bottom": 778,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "AR",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Aulia Rahayu",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 802,
+            "left": 128,
+            "w": 152,
+            "h": 31,
+            "bottom": 833
+          },
+          "role": {
+            "text": "Chief Financing Officer",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 839,
+            "left": 128,
+            "w": 156,
+            "h": 23,
+            "bottom": 862
+          },
+          "action": {
+            "top": 882,
+            "left": 128,
+            "w": 92,
+            "h": 44,
+            "bottom": 926,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 438,
+          "left": 432,
+          "w": 272,
+          "h": 488,
+          "bottom": 926,
+          "plate": {
+            "top": 438,
+            "left": 432,
+            "w": 272,
+            "h": 340,
+            "bottom": 778,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "BS",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Budi Santoso",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 802,
+            "left": 432,
+            "w": 151,
+            "h": 31,
+            "bottom": 833
+          },
+          "role": {
+            "text": "Managing Partner",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 839,
+            "left": 432,
+            "w": 118,
+            "h": 23,
+            "bottom": 862
+          },
+          "action": {
+            "top": 882,
+            "left": 432,
+            "w": 92,
+            "h": 44,
+            "bottom": 926,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 438,
+          "left": 736,
+          "w": 272,
+          "h": 488,
+          "bottom": 926,
+          "plate": {
+            "top": 438,
+            "left": 736,
+            "w": 272,
+            "h": 340,
+            "bottom": 778,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "CD",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Citra Dewi",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 802,
+            "left": 736,
+            "w": 121,
+            "h": 31,
+            "bottom": 833
+          },
+          "role": {
+            "text": "Senior Credit Analyst",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 839,
+            "left": 736,
+            "w": 142,
+            "h": 23,
+            "bottom": 862
+          },
+          "action": {
+            "top": 882,
+            "left": 736,
+            "w": 92,
+            "h": 44,
+            "bottom": 926,
+            "font": "15px",
+            "minH": "44px"
+          }
+        },
+        {
+          "top": 438,
+          "left": 1040,
+          "w": 272,
+          "h": 488,
+          "bottom": 926,
+          "plate": {
+            "top": 438,
+            "left": 1040,
+            "w": 272,
+            "h": 340,
+            "bottom": 778,
+            "ratio": 0.8,
+            "border": "1px",
+            "bg": "rgb(243, 240, 232)"
+          },
+          "initials": {
+            "text": "DL",
+            "font": "48px",
+            "color": "rgb(122, 102, 8)"
+          },
+          "name": {
+            "text": "Dewi Lestari",
+            "font": "24px",
+            "lh": "31.2px",
+            "top": 802,
+            "left": 1040,
+            "w": 146,
+            "h": 31,
+            "bottom": 833
+          },
+          "role": {
+            "text": "Advisory Partner",
+            "font": "15px",
+            "color": "rgb(91, 100, 114)",
+            "top": 839,
+            "left": 1040,
+            "w": 111,
+            "h": 23,
+            "bottom": 862
+          },
+          "action": {
+            "top": 882,
+            "left": 1040,
+            "w": 92,
+            "h": 44,
+            "bottom": 926,
+            "font": "15px",
+            "minH": "44px"
+          }
+        }
+      ],
+      "actionTops": [
+        882,
+        882,
+        882,
+        882
+      ],
+      "cta": {
+        "top": 1038,
+        "left": 0,
+        "w": 1440,
+        "h": 380,
+        "bottom": 1418,
+        "padding": "88px 0px",
+        "h2": {
+          "top": 1126,
+          "left": 336,
+          "w": 769,
+          "h": 46,
+          "bottom": 1172,
+          "font": "40px"
+        },
+        "sub": {
+          "top": 1192,
+          "left": 415,
+          "w": 610,
+          "h": 58,
+          "bottom": 1250,
+          "font": "17px",
+          "color": "rgb(232, 230, 223)",
+          "lines": 2
+        },
+        "btn": {
+          "top": 1282,
+          "left": 639,
+          "w": 163,
+          "h": "48px",
+          "bottom": 1330,
+          "bg": "rgb(212, 168, 67)",
+          "color": "rgb(15, 23, 42)",
+          "radius": "2px"
+        },
+        "subOverflowPx": -168
+      },
+      "footer": {
+        "top": 1418,
+        "left": 0,
+        "w": 1440,
+        "h": 620,
+        "bottom": 2038
+      },
+      "gapCtaToFooter": 0,
+      "navActive": {
+        "text": "Tentang",
+        "color": "rgb(15, 23, 42)",
+        "font": "600",
+        "deco": "underline rgb(212, 168, 67) 2px off 6px"
+      },
+      "dialog": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "bottom": 0,
+        "display": "none",
+        "open": false,
+        "width": "560px"
+      },
+      "emptyHidden": true,
+      "h1Count": 1
+    }
+  }
+}

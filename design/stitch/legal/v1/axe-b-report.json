@@ -1,0 +1,31 @@
+{
+ "360": {
+  "violations": []
+ },
+ "390": {
+  "violations": []
+ },
+ "768": {
+  "violations": []
+ },
+ "1024": {
+  "violations": []
+ },
+ "1440": {
+  "violations": []
+ },
+ "tab": {
+  "stops": 39,
+  "withoutIndicator": [],
+  "sample": [
+   "a:Langsung ke konten utama",
+   "a:Quananta",
+   "button:Menu utama",
+   "a:01\n                    Ruang Lingkup",
+   "a:02\n                    Informasi yang Ka",
+   "a:03\n                    Dasar dan Tujuan ",
+   "a:04\n                    Retensi Data",
+   "a:05\n                    Hak Anda sebagai "
+  ]
+ }
+}

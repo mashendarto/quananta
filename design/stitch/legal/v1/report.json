@@ -1,0 +1,1457 @@
+{
+ "360": {
+  "vw": 360,
+  "scrollW": 376,
+  "docH": 4174,
+  "container": {
+   "x": 0,
+   "y": 291,
+   "w": 360,
+   "h": 204,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(250, 248, 243)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(250, 248, 243)",
+   "borderBottom": "0px rgb(250, 248, 243)"
+  },
+  "sections": [
+   "legal-header@235",
+   "legal-content@543",
+   "legal-toc@599",
+   "legal-document@1047",
+   "legal-contact@2737"
+  ],
+  "h1": {
+   "x": 24,
+   "y": 291,
+   "w": 352,
+   "h": 39,
+   "font": "36px",
+   "lh": "38.88px",
+   "ls": "-0.72px",
+   "color": "rgb(250, 248, 243)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(250, 248, 243)",
+   "borderBottom": "0px rgb(250, 248, 243)"
+  },
+  "h1Lines": 1,
+  "date": {
+   "x": 24,
+   "y": 346,
+   "w": 352,
+   "h": 18,
+   "font": "13px",
+   "lh": "18.2px",
+   "ls": "0.52px",
+   "color": "rgb(163, 176, 194)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(163, 176, 194)",
+   "borderBottom": "0px rgb(163, 176, 194)"
+  },
+  "summary": {
+   "x": 24,
+   "y": 384,
+   "w": 352,
+   "h": 62,
+   "font": "20px",
+   "lh": "31px",
+   "ls": "normal",
+   "color": "rgb(232, 230, 223)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(232, 230, 223)",
+   "borderBottom": "0px rgb(232, 230, 223)"
+  },
+  "summaryLines": 2,
+  "headerRule": {
+   "x": 24,
+   "y": 494,
+   "w": 312,
+   "h": 1,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(128, 128, 128)",
+   "bg": "rgb(232, 230, 223)",
+   "borderTop": "0px rgb(128, 128, 128)",
+   "borderBottom": "0px rgb(128, 128, 128)"
+  },
+  "grid": {
+   "x": 24,
+   "y": 599,
+   "w": 312,
+   "h": 2066,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "toc": {
+   "x": 24,
+   "y": 599,
+   "w": 312,
+   "h": 400,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "doc": {
+   "x": 24,
+   "y": 1047,
+   "w": 312,
+   "h": 1618,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "docStart": 24,
+  "tocStart": 24,
+  "col4": {
+   "tag": "ARTICLE",
+   "cls": "legal-document",
+   "w": 312
+  },
+  "tocLinks": [
+   {
+    "text": "01 Ruang Lingkup",
+    "href": "#ruang-lingkup",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "02 Informasi yang Kami Kumpulkan",
+    "href": "#informasi-yang-kami-kumpulkan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "03 Dasar dan Tujuan Pemrosesan",
+    "href": "#dasar-dan-tujuan-pemrosesan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "04 Retensi Data",
+    "href": "#retensi-data",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "05 Hak Anda sebagai Subjek Data",
+    "href": "#hak-anda-sebagai-subjek-data",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "06 Cookie dan Analitik",
+    "href": "#cookie-dan-analitik",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "07 Perubahan Kebijakan",
+    "href": "#perubahan-kebijakan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "08 Hubungi Kami",
+    "href": "#hubungi-kami",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   }
+  ],
+  "sectionTitles": [
+   "Ruang Lingkup",
+   "Informasi yang Kami Kumpulkan",
+   "Dasar dan Tujuan Pemrosesan",
+   "Retensi Data",
+   "Hak Anda sebagai Subjek Data",
+   "Cookie dan Analitik",
+   "Perubahan Kebijakan",
+   "Hubungi Kami"
+  ],
+  "sectionNumColor": "rgb(122, 102, 8)",
+  "sectionHeading": {
+   "x": 24,
+   "y": 1113,
+   "w": 312,
+   "h": 33,
+   "font": "26px",
+   "lh": "32.5px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "sectionBody": {
+   "x": 24,
+   "y": 1165,
+   "w": 312,
+   "h": 30,
+   "font": "17px",
+   "lh": "29.75px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "sectionGaps": [
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   48
+  ],
+  "hairline": "1px rgb(228, 225, 216)",
+  "contactBand": {
+   "x": 0,
+   "y": 2737,
+   "w": 360,
+   "h": 151,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgb(250, 248, 243)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactInner": {
+   "x": 24,
+   "y": 2737,
+   "w": 312,
+   "h": 95,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "1px rgb(228, 225, 216)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactText": {
+   "x": 24,
+   "y": 2778,
+   "w": 312,
+   "h": 54,
+   "font": "17px",
+   "lh": "27.2px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactLink": {
+   "textDecoration": "none rgb(15, 23, 42)",
+   "color": "rgb(15, 23, 42)"
+  },
+  "headings": [
+   "H1:Kebijakan Privasi",
+   "H2:Ruang Lingkup",
+   "H2:Informasi yang Kami Kumpulkan",
+   "H2:Dasar dan Tujuan Pemrosesan",
+   "H2:Retensi Data",
+   "H2:Hak Anda sebagai Subjek Data",
+   "H2:Cookie dan Analitik",
+   "H2:Perubahan Kebijakan",
+   "H2:Hubungi Kami",
+   "H2:Layanan",
+   "H2:Perusahaan",
+   "H2:Wawasan",
+   "H2:Kontak"
+  ],
+  "navLabel": "ok",
+  "footerTop": 2888,
+  "consoleErrors": []
+ },
+ "390": {
+  "vw": 390,
+  "scrollW": 390,
+  "docH": 4154,
+  "container": {
+   "x": 0,
+   "y": 291,
+   "w": 390,
+   "h": 204,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(250, 248, 243)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(250, 248, 243)",
+   "borderBottom": "0px rgb(250, 248, 243)"
+  },
+  "sections": [
+   "legal-header@235",
+   "legal-content@543",
+   "legal-toc@599",
+   "legal-document@1047",
+   "legal-contact@2737"
+  ],
+  "h1": {
+   "x": 24,
+   "y": 291,
+   "w": 352,
+   "h": 39,
+   "font": "36px",
+   "lh": "38.88px",
+   "ls": "-0.72px",
+   "color": "rgb(250, 248, 243)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(250, 248, 243)",
+   "borderBottom": "0px rgb(250, 248, 243)"
+  },
+  "h1Lines": 1,
+  "date": {
+   "x": 24,
+   "y": 346,
+   "w": 352,
+   "h": 18,
+   "font": "13px",
+   "lh": "18.2px",
+   "ls": "0.52px",
+   "color": "rgb(163, 176, 194)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(163, 176, 194)",
+   "borderBottom": "0px rgb(163, 176, 194)"
+  },
+  "summary": {
+   "x": 24,
+   "y": 384,
+   "w": 352,
+   "h": 62,
+   "font": "20px",
+   "lh": "31px",
+   "ls": "normal",
+   "color": "rgb(232, 230, 223)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(232, 230, 223)",
+   "borderBottom": "0px rgb(232, 230, 223)"
+  },
+  "summaryLines": 2,
+  "headerRule": {
+   "x": 24,
+   "y": 494,
+   "w": 342,
+   "h": 1,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(128, 128, 128)",
+   "bg": "rgb(232, 230, 223)",
+   "borderTop": "0px rgb(128, 128, 128)",
+   "borderBottom": "0px rgb(128, 128, 128)"
+  },
+  "grid": {
+   "x": 24,
+   "y": 599,
+   "w": 342,
+   "h": 2066,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "toc": {
+   "x": 24,
+   "y": 599,
+   "w": 342,
+   "h": 400,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "doc": {
+   "x": 24,
+   "y": 1047,
+   "w": 342,
+   "h": 1618,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "docStart": 24,
+  "tocStart": 24,
+  "col4": {
+   "tag": "ARTICLE",
+   "cls": "legal-document",
+   "w": 342
+  },
+  "tocLinks": [
+   {
+    "text": "01 Ruang Lingkup",
+    "href": "#ruang-lingkup",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "02 Informasi yang Kami Kumpulkan",
+    "href": "#informasi-yang-kami-kumpulkan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "03 Dasar dan Tujuan Pemrosesan",
+    "href": "#dasar-dan-tujuan-pemrosesan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "04 Retensi Data",
+    "href": "#retensi-data",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "05 Hak Anda sebagai Subjek Data",
+    "href": "#hak-anda-sebagai-subjek-data",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "06 Cookie dan Analitik",
+    "href": "#cookie-dan-analitik",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "07 Perubahan Kebijakan",
+    "href": "#perubahan-kebijakan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "08 Hubungi Kami",
+    "href": "#hubungi-kami",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   }
+  ],
+  "sectionTitles": [
+   "Ruang Lingkup",
+   "Informasi yang Kami Kumpulkan",
+   "Dasar dan Tujuan Pemrosesan",
+   "Retensi Data",
+   "Hak Anda sebagai Subjek Data",
+   "Cookie dan Analitik",
+   "Perubahan Kebijakan",
+   "Hubungi Kami"
+  ],
+  "sectionNumColor": "rgb(122, 102, 8)",
+  "sectionHeading": {
+   "x": 24,
+   "y": 1113,
+   "w": 342,
+   "h": 33,
+   "font": "26px",
+   "lh": "32.5px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "sectionBody": {
+   "x": 24,
+   "y": 1165,
+   "w": 342,
+   "h": 30,
+   "font": "17px",
+   "lh": "29.75px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "sectionGaps": [
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   48
+  ],
+  "hairline": "1px rgb(228, 225, 216)",
+  "contactBand": {
+   "x": 0,
+   "y": 2737,
+   "w": 390,
+   "h": 151,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgb(250, 248, 243)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactInner": {
+   "x": 24,
+   "y": 2737,
+   "w": 342,
+   "h": 95,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "1px rgb(228, 225, 216)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactText": {
+   "x": 24,
+   "y": 2778,
+   "w": 342,
+   "h": 54,
+   "font": "17px",
+   "lh": "27.2px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactLink": {
+   "textDecoration": "none rgb(15, 23, 42)",
+   "color": "rgb(15, 23, 42)"
+  },
+  "headings": [
+   "H1:Kebijakan Privasi",
+   "H2:Ruang Lingkup",
+   "H2:Informasi yang Kami Kumpulkan",
+   "H2:Dasar dan Tujuan Pemrosesan",
+   "H2:Retensi Data",
+   "H2:Hak Anda sebagai Subjek Data",
+   "H2:Cookie dan Analitik",
+   "H2:Perubahan Kebijakan",
+   "H2:Hubungi Kami",
+   "H2:Layanan",
+   "H2:Perusahaan",
+   "H2:Wawasan",
+   "H2:Kontak"
+  ],
+  "navLabel": "ok",
+  "footerTop": 2888,
+  "consoleErrors": []
+ },
+ "768": {
+  "vw": 768,
+  "scrollW": 768,
+  "docH": 4065,
+  "container": {
+   "x": 0,
+   "y": 225,
+   "w": 768,
+   "h": 177,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(250, 248, 243)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(250, 248, 243)",
+   "borderBottom": "0px rgb(250, 248, 243)"
+  },
+  "sections": [
+   "legal-header@137",
+   "legal-content@474",
+   "legal-toc@562",
+   "legal-document@1010",
+   "legal-contact@2643"
+  ],
+  "h1": {
+   "x": 24,
+   "y": 225,
+   "w": 720,
+   "h": 43,
+   "font": "40px",
+   "lh": "43.2px",
+   "ls": "-0.8px",
+   "color": "rgb(250, 248, 243)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(250, 248, 243)",
+   "borderBottom": "0px rgb(250, 248, 243)"
+  },
+  "h1Lines": 1,
+  "date": {
+   "x": 24,
+   "y": 284,
+   "w": 720,
+   "h": 18,
+   "font": "13px",
+   "lh": "18.2px",
+   "ls": "0.52px",
+   "color": "rgb(163, 176, 194)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(163, 176, 194)",
+   "borderBottom": "0px rgb(163, 176, 194)"
+  },
+  "summary": {
+   "x": 24,
+   "y": 322,
+   "w": 720,
+   "h": 31,
+   "font": "20px",
+   "lh": "31px",
+   "ls": "normal",
+   "color": "rgb(232, 230, 223)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(232, 230, 223)",
+   "borderBottom": "0px rgb(232, 230, 223)"
+  },
+  "summaryLines": 1,
+  "headerRule": {
+   "x": 24,
+   "y": 401,
+   "w": 720,
+   "h": 1,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(128, 128, 128)",
+   "bg": "rgb(232, 230, 223)",
+   "borderTop": "0px rgb(128, 128, 128)",
+   "borderBottom": "0px rgb(128, 128, 128)"
+  },
+  "grid": {
+   "x": 24,
+   "y": 562,
+   "w": 720,
+   "h": 1968,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "toc": {
+   "x": 24,
+   "y": 562,
+   "w": 720,
+   "h": 400,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "doc": {
+   "x": 24,
+   "y": 1010,
+   "w": 720,
+   "h": 1520,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "docStart": 24,
+  "tocStart": 24,
+  "col4": {
+   "tag": "ARTICLE",
+   "cls": "legal-document",
+   "w": 720
+  },
+  "tocLinks": [
+   {
+    "text": "01 Ruang Lingkup",
+    "href": "#ruang-lingkup",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "02 Informasi yang Kami Kumpulkan",
+    "href": "#informasi-yang-kami-kumpulkan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "03 Dasar dan Tujuan Pemrosesan",
+    "href": "#dasar-dan-tujuan-pemrosesan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "04 Retensi Data",
+    "href": "#retensi-data",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "05 Hak Anda sebagai Subjek Data",
+    "href": "#hak-anda-sebagai-subjek-data",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "06 Cookie dan Analitik",
+    "href": "#cookie-dan-analitik",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "07 Perubahan Kebijakan",
+    "href": "#perubahan-kebijakan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "08 Hubungi Kami",
+    "href": "#hubungi-kami",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   }
+  ],
+  "sectionTitles": [
+   "Ruang Lingkup",
+   "Informasi yang Kami Kumpulkan",
+   "Dasar dan Tujuan Pemrosesan",
+   "Retensi Data",
+   "Hak Anda sebagai Subjek Data",
+   "Cookie dan Analitik",
+   "Perubahan Kebijakan",
+   "Hubungi Kami"
+  ],
+  "sectionNumColor": "rgb(122, 102, 8)",
+  "sectionHeading": {
+   "x": 24,
+   "y": 1076,
+   "w": 720,
+   "h": 33,
+   "font": "26px",
+   "lh": "32.5px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "sectionBody": {
+   "x": 24,
+   "y": 1128,
+   "w": 720,
+   "h": 30,
+   "font": "17px",
+   "lh": "29.75px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "sectionGaps": [
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   48
+  ],
+  "hairline": "1px rgb(228, 225, 216)",
+  "contactBand": {
+   "x": 0,
+   "y": 2643,
+   "w": 768,
+   "h": 156,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgb(250, 248, 243)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactInner": {
+   "x": 24,
+   "y": 2643,
+   "w": 720,
+   "h": 68,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "1px rgb(228, 225, 216)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactText": {
+   "x": 24,
+   "y": 2684,
+   "w": 654,
+   "h": 27,
+   "font": "17px",
+   "lh": "27.2px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactLink": {
+   "textDecoration": "none rgb(15, 23, 42)",
+   "color": "rgb(15, 23, 42)"
+  },
+  "headings": [
+   "H1:Kebijakan Privasi",
+   "H2:Ruang Lingkup",
+   "H2:Informasi yang Kami Kumpulkan",
+   "H2:Dasar dan Tujuan Pemrosesan",
+   "H2:Retensi Data",
+   "H2:Hak Anda sebagai Subjek Data",
+   "H2:Cookie dan Analitik",
+   "H2:Perubahan Kebijakan",
+   "H2:Hubungi Kami",
+   "H2:Layanan",
+   "H2:Perusahaan",
+   "H2:Wawasan",
+   "H2:Kontak"
+  ],
+  "navLabel": "ok",
+  "footerTop": 2799,
+  "consoleErrors": []
+ },
+ "1024": {
+  "vw": 1024,
+  "scrollW": 1024,
+  "docH": 3643,
+  "container": {
+   "x": 0,
+   "y": 176,
+   "w": 1024,
+   "h": 186,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(250, 248, 243)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(250, 248, 243)",
+   "borderBottom": "0px rgb(250, 248, 243)"
+  },
+  "sections": [
+   "legal-header@88",
+   "legal-content@434",
+   "legal-toc@522",
+   "legal-document@970",
+   "legal-contact@2602"
+  ],
+  "h1": {
+   "x": 24,
+   "y": 176,
+   "w": 976,
+   "h": 52,
+   "font": "48px",
+   "lh": "51.84px",
+   "ls": "-0.96px",
+   "color": "rgb(250, 248, 243)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(250, 248, 243)",
+   "borderBottom": "0px rgb(250, 248, 243)"
+  },
+  "h1Lines": 1,
+  "date": {
+   "x": 24,
+   "y": 244,
+   "w": 976,
+   "h": 18,
+   "font": "13px",
+   "lh": "18.2px",
+   "ls": "0.52px",
+   "color": "rgb(163, 176, 194)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(163, 176, 194)",
+   "borderBottom": "0px rgb(163, 176, 194)"
+  },
+  "summary": {
+   "x": 24,
+   "y": 282,
+   "w": 769,
+   "h": 31,
+   "font": "20px",
+   "lh": "31px",
+   "ls": "normal",
+   "color": "rgb(232, 230, 223)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(232, 230, 223)",
+   "borderBottom": "0px rgb(232, 230, 223)"
+  },
+  "summaryLines": 1,
+  "headerRule": {
+   "x": 24,
+   "y": 361,
+   "w": 976,
+   "h": 1,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(128, 128, 128)",
+   "bg": "rgb(232, 230, 223)",
+   "borderTop": "0px rgb(128, 128, 128)",
+   "borderBottom": "0px rgb(128, 128, 128)"
+  },
+  "grid": {
+   "x": 24,
+   "y": 522,
+   "w": 976,
+   "h": 1968,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "toc": {
+   "x": 24,
+   "y": 522,
+   "w": 976,
+   "h": 400,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "doc": {
+   "x": 24,
+   "y": 970,
+   "w": 976,
+   "h": 1520,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "docStart": 24,
+  "tocStart": 24,
+  "col4": {
+   "tag": "ARTICLE",
+   "cls": "legal-document",
+   "w": 976
+  },
+  "tocLinks": [
+   {
+    "text": "01 Ruang Lingkup",
+    "href": "#ruang-lingkup",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "02 Informasi yang Kami Kumpulkan",
+    "href": "#informasi-yang-kami-kumpulkan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "03 Dasar dan Tujuan Pemrosesan",
+    "href": "#dasar-dan-tujuan-pemrosesan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "04 Retensi Data",
+    "href": "#retensi-data",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "05 Hak Anda sebagai Subjek Data",
+    "href": "#hak-anda-sebagai-subjek-data",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "06 Cookie dan Analitik",
+    "href": "#cookie-dan-analitik",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "07 Perubahan Kebijakan",
+    "href": "#perubahan-kebijakan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "08 Hubungi Kami",
+    "href": "#hubungi-kami",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   }
+  ],
+  "sectionTitles": [
+   "Ruang Lingkup",
+   "Informasi yang Kami Kumpulkan",
+   "Dasar dan Tujuan Pemrosesan",
+   "Retensi Data",
+   "Hak Anda sebagai Subjek Data",
+   "Cookie dan Analitik",
+   "Perubahan Kebijakan",
+   "Hubungi Kami"
+  ],
+  "sectionNumColor": "rgb(122, 102, 8)",
+  "sectionHeading": {
+   "x": 24,
+   "y": 1036,
+   "w": 976,
+   "h": 33,
+   "font": "26px",
+   "lh": "32.5px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "sectionBody": {
+   "x": 24,
+   "y": 1088,
+   "w": 741,
+   "h": 30,
+   "font": "17px",
+   "lh": "29.75px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "sectionGaps": [
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   48
+  ],
+  "hairline": "1px rgb(228, 225, 216)",
+  "contactBand": {
+   "x": 0,
+   "y": 2602,
+   "w": 1024,
+   "h": 156,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgb(250, 248, 243)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactInner": {
+   "x": 24,
+   "y": 2602,
+   "w": 976,
+   "h": 68,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "1px rgb(228, 225, 216)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactText": {
+   "x": 24,
+   "y": 2643,
+   "w": 654,
+   "h": 27,
+   "font": "17px",
+   "lh": "27.2px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactLink": {
+   "textDecoration": "none rgb(15, 23, 42)",
+   "color": "rgb(15, 23, 42)"
+  },
+  "headings": [
+   "H1:Kebijakan Privasi",
+   "H2:Ruang Lingkup",
+   "H2:Informasi yang Kami Kumpulkan",
+   "H2:Dasar dan Tujuan Pemrosesan",
+   "H2:Retensi Data",
+   "H2:Hak Anda sebagai Subjek Data",
+   "H2:Cookie dan Analitik",
+   "H2:Perubahan Kebijakan",
+   "H2:Hubungi Kami",
+   "H2:Layanan",
+   "H2:Perusahaan",
+   "H2:Wawasan",
+   "H2:Kontak"
+  ],
+  "navLabel": "ok",
+  "footerTop": 2758,
+  "consoleErrors": []
+ },
+ "1440": {
+  "vw": 1440,
+  "scrollW": 1440,
+  "docH": 2948,
+  "container": {
+   "x": 80,
+   "y": 176,
+   "w": 1280,
+   "h": 203,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(250, 248, 243)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(250, 248, 243)",
+   "borderBottom": "0px rgb(250, 248, 243)"
+  },
+  "sections": [
+   "legal-header@88",
+   "legal-content@451",
+   "legal-toc@539",
+   "legal-document@539",
+   "legal-contact@2172"
+  ],
+  "h1": {
+   "x": 128,
+   "y": 176,
+   "w": 1184,
+   "h": 69,
+   "font": "64px",
+   "lh": "69.12px",
+   "ls": "-1.28px",
+   "color": "rgb(250, 248, 243)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(250, 248, 243)",
+   "borderBottom": "0px rgb(250, 248, 243)"
+  },
+  "h1Lines": 1,
+  "date": {
+   "x": 128,
+   "y": 261,
+   "w": 1184,
+   "h": 18,
+   "font": "13px",
+   "lh": "18.2px",
+   "ls": "0.52px",
+   "color": "rgb(163, 176, 194)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(163, 176, 194)",
+   "borderBottom": "0px rgb(163, 176, 194)"
+  },
+  "summary": {
+   "x": 128,
+   "y": 299,
+   "w": 769,
+   "h": 31,
+   "font": "20px",
+   "lh": "31px",
+   "ls": "normal",
+   "color": "rgb(232, 230, 223)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(232, 230, 223)",
+   "borderBottom": "0px rgb(232, 230, 223)"
+  },
+  "summaryLines": 1,
+  "headerRule": {
+   "x": 128,
+   "y": 378,
+   "w": 1184,
+   "h": 1,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(128, 128, 128)",
+   "bg": "rgb(232, 230, 223)",
+   "borderTop": "0px rgb(128, 128, 128)",
+   "borderBottom": "0px rgb(128, 128, 128)"
+  },
+  "grid": {
+   "x": 128,
+   "y": 539,
+   "w": 1184,
+   "h": 1520,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "toc": {
+   "x": 128,
+   "y": 539,
+   "w": 272,
+   "h": 400,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "doc": {
+   "x": 533,
+   "y": 539,
+   "w": 779,
+   "h": 1520,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "docStart": 533,
+  "tocStart": 128,
+  "col4": {
+   "tag": "ARTICLE",
+   "cls": "legal-document",
+   "w": 779
+  },
+  "tocLinks": [
+   {
+    "text": "01 Ruang Lingkup",
+    "href": "#ruang-lingkup",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "02 Informasi yang Kami Kumpulkan",
+    "href": "#informasi-yang-kami-kumpulkan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "03 Dasar dan Tujuan Pemrosesan",
+    "href": "#dasar-dan-tujuan-pemrosesan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "04 Retensi Data",
+    "href": "#retensi-data",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "05 Hak Anda sebagai Subjek Data",
+    "href": "#hak-anda-sebagai-subjek-data",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "06 Cookie dan Analitik",
+    "href": "#cookie-dan-analitik",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "07 Perubahan Kebijakan",
+    "href": "#perubahan-kebijakan",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   },
+   {
+    "text": "08 Hubungi Kami",
+    "href": "#hubungi-kami",
+    "target": true,
+    "numColor": "rgb(122, 102, 8)",
+    "titleColor": "rgb(15, 23, 42)"
+   }
+  ],
+  "sectionTitles": [
+   "Ruang Lingkup",
+   "Informasi yang Kami Kumpulkan",
+   "Dasar dan Tujuan Pemrosesan",
+   "Retensi Data",
+   "Hak Anda sebagai Subjek Data",
+   "Cookie dan Analitik",
+   "Perubahan Kebijakan",
+   "Hubungi Kami"
+  ],
+  "sectionNumColor": "rgb(122, 102, 8)",
+  "sectionHeading": {
+   "x": 533,
+   "y": 605,
+   "w": 779,
+   "h": 33,
+   "font": "26px",
+   "lh": "32.5px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "sectionBody": {
+   "x": 533,
+   "y": 658,
+   "w": 741,
+   "h": 30,
+   "font": "17px",
+   "lh": "29.75px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "sectionGaps": [
+   48,
+   48,
+   48,
+   48,
+   48,
+   48,
+   48
+  ],
+  "hairline": "1px rgb(228, 225, 216)",
+  "contactBand": {
+   "x": 0,
+   "y": 2172,
+   "w": 1440,
+   "h": 156,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgb(250, 248, 243)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactInner": {
+   "x": 128,
+   "y": 2172,
+   "w": 1184,
+   "h": 68,
+   "font": "16px",
+   "lh": "normal",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "1px rgb(228, 225, 216)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactText": {
+   "x": 128,
+   "y": 2213,
+   "w": 654,
+   "h": 27,
+   "font": "17px",
+   "lh": "27.2px",
+   "ls": "normal",
+   "color": "rgb(15, 23, 42)",
+   "bg": "rgba(0, 0, 0, 0)",
+   "borderTop": "0px rgb(15, 23, 42)",
+   "borderBottom": "0px rgb(15, 23, 42)"
+  },
+  "contactLink": {
+   "textDecoration": "none rgb(15, 23, 42)",
+   "color": "rgb(15, 23, 42)"
+  },
+  "headings": [
+   "H1:Kebijakan Privasi",
+   "H2:Ruang Lingkup",
+   "H2:Informasi yang Kami Kumpulkan",
+   "H2:Dasar dan Tujuan Pemrosesan",
+   "H2:Retensi Data",
+   "H2:Hak Anda sebagai Subjek Data",
+   "H2:Cookie dan Analitik",
+   "H2:Perubahan Kebijakan",
+   "H2:Hubungi Kami",
+   "H2:Layanan",
+   "H2:Perusahaan",
+   "H2:Wawasan",
+   "H2:Kontak"
+  ],
+  "navLabel": "ok",
+  "footerTop": 2328,
+  "consoleErrors": []
+ }
+}

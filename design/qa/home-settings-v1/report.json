@@ -1,0 +1,962 @@
+{
+    "capturedAt": "2026-12-09T03:14:42.806Z",
+    "base": "http://127.0.0.1:8123",
+    "states": {
+        "off": {
+            "390": {
+                "documentHeight": 9857,
+                "documentWidth": 390,
+                "overflow": false,
+                "hero": {
+                    "top": 64,
+                    "left": 0,
+                    "width": 390,
+                    "height": 1057
+                },
+                "grid": {
+                    "top": 128,
+                    "left": 20,
+                    "width": 350,
+                    "height": 929
+                },
+                "text": {
+                    "top": 128,
+                    "left": 20,
+                    "width": 350,
+                    "height": 459
+                },
+                "image": {
+                    "top": 619,
+                    "left": 20,
+                    "width": 350,
+                    "height": 438
+                },
+                "gridChildren": 2,
+                "columns": 0,
+                "metrics": [],
+                "banks": 0,
+                "bankNames": [],
+                "metricsBox": null,
+                "partnerBorderTop": null
+            },
+            "1024": {
+                "documentHeight": 11894,
+                "documentWidth": 1024,
+                "overflow": false,
+                "hero": {
+                    "top": 88,
+                    "left": 0,
+                    "width": 1024,
+                    "height": 626
+                },
+                "grid": {
+                    "top": 176,
+                    "left": 24,
+                    "width": 976,
+                    "height": 474
+                },
+                "text": {
+                    "top": 176,
+                    "left": 24,
+                    "width": 549,
+                    "height": 442
+                },
+                "image": {
+                    "top": 177,
+                    "left": 621,
+                    "width": 379,
+                    "height": 473
+                },
+                "gridChildren": 2,
+                "columns": 0,
+                "metrics": [],
+                "banks": 0,
+                "bankNames": [],
+                "metricsBox": null,
+                "partnerBorderTop": null
+            },
+            "1440": {
+                "documentHeight": 6813,
+                "documentWidth": 1440,
+                "overflow": false,
+                "hero": {
+                    "top": 88,
+                    "left": 0,
+                    "width": 1440,
+                    "height": 734
+                },
+                "grid": {
+                    "top": 176,
+                    "left": 128,
+                    "width": 1184,
+                    "height": 582
+                },
+                "text": {
+                    "top": 176,
+                    "left": 128,
+                    "width": 671,
+                    "height": 473
+                },
+                "image": {
+                    "top": 176,
+                    "left": 847,
+                    "width": 465,
+                    "height": 582
+                },
+                "gridChildren": 2,
+                "columns": 0,
+                "metrics": [],
+                "banks": 0,
+                "bankNames": [],
+                "metricsBox": null,
+                "partnerBorderTop": null
+            },
+            "enabled": []
+        },
+        "one": {
+            "390": {
+                "documentHeight": 9944,
+                "documentWidth": 390,
+                "overflow": false,
+                "hero": {
+                    "top": 64,
+                    "left": 0,
+                    "width": 390,
+                    "height": 1143
+                },
+                "grid": {
+                    "top": 128,
+                    "left": 20,
+                    "width": 350,
+                    "height": 1015
+                },
+                "text": {
+                    "top": 128,
+                    "left": 20,
+                    "width": 350,
+                    "height": 546
+                },
+                "image": {
+                    "top": 706,
+                    "left": 20,
+                    "width": 350,
+                    "height": 438
+                },
+                "gridChildren": 2,
+                "columns": 1,
+                "metrics": [
+                    {
+                        "value": "15+",
+                        "label": "Bank & Institusi Mitra",
+                        "lines": 1
+                    }
+                ],
+                "banks": 0,
+                "bankNames": [],
+                "metricsBox": {
+                    "top": 623,
+                    "left": 20,
+                    "width": 350,
+                    "height": 50
+                },
+                "partnerBorderTop": null
+            },
+            "1024": {
+                "documentHeight": 12011,
+                "documentWidth": 1024,
+                "overflow": false,
+                "hero": {
+                    "top": 88,
+                    "left": 0,
+                    "width": 1024,
+                    "height": 743
+                },
+                "grid": {
+                    "top": 176,
+                    "left": 24,
+                    "width": 976,
+                    "height": 591
+                },
+                "text": {
+                    "top": 176,
+                    "left": 24,
+                    "width": 549,
+                    "height": 559
+                },
+                "image": {
+                    "top": 294,
+                    "left": 621,
+                    "width": 379,
+                    "height": 473
+                },
+                "gridChildren": 2,
+                "columns": 1,
+                "metrics": [
+                    {
+                        "value": "15+",
+                        "label": "Bank & Institusi Mitra",
+                        "lines": 1
+                    }
+                ],
+                "banks": 0,
+                "bankNames": [],
+                "metricsBox": {
+                    "top": 662,
+                    "left": 24,
+                    "width": 549,
+                    "height": 73
+                },
+                "partnerBorderTop": null
+            },
+            "1440": {
+                "documentHeight": 6853,
+                "documentWidth": 1440,
+                "overflow": false,
+                "hero": {
+                    "top": 88,
+                    "left": 0,
+                    "width": 1440,
+                    "height": 774
+                },
+                "grid": {
+                    "top": 176,
+                    "left": 128,
+                    "width": 1184,
+                    "height": 622
+                },
+                "text": {
+                    "top": 176,
+                    "left": 128,
+                    "width": 671,
+                    "height": 590
+                },
+                "image": {
+                    "top": 216,
+                    "left": 847,
+                    "width": 465,
+                    "height": 582
+                },
+                "gridChildren": 2,
+                "columns": 1,
+                "metrics": [
+                    {
+                        "value": "15+",
+                        "label": "Bank & Institusi Mitra",
+                        "lines": 1
+                    }
+                ],
+                "banks": 0,
+                "bankNames": [],
+                "metricsBox": {
+                    "top": 693,
+                    "left": 128,
+                    "width": 671,
+                    "height": 73
+                },
+                "partnerBorderTop": null
+            },
+            "enabled": [
+                "bank_institutions"
+            ]
+        },
+        "two": {
+            "390": {
+                "documentHeight": 9956,
+                "documentWidth": 390,
+                "overflow": false,
+                "hero": {
+                    "top": 64,
+                    "left": 0,
+                    "width": 390,
+                    "height": 1155
+                },
+                "grid": {
+                    "top": 128,
+                    "left": 20,
+                    "width": 350,
+                    "height": 1027
+                },
+                "text": {
+                    "top": 128,
+                    "left": 20,
+                    "width": 350,
+                    "height": 558
+                },
+                "image": {
+                    "top": 718,
+                    "left": 20,
+                    "width": 350,
+                    "height": 438
+                },
+                "gridChildren": 2,
+                "columns": 2,
+                "metrics": [
+                    {
+                        "value": "Rp 2T+",
+                        "label": "Total Pembiayaan Terstruktur",
+                        "lines": 2
+                    },
+                    {
+                        "value": "92%",
+                        "label": "Tingkat Persetujuan Pengajuan",
+                        "lines": 2
+                    }
+                ],
+                "banks": 0,
+                "bankNames": [],
+                "metricsBox": {
+                    "top": 623,
+                    "left": 20,
+                    "width": 350,
+                    "height": 63
+                },
+                "partnerBorderTop": null
+            },
+            "1024": {
+                "documentHeight": 12129,
+                "documentWidth": 1024,
+                "overflow": false,
+                "hero": {
+                    "top": 88,
+                    "left": 0,
+                    "width": 1024,
+                    "height": 861
+                },
+                "grid": {
+                    "top": 176,
+                    "left": 24,
+                    "width": 976,
+                    "height": 709
+                },
+                "text": {
+                    "top": 176,
+                    "left": 24,
+                    "width": 549,
+                    "height": 677
+                },
+                "image": {
+                    "top": 411,
+                    "left": 621,
+                    "width": 379,
+                    "height": 473
+                },
+                "gridChildren": 2,
+                "columns": 1,
+                "metrics": [
+                    {
+                        "value": "Rp 2T+",
+                        "label": "Total Pembiayaan Terstruktur",
+                        "lines": 1
+                    },
+                    {
+                        "value": "92%",
+                        "label": "Tingkat Persetujuan Pengajuan",
+                        "lines": 1
+                    }
+                ],
+                "banks": 0,
+                "bankNames": [],
+                "metricsBox": {
+                    "top": 662,
+                    "left": 24,
+                    "width": 549,
+                    "height": 191
+                },
+                "partnerBorderTop": null
+            },
+            "1440": {
+                "documentHeight": 6873,
+                "documentWidth": 1440,
+                "overflow": false,
+                "hero": {
+                    "top": 88,
+                    "left": 0,
+                    "width": 1440,
+                    "height": 794
+                },
+                "grid": {
+                    "top": 176,
+                    "left": 128,
+                    "width": 1184,
+                    "height": 642
+                },
+                "text": {
+                    "top": 176,
+                    "left": 128,
+                    "width": 671,
+                    "height": 610
+                },
+                "image": {
+                    "top": 236,
+                    "left": 847,
+                    "width": 465,
+                    "height": 582
+                },
+                "gridChildren": 2,
+                "columns": 2,
+                "metrics": [
+                    {
+                        "value": "Rp 2T+",
+                        "label": "Total Pembiayaan Terstruktur",
+                        "lines": 1
+                    },
+                    {
+                        "value": "92%",
+                        "label": "Tingkat Persetujuan Pengajuan",
+                        "lines": 1
+                    }
+                ],
+                "banks": 0,
+                "bankNames": [],
+                "metricsBox": {
+                    "top": 693,
+                    "left": 128,
+                    "width": 671,
+                    "height": 93
+                },
+                "partnerBorderTop": null
+            },
+            "enabled": [
+                "structured_financing",
+                "approval_rate"
+            ]
+        },
+        "three": {
+            "390": {
+                "documentHeight": 9968,
+                "documentWidth": 390,
+                "overflow": false,
+                "hero": {
+                    "top": 64,
+                    "left": 0,
+                    "width": 390,
+                    "height": 1168
+                },
+                "grid": {
+                    "top": 128,
+                    "left": 20,
+                    "width": 350,
+                    "height": 1040
+                },
+                "text": {
+                    "top": 128,
+                    "left": 20,
+                    "width": 350,
+                    "height": 570
+                },
+                "image": {
+                    "top": 730,
+                    "left": 20,
+                    "width": 350,
+                    "height": 438
+                },
+                "gridChildren": 2,
+                "columns": 3,
+                "metrics": [
+                    {
+                        "value": "Rp 2T+",
+                        "label": "Total Pembiayaan Terstruktur",
+                        "lines": 2
+                    },
+                    {
+                        "value": "15+",
+                        "label": "Bank & Institusi Mitra",
+                        "lines": 2
+                    },
+                    {
+                        "value": "92%",
+                        "label": "Tingkat Persetujuan Pengajuan",
+                        "lines": 3
+                    }
+                ],
+                "banks": 0,
+                "bankNames": [],
+                "metricsBox": {
+                    "top": 623,
+                    "left": 20,
+                    "width": 350,
+                    "height": 75
+                },
+                "partnerBorderTop": null
+            },
+            "1024": {
+                "documentHeight": 12247,
+                "documentWidth": 1024,
+                "overflow": false,
+                "hero": {
+                    "top": 88,
+                    "left": 0,
+                    "width": 1024,
+                    "height": 978
+                },
+                "grid": {
+                    "top": 176,
+                    "left": 24,
+                    "width": 976,
+                    "height": 826
+                },
+                "text": {
+                    "top": 176,
+                    "left": 24,
+                    "width": 549,
+                    "height": 794
+                },
+                "image": {
+                    "top": 529,
+                    "left": 621,
+                    "width": 379,
+                    "height": 473
+                },
+                "gridChildren": 2,
+                "columns": 1,
+                "metrics": [
+                    {
+                        "value": "Rp 2T+",
+                        "label": "Total Pembiayaan Terstruktur",
+                        "lines": 1
+                    },
+                    {
+                        "value": "15+",
+                        "label": "Bank & Institusi Mitra",
+                        "lines": 1
+                    },
+                    {
+                        "value": "92%",
+                        "label": "Tingkat Persetujuan Pengajuan",
+                        "lines": 1
+                    }
+                ],
+                "banks": 0,
+                "bankNames": [],
+                "metricsBox": {
+                    "top": 662,
+                    "left": 24,
+                    "width": 549,
+                    "height": 308
+                },
+                "partnerBorderTop": null
+            },
+            "1440": {
+                "documentHeight": 6890,
+                "documentWidth": 1440,
+                "overflow": false,
+                "hero": {
+                    "top": 88,
+                    "left": 0,
+                    "width": 1440,
+                    "height": 811
+                },
+                "grid": {
+                    "top": 176,
+                    "left": 128,
+                    "width": 1184,
+                    "height": 659
+                },
+                "text": {
+                    "top": 176,
+                    "left": 128,
+                    "width": 671,
+                    "height": 627
+                },
+                "image": {
+                    "top": 253,
+                    "left": 847,
+                    "width": 465,
+                    "height": 582
+                },
+                "gridChildren": 2,
+                "columns": 3,
+                "metrics": [
+                    {
+                        "value": "Rp 2T+",
+                        "label": "Total Pembiayaan Terstruktur",
+                        "lines": 2
+                    },
+                    {
+                        "value": "15+",
+                        "label": "Bank & Institusi Mitra",
+                        "lines": 2
+                    },
+                    {
+                        "value": "92%",
+                        "label": "Tingkat Persetujuan Pengajuan",
+                        "lines": 2
+                    }
+                ],
+                "banks": 0,
+                "bankNames": [],
+                "metricsBox": {
+                    "top": 693,
+                    "left": 128,
+                    "width": 671,
+                    "height": 110
+                },
+                "partnerBorderTop": null
+            },
+            "enabled": [
+                "structured_financing",
+                "bank_institutions",
+                "approval_rate"
+            ]
+        },
+        "partners": {
+            "390": {
+                "documentHeight": 9993,
+                "documentWidth": 390,
+                "overflow": false,
+                "hero": {
+                    "top": 64,
+                    "left": 0,
+                    "width": 390,
+                    "height": 1192
+                },
+                "grid": {
+                    "top": 128,
+                    "left": 20,
+                    "width": 350,
+                    "height": 1064
+                },
+                "text": {
+                    "top": 128,
+                    "left": 20,
+                    "width": 350,
+                    "height": 459
+                },
+                "image": {
+                    "top": 619,
+                    "left": 20,
+                    "width": 350,
+                    "height": 438
+                },
+                "gridChildren": 3,
+                "columns": 0,
+                "metrics": [],
+                "banks": 5,
+                "bankNames": [
+                    "Bank Nusantara",
+                    "Bank Cakrawala",
+                    "Bank Samudra",
+                    "Bank Mitra Niaga",
+                    "Bank Andalan"
+                ],
+                "metricsBox": null,
+                "partnerBorderTop": null
+            },
+            "1024": {
+                "documentHeight": 12006,
+                "documentWidth": 1024,
+                "overflow": false,
+                "hero": {
+                    "top": 88,
+                    "left": 0,
+                    "width": 1024,
+                    "height": 738
+                },
+                "grid": {
+                    "top": 176,
+                    "left": 24,
+                    "width": 976,
+                    "height": 586
+                },
+                "text": {
+                    "top": 176,
+                    "left": 24,
+                    "width": 549,
+                    "height": 442
+                },
+                "image": {
+                    "top": 289,
+                    "left": 621,
+                    "width": 379,
+                    "height": 473
+                },
+                "gridChildren": 3,
+                "columns": 0,
+                "metrics": [],
+                "banks": 5,
+                "bankNames": [
+                    "Bank Nusantara",
+                    "Bank Cakrawala",
+                    "Bank Samudra",
+                    "Bank Mitra Niaga",
+                    "Bank Andalan"
+                ],
+                "metricsBox": null,
+                "partnerBorderTop": null
+            },
+            "1440": {
+                "documentHeight": 6815,
+                "documentWidth": 1440,
+                "overflow": false,
+                "hero": {
+                    "top": 88,
+                    "left": 0,
+                    "width": 1440,
+                    "height": 736
+                },
+                "grid": {
+                    "top": 176,
+                    "left": 128,
+                    "width": 1184,
+                    "height": 584
+                },
+                "text": {
+                    "top": 176,
+                    "left": 128,
+                    "width": 671,
+                    "height": 473
+                },
+                "image": {
+                    "top": 178,
+                    "left": 847,
+                    "width": 465,
+                    "height": 582
+                },
+                "gridChildren": 3,
+                "columns": 0,
+                "metrics": [],
+                "banks": 5,
+                "bankNames": [
+                    "Bank Nusantara",
+                    "Bank Cakrawala",
+                    "Bank Samudra",
+                    "Bank Mitra Niaga",
+                    "Bank Andalan"
+                ],
+                "metricsBox": null,
+                "partnerBorderTop": null
+            },
+            "enabled": [
+                "partners"
+            ]
+        },
+        "all": {
+            "390": {
+                "documentHeight": 10104,
+                "documentWidth": 390,
+                "overflow": false,
+                "hero": {
+                    "top": 64,
+                    "left": 0,
+                    "width": 390,
+                    "height": 1303
+                },
+                "grid": {
+                    "top": 128,
+                    "left": 20,
+                    "width": 350,
+                    "height": 1175
+                },
+                "text": {
+                    "top": 128,
+                    "left": 20,
+                    "width": 350,
+                    "height": 570
+                },
+                "image": {
+                    "top": 730,
+                    "left": 20,
+                    "width": 350,
+                    "height": 438
+                },
+                "gridChildren": 3,
+                "columns": 3,
+                "metrics": [
+                    {
+                        "value": "Rp 2T+",
+                        "label": "Total Pembiayaan Terstruktur",
+                        "lines": 2
+                    },
+                    {
+                        "value": "15+",
+                        "label": "Bank & Institusi Mitra",
+                        "lines": 2
+                    },
+                    {
+                        "value": "92%",
+                        "label": "Tingkat Persetujuan Pengajuan",
+                        "lines": 3
+                    }
+                ],
+                "banks": 5,
+                "bankNames": [
+                    "Bank Nusantara",
+                    "Bank Cakrawala",
+                    "Bank Samudra",
+                    "Bank Mitra Niaga",
+                    "Bank Andalan"
+                ],
+                "metricsBox": {
+                    "top": 623,
+                    "left": 20,
+                    "width": 350,
+                    "height": 75
+                },
+                "partnerBorderTop": null
+            },
+            "1024": {
+                "documentHeight": 12359,
+                "documentWidth": 1024,
+                "overflow": false,
+                "hero": {
+                    "top": 88,
+                    "left": 0,
+                    "width": 1024,
+                    "height": 1090
+                },
+                "grid": {
+                    "top": 176,
+                    "left": 24,
+                    "width": 976,
+                    "height": 938
+                },
+                "text": {
+                    "top": 176,
+                    "left": 24,
+                    "width": 549,
+                    "height": 794
+                },
+                "image": {
+                    "top": 641,
+                    "left": 621,
+                    "width": 379,
+                    "height": 473
+                },
+                "gridChildren": 3,
+                "columns": 1,
+                "metrics": [
+                    {
+                        "value": "Rp 2T+",
+                        "label": "Total Pembiayaan Terstruktur",
+                        "lines": 1
+                    },
+                    {
+                        "value": "15+",
+                        "label": "Bank & Institusi Mitra",
+                        "lines": 1
+                    },
+                    {
+                        "value": "92%",
+                        "label": "Tingkat Persetujuan Pengajuan",
+                        "lines": 1
+                    }
+                ],
+                "banks": 5,
+                "bankNames": [
+                    "Bank Nusantara",
+                    "Bank Cakrawala",
+                    "Bank Samudra",
+                    "Bank Mitra Niaga",
+                    "Bank Andalan"
+                ],
+                "metricsBox": {
+                    "top": 662,
+                    "left": 24,
+                    "width": 549,
+                    "height": 308
+                },
+                "partnerBorderTop": null
+            },
+            "1440": {
+                "documentHeight": 6969,
+                "documentWidth": 1440,
+                "overflow": false,
+                "hero": {
+                    "top": 88,
+                    "left": 0,
+                    "width": 1440,
+                    "height": 889
+                },
+                "grid": {
+                    "top": 176,
+                    "left": 128,
+                    "width": 1184,
+                    "height": 737
+                },
+                "text": {
+                    "top": 176,
+                    "left": 128,
+                    "width": 671,
+                    "height": 627
+                },
+                "image": {
+                    "top": 332,
+                    "left": 847,
+                    "width": 465,
+                    "height": 582
+                },
+                "gridChildren": 3,
+                "columns": 3,
+                "metrics": [
+                    {
+                        "value": "Rp 2T+",
+                        "label": "Total Pembiayaan Terstruktur",
+                        "lines": 2
+                    },
+                    {
+                        "value": "15+",
+                        "label": "Bank & Institusi Mitra",
+                        "lines": 2
+                    },
+                    {
+                        "value": "92%",
+                        "label": "Tingkat Persetujuan Pengajuan",
+                        "lines": 2
+                    }
+                ],
+                "banks": 5,
+                "bankNames": [
+                    "Bank Nusantara",
+                    "Bank Cakrawala",
+                    "Bank Samudra",
+                    "Bank Mitra Niaga",
+                    "Bank Andalan"
+                ],
+                "metricsBox": {
+                    "top": 693,
+                    "left": 128,
+                    "width": 671,
+                    "height": 110
+                },
+                "partnerBorderTop": null
+            },
+            "enabled": [
+                "structured_financing",
+                "bank_institutions",
+                "approval_rate",
+                "partners"
+            ]
+        }
+    },
+    "admin": {
+        "switches": 4,
+        "checkedByDefault": 0,
+        "legendText": "Metrik hero",
+        "saveLabel": "Simpan Pengaturan",
+        "overflow390": false,
+        "checkedWhenAll": 4
+    },
+    "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-zJDqs4Y/PeuCTALkUf+77Q==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-mtfkMMbYKruhwzIk1quUhA==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-yPPpGzsy/WgBUkqFUUKTzQ==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-49ri4r3JjonHOXbjE286vw==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-polg/N6AXbdmp8Wa27t4yw==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-6tBGGKnjjU1i1KTvqX6+rw==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-A1t38uvDVEDE19KFzEMJLQ==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-fMhdV1wuq05kD23y1W0P7w==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-RKKWrREsH3AjuLXAigLZgw==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-GEKcZh+3/cYbH+vfEh2A0g==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-bv7+MFLuDB3vR+YASiAJ8Q==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-qkqJ5P6nYHC1YA4EhK1/Xg==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-3MQUjZwB4Z+CcL3adrwtdg==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-mDEAZRRcE8oTPUoxJedyWA==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-k5STVURw2FLILmD+sU36KQ==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-HigI43KErTz3Nnr+MKBpnA==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-SxnOc1+Bm+9EOiu6Rj3QNA==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-u2zIK+J+fbUSdwF+JBx9Tw==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-8PtbpTmcabv4bjP2SO123Q==' 'unsafe-eval' https://chall",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-An7Ix0M1J8SE7Zh7xqtf0A==' 'unsafe-eval' https://chall"
+    ],
+    "restoredToDefault": true
+}

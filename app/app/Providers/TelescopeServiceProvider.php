@@ -15,6 +15,12 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
      */
     public function register(): void
     {
+        // Telescope is a local/staging tool. In any other environment it stays
+        // completely disabled: no dashboard route, no watchers, no writes.
+        if (! $this->app->environment(['local', 'staging'])) {
+            config(['telescope.enabled' => false]);
+        }
+
         // Telescope::night();
 
         $this->hideSensitiveRequestDetails();
@@ -58,9 +64,12 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
     protected function gate(): void
     {
         Gate::define('viewTelescope', function (User $user) {
-            return in_array($user->email, [
-                //
-            ]);
+            $allowed = array_filter(array_map(
+                'trim',
+                explode(',', (string) config('telescope.allowed_emails', '')),
+            ));
+
+            return in_array($user->email, $allowed, true);
         });
     }
 }

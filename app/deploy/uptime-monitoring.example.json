@@ -1,0 +1,71 @@
+{
+    "_comment": "Reference monitor set for the production host. Substitute the real domain and paste into Better Stack, UptimeRobot, or any checker that accepts JSON import. All checks are unauthenticated GETs; none depend on the admin panel.",
+    "monitors": [
+        {
+            "name": "Quananta — health",
+            "url": "https://quananta.com/up",
+            "method": "GET",
+            "headers": {
+                "Accept": "application/json"
+            },
+            "expected_status": 200,
+            "expected_body_contains": "\"status\":\"up\"",
+            "interval_seconds": 60,
+            "timeout_seconds": 10,
+            "confirm_failures": 2,
+            "alert": "email+oncall",
+            "note": "Fails when the app cannot reach PostgreSQL. This is the primary alert."
+        },
+        {
+            "name": "Quananta — homepage (ID)",
+            "url": "https://quananta.com/",
+            "method": "GET",
+            "expected_status": 200,
+            "expected_body_contains": "<html",
+            "interval_seconds": 300,
+            "timeout_seconds": 15,
+            "confirm_failures": 2,
+            "alert": "email",
+            "note": "Catches a broken deploy or a bad cache that /up would not see."
+        },
+        {
+            "name": "Quananta — homepage (EN)",
+            "url": "https://quananta.com/en",
+            "method": "GET",
+            "expected_status": 200,
+            "expected_body_contains": "<html",
+            "interval_seconds": 300,
+            "timeout_seconds": 15,
+            "confirm_failures": 2,
+            "alert": "email",
+            "note": "The EN locale group is registered separately; a routing regression can hit only one."
+        },
+        {
+            "name": "Quananta — contact form",
+            "url": "https://quananta.com/contact",
+            "method": "GET",
+            "expected_status": 200,
+            "expected_body_contains": "id=\"contact-form\"",
+            "interval_seconds": 300,
+            "timeout_seconds": 15,
+            "confirm_failures": 2,
+            "alert": "email",
+            "note": "Checks the page renders. Do not POST from a monitor: it would create fake leads and spend the 3-per-10-minute throttle."
+        },
+        {
+            "name": "Quananta — TLS certificate",
+            "url": "https://quananta.com/",
+            "type": "tls_expiry",
+            "warn_days": 21,
+            "critical_days": 7,
+            "interval_seconds": 86400,
+            "alert": "email",
+            "note": "If Cloudflare terminates TLS, its own certificate monitoring already covers this."
+        }
+    ],
+    "not_monitored": [
+        "/admin — auth is required and a 302 is the healthy answer; monitor /up instead.",
+        "POST /contact — creating leads on a schedule is data pollution.",
+        "/sitemap.xml, /robots.txt — static enough that a 200 page monitor already covers routing."
+    ]
+}

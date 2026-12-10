@@ -1,7 +1,7 @@
 # 90_SYNTHESIS.md — Quananta Brandbook
 **Master Brand Identity Document** — untuk briefing desain, copy, strategi, dan kolaborasi eksternal.
 
-> **Generated**: 2026-12-04 | **Session**: Brand Discovery (7 modul) | **Status**: DRAFT v1.0 — *ready for stakeholder review*
+> **Generated**: 2026-12-04 | **Updated**: 2026-12-05 | **Session**: Brand Discovery (7 modul) | **Status**: DRAFT v1.1 — *ready for stakeholder review*
 
 ---
 
@@ -34,10 +34,15 @@
 - Mitigasi risiko kerja sama lintas batas/bisnis
 
 ### Competitive Landscape
+
+**Definisi Tipe Kompetitor:**
+- **Direct**: Kompetitor yang **langsung bersaing** dengan model bisnis Anda (misal: firm konsultasi keuangan yang sama — menawarkan restructuring, due diligence, financial planning). Mereka bersaing untuk kebutuhan yang sama dari pasar yang sama.
+- **Indirect**: Kompetitor yang **tidak bersaing secara langsung** (misal: bank besar, accounting firm, platform fintech lain). Mereka mungkin memiliki solusi yang sama, tetapi tidak secara eksplisit bersaing untuk mandate Anda.
+
 | Tipe | Contoh | Posisi Quananta |
 |------|--------|-----------------|
-| **Langsuk** | Boutique advisory, corporate finance firms, investment banks, Big-4 advisory | **Trusted Partner** bukan *Transaction Broker* — fee berbasis outcome/accountability |
-| **Pengganti** | Internal CFO, bank RM, fintech lending, peer networks | **Independence** + cross-border capability + holistic *growth architecture* |
+| **Direct** | Boutique advisory, corporate finance firms, investment banks, Big-4 advisory | **Trusted Partner** bukan *Transaction Broker* — fee berbasis outcome/accountability |
+| **Indirect** | Internal CFO, bank RM, fintech lending, peer networks | **Independence** + cross-border capability + holistic *growth architecture* |
 
 ### Unique Value Proposition
 > **"Untuk perusahaan menengah ke atas yang mengejar pertumbuhan berkelanjutan, Quananta adalah *Company Growth Architect* yang merancang arsitektur keuangan terintegrasi — pembiayaan, risiko, & struktur modal — karena kami mengukur sukses dari *outcome klien*, bukan volume transaksi."**
@@ -53,10 +58,10 @@
 ## 3. AUDIENCE & BUYING ROLES
 
 ### Primary Personas
-> **Dideferasikan** — akan diisi saat Phase 2 butuh copy & messaging spesifik per persona.
+> **Deferred** — akan diisi saat Phase 2 butuh copy & messaging spesifik per persona.
 
 ### Jobs-to-be-Done
-> **Dideferasikan** — akan diekstrak saat butuh landing page copy / case study framework.
+> **Deferred** — akan diekstrak saat butuh landing page copy / case study framework.
 
 ### Buying Roles
 | Role | Peran | Catatan |
@@ -234,7 +239,25 @@ Kata kerja brand: **merancang, menata, menjembatani, mengawal.**
 
 ---
 
-## 9. OPEN ITEMS & NEXT STEPS
+## 9. LOGO SPECIFICATIONS
+
+### Logo Files (brand-identity/logo/)
+| File | Color | Use Case |
+|------|-------|----------|
+| `logo-primary.svg` | `#0F172A` (Deep Navy) | Primary logo for light backgrounds |
+| `logo-white.svg` | `#FFFFFF` (White) | White logo for dark/accent backgrounds |
+| `logo-gold.svg` | `#D4A843` (Gold) | Gold variant for special occasions |
+
+### Logo Usage Rules
+- **Primary**: Always use `logo-primary.svg` on white or light backgrounds
+- **Inverted**: Use `logo-white.svg` on dark sections, hero banners, or when background is `#0F172A` or darker
+- **Accent**: Gold variant is decorative; not for primary logo use
+- **Clear Space**: Minimum 1x logo height padding on all sides
+- **Minimum Size**: 44px height for web, 50mm for print
+
+---
+
+## 10. OPEN ITEMS & NEXT STEPS
 
 | Item | Status | Owner | Deadline |
 |------|--------|-------|----------|
@@ -253,8 +276,6 @@ Kata kerja brand: **merancang, menata, menjembatani, mengawal.**
 5. **Wireframes** low-fi → high-fi → prototype
 6. **Motion spec** untuk animate skill
 
----
-
 ## 10. APPENDIX: SOURCE MODULES
 
 | Modul | File | Tanggal |
@@ -266,7 +287,56 @@ Kata kerja brand: **merancang, menata, menjembatani, mengawal.**
 | 5. Voice | `module-5-voice.md` | 2026-12-04 |
 | 6. Narrative | `module-6-narrative.md` | 2026-12-04 |
 | 7. Founder Tension | `module-7-founder-tension.md` | 2026-12-04 |
+| 8. Logo Assets | `logo/logo-primary.svg`, `logo/logo-white.svg`, `logo/logo-gold.svg` | 2026-12-05 |
 
 ---
 
-*End of 90_SYNTHESIS.md v1.0 — DRAFT untuk review stakeholder*
+## 11. DESIGN TOKENS (Phase 1.5 Implementation)
+
+### Colors (Tailwind v4 `@theme` format)
+```css
+@theme {
+  --color-primary: #0F172A;
+  --color-primary-foreground: #FFFFFF;
+  --color-accent: #D4A843;
+  --color-emerald: #059669;
+  --color-slate-50: #F8FAFC;
+  --color-slate-100: #F1F5F9;
+  --color-slate-200: #E2E8F0;
+  --color-slate-800: #1E293B;
+  --color-slate-900: #020617;
+}
+```
+
+### Typography Scale
+| Size | Line Height | Font (Heading) | Font (Body) |
+|------|-------------|----------------|-------------|
+| `text-xs` | 1.25 | 12px / 16px | 12px / 16px |
+| `text-sm` | 1.25 | 14px / 20px | 14px / 20px |
+| `text-base` | 1.5 | 16px / 24px | 16px / 24px |
+| `text-lg` | 1.4 | 18px / 28px | 18px / 28px |
+| `text-xl` | 1.3 | 20px / 32px | 20px / 32px |
+| `text-2xl` | 1.3 | 24px / 36px | 24px / 36px |
+| `text-3xl` | 1.2 | 32px / 40px | 32px / 40px |
+| `text-4xl` | 1.2 | 40px / 48px | 40px / 48px |
+| `text-5xl` | 1.2 | 48px / 56px | 48px / 56px |
+
+### Spacing Scale (8pt system)
+```css
+@theme {
+  --spacing-1: 0.5rem;   /* 8px */
+  --spacing-2: 1rem;     /* 16px */
+  --spacing-3: 1.5rem;   /* 24px */
+  --spacing-4: 2rem;     /* 32px */
+  --spacing-5: 2.5rem;   /* 40px */
+  --spacing-6: 3rem;     /* 48px */
+  --spacing-8: 4rem;     /* 64px */
+  --spacing-10: 5rem;    /* 80px */
+  --spacing-12: 6rem;    /* 96px */
+  --spacing-16: 8rem;    /* 128px */
+}
+```
+
+---
+
+*End of 90_SYNTHESIS.md v1.1 — Updated with logo specs & design tokens for Phase 1.5*

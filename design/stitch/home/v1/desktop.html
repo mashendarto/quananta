@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<!--
+  Sumber: ekspor Stitch, prompt home-v1 blok A (desktop 1440, 7 section).
+  Dibersihkan: tag style pembuka yang rusak (atribut data-stitch-css-vh tidak
+  tertutup) dibuang bersama salinan CSS pertama yang tersimpan di dalamnya —
+  salinan itu duplikat 99,7% dan tidak pernah diterapkan browser. Atribut
+  data-stitch-original-src pada gambar dibuang. Markup dan CSS yang berlaku
+  tidak diubah selain penambahan komentar penanda.
+  Status: v1. Lihat ./score-a.md dan ../PORTING-NOTES.md.
+-->
+<html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quananta — Konsultansi Pembiayaan Proyek &amp; Penasihat Keuangan Korporasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Merriweather:wght@400;700&amp;display=swap" rel="stylesheet"><style>
+    :root {
+      --color-ink: #0F172A;
+      --color-ink-soft: #1A2542;
+      --color-paper: #FFFFFF;
+      --color-ivory: #FAF8F3;
+      --color-ivory-deep: #F3F0E8;
+      --color-line: #E4E1D8;
+      --color-line-strong: #CFCBBD;
+      --color-muted: #5B6472;
+      --color-gold: #D4A843;
+      --color-gold-text: #7A6608;
+      --color-footer-text: #E8E6DF;
+      --color-footer-muted: #A3B0C2;
+      --color-footer-line: #24324D;
+
+      --font-serif: 'Merriweather', Georgia, serif;
+      --font-sans: 'Figtree', system-ui, -apple-system, sans-serif;
+
+      --radius: 2px;
+      --shadow-dropdown: 0 12px 32px rgba(15, 23, 42, 0.10);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-paper);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page-shell {
+      min-height: 1024px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-gold-text);
+      outline-offset: 2px;
+    }
+
+    .hero-section :focus-visible,
+    .cta-band :focus-visible,
+    .site-footer :focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 100;
+      background-color: var(--color-ink);
+      color: var(--color-ivory);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    /* Approved Site Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 88px;
+      background-color: var(--color-ivory);
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      height: 100%;
+    }
+
+    .wordmark {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      color: var(--color-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 100%;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .nav-link,
+    .nav-trigger {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 1.2;
+      color: var(--color-ink);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-trigger:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--color-gold);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 6px;
+    }
+
+    .nav-link[aria-current="page"] {
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--color-gold);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+
+    .nav-chevron {
+      width: 10px;
+      height: 10px;
+      opacity: 0.55;
+      flex-shrink: 0;
+      transition: transform 150ms ease, opacity 150ms ease;
+    }
+
+    .nav-trigger[aria-expanded="true"] .nav-chevron {
+      transform: rotate(180deg);
+      opacity: 0.85;
+    }
+
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 320px;
+      background-color: var(--color-ivory);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-dropdown);
+      padding: 12px 0;
+      z-index: 60;
+    }
+
+    .nav-dropdown[hidden] {
+      display: none;
+    }
+
+    .nav-dropdown-link {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      padding: 0 20px;
+      border-left: 2px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--color-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-dropdown-link--lead {
+      font-weight: 600;
+    }
+
+    .nav-dropdown-link:hover {
+      background-color: var(--color-ivory-deep);
+      border-left-color: var(--color-gold);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1;
+      color: var(--color-muted);
+      white-space: nowrap;
+    }
+
+    .lang-link {
+      text-decoration: none;
+      color: var(--color-muted);
+      font-weight: 400;
+      padding: 4px 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .lang-link--active {
+      color: var(--color-ink);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--color-gold);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 5px;
+    }
+
+    .lang-link:not(.lang-link--active):hover {
+      color: var(--color-ink);
+      text-decoration: underline;
+      text-decoration-color: var(--color-gold);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 24px;
+      background-color: var(--color-line);
+      flex-shrink: 0;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 24px;
+      background-color: var(--color-ink);
+      color: var(--color-ivory);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1;
+      text-decoration: none;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      transition: background-color 150ms ease;
+    }
+
+    .cta-button:hover {
+      background-color: var(--color-ink-soft);
+    }
+
+    /* Shared Layout & Typography */
+    main {
+      flex: 1 0 auto;
+    }
+
+    .section-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .section-paper {
+      background-color: var(--color-paper);
+      padding: 120px 0;
+    }
+
+    .section-ivory {
+      background-color: var(--color-ivory);
+      padding: 120px 0;
+    }
+
+    .section-header {
+      text-align: left;
+    }
+
+    .section-h2 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 38px;
+      line-height: 1.15;
+      color: var(--color-ink);
+    }
+
+    .section-sub {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--color-muted);
+      max-width: 60ch;
+    }
+
+    .inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1;
+      color: var(--color-ink);
+      text-decoration: underline;
+      text-decoration-color: var(--color-ink);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .inline-link-arrow {
+      display: inline-block;
+      transition: transform 150ms ease;
+    }
+
+    .inline-link:hover .inline-link-arrow {
+      transform: translateX(2px);
+    }
+
+    .inline-link:hover {
+      text-decoration-color: var(--color-gold);
+    }
+
+    /* SECTION 1 — Hero */
+    .hero-section {
+      background-color: var(--color-ink);
+      color: var(--color-ivory);
+      padding: 88px 0 64px;
+      min-height: 780px;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 48px;
+      align-items: end;
+    }
+
+    .hero-left {
+      grid-column: span 7;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-eyebrow {
+      margin: 0 0 20px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--color-gold);
+    }
+
+    .hero-h1 {
+      margin: 0 0 24px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 64px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--color-ivory);
+    }
+
+    .hero-h1 strong {
+      font-weight: 700;
+    }
+
+    .hero-sub {
+      margin: 0 0 36px;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--color-footer-text);
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 28px;
+      background-color: var(--color-gold);
+      color: var(--color-ink);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1;
+      text-decoration: none;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      transition: background-color 150ms ease;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--color-ivory);
+    }
+
+    .btn-outline-ivory {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 0 28px;
+      background-color: transparent;
+      color: var(--color-ivory);
+      border: 1px solid var(--color-line-strong);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1;
+      text-decoration: none;
+      border-radius: var(--radius);
+      white-space: nowrap;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-outline-ivory:hover {
+      border-color: var(--color-gold);
+      color: var(--color-gold);
+    }
+
+    .hero-metrics {
+      width: 100%;
+      margin-top: 44px;
+      padding-bottom: 36px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hero-metric-item {
+      padding: 0 32px;
+      border-left: 1px solid var(--color-footer-line);
+    }
+
+    .hero-metric-item:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .hero-metric-item:last-child {
+      padding-right: 0;
+    }
+
+    .hero-metric-value {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 48px;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-ivory);
+    }
+
+    .hero-metric-label {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-footer-muted);
+    }
+
+    .hero-partners {
+      width: 100%;
+      padding-top: 28px;
+      border-top: 1px solid var(--color-footer-line);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-partners-label {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-footer-muted);
+    }
+
+    .hero-partners-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .hero-partners-name {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--color-footer-text);
+      white-space: nowrap;
+    }
+
+    .hero-right {
+      grid-column: span 5;
+      align-self: end;
+    }
+
+    .hero-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    /* SECTION 2 — Methodology */
+    .methodology-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .methodology-left {
+      grid-column: span 4;
+      position: sticky;
+      top: 120px;
+    }
+
+    .methodology-right {
+      grid-column: span 8;
+    }
+
+    .methodology-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .methodology-row {
+      border-top: 1px solid var(--color-line);
+      padding: 24px 0;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    .methodology-num {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-gold-text);
+    }
+
+    .methodology-h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--color-ink);
+    }
+
+    .methodology-desc {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--color-muted);
+      max-width: 68ch;
+    }
+
+    /* SECTION 3 — Services */
+    .services-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .service-item {
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .service-item:nth-child(odd) {
+      border-right: 1px solid var(--color-line);
+      padding-left: 0;
+    }
+
+    .service-item:nth-child(even) {
+      padding-right: 0;
+    }
+
+    .service-item:nth-child(n+3) {
+      border-top: 1px solid var(--color-line);
+    }
+
+    .service-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--color-ink);
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .service-h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--color-ink);
+    }
+
+    .service-desc {
+      margin: 0 0 16px;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--color-muted);
+      max-width: 56ch;
+    }
+
+    /* SECTION 4 — Case Studies */
+    .case-featured {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .case-featured-media {
+      grid-column: span 7;
+    }
+
+    .case-featured-body {
+      grid-column: span 5;
+    }
+
+    .case-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .case-client {
+      margin: 0 0 12px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-gold-text);
+    }
+
+    .case-h3-featured {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 1.25;
+      color: var(--color-ink);
+    }
+
+    .case-summary {
+      margin: 0 0 20px;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--color-muted);
+    }
+
+    .case-secondary-grid {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 48px;
+    }
+
+    .case-card-media {
+      margin-bottom: 24px;
+    }
+
+    .case-h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--color-ink);
+    }
+
+    /* SECTION 5 — Team */
+    .team-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+
+    .team-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: var(--color-ivory-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transition: background-color 150ms ease;
+    }
+
+    .team-member:hover .team-frame {
+      background-color: var(--color-line);
+    }
+
+    .team-initials {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 40px;
+      line-height: 1;
+      color: var(--color-line-strong);
+      user-select: none;
+    }
+
+    .team-name {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 1.35;
+      color: var(--color-ink);
+    }
+
+    .team-role {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--color-muted);
+    }
+
+    /* SECTION 6 — Insights */
+    .insights-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .insight-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .insight-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 0;
+      margin-bottom: 24px;
+    }
+
+    .insight-h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--color-ink);
+    }
+
+    .insight-summary {
+      margin: 0 0 16px;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--color-muted);
+    }
+
+    /* SECTION 7 — CTA Band */
+    .cta-band {
+      background-color: var(--color-ink);
+      color: var(--color-ivory);
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .cta-band-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cta-band-h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 44px;
+      line-height: 1.15;
+      color: var(--color-ivory);
+    }
+
+    .cta-band-sub {
+      margin: 0 0 32px;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--color-footer-text);
+      max-width: 60ch;
+    }
+
+    /* Approved Site Footer */
+    .site-footer {
+      background-color: var(--color-ink);
+      color: var(--color-footer-text);
+      padding: 80px 0 32px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .footer-brand-rule {
+      width: 40px;
+      height: 2px;
+      background-color: var(--color-gold);
+      margin-bottom: 20px;
+    }
+
+    .footer-wordmark {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      color: var(--color-ivory);
+      text-decoration: none;
+      margin-bottom: 16px;
+    }
+
+    .footer-tagline {
+      margin: 0 0 16px;
+      max-width: 30ch;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--color-footer-text);
+    }
+
+    .footer-location {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--color-footer-muted);
+    }
+
+    .footer-heading {
+      margin: 0 0 20px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 1.4;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--color-footer-muted);
+    }
+
+    .footer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-link {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 2.2;
+      color: var(--color-footer-text);
+      text-decoration: none;
+    }
+
+    .footer-link--lead {
+      font-weight: 600;
+    }
+
+    .footer-link:hover {
+      color: var(--color-gold);
+      text-decoration: underline;
+      text-decoration-color: var(--color-gold);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .footer-text-item {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 2.2;
+      color: var(--color-footer-text);
+    }
+
+    .footer-legal {
+      margin-top: 64px;
+      padding-top: 24px;
+      padding-bottom: 24px;
+      border-top: 1px solid var(--color-footer-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--color-footer-muted);
+    }
+
+    .footer-legal-copy {
+      margin: 0;
+    }
+
+    .footer-legal-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-legal-link {
+      color: var(--color-footer-muted);
+      text-decoration: none;
+    }
+
+    .footer-legal-link:hover {
+      color: var(--color-gold);
+      text-decoration: underline;
+      text-decoration-color: var(--color-gold);
+      text-underline-offset: 4px;
+    }
+
+    .footer-legal-lang-active {
+      color: var(--color-footer-text);
+      font-weight: 600;
+    }
+
+    @media (max-width: 1024px) {
+      .header-inner,
+      .section-container,
+      .footer-inner {
+        padding: 0 24px;
+      }
+
+      .header-left {
+        gap: 28px;
+      }
+
+      .primary-nav {
+        gap: 20px;
+      }
+
+      .hero-grid,
+      .methodology-grid,
+      .case-featured {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-left,
+      .hero-right,
+      .methodology-left,
+      .methodology-right,
+      .case-featured-media,
+      .case-featured-body {
+        grid-column: 1 / -1;
+      }
+
+      .methodology-left {
+        position: static;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .insights-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .site-header {
+        height: auto;
+        padding: 16px 0;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .header-left {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .primary-nav {
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .hero-h1 {
+        font-size: 40px;
+      }
+
+      .hero-metrics {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .hero-metric-item {
+        border-left: 0;
+        border-top: 1px solid var(--color-footer-line);
+        padding: 20px 0 0;
+      }
+
+      .hero-metric-item:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .services-grid,
+      .case-secondary-grid,
+      .team-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-item:nth-child(odd) {
+        border-right: 0;
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .service-item:nth-child(even) {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .service-item:nth-child(n+2) {
+        border-top: 1px solid var(--color-line);
+      }
+
+      .footer-legal {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <a class="skip-link" href="#main">Langsung ke konten utama</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="header-left">
+          <a href="/" class="wordmark">Quananta</a>
+
+          <nav class="primary-nav" aria-label="Navigasi utama">
+            <div class="nav-item">
+              <a href="/" class="nav-link" aria-current="page">Beranda</a>
+            </div>
+
+            <div class="nav-item">
+              <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="menu-layanan">
+                <span>Layanan</span>
+                <svg class="nav-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                  <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+              <div id="menu-layanan" class="nav-dropdown" hidden>
+                <a href="/services" class="nav-dropdown-link nav-dropdown-link--lead">Semua Layanan</a>
+                <a href="/services" class="nav-dropdown-link">Structured Project Financing</a>
+                <a href="/services" class="nav-dropdown-link">Bank Relationship Management</a>
+                <a href="/services" class="nav-dropdown-link">Credit Portfolio Advisory</a>
+                <a href="/services" class="nav-dropdown-link">Bank Instruments &amp; Guarantees</a>
+                <a href="/services" class="nav-dropdown-link">International Trade Transactions</a>
+                <a href="/services" class="nav-dropdown-link">Risk Advisory</a>
+              </div>
+            </div>
+
+            <div class="nav-item">
+              <a href="/case-studies" class="nav-link">Studi Kasus</a>
+            </div>
+
+            <div class="nav-item">
+              <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="menu-wawasan">
+                <span>Wawasan</span>
+                <svg class="nav-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                  <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+              <div id="menu-wawasan" class="nav-dropdown" hidden>
+                <a href="/blog" class="nav-dropdown-link nav-dropdown-link--lead">Semua Wawasan</a>
+                <a href="/blog" class="nav-dropdown-link">Blog</a>
+                <a href="/blog/rss.xml" class="nav-dropdown-link">RSS</a>
+              </div>
+            </div>
+
+            <div class="nav-item">
+              <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true" aria-controls="menu-tentang">
+                <span>Tentang</span>
+                <svg class="nav-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                  <path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </button>
+              <div id="menu-tentang" class="nav-dropdown" hidden>
+                <a href="/about" class="nav-dropdown-link">Tentang Kami</a>
+                <a href="/team" class="nav-dropdown-link">Tim</a>
+                <a href="/case-studies" class="nav-dropdown-link">Studi Kasus</a>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="header-right">
+          <div class="lang-switcher" aria-label="Pilihan bahasa">
+            <a href="/" class="lang-link lang-link--active" lang="id" hreflang="id" aria-current="true">ID</a>
+            <span aria-hidden="true">/</span>
+            <a href="/en" class="lang-link" lang="en" hreflang="en">EN</a>
+          </div>
+          <span class="header-divider" aria-hidden="true"></span>
+          <a href="/contact" class="cta-button">Hubungi Kami</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- SECTION 1: HERO -->
+      <section data-section="hero" class="hero-section">
+        <div class="section-container">
+          <div class="hero-grid">
+            <div class="hero-left">
+              <p class="hero-eyebrow">Konsultansi Pembiayaan Proyek</p>
+              <h1 class="hero-h1">Pembiayaan Proyek yang <strong>Terstruktur</strong>,<br>Tidak Hanya Produk Keuangan.</h1>
+              <p class="hero-sub">Quananta memetakan masalah finansial Anda menyeluruh sebelum menentukan skema pembiayaan — dari analisis kemampuan finansial hingga mitigasi risiko.</p>
+              <div class="hero-actions">
+                <a href="/contact" class="btn-gold">Konsultasi Proyek</a>
+                <a href="/case-studies" class="btn-outline-ivory">Lihat Studi Kasus</a>
+              </div>
+
+              <div class="hero-metrics">
+                <div class="hero-metric-item">
+                  <p class="hero-metric-value">Rp 2T+</p>
+                  <p class="hero-metric-label">Total Pembiayaan Terstruktur</p>
+                </div>
+                <div class="hero-metric-item">
+                  <p class="hero-metric-value">15+</p>
+                  <p class="hero-metric-label">Bank &amp; Institusi Mitra</p>
+                </div>
+                <div class="hero-metric-item">
+                  <p class="hero-metric-value">92%</p>
+                  <p class="hero-metric-label">Tingkat Persetujuan Pengajuan</p>
+                </div>
+              </div>
+
+              <div class="hero-partners">
+                <p class="hero-partners-label">Dipercaya oleh bank mitra strategis</p>
+                <ul class="hero-partners-list">
+                  <li class="hero-partners-name">Bank Nusantara</li>
+                  <li class="hero-partners-name">Bank Cakrawala</li>
+                  <li class="hero-partners-name">Bank Samudra</li>
+                  <li class="hero-partners-name">Bank Mitra Niaga</li>
+                  <li class="hero-partners-name">Bank Andalan</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1nZgaLKE6f0fktWReY4aE1-Jh8gS5Xbr3aX42mnPl7BcBfc9dG1hv7RlR9IE-7XxI-AEgR_w4tiJsFWxid-qf-fuSSGiASg-FAzz4eB1KRyfOk8zEBc6SgzCuRXheHNkY--x7nonOAMpQm_9JrS25PwwUE8ZXQFEtMij2ZfOjSlfda8w_A_v0COY-w7kimRK1Awrfzj3sBn6CxqKphiSq5pKU3xHirXjovG_yM20rQWM-VAnd3nXHKH9n-A" alt="Sosok eksekutif berdiri menghadap jendela kaca menara perkantoran Jakarta pada cahaya pagi" width="800" height="1000" fetchpriority="high" class="hero-image">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: METHODOLOGY -->
+      <section data-section="methodology" class="section-paper">
+        <div class="section-container">
+          <div class="methodology-grid">
+            <div class="methodology-left section-header">
+              <h2 class="section-h2">Metode Pembiayaan yang Terbukti</h2>
+              <p class="section-sub">Enam tahapan dari identifikasi masalah hingga struktur pembiayaan akhir.</p>
+            </div>
+
+            <div class="methodology-right">
+              <ol class="methodology-list">
+                <li class="methodology-row">
+                  <span class="methodology-num">01</span>
+                  <div>
+                    <h3 class="methodology-h3">Identifikasi Masalah</h3>
+                    <p class="methodology-desc">Memapping tantangan finansial dan kebutuhan pembiayaan proyek Anda.</p>
+                  </div>
+                </li>
+                <li class="methodology-row">
+                  <span class="methodology-num">02</span>
+                  <div>
+                    <h3 class="methodology-h3">Analisis Kemampuan Keuangan</h3>
+                    <p class="methodology-desc">Menilai kesehatan finansial dan kapasitas pembayaran Anda.</p>
+                  </div>
+                </li>
+                <li class="methodology-row">
+                  <span class="methodology-num">03</span>
+                  <div>
+                    <h3 class="methodology-h3">Evaluasi Hubungan Bank</h3>
+                    <p class="methodology-desc">Mempelajari portofolio kredit dan hubungan Anda dengan bank mitra.</p>
+                  </div>
+                </li>
+                <li class="methodology-row">
+                  <span class="methodology-num">04</span>
+                  <div>
+                    <h3 class="methodology-h3">Penetapan Instrumen Keuangan</h3>
+                    <p class="methodology-desc">Menentukan instrumen keuangan yang tepat untuk skenario Anda.</p>
+                  </div>
+                </li>
+                <li class="methodology-row">
+                  <span class="methodology-num">05</span>
+                  <div>
+                    <h3 class="methodology-h3">Pemilihan Institusi Keuangan</h3>
+                    <p class="methodology-desc">Memilih bank dan lembaga keuangan yang paling sesuai.</p>
+                  </div>
+                </li>
+                <li class="methodology-row">
+                  <span class="methodology-num">06</span>
+                  <div>
+                    <h3 class="methodology-h3">Mitigasi Risiko &amp; Struktur</h3>
+                    <p class="methodology-desc">Merancang skema dan model pembiayaan yang aman dan optimal.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: SERVICES -->
+      <section data-section="services" class="section-ivory">
+        <div class="section-container">
+          <div class="section-header">
+            <h2 class="section-h2">Layanan Kami</h2>
+            <p class="section-sub">Solusi keuangan komprehensif untuk pertumbuhan bisnis Anda.</p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-item">
+              <svg class="service-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="3" y="10" width="4" height="7" stroke="currentColor" stroke-width="1.5"></rect>
+                <rect x="8" y="6" width="4" height="11" stroke="currentColor" stroke-width="1.5"></rect>
+                <rect x="13" y="3" width="4" height="14" stroke="currentColor" stroke-width="1.5"></rect>
+              </svg>
+              <h3 class="service-h3">Pembiayaan Proyek Terstruktur</h3>
+              <p class="service-desc">Kombinasi utang, ekuitas, dan modal mezzanine untuk proyek berskala kompleks.</p>
+              <a href="/services" class="inline-link">Pelajari Lebih Lanjut <span class="inline-link-arrow" aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="service-item">
+              <svg class="service-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3 8L10 3L17 8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                <path d="M5 8V16M10 8V16M15 8V16M3 16H17" stroke="currentColor" stroke-width="1.5"></path>
+              </svg>
+              <h3 class="service-h3">Manajemen Relasi Bank</h3>
+              <p class="service-desc">Akses ke jaringan bank mitra dan lembaga pembiayaan pembangunan yang terkurasi.</p>
+              <a href="/services" class="inline-link">Pelajari Lebih Lanjut <span class="inline-link-arrow" aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="service-item">
+              <svg class="service-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="4" y="3" width="12" height="14" stroke="currentColor" stroke-width="1.5"></rect>
+                <path d="M7 7H13M7 10H13M7 13H10" stroke="currentColor" stroke-width="1.5"></path>
+              </svg>
+              <h3 class="service-h3">Advisory Portofolio Kredit</h3>
+              <p class="service-desc">Evaluasi portofolio, restrukturisasi, dan optimalisasi kapasitas kredit.</p>
+              <a href="/services" class="inline-link">Pelajari Lebih Lanjut <span class="inline-link-arrow" aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="service-item">
+              <svg class="service-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 2.5L16 5V10C16 13.8 13.4 16.8 10 17.8C6.6 16.8 4 13.8 4 10V5L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+              </svg>
+              <h3 class="service-h3">Instrumen Bank &amp; Penjaminan</h3>
+              <p class="service-desc">Fasilitasi LC, SBLC, dan bank garansi untuk mendukung transaksi bisnis.</p>
+              <a href="/services" class="inline-link">Pelajari Lebih Lanjut <span class="inline-link-arrow" aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="service-item">
+              <svg class="service-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"></circle>
+                <path d="M3 10H17M10 3C12 5 12 15 10 17M10 3C8 5 8 15 10 17" stroke="currentColor" stroke-width="1.5"></path>
+              </svg>
+              <h3 class="service-h3">Transaksi Perdagangan Internasional</h3>
+              <p class="service-desc">Struktur pembiayaan ekspor-impor dan mitigasi risiko perdagangan global.</p>
+              <a href="/services" class="inline-link">Pelajari Lebih Lanjut <span class="inline-link-arrow" aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="service-item">
+              <svg class="service-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3L17 16H3L10 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+                <path d="M10 8V11.5M10 14V14.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+              <h3 class="service-h3">Risk Advisory</h3>
+              <p class="service-desc">Identifikasi, penilaian, dan mitigasi risiko keuangan pada struktur pembiayaan dan operasional bisnis.</p>
+              <a href="/services" class="inline-link">Pelajari Lebih Lanjut <span class="inline-link-arrow" aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: CASE STUDIES -->
+      <section data-section="case-studies" class="section-paper">
+        <div class="section-container">
+          <div class="section-header">
+            <h2 class="section-h2">Hasil yang Terukur</h2>
+            <p class="section-sub">Hasil nyata yang kami capai untuk klien.</p>
+          </div>
+
+          <article class="case-featured">
+            <div class="case-featured-media">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAT03Si8c0BGxWBRHdRVvZNFDNDdl-qIgRTBAaC-6BQUzNebd-uf4N_FA6TtiNYb8H7qeElOtF_ihpWh-xtfroD4ZnewR3japy5PqkQjYzdo04tfQ5SHQ_msKPXXj_Rb1t80d5l8iA6ggnAZ3PfJJ99zITreJADTzb85agEImhJPh9Ic0R2X_CDgurM6s1qG3ARxvw0Ee5cm3LopRSLBp4R-Uolav41HG7kmOWlQ7lsES2inTypIU_dQS-TJxIEzL_nA" alt="Lantai fasilitas manufaktur industri modern dengan pencahayaan alami" width="900" height="600" loading="lazy" class="case-image">
+            </div>
+            <div class="case-featured-body">
+              <p class="case-client">Klien: PT Nusantara Manufaktur</p>
+              <h3 class="case-h3-featured">Restrukturisasi Utang Korporasi</h3>
+              <p class="case-summary">Menata ulang struktur utang korporasi manufaktur nasional untuk memperpanjang tenor dan menurunkan biaya modal.</p>
+              <a href="/case-studies/restrukturisasi-utang-korporasi" class="inline-link">Pelajari Lebih Lanjut <span class="inline-link-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <div class="case-secondary-grid">
+            <article>
+              <div class="case-card-media">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdBB-5I6EUAnj3vjmvg96E7iqxG2h7Z-17owST8rCd8fLlRhONAMgJLbOMbgbwSD2Lk_yoJ9a8tBiHHlFyiB0G12Dy3Ch9g3PamwLm8j3ZKn_-Tly4jAEEPnugBIy0v1nNRZi8C8Ea149N40WarRVz4WXM5_wOrfcWBOFQYgV9LyNTgBnQ6mRAxTW_5RUHAgfgO-8vyYaF31DZvrbgbYS9xebZFqcBg1wr_1gMtNZrvEiTbHGVisJfMDrYnz4" alt="Lorong gudang logistik industri dengan rak baja terstruktur" width="720" height="480" loading="lazy" class="case-image">
+              </div>
+              <p class="case-client">Klien: PT Nusantara Manufaktur</p>
+              <h3 class="case-h3">Pendanaan Ekspansi Pabrik</h3>
+              <p class="case-summary">Menyusun paket pembiayaan campuran untuk ekspansi kapasitas produksi dan modernisasi lini pabrik.</p>
+              <a href="/case-studies/pendanaan-ekspansi-pabrik" class="inline-link">Pelajari Lebih Lanjut <span class="inline-link-arrow" aria-hidden="true">→</span></a>
+            </article>
+
+            <article>
+              <div class="case-card-media">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAS7rwX25hVcWcHtkk6EOxRY_-m9zBGXnaVU-P_I83xvzA1Mmkvv9n3fMUuiXaPkOxCMh8dr78ColaFEUQHRrzy5mqzzN6_xmAXLyNvubJoL5SDckr_gW2xLW8AiXfhJGWQkmUvBnCI6Ha50CkjNDHJ_25MB97zmp4qyQjL-RO-s_mUqK1Pa7tek_OGhNsqmc8b6oqhByQurv06PJWa5I7Q_QFkoqYQfnST29hUYbgXot2id8BbJLLbG5HgmQ" alt="Detail fasad gedung perkantoran korporasi dengan garis arsitektural bersih" width="720" height="480" loading="lazy" class="case-image">
+              </div>
+              <p class="case-client">Klien: PT Nusantara Manufaktur</p>
+              <h3 class="case-h3">Optimasi Portofolio Kredit</h3>
+              <p class="case-summary">Mengevaluasi portofolio kredit dan merancang ulang kebijakan risiko untuk menekan rasio kredit bermasalah.</p>
+              <a href="/case-studies/optimasi-portofolio-kredit" class="inline-link">Pelajari Lebih Lanjut <span class="inline-link-arrow" aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: TEAM -->
+      <section data-section="team" class="section-ivory">
+        <div class="section-container">
+          <div class="section-header">
+            <h2 class="section-h2">Tim Ahli Keuangan</h2>
+            <p class="section-sub">Profesional dengan pengalaman luas di industri perbankan dan keuangan.</p>
+          </div>
+
+          <div class="team-grid">
+            <article class="team-member">
+              <div class="team-frame">
+                <!-- PLACEHOLDER: real team photo required -->
+                <span class="team-initials" aria-hidden="true">AR</span>
+              </div>
+              <h3 class="team-name">Aulia Rahayu</h3>
+              <p class="team-role">Chief Financing Officer</p>
+            </article>
+
+            <article class="team-member">
+              <div class="team-frame">
+                <!-- PLACEHOLDER: real team photo required -->
+                <span class="team-initials" aria-hidden="true">BS</span>
+              </div>
+              <h3 class="team-name">Budi Santoso</h3>
+              <p class="team-role">Managing Partner</p>
+            </article>
+
+            <article class="team-member">
+              <div class="team-frame">
+                <!-- PLACEHOLDER: real team photo required -->
+                <span class="team-initials" aria-hidden="true">CD</span>
+              </div>
+              <h3 class="team-name">Citra Dewi</h3>
+              <p class="team-role">Senior Credit Analyst</p>
+            </article>
+
+            <article class="team-member">
+              <div class="team-frame">
+                <!-- PLACEHOLDER: real team photo required -->
+                <span class="team-initials" aria-hidden="true">DL</span>
+              </div>
+              <h3 class="team-name">Dewi Lestari</h3>
+              <p class="team-role">Advisory Partner</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: INSIGHTS -->
+      <section data-section="insights" class="section-paper">
+        <div class="section-container">
+          <div class="section-header">
+            <h2 class="section-h2">Terbaru dari Blog</h2>
+            <p class="section-sub">Wawasan tentang pembiayaan terstruktur, perbankan, dan pertumbuhan bisnis.</p>
+          </div>
+
+          <div class="insights-grid">
+            <article class="insight-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVGk8zCy-NAenrJYdmdpbnhmin8MoQb349fOFwUzZw4o6Lfx798QeSZZJmGKkpGflXP20RFFmnvM1Oz4uuZ9XLrfBWwfQ1oG8lCy5WqbzqToWq-g6qmxUNS4-YgIs41UN4V9rwNBNOL6hc-9CHcqaPMUdjL-l1xPg-KLIwf-FOUuQFMPKASHUzI4nLgkJ7je4Bn8-2UUspwlgdR5YxWF3rXHDJiIz7PS1mQcp7f0e7J-13-MUJk-8sPjW4" alt="Arsitektur deretan kolom beton dan kaca dengan bayangan ritmis" width="640" height="360" loading="lazy" class="insight-image">
+              <h3 class="insight-h3">Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan</h3>
+              <p class="insight-summary">Bagaimana pergerakan suku bunga memengaruhi tenor, biaya, dan struktur pembiayaan proyek.</p>
+              <a href="/blog/membaca-siklus-suku-bunga" class="inline-link">Pelajari Lebih Lanjut <span class="inline-link-arrow" aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="insight-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV6IwlELNWgqMMQGihCOS-8k6uS7dmTLEJm5BOA4DqOmu__nazl2htZzvxFRSO3MwlWeeofJ0QQp9ZU4miVNq3uuTtWMSqNeeIH9h5sKCRvzSihyJOUN2KjLrQOA405rfF8QKtsy3_8bVJU0LRPIMaqZ15nmjbedESyY-E1bup1fvAZmmlttf1ep8CJMlOpNhHrSowamV-keeJmHdRfNnDeYUhYm5_BblMEY49XqdIbOWTJPK0WlXOTd82fIgs" alt="Ruang rapat korporasi yang tenang dengan meja kayu dan cahaya pagi" width="640" height="360" loading="lazy" class="insight-image">
+              <h3 class="insight-h3">Lima Pertanyaan Sebelum Mengajukan Kredit Investasi</h3>
+              <p class="insight-summary">Daftar periksa praktis agar pengajuan kredit investasi lolos analisis bank tanpa revisi berulang.</p>
+              <a href="/blog/lima-pertanyaan-kredit-investasi" class="inline-link">Pelajari Lebih Lanjut <span class="inline-link-arrow" aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="insight-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD6uSKQwqihQFA4bcbGZCKpcQ7fdfgVMC9VQx4tiYg7MSsfPN7Eg4-6lf3bZZpDEwCs4HDIHx_5XXOVPWYKwSbGMys7iD9NeJxG2gia1mWlJcNkKM93Ar2uIZc4SXvdbE7kKsKXzcjYkHI5VxGJMS9_ClKp4228UKSnXsTClo__fU4fPkmCZoJcobL-P-C-ft38N2iKlK4hO469Sk0ZN7VP4i67Jp09_Z5kLmWFcoI0oL3CtaVpSWO_xcwniPrWu7KlVF4" alt="Sudut pandang arsitektural dua menara kaca kawasan finansial" width="640" height="360" loading="lazy" class="insight-image">
+              <h3 class="insight-h3">Restrukturisasi Utang: Kapan dan Bagaimana Memulainya</h3>
+              <p class="insight-summary">Sinyal awal tekanan arus kas dan langkah restrukturisasi yang menjaga kepercayaan kreditur.</p>
+              <a href="/blog/restrukturisasi-utang-kapan-memulai" class="inline-link">Pelajari Lebih Lanjut <span class="inline-link-arrow" aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: CTA BAND -->
+      <section data-section="cta-band" class="cta-band">
+        <div class="section-container cta-band-inner">
+          <h2 class="cta-band-h2">Siap struktur pembiayaan proyek Anda?</h2>
+          <p class="cta-band-sub">Jadwalkan konsultasi gratis dengan tim ahli Quananta dan dapatkan skema pembiayaan yang sesuai untuk bisnis Anda.</p>
+          <a href="/contact" class="btn-gold">Konsultasi Gratis</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <div class="footer-brand-rule" aria-hidden="true"></div>
+            <a href="/" class="footer-wordmark">Quananta</a>
+            <p class="footer-tagline">Mitra konsultansi keuangan strategis untuk pertumbuhan bisnis Anda.</p>
+            <p class="footer-location">Jakarta, Indonesia</p>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Layanan</h2>
+            <ul class="footer-list">
+              <li><a href="/services" class="footer-link footer-link--lead">Semua Layanan</a></li>
+              <li><a href="/services" class="footer-link">Structured Project Financing</a></li>
+              <li><a href="/services" class="footer-link">Bank Relationship Management</a></li>
+              <li><a href="/services" class="footer-link">Credit Portfolio Advisory</a></li>
+              <li><a href="/services" class="footer-link">Bank Instruments &amp; Guarantees</a></li>
+              <li><a href="/services" class="footer-link">International Trade Transactions</a></li>
+              <li><a href="/services" class="footer-link">Risk Advisory</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Perusahaan</h2>
+            <ul class="footer-list">
+              <li><a href="/about" class="footer-link">Tentang Kami</a></li>
+              <li><a href="/team" class="footer-link">Tim</a></li>
+              <li><a href="/case-studies" class="footer-link">Studi Kasus</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Wawasan</h2>
+            <ul class="footer-list">
+              <li><a href="/blog" class="footer-link">Semua Wawasan</a></li>
+              <li><a href="/blog" class="footer-link">Blog</a></li>
+              <li><a href="/blog/rss.xml" class="footer-link">RSS</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="footer-heading">Kontak</h2>
+            <ul class="footer-list">
+              <li><a href="mailto:info@quananta.com" class="footer-link">info@quananta.com</a></li>
+              <li><a href="tel:+622112345678" class="footer-link">+62 21 1234 5678</a></li>
+              <li><span class="footer-text-item">Jakarta, Indonesia</span></li>
+              <li><a href="/contact" class="footer-link">Hubungi Kami</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-legal">
+          <p class="footer-legal-copy">© 2026 Quananta. Hak cipta dilindungi undang-undang.</p>
+          <div class="footer-legal-links">
+            <a href="/privacy" class="footer-legal-link">Kebijakan Privasi</a>
+            <span aria-hidden="true">·</span>
+            <a href="/terms" class="footer-legal-link">Syarat &amp; Ketentuan</a>
+            <span aria-hidden="true">·</span>
+            <span>
+              <a href="/" class="footer-legal-link footer-legal-lang-active" lang="id" hreflang="id" aria-current="true">ID</a>
+              <span aria-hidden="true"> / </span>
+              <a href="/en" class="footer-legal-link" lang="en" hreflang="en">EN</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var triggers = document.querySelectorAll('.nav-trigger');
+
+      function closeAll(except) {
+        triggers.forEach(function (btn) {
+          if (btn !== except) {
+            btn.setAttribute('aria-expanded', 'false');
+            var panelId = btn.getAttribute('aria-controls');
+            var panel = panelId ? document.getElementById(panelId) : null;
+            if (panel) panel.hidden = true;
+          }
+        });
+      }
+
+      triggers.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          closeAll(btn);
+          var next = !expanded;
+          btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+          var panelId = btn.getAttribute('aria-controls');
+          var panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) panel.hidden = !next;
+        });
+      });
+
+      document.addEventListener('click', function () {
+        closeAll(null);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAll(null);
+      });
+    })();
+  </script>
+
+
+</body></html>

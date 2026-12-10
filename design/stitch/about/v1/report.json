@@ -1,0 +1,4397 @@
+{
+ "url": "http://127.0.0.1:8123/__stitch/about/v1/desktop.render.html",
+ "widths": {
+  "360": {
+   "docH": 6876,
+   "scrollW": 360,
+   "vw": 360,
+   "sections": [
+    {
+     "name": "page-hero",
+     "top": 235,
+     "left": 0,
+     "w": 360,
+     "h": 332,
+     "bottom": 567,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgb(15, 23, 42)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "story-vision",
+     "top": 567,
+     "left": 0,
+     "w": 360,
+     "h": 1018,
+     "bottom": 1585,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(255, 255, 255)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "values",
+     "top": 1585,
+     "left": 0,
+     "w": 360,
+     "h": 591,
+     "bottom": 2176,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(250, 248, 243)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "team-preview",
+     "top": 2176,
+     "left": 0,
+     "w": 360,
+     "h": 2397,
+     "bottom": 4574,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(255, 255, 255)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "partner-band",
+     "top": 4574,
+     "left": 0,
+     "w": 360,
+     "h": 521,
+     "bottom": 5095,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(243, 240, 232)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "cta-band",
+     "top": 5095,
+     "left": 0,
+     "w": 360,
+     "h": 495,
+     "bottom": 5590,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgb(15, 23, 42)",
+     "border": "0px",
+     "visible": true
+    }
+   ],
+   "h1": {
+    "top": 291,
+    "left": 24,
+    "w": 312,
+    "h": 39,
+    "bottom": 330,
+    "font": "36px",
+    "lh": 38.88,
+    "color": "rgb(250, 248, 243)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px",
+    "lines": 1,
+    "text": "Tentang Quananta"
+   },
+   "hero": {
+    "height": 332,
+    "h1": {
+     "top": 291,
+     "left": 24,
+     "w": 312,
+     "h": 39,
+     "bottom": 330,
+     "font": "36px",
+     "lh": "38.88px",
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "sub": {
+     "top": 354,
+     "left": 24,
+     "w": 312,
+     "h": 116,
+     "bottom": 470,
+     "font": "20px",
+     "lh": 29,
+     "color": "rgb(232, 230, 223)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 4
+    },
+    "subBottomToH1Bottom": -140,
+    "rule": {
+     "top": 518,
+     "left": 24,
+     "w": 312,
+     "h": 1,
+     "bottom": 519,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(128, 128, 128)",
+     "bg": "rgb(232, 230, 223)",
+     "border": "0px"
+    }
+   },
+   "story": {
+    "h2": {
+     "top": 631,
+     "left": 24,
+     "w": 312,
+     "h": 37,
+     "bottom": 668,
+     "font": "32px",
+     "lh": "36.8px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "body": {
+     "top": 700,
+     "left": 24,
+     "w": 312,
+     "h": 635,
+     "bottom": 1335,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "paragraphs": [
+     {
+      "text": "Quananta bekerja pada satu titik yang se",
+      "top": 700,
+      "left": 24,
+      "w": 312,
+      "h": 277,
+      "bottom": 977,
+      "font": "21px",
+      "lh": 34.65,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 8
+     },
+     {
+      "text": "Kami memetakan kemampuan finansial klien",
+      "top": 997,
+      "left": 24,
+      "w": 312,
+      "h": 173,
+      "bottom": 1170,
+      "font": "17px",
+      "lh": 28.9,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 6
+     },
+     {
+      "text": "Pendekatan itu menuntut dua hal yang jar",
+      "top": 1190,
+      "left": 24,
+      "w": 312,
+      "h": 144,
+      "bottom": 1335,
+      "font": "17px",
+      "lh": 28.9,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 5
+     }
+    ],
+    "vision": {
+     "top": 1359,
+     "w": 312,
+     "border": "1px",
+     "h2": {
+      "top": 1384,
+      "left": 24,
+      "w": 312,
+      "h": 29,
+      "bottom": 1412,
+      "font": "22px",
+      "lh": "28.6px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     "text": {
+      "top": 1428,
+      "left": 24,
+      "w": 312,
+      "h": 93,
+      "bottom": 1521,
+      "font": "20px",
+      "lh": 31,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 3
+     }
+    }
+   },
+   "values": {
+    "h2": {
+     "top": 1649,
+     "left": 24,
+     "w": 312,
+     "h": 37,
+     "bottom": 1686,
+     "font": "32px",
+     "lh": "36.8px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "rows": [
+     {
+      "top": 1710,
+      "h": 221,
+      "border": "1px",
+      "num": {
+       "top": 1735,
+       "left": 24,
+       "w": 312,
+       "h": 17,
+       "bottom": 1752,
+       "font": "12px",
+       "lh": "16.8px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "title": {
+       "top": 1764,
+       "left": 24,
+       "w": 312,
+       "h": 31,
+       "bottom": 1795,
+       "font": "24px",
+       "lh": "31.2px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "desc": {
+       "top": 1807,
+       "left": 24,
+       "w": 312,
+       "h": 84,
+       "bottom": 1891,
+       "font": "17px",
+       "lh": "28.05px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1931,
+      "h": 181,
+      "border": "1px",
+      "num": {
+       "top": 1956,
+       "left": 24,
+       "w": 312,
+       "h": 17,
+       "bottom": 1973,
+       "font": "12px",
+       "lh": "16.8px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "title": {
+       "top": 1985,
+       "left": 24,
+       "w": 312,
+       "h": 31,
+       "bottom": 2016,
+       "font": "24px",
+       "lh": "31.2px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "desc": {
+       "top": 2028,
+       "left": 24,
+       "w": 312,
+       "h": 84,
+       "bottom": 2112,
+       "font": "17px",
+       "lh": "28.05px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     }
+    ],
+    "cols": 2
+   },
+   "team": {
+    "header": {
+     "h2": {
+      "top": 2240,
+      "left": 24,
+      "w": 312,
+      "h": 37,
+      "bottom": 2277,
+      "font": "32px",
+      "lh": "36.8px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     "intro": {
+      "top": 2293,
+      "left": 24,
+      "w": 312,
+      "h": 112,
+      "bottom": 2405,
+      "font": "17px",
+      "lh": 28.05,
+      "color": "rgb(91, 100, 114)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 4
+     },
+     "link": {
+      "top": 2429,
+      "left": 24,
+      "w": 132,
+      "h": 44,
+      "bottom": 2473,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "minH": "44px",
+      "text": "Lihat seluruh tim →"
+     },
+     "linkBottomToIntroBottom": 68
+    },
+    "cols": 1,
+    "rows": 4,
+    "cards": [
+     {
+      "top": 2521,
+      "left": 24,
+      "plate": {
+       "w": 312,
+       "h": 390,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 2692,
+       "left": 144,
+       "w": 71,
+       "h": 48,
+       "bottom": 2740,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2931,
+       "left": 24,
+       "w": 140,
+       "h": 29,
+       "bottom": 2960,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2966,
+       "left": 24,
+       "w": 156,
+       "h": 23,
+       "bottom": 2988,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 3028,
+      "left": 24,
+      "plate": {
+       "w": 312,
+       "h": 390,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 3199,
+       "left": 148,
+       "w": 64,
+       "h": 48,
+       "bottom": 3247,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 3438,
+       "left": 24,
+       "w": 138,
+       "h": 29,
+       "bottom": 3467,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 3473,
+       "left": 24,
+       "w": 118,
+       "h": 23,
+       "bottom": 3495,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 3535,
+      "left": 24,
+      "plate": {
+       "w": 312,
+       "h": 390,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 3706,
+       "left": 144,
+       "w": 71,
+       "h": 48,
+       "bottom": 3754,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 3945,
+       "left": 24,
+       "w": 111,
+       "h": 29,
+       "bottom": 3974,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 3980,
+       "left": 24,
+       "w": 142,
+       "h": 23,
+       "bottom": 4003,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 4043,
+      "left": 24,
+      "plate": {
+       "w": 312,
+       "h": 390,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 4214,
+       "left": 146,
+       "w": 69,
+       "h": 48,
+       "bottom": 4262,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 4453,
+       "left": 24,
+       "w": 134,
+       "h": 29,
+       "bottom": 4481,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 4487,
+       "left": 24,
+       "w": 111,
+       "h": 23,
+       "bottom": 4510,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     }
+    ]
+   },
+   "partners": {
+    "h2": {
+     "top": 4630,
+     "left": 24,
+     "w": 312,
+     "h": 72,
+     "bottom": 4702,
+     "font": "30px",
+     "lh": "36px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "sub": {
+     "top": 4726,
+     "left": 24,
+     "w": 312,
+     "h": 54,
+     "bottom": 4780,
+     "font": "17px",
+     "lh": "27.2px",
+     "color": "rgb(91, 100, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "list": {
+     "top": 4820,
+     "left": 24,
+     "w": 312,
+     "h": 219,
+     "bottom": 5039,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "1px",
+     "borderTop": "1px",
+     "borderBottom": "1px"
+    },
+    "columns": 1,
+    "items": [
+     {
+      "text": "BANK NUSANTARA",
+      "top": 4845,
+      "left": 24,
+      "w": 312,
+      "h": 21,
+      "bottom": 4866,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK CAKRAWALA",
+      "top": 4882,
+      "left": 24,
+      "w": 312,
+      "h": 21,
+      "bottom": 4903,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK SAMUDRA",
+      "top": 4919,
+      "left": 24,
+      "w": 312,
+      "h": 21,
+      "bottom": 4940,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK MITRA NIAGA",
+      "top": 4956,
+      "left": 24,
+      "w": 312,
+      "h": 21,
+      "bottom": 4977,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK ANDALAN",
+      "top": 4993,
+      "left": 24,
+      "w": 312,
+      "h": 21,
+      "bottom": 5014,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     }
+    ]
+   },
+   "cta": {
+    "height": 495,
+    "h2": {
+     "top": 5183,
+     "left": 24,
+     "w": 312,
+     "h": 104,
+     "bottom": 5286,
+     "font": "30px",
+     "lh": 34.5,
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 3
+    },
+    "sub": {
+     "top": 5306,
+     "left": 24,
+     "w": 312,
+     "h": 116,
+     "bottom": 5422,
+     "font": "17px",
+     "lh": 28.9,
+     "color": "rgb(232, 230, 223)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 4
+    },
+    "btn": {
+     "top": 5454,
+     "left": 99,
+     "w": 163,
+     "h": 48,
+     "bottom": 5502,
+     "font": "15px",
+     "lh": "15px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(212, 168, 67)",
+     "border": "0px",
+     "radius": "2px"
+    },
+    "subOverflowPx": -168
+   }
+  },
+  "390": {
+   "docH": 6892,
+   "scrollW": 390,
+   "vw": 390,
+   "sections": [
+    {
+     "name": "page-hero",
+     "top": 235,
+     "left": 0,
+     "w": 390,
+     "h": 332,
+     "bottom": 567,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgb(15, 23, 42)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "story-vision",
+     "top": 567,
+     "left": 0,
+     "w": 390,
+     "h": 989,
+     "bottom": 1556,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(255, 255, 255)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "values",
+     "top": 1556,
+     "left": 0,
+     "w": 390,
+     "h": 563,
+     "bottom": 2119,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(250, 248, 243)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "team-preview",
+     "top": 2119,
+     "left": 0,
+     "w": 390,
+     "h": 2519,
+     "bottom": 4639,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(255, 255, 255)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "partner-band",
+     "top": 4639,
+     "left": 0,
+     "w": 390,
+     "h": 521,
+     "bottom": 5160,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(243, 240, 232)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "cta-band",
+     "top": 5160,
+     "left": 0,
+     "w": 390,
+     "h": 466,
+     "bottom": 5626,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgb(15, 23, 42)",
+     "border": "0px",
+     "visible": true
+    }
+   ],
+   "h1": {
+    "top": 291,
+    "left": 24,
+    "w": 342,
+    "h": 39,
+    "bottom": 330,
+    "font": "36px",
+    "lh": 38.88,
+    "color": "rgb(250, 248, 243)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px",
+    "lines": 1,
+    "text": "Tentang Quananta"
+   },
+   "hero": {
+    "height": 332,
+    "h1": {
+     "top": 291,
+     "left": 24,
+     "w": 342,
+     "h": 39,
+     "bottom": 330,
+     "font": "36px",
+     "lh": "38.88px",
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "sub": {
+     "top": 354,
+     "left": 24,
+     "w": 342,
+     "h": 116,
+     "bottom": 470,
+     "font": "20px",
+     "lh": 29,
+     "color": "rgb(232, 230, 223)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 4
+    },
+    "subBottomToH1Bottom": -140,
+    "rule": {
+     "top": 518,
+     "left": 24,
+     "w": 342,
+     "h": 1,
+     "bottom": 519,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(128, 128, 128)",
+     "bg": "rgb(232, 230, 223)",
+     "border": "0px"
+    }
+   },
+   "story": {
+    "h2": {
+     "top": 631,
+     "left": 24,
+     "w": 342,
+     "h": 37,
+     "bottom": 668,
+     "font": "32px",
+     "lh": "36.8px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "body": {
+     "top": 700,
+     "left": 24,
+     "w": 342,
+     "h": 606,
+     "bottom": 1306,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "paragraphs": [
+     {
+      "text": "Quananta bekerja pada satu titik yang se",
+      "top": 700,
+      "left": 24,
+      "w": 342,
+      "h": 277,
+      "bottom": 977,
+      "font": "21px",
+      "lh": 34.65,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 8
+     },
+     {
+      "text": "Kami memetakan kemampuan finansial klien",
+      "top": 997,
+      "left": 24,
+      "w": 342,
+      "h": 173,
+      "bottom": 1170,
+      "font": "17px",
+      "lh": 28.9,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 6
+     },
+     {
+      "text": "Pendekatan itu menuntut dua hal yang jar",
+      "top": 1190,
+      "left": 24,
+      "w": 342,
+      "h": 116,
+      "bottom": 1306,
+      "font": "17px",
+      "lh": 28.9,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 4
+     }
+    ],
+    "vision": {
+     "top": 1330,
+     "w": 342,
+     "border": "1px",
+     "h2": {
+      "top": 1355,
+      "left": 24,
+      "w": 342,
+      "h": 29,
+      "bottom": 1383,
+      "font": "22px",
+      "lh": "28.6px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     "text": {
+      "top": 1399,
+      "left": 24,
+      "w": 342,
+      "h": 93,
+      "bottom": 1492,
+      "font": "20px",
+      "lh": 31,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 3
+     }
+    }
+   },
+   "values": {
+    "h2": {
+     "top": 1620,
+     "left": 24,
+     "w": 342,
+     "h": 37,
+     "bottom": 1657,
+     "font": "32px",
+     "lh": "36.8px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "rows": [
+     {
+      "top": 1681,
+      "h": 221,
+      "border": "1px",
+      "num": {
+       "top": 1706,
+       "left": 24,
+       "w": 342,
+       "h": 17,
+       "bottom": 1723,
+       "font": "12px",
+       "lh": "16.8px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "title": {
+       "top": 1735,
+       "left": 24,
+       "w": 342,
+       "h": 31,
+       "bottom": 1766,
+       "font": "24px",
+       "lh": "31.2px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "desc": {
+       "top": 1778,
+       "left": 24,
+       "w": 342,
+       "h": 84,
+       "bottom": 1862,
+       "font": "17px",
+       "lh": "28.05px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1902,
+      "h": 153,
+      "border": "1px",
+      "num": {
+       "top": 1927,
+       "left": 24,
+       "w": 342,
+       "h": 17,
+       "bottom": 1944,
+       "font": "12px",
+       "lh": "16.8px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "title": {
+       "top": 1956,
+       "left": 24,
+       "w": 342,
+       "h": 31,
+       "bottom": 1987,
+       "font": "24px",
+       "lh": "31.2px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "desc": {
+       "top": 1999,
+       "left": 24,
+       "w": 342,
+       "h": 56,
+       "bottom": 2055,
+       "font": "17px",
+       "lh": "28.05px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     }
+    ],
+    "cols": 2
+   },
+   "team": {
+    "header": {
+     "h2": {
+      "top": 2183,
+      "left": 24,
+      "w": 342,
+      "h": 37,
+      "bottom": 2220,
+      "font": "32px",
+      "lh": "36.8px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     "intro": {
+      "top": 2236,
+      "left": 24,
+      "w": 342,
+      "h": 84,
+      "bottom": 2320,
+      "font": "17px",
+      "lh": 28.05,
+      "color": "rgb(91, 100, 114)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 3
+     },
+     "link": {
+      "top": 2344,
+      "left": 24,
+      "w": 132,
+      "h": 44,
+      "bottom": 2388,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "minH": "44px",
+      "text": "Lihat seluruh tim →"
+     },
+     "linkBottomToIntroBottom": 68
+    },
+    "cols": 1,
+    "rows": 4,
+    "cards": [
+     {
+      "top": 2436,
+      "left": 24,
+      "plate": {
+       "w": 342,
+       "h": 428,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 2626,
+       "left": 159,
+       "w": 71,
+       "h": 48,
+       "bottom": 2674,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2884,
+       "left": 24,
+       "w": 140,
+       "h": 29,
+       "bottom": 2912,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2918,
+       "left": 24,
+       "w": 156,
+       "h": 23,
+       "bottom": 2941,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 2981,
+      "left": 24,
+      "plate": {
+       "w": 342,
+       "h": 428,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 3171,
+       "left": 163,
+       "w": 64,
+       "h": 48,
+       "bottom": 3219,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 3428,
+       "left": 24,
+       "w": 138,
+       "h": 29,
+       "bottom": 3457,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 3463,
+       "left": 24,
+       "w": 118,
+       "h": 23,
+       "bottom": 3485,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 3525,
+      "left": 24,
+      "plate": {
+       "w": 342,
+       "h": 428,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 3715,
+       "left": 159,
+       "w": 71,
+       "h": 48,
+       "bottom": 3763,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 3973,
+       "left": 24,
+       "w": 111,
+       "h": 29,
+       "bottom": 4002,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 4008,
+       "left": 24,
+       "w": 142,
+       "h": 23,
+       "bottom": 4030,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 4070,
+      "left": 24,
+      "plate": {
+       "w": 342,
+       "h": 428,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 4260,
+       "left": 161,
+       "w": 69,
+       "h": 48,
+       "bottom": 4308,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 4518,
+       "left": 24,
+       "w": 134,
+       "h": 29,
+       "bottom": 4546,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 4552,
+       "left": 24,
+       "w": 111,
+       "h": 23,
+       "bottom": 4575,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     }
+    ]
+   },
+   "partners": {
+    "h2": {
+     "top": 4695,
+     "left": 24,
+     "w": 342,
+     "h": 72,
+     "bottom": 4767,
+     "font": "30px",
+     "lh": "36px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "sub": {
+     "top": 4791,
+     "left": 24,
+     "w": 342,
+     "h": 54,
+     "bottom": 4845,
+     "font": "17px",
+     "lh": "27.2px",
+     "color": "rgb(91, 100, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "list": {
+     "top": 4885,
+     "left": 24,
+     "w": 342,
+     "h": 219,
+     "bottom": 5104,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "1px",
+     "borderTop": "1px",
+     "borderBottom": "1px"
+    },
+    "columns": 1,
+    "items": [
+     {
+      "text": "BANK NUSANTARA",
+      "top": 4910,
+      "left": 24,
+      "w": 342,
+      "h": 21,
+      "bottom": 4931,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK CAKRAWALA",
+      "top": 4947,
+      "left": 24,
+      "w": 342,
+      "h": 21,
+      "bottom": 4968,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK SAMUDRA",
+      "top": 4984,
+      "left": 24,
+      "w": 342,
+      "h": 21,
+      "bottom": 5005,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK MITRA NIAGA",
+      "top": 5021,
+      "left": 24,
+      "w": 342,
+      "h": 21,
+      "bottom": 5042,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK ANDALAN",
+      "top": 5058,
+      "left": 24,
+      "w": 342,
+      "h": 21,
+      "bottom": 5079,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     }
+    ]
+   },
+   "cta": {
+    "height": 466,
+    "h2": {
+     "top": 5248,
+     "left": 24,
+     "w": 342,
+     "h": 104,
+     "bottom": 5351,
+     "font": "30px",
+     "lh": 34.5,
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 3
+    },
+    "sub": {
+     "top": 5371,
+     "left": 24,
+     "w": 342,
+     "h": 87,
+     "bottom": 5458,
+     "font": "17px",
+     "lh": 28.9,
+     "color": "rgb(232, 230, 223)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 3
+    },
+    "btn": {
+     "top": 5490,
+     "left": 114,
+     "w": 163,
+     "h": 48,
+     "bottom": 5538,
+     "font": "15px",
+     "lh": "15px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(212, 168, 67)",
+     "border": "0px",
+     "radius": "2px"
+    },
+    "subOverflowPx": -168
+   }
+  },
+  "768": {
+   "docH": 5284,
+   "scrollW": 768,
+   "vw": 768,
+   "sections": [
+    {
+     "name": "page-hero",
+     "top": 137,
+     "left": 0,
+     "w": 768,
+     "h": 383,
+     "bottom": 520,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgb(15, 23, 42)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "story-vision",
+     "top": 520,
+     "left": 0,
+     "w": 768,
+     "h": 726,
+     "bottom": 1246,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(255, 255, 255)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "values",
+     "top": 1246,
+     "left": 0,
+     "w": 768,
+     "h": 570,
+     "bottom": 1816,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(250, 248, 243)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "team-preview",
+     "top": 1816,
+     "left": 0,
+     "w": 768,
+     "h": 1470,
+     "bottom": 3286,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(255, 255, 255)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "partner-band",
+     "top": 3286,
+     "left": 0,
+     "w": 768,
+     "h": 364,
+     "bottom": 3650,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(243, 240, 232)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "cta-band",
+     "top": 3650,
+     "left": 0,
+     "w": 768,
+     "h": 368,
+     "bottom": 4018,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgb(15, 23, 42)",
+     "border": "0px",
+     "visible": true
+    }
+   ],
+   "h1": {
+    "top": 356,
+    "left": 24,
+    "w": 407,
+    "h": 43,
+    "bottom": 399,
+    "font": "40px",
+    "lh": 43.2,
+    "color": "rgb(250, 248, 243)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px",
+    "lines": 1,
+    "text": "Tentang Quananta"
+   },
+   "hero": {
+    "height": 383,
+    "h1": {
+     "top": 356,
+     "left": 24,
+     "w": 407,
+     "h": 43,
+     "bottom": 399,
+     "font": "40px",
+     "lh": "43.2px",
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "sub": {
+     "top": 225,
+     "left": 525,
+     "w": 219,
+     "h": 174,
+     "bottom": 399,
+     "font": "20px",
+     "lh": 29,
+     "color": "rgb(232, 230, 223)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 6
+    },
+    "subBottomToH1Bottom": 0,
+    "rule": {
+     "top": 447,
+     "left": 24,
+     "w": 720,
+     "h": 1,
+     "bottom": 448,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(128, 128, 128)",
+     "bg": "rgb(232, 230, 223)",
+     "border": "0px"
+    }
+   },
+   "story": {
+    "h2": {
+     "top": 608,
+     "left": 24,
+     "w": 469,
+     "h": 44,
+     "bottom": 652,
+     "font": "38px",
+     "lh": "43.7px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "body": {
+     "top": 684,
+     "left": 24,
+     "w": 469,
+     "h": 450,
+     "bottom": 1134,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "paragraphs": [
+     {
+      "text": "Quananta bekerja pada satu titik yang se",
+      "top": 684,
+      "left": 24,
+      "w": 469,
+      "h": 208,
+      "bottom": 892,
+      "font": "21px",
+      "lh": 34.65,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 6
+     },
+     {
+      "text": "Kami memetakan kemampuan finansial klien",
+      "top": 912,
+      "left": 24,
+      "w": 469,
+      "h": 116,
+      "bottom": 1027,
+      "font": "17px",
+      "lh": 28.9,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 4
+     },
+     {
+      "text": "Pendekatan itu menuntut dua hal yang jar",
+      "top": 1047,
+      "left": 24,
+      "w": 469,
+      "h": 87,
+      "bottom": 1134,
+      "font": "17px",
+      "lh": 28.9,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 3
+     }
+    ],
+    "vision": {
+     "top": 608,
+     "w": 219,
+     "border": "1px",
+     "h2": {
+      "top": 633,
+      "left": 525,
+      "w": 219,
+      "h": 29,
+      "bottom": 662,
+      "font": "22px",
+      "lh": "28.6px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     "text": {
+      "top": 678,
+      "left": 525,
+      "w": 219,
+      "h": 155,
+      "bottom": 833,
+      "font": "20px",
+      "lh": 31,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 5
+     }
+    }
+   },
+   "values": {
+    "h2": {
+     "top": 1358,
+     "left": 24,
+     "w": 219,
+     "h": 44,
+     "bottom": 1401,
+     "font": "38px",
+     "lh": "43.7px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "rows": [
+     {
+      "top": 1358,
+      "h": 193,
+      "border": "1px",
+      "num": {
+       "top": 1383,
+       "left": 275,
+       "w": 469,
+       "h": 17,
+       "bottom": 1400,
+       "font": "12px",
+       "lh": "16.8px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "title": {
+       "top": 1412,
+       "left": 275,
+       "w": 469,
+       "h": 31,
+       "bottom": 1443,
+       "font": "24px",
+       "lh": "31.2px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "desc": {
+       "top": 1455,
+       "left": 275,
+       "w": 469,
+       "h": 56,
+       "bottom": 1511,
+       "font": "17px",
+       "lh": "28.05px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1551,
+      "h": 153,
+      "border": "1px",
+      "num": {
+       "top": 1576,
+       "left": 275,
+       "w": 469,
+       "h": 17,
+       "bottom": 1593,
+       "font": "12px",
+       "lh": "16.8px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "title": {
+       "top": 1605,
+       "left": 275,
+       "w": 469,
+       "h": 31,
+       "bottom": 1636,
+       "font": "24px",
+       "lh": "31.2px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "desc": {
+       "top": 1648,
+       "left": 275,
+       "w": 469,
+       "h": 56,
+       "bottom": 1704,
+       "font": "17px",
+       "lh": "28.05px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     }
+    ],
+    "cols": 2
+   },
+   "team": {
+    "header": {
+     "h2": {
+      "top": 1928,
+      "left": 24,
+      "w": 407,
+      "h": 44,
+      "bottom": 1972,
+      "font": "38px",
+      "lh": "43.7px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     "intro": {
+      "top": 1988,
+      "left": 24,
+      "w": 407,
+      "h": 84,
+      "bottom": 2072,
+      "font": "17px",
+      "lh": 28.05,
+      "color": "rgb(91, 100, 114)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 3
+     },
+     "link": {
+      "top": 2028,
+      "left": 612,
+      "w": 132,
+      "h": 44,
+      "bottom": 2072,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "minH": "44px",
+      "text": "Lihat seluruh tim →"
+     },
+     "linkBottomToIntroBottom": 0
+    },
+    "cols": 2,
+    "rows": 2,
+    "cards": [
+     {
+      "top": 2120,
+      "left": 24,
+      "plate": {
+       "w": 344,
+       "h": 430,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 2311,
+       "left": 160,
+       "w": 71,
+       "h": 48,
+       "bottom": 2359,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2570,
+       "left": 24,
+       "w": 140,
+       "h": 29,
+       "bottom": 2598,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2604,
+       "left": 24,
+       "w": 156,
+       "h": 23,
+       "bottom": 2627,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 2120,
+      "left": 400,
+      "plate": {
+       "w": 344,
+       "h": 430,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 2311,
+       "left": 540,
+       "w": 64,
+       "h": 48,
+       "bottom": 2359,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2570,
+       "left": 400,
+       "w": 138,
+       "h": 29,
+       "bottom": 2598,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2604,
+       "left": 400,
+       "w": 118,
+       "h": 23,
+       "bottom": 2627,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 2667,
+      "left": 24,
+      "plate": {
+       "w": 344,
+       "h": 430,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 2858,
+       "left": 160,
+       "w": 71,
+       "h": 48,
+       "bottom": 2906,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 3117,
+       "left": 24,
+       "w": 111,
+       "h": 29,
+       "bottom": 3145,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 3151,
+       "left": 24,
+       "w": 142,
+       "h": 23,
+       "bottom": 3174,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 2667,
+      "left": 400,
+      "plate": {
+       "w": 344,
+       "h": 430,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 2858,
+       "left": 538,
+       "w": 69,
+       "h": 48,
+       "bottom": 2906,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 3117,
+       "left": 400,
+       "w": 134,
+       "h": 29,
+       "bottom": 3145,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 3151,
+       "left": 400,
+       "w": 111,
+       "h": 23,
+       "bottom": 3174,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     }
+    ]
+   },
+   "partners": {
+    "h2": {
+     "top": 3358,
+     "left": 24,
+     "w": 407,
+     "h": 72,
+     "bottom": 3430,
+     "font": "30px",
+     "lh": "36px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "sub": {
+     "top": 3376,
+     "left": 525,
+     "w": 219,
+     "h": 54,
+     "bottom": 3430,
+     "font": "17px",
+     "lh": "27.2px",
+     "color": "rgb(91, 100, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "list": {
+     "top": 3470,
+     "left": 24,
+     "w": 720,
+     "h": 108,
+     "bottom": 3578,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "1px",
+     "borderTop": "1px",
+     "borderBottom": "1px"
+    },
+    "columns": 3,
+    "items": [
+     {
+      "text": "BANK NUSANTARA",
+      "top": 3495,
+      "left": 24,
+      "w": 224,
+      "h": 21,
+      "bottom": 3516,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK CAKRAWALA",
+      "top": 3495,
+      "left": 272,
+      "w": 224,
+      "h": 21,
+      "bottom": 3516,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK SAMUDRA",
+      "top": 3495,
+      "left": 520,
+      "w": 224,
+      "h": 21,
+      "bottom": 3516,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK MITRA NIAGA",
+      "top": 3532,
+      "left": 24,
+      "w": 224,
+      "h": 21,
+      "bottom": 3553,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK ANDALAN",
+      "top": 3532,
+      "left": 272,
+      "w": 224,
+      "h": 21,
+      "bottom": 3553,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     }
+    ]
+   },
+   "cta": {
+    "height": 368,
+    "h2": {
+     "top": 3738,
+     "left": 96,
+     "w": 576,
+     "h": 35,
+     "bottom": 3772,
+     "font": "30px",
+     "lh": 34.5,
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 1
+    },
+    "sub": {
+     "top": 3792,
+     "left": 79,
+     "w": 610,
+     "h": 58,
+     "bottom": 3850,
+     "font": "17px",
+     "lh": 28.9,
+     "color": "rgb(232, 230, 223)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 2
+    },
+    "btn": {
+     "top": 3882,
+     "left": 303,
+     "w": 163,
+     "h": 48,
+     "bottom": 3930,
+     "font": "15px",
+     "lh": "15px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(212, 168, 67)",
+     "border": "0px",
+     "radius": "2px"
+    },
+    "subOverflowPx": -168
+   }
+  },
+  "1024": {
+   "docH": 4926,
+   "scrollW": 1024,
+   "vw": 1024,
+   "sections": [
+    {
+     "name": "page-hero",
+     "top": 88,
+     "left": 0,
+     "w": 1024,
+     "h": 325,
+     "bottom": 413,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgb(15, 23, 42)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "story-vision",
+     "top": 413,
+     "left": 0,
+     "w": 1024,
+     "h": 599,
+     "bottom": 1012,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(255, 255, 255)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "values",
+     "top": 1012,
+     "left": 0,
+     "w": 1024,
+     "h": 542,
+     "bottom": 1554,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(250, 248, 243)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "team-preview",
+     "top": 1554,
+     "left": 0,
+     "w": 1024,
+     "h": 1762,
+     "bottom": 3316,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(255, 255, 255)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "partner-band",
+     "top": 3316,
+     "left": 0,
+     "w": 1024,
+     "h": 346,
+     "bottom": 3662,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(243, 240, 232)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "cta-band",
+     "top": 3662,
+     "left": 0,
+     "w": 1024,
+     "h": 380,
+     "bottom": 4042,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgb(15, 23, 42)",
+     "border": "0px",
+     "visible": true
+    }
+   ],
+   "h1": {
+    "top": 240,
+    "left": 24,
+    "w": 556,
+    "h": 52,
+    "bottom": 292,
+    "font": "48px",
+    "lh": 51.84,
+    "color": "rgb(250, 248, 243)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px",
+    "lines": 1,
+    "text": "Tentang Quananta"
+   },
+   "hero": {
+    "height": 325,
+    "h1": {
+     "top": 240,
+     "left": 24,
+     "w": 556,
+     "h": 52,
+     "bottom": 292,
+     "font": "48px",
+     "lh": "51.84px",
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "sub": {
+     "top": 176,
+     "left": 696,
+     "w": 304,
+     "h": 116,
+     "bottom": 292,
+     "font": "20px",
+     "lh": 29,
+     "color": "rgb(232, 230, 223)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 4
+    },
+    "subBottomToH1Bottom": 0,
+    "rule": {
+     "top": 340,
+     "left": 24,
+     "w": 976,
+     "h": 1,
+     "bottom": 341,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(128, 128, 128)",
+     "bg": "rgb(232, 230, 223)",
+     "border": "0px"
+    }
+   },
+   "story": {
+    "h2": {
+     "top": 501,
+     "left": 24,
+     "w": 640,
+     "h": 44,
+     "bottom": 545,
+     "font": "38px",
+     "lh": "43.7px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "body": {
+     "top": 577,
+     "left": 24,
+     "w": 640,
+     "h": 323,
+     "bottom": 900,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "paragraphs": [
+     {
+      "text": "Quananta bekerja pada satu titik yang se",
+      "top": 577,
+      "left": 24,
+      "w": 640,
+      "h": 139,
+      "bottom": 715,
+      "font": "21px",
+      "lh": 34.65,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 4
+     },
+     {
+      "text": "Kami memetakan kemampuan finansial klien",
+      "top": 735,
+      "left": 24,
+      "w": 640,
+      "h": 87,
+      "bottom": 822,
+      "font": "17px",
+      "lh": 28.9,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 3
+     },
+     {
+      "text": "Pendekatan itu menuntut dua hal yang jar",
+      "top": 842,
+      "left": 24,
+      "w": 640,
+      "h": 58,
+      "bottom": 900,
+      "font": "17px",
+      "lh": 28.9,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 2
+     }
+    ],
+    "vision": {
+     "top": 501,
+     "w": 304,
+     "border": "1px",
+     "h2": {
+      "top": 526,
+      "left": 696,
+      "w": 304,
+      "h": 29,
+      "bottom": 555,
+      "font": "22px",
+      "lh": "28.6px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     "text": {
+      "top": 571,
+      "left": 696,
+      "w": 304,
+      "h": 93,
+      "bottom": 664,
+      "font": "20px",
+      "lh": 31,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 3
+     }
+    }
+   },
+   "values": {
+    "h2": {
+     "top": 1124,
+     "left": 24,
+     "w": 304,
+     "h": 44,
+     "bottom": 1167,
+     "font": "38px",
+     "lh": "43.7px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "rows": [
+     {
+      "top": 1124,
+      "h": 193,
+      "border": "1px",
+      "num": {
+       "top": 1149,
+       "left": 360,
+       "w": 640,
+       "h": 17,
+       "bottom": 1166,
+       "font": "12px",
+       "lh": "16.8px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "title": {
+       "top": 1178,
+       "left": 360,
+       "w": 640,
+       "h": 31,
+       "bottom": 1209,
+       "font": "24px",
+       "lh": "31.2px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "desc": {
+       "top": 1221,
+       "left": 360,
+       "w": 640,
+       "h": 56,
+       "bottom": 1277,
+       "font": "17px",
+       "lh": "28.05px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1317,
+      "h": 125,
+      "border": "1px",
+      "num": {
+       "top": 1342,
+       "left": 360,
+       "w": 640,
+       "h": 17,
+       "bottom": 1359,
+       "font": "12px",
+       "lh": "16.8px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "title": {
+       "top": 1371,
+       "left": 360,
+       "w": 640,
+       "h": 31,
+       "bottom": 1402,
+       "font": "24px",
+       "lh": "31.2px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "desc": {
+       "top": 1414,
+       "left": 360,
+       "w": 640,
+       "h": 28,
+       "bottom": 1442,
+       "font": "17px",
+       "lh": "28.05px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     }
+    ],
+    "cols": 2
+   },
+   "team": {
+    "header": {
+     "h2": {
+      "top": 1666,
+      "left": 24,
+      "w": 556,
+      "h": 44,
+      "bottom": 1710,
+      "font": "38px",
+      "lh": "43.7px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     "intro": {
+      "top": 1726,
+      "left": 24,
+      "w": 556,
+      "h": 56,
+      "bottom": 1782,
+      "font": "17px",
+      "lh": 28.05,
+      "color": "rgb(91, 100, 114)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 2
+     },
+     "link": {
+      "top": 1738,
+      "left": 868,
+      "w": 132,
+      "h": 44,
+      "bottom": 1782,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "minH": "44px",
+      "text": "Lihat seluruh tim →"
+     },
+     "linkBottomToIntroBottom": 0
+    },
+    "cols": 2,
+    "rows": 2,
+    "cards": [
+     {
+      "top": 1830,
+      "left": 24,
+      "plate": {
+       "w": 472,
+       "h": 590,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 2101,
+       "left": 224,
+       "w": 71,
+       "h": 48,
+       "bottom": 2149,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2440,
+       "left": 24,
+       "w": 140,
+       "h": 29,
+       "bottom": 2468,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2474,
+       "left": 24,
+       "w": 156,
+       "h": 23,
+       "bottom": 2497,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1830,
+      "left": 528,
+      "plate": {
+       "w": 472,
+       "h": 590,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 2101,
+       "left": 732,
+       "w": 64,
+       "h": 48,
+       "bottom": 2149,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2440,
+       "left": 528,
+       "w": 138,
+       "h": 29,
+       "bottom": 2468,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2474,
+       "left": 528,
+       "w": 118,
+       "h": 23,
+       "bottom": 2497,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 2537,
+      "left": 24,
+      "plate": {
+       "w": 472,
+       "h": 590,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 2808,
+       "left": 224,
+       "w": 71,
+       "h": 48,
+       "bottom": 2856,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 3147,
+       "left": 24,
+       "w": 111,
+       "h": 29,
+       "bottom": 3175,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 3181,
+       "left": 24,
+       "w": 142,
+       "h": 23,
+       "bottom": 3204,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 2537,
+      "left": 528,
+      "plate": {
+       "w": 472,
+       "h": 590,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 2808,
+       "left": 730,
+       "w": 69,
+       "h": 48,
+       "bottom": 2856,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 3147,
+       "left": 528,
+       "w": 134,
+       "h": 29,
+       "bottom": 3175,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 3181,
+       "left": 528,
+       "w": 111,
+       "h": 23,
+       "bottom": 3204,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     }
+    ]
+   },
+   "partners": {
+    "h2": {
+     "top": 3406,
+     "left": 24,
+     "w": 556,
+     "h": 36,
+     "bottom": 3442,
+     "font": "30px",
+     "lh": "36px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "sub": {
+     "top": 3388,
+     "left": 696,
+     "w": 304,
+     "h": 54,
+     "bottom": 3442,
+     "font": "17px",
+     "lh": "27.2px",
+     "color": "rgb(91, 100, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "list": {
+     "top": 3482,
+     "left": 24,
+     "w": 976,
+     "h": 108,
+     "bottom": 3590,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "1px",
+     "borderTop": "1px",
+     "borderBottom": "1px"
+    },
+    "columns": 3,
+    "items": [
+     {
+      "text": "BANK NUSANTARA",
+      "top": 3507,
+      "left": 24,
+      "w": 309,
+      "h": 21,
+      "bottom": 3528,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK CAKRAWALA",
+      "top": 3507,
+      "left": 357,
+      "w": 309,
+      "h": 21,
+      "bottom": 3528,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK SAMUDRA",
+      "top": 3507,
+      "left": 691,
+      "w": 309,
+      "h": 21,
+      "bottom": 3528,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK MITRA NIAGA",
+      "top": 3544,
+      "left": 24,
+      "w": 309,
+      "h": 21,
+      "bottom": 3565,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK ANDALAN",
+      "top": 3544,
+      "left": 357,
+      "w": 309,
+      "h": 21,
+      "bottom": 3565,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     }
+    ]
+   },
+   "cta": {
+    "height": 380,
+    "h2": {
+     "top": 3750,
+     "left": 128,
+     "w": 769,
+     "h": 46,
+     "bottom": 3796,
+     "font": "40px",
+     "lh": 46,
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 1
+    },
+    "sub": {
+     "top": 3816,
+     "left": 207,
+     "w": 610,
+     "h": 58,
+     "bottom": 3874,
+     "font": "17px",
+     "lh": 28.9,
+     "color": "rgb(232, 230, 223)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 2
+    },
+    "btn": {
+     "top": 3906,
+     "left": 431,
+     "w": 163,
+     "h": 48,
+     "bottom": 3954,
+     "font": "15px",
+     "lh": "15px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(212, 168, 67)",
+     "border": "0px",
+     "radius": "2px"
+    },
+    "subOverflowPx": -168
+   }
+  },
+  "1280": {
+   "docH": 3650,
+   "scrollW": 1280,
+   "vw": 1280,
+   "sections": [
+    {
+     "name": "page-hero",
+     "top": 88,
+     "left": 0,
+     "w": 1280,
+     "h": 325,
+     "bottom": 413,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgb(15, 23, 42)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "story-vision",
+     "top": 413,
+     "left": 0,
+     "w": 1280,
+     "h": 599,
+     "bottom": 1012,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(255, 255, 255)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "values",
+     "top": 1012,
+     "left": 0,
+     "w": 1280,
+     "h": 542,
+     "bottom": 1554,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(250, 248, 243)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "team-preview",
+     "top": 1554,
+     "left": 0,
+     "w": 1280,
+     "h": 805,
+     "bottom": 2359,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(255, 255, 255)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "partner-band",
+     "top": 2359,
+     "left": 0,
+     "w": 1280,
+     "h": 291,
+     "bottom": 2650,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(243, 240, 232)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "cta-band",
+     "top": 2650,
+     "left": 0,
+     "w": 1280,
+     "h": 380,
+     "bottom": 3029,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgb(15, 23, 42)",
+     "border": "0px",
+     "visible": true
+    }
+   ],
+   "h1": {
+    "top": 223,
+    "left": 48,
+    "w": 677,
+    "h": 69,
+    "bottom": 292,
+    "font": "64px",
+    "lh": 69.12,
+    "color": "rgb(250, 248, 243)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px",
+    "lines": 1,
+    "text": "Tentang Quananta"
+   },
+   "hero": {
+    "height": 325,
+    "h1": {
+     "top": 223,
+     "left": 48,
+     "w": 677,
+     "h": 69,
+     "bottom": 292,
+     "font": "64px",
+     "lh": "69.12px",
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "sub": {
+     "top": 176,
+     "left": 859,
+     "w": 373,
+     "h": 116,
+     "bottom": 292,
+     "font": "20px",
+     "lh": 29,
+     "color": "rgb(232, 230, 223)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 4
+    },
+    "subBottomToH1Bottom": 0,
+    "rule": {
+     "top": 340,
+     "left": 48,
+     "w": 1184,
+     "h": 1,
+     "bottom": 341,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(128, 128, 128)",
+     "bg": "rgb(232, 230, 223)",
+     "border": "0px"
+    }
+   },
+   "story": {
+    "h2": {
+     "top": 501,
+     "left": 48,
+     "w": 779,
+     "h": 44,
+     "bottom": 545,
+     "font": "38px",
+     "lh": "43.7px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "body": {
+     "top": 577,
+     "left": 48,
+     "w": 656,
+     "h": 323,
+     "bottom": 900,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "paragraphs": [
+     {
+      "text": "Quananta bekerja pada satu titik yang se",
+      "top": 577,
+      "left": 48,
+      "w": 656,
+      "h": 139,
+      "bottom": 715,
+      "font": "21px",
+      "lh": 34.65,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 4
+     },
+     {
+      "text": "Kami memetakan kemampuan finansial klien",
+      "top": 735,
+      "left": 48,
+      "w": 656,
+      "h": 87,
+      "bottom": 822,
+      "font": "17px",
+      "lh": 28.9,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 3
+     },
+     {
+      "text": "Pendekatan itu menuntut dua hal yang jar",
+      "top": 842,
+      "left": 48,
+      "w": 656,
+      "h": 58,
+      "bottom": 900,
+      "font": "17px",
+      "lh": 28.9,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 2
+     }
+    ],
+    "vision": {
+     "top": 501,
+     "w": 373,
+     "border": "1px",
+     "h2": {
+      "top": 526,
+      "left": 859,
+      "w": 373,
+      "h": 29,
+      "bottom": 555,
+      "font": "22px",
+      "lh": "28.6px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     "text": {
+      "top": 571,
+      "left": 859,
+      "w": 373,
+      "h": 93,
+      "bottom": 664,
+      "font": "20px",
+      "lh": 31,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 3
+     }
+    }
+   },
+   "values": {
+    "h2": {
+     "top": 1124,
+     "left": 48,
+     "w": 373,
+     "h": 44,
+     "bottom": 1167,
+     "font": "38px",
+     "lh": "43.7px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "rows": [
+     {
+      "top": 1124,
+      "h": 193,
+      "border": "1px",
+      "num": {
+       "top": 1149,
+       "left": 453,
+       "w": 779,
+       "h": 17,
+       "bottom": 1166,
+       "font": "12px",
+       "lh": "16.8px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "title": {
+       "top": 1178,
+       "left": 453,
+       "w": 779,
+       "h": 31,
+       "bottom": 1209,
+       "font": "24px",
+       "lh": "31.2px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "desc": {
+       "top": 1221,
+       "left": 453,
+       "w": 654,
+       "h": 56,
+       "bottom": 1277,
+       "font": "17px",
+       "lh": "28.05px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1317,
+      "h": 125,
+      "border": "1px",
+      "num": {
+       "top": 1342,
+       "left": 453,
+       "w": 779,
+       "h": 17,
+       "bottom": 1359,
+       "font": "12px",
+       "lh": "16.8px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "title": {
+       "top": 1371,
+       "left": 453,
+       "w": 779,
+       "h": 31,
+       "bottom": 1402,
+       "font": "24px",
+       "lh": "31.2px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "desc": {
+       "top": 1414,
+       "left": 453,
+       "w": 654,
+       "h": 28,
+       "bottom": 1442,
+       "font": "17px",
+       "lh": "28.05px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     }
+    ],
+    "cols": 2
+   },
+   "team": {
+    "header": {
+     "h2": {
+      "top": 1666,
+      "left": 48,
+      "w": 677,
+      "h": 44,
+      "bottom": 1710,
+      "font": "38px",
+      "lh": "43.7px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     "intro": {
+      "top": 1726,
+      "left": 48,
+      "w": 654,
+      "h": 56,
+      "bottom": 1782,
+      "font": "17px",
+      "lh": 28.05,
+      "color": "rgb(91, 100, 114)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 2
+     },
+     "link": {
+      "top": 1738,
+      "left": 1100,
+      "w": 132,
+      "h": 44,
+      "bottom": 1782,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "minH": "44px",
+      "text": "Lihat seluruh tim →"
+     },
+     "linkBottomToIntroBottom": 0
+    },
+    "cols": 4,
+    "rows": 1,
+    "cards": [
+     {
+      "top": 1830,
+      "left": 48,
+      "plate": {
+       "w": 272,
+       "h": 340,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 1976,
+       "left": 148,
+       "w": 71,
+       "h": 48,
+       "bottom": 2024,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2190,
+       "left": 48,
+       "w": 140,
+       "h": 29,
+       "bottom": 2218,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2224,
+       "left": 48,
+       "w": 156,
+       "h": 23,
+       "bottom": 2247,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1830,
+      "left": 352,
+      "plate": {
+       "w": 272,
+       "h": 340,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 1976,
+       "left": 456,
+       "w": 64,
+       "h": 48,
+       "bottom": 2024,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2190,
+       "left": 352,
+       "w": 138,
+       "h": 29,
+       "bottom": 2218,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2224,
+       "left": 352,
+       "w": 118,
+       "h": 23,
+       "bottom": 2247,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1830,
+      "left": 656,
+      "plate": {
+       "w": 272,
+       "h": 340,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 1976,
+       "left": 756,
+       "w": 71,
+       "h": 48,
+       "bottom": 2024,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2190,
+       "left": 656,
+       "w": 111,
+       "h": 29,
+       "bottom": 2218,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2224,
+       "left": 656,
+       "w": 142,
+       "h": 23,
+       "bottom": 2247,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1830,
+      "left": 960,
+      "plate": {
+       "w": 272,
+       "h": 340,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 1976,
+       "left": 1062,
+       "w": 69,
+       "h": 48,
+       "bottom": 2024,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2190,
+       "left": 960,
+       "w": 134,
+       "h": 29,
+       "bottom": 2218,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2224,
+       "left": 960,
+       "w": 111,
+       "h": 23,
+       "bottom": 2247,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     }
+    ]
+   },
+   "partners": {
+    "h2": {
+     "top": 2431,
+     "left": 48,
+     "w": 677,
+     "h": 36,
+     "bottom": 2467,
+     "font": "30px",
+     "lh": "36px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "sub": {
+     "top": 2440,
+     "left": 859,
+     "w": 373,
+     "h": 27,
+     "bottom": 2467,
+     "font": "17px",
+     "lh": "27.2px",
+     "color": "rgb(91, 100, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "list": {
+     "top": 2507,
+     "left": 48,
+     "w": 1184,
+     "h": 71,
+     "bottom": 2578,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "1px",
+     "borderTop": "1px",
+     "borderBottom": "1px"
+    },
+    "columns": 5,
+    "items": [
+     {
+      "text": "BANK NUSANTARA",
+      "top": 2532,
+      "left": 48,
+      "w": 218,
+      "h": 21,
+      "bottom": 2553,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK CAKRAWALA",
+      "top": 2532,
+      "left": 290,
+      "w": 218,
+      "h": 21,
+      "bottom": 2553,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK SAMUDRA",
+      "top": 2532,
+      "left": 531,
+      "w": 218,
+      "h": 21,
+      "bottom": 2553,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK MITRA NIAGA",
+      "top": 2532,
+      "left": 773,
+      "w": 218,
+      "h": 21,
+      "bottom": 2553,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK ANDALAN",
+      "top": 2532,
+      "left": 1014,
+      "w": 218,
+      "h": 21,
+      "bottom": 2553,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     }
+    ]
+   },
+   "cta": {
+    "height": 380,
+    "h2": {
+     "top": 2738,
+     "left": 256,
+     "w": 769,
+     "h": 46,
+     "bottom": 2784,
+     "font": "40px",
+     "lh": 46,
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 1
+    },
+    "sub": {
+     "top": 2804,
+     "left": 335,
+     "w": 610,
+     "h": 58,
+     "bottom": 2861,
+     "font": "17px",
+     "lh": 28.9,
+     "color": "rgb(232, 230, 223)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 2
+    },
+    "btn": {
+     "top": 2893,
+     "left": 559,
+     "w": 163,
+     "h": 48,
+     "bottom": 2941,
+     "font": "15px",
+     "lh": "15px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(212, 168, 67)",
+     "border": "0px",
+     "radius": "2px"
+    },
+    "subOverflowPx": -168
+   }
+  },
+  "1440": {
+   "docH": 3650,
+   "scrollW": 1440,
+   "vw": 1440,
+   "sections": [
+    {
+     "name": "page-hero",
+     "top": 88,
+     "left": 0,
+     "w": 1440,
+     "h": 325,
+     "bottom": 413,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgb(15, 23, 42)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "story-vision",
+     "top": 413,
+     "left": 0,
+     "w": 1440,
+     "h": 599,
+     "bottom": 1012,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(255, 255, 255)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "values",
+     "top": 1012,
+     "left": 0,
+     "w": 1440,
+     "h": 542,
+     "bottom": 1554,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(250, 248, 243)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "team-preview",
+     "top": 1554,
+     "left": 0,
+     "w": 1440,
+     "h": 805,
+     "bottom": 2359,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(255, 255, 255)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "partner-band",
+     "top": 2359,
+     "left": 0,
+     "w": 1440,
+     "h": 291,
+     "bottom": 2650,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(243, 240, 232)",
+     "border": "0px",
+     "visible": true
+    },
+    {
+     "name": "cta-band",
+     "top": 2650,
+     "left": 0,
+     "w": 1440,
+     "h": 380,
+     "bottom": 3029,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(255, 255, 255)",
+     "bg": "rgb(15, 23, 42)",
+     "border": "0px",
+     "visible": true
+    }
+   ],
+   "h1": {
+    "top": 223,
+    "left": 128,
+    "w": 677,
+    "h": 69,
+    "bottom": 292,
+    "font": "64px",
+    "lh": 69.12,
+    "color": "rgb(250, 248, 243)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "border": "0px",
+    "lines": 1,
+    "text": "Tentang Quananta"
+   },
+   "hero": {
+    "height": 325,
+    "h1": {
+     "top": 223,
+     "left": 128,
+     "w": 677,
+     "h": 69,
+     "bottom": 292,
+     "font": "64px",
+     "lh": "69.12px",
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "sub": {
+     "top": 176,
+     "left": 939,
+     "w": 373,
+     "h": 116,
+     "bottom": 292,
+     "font": "20px",
+     "lh": 29,
+     "color": "rgb(232, 230, 223)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 4
+    },
+    "subBottomToH1Bottom": 0,
+    "rule": {
+     "top": 340,
+     "left": 128,
+     "w": 1184,
+     "h": 1,
+     "bottom": 341,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(128, 128, 128)",
+     "bg": "rgb(232, 230, 223)",
+     "border": "0px"
+    }
+   },
+   "story": {
+    "h2": {
+     "top": 501,
+     "left": 128,
+     "w": 779,
+     "h": 44,
+     "bottom": 545,
+     "font": "38px",
+     "lh": "43.7px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "body": {
+     "top": 577,
+     "left": 128,
+     "w": 656,
+     "h": 323,
+     "bottom": 900,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "paragraphs": [
+     {
+      "text": "Quananta bekerja pada satu titik yang se",
+      "top": 577,
+      "left": 128,
+      "w": 656,
+      "h": 139,
+      "bottom": 715,
+      "font": "21px",
+      "lh": 34.65,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 4
+     },
+     {
+      "text": "Kami memetakan kemampuan finansial klien",
+      "top": 735,
+      "left": 128,
+      "w": 656,
+      "h": 87,
+      "bottom": 822,
+      "font": "17px",
+      "lh": 28.9,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 3
+     },
+     {
+      "text": "Pendekatan itu menuntut dua hal yang jar",
+      "top": 842,
+      "left": 128,
+      "w": 656,
+      "h": 58,
+      "bottom": 900,
+      "font": "17px",
+      "lh": 28.9,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 2
+     }
+    ],
+    "vision": {
+     "top": 501,
+     "w": 373,
+     "border": "1px",
+     "h2": {
+      "top": 526,
+      "left": 939,
+      "w": 373,
+      "h": 29,
+      "bottom": 555,
+      "font": "22px",
+      "lh": "28.6px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     "text": {
+      "top": 571,
+      "left": 939,
+      "w": 373,
+      "h": 93,
+      "bottom": 664,
+      "font": "20px",
+      "lh": 31,
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 3
+     }
+    }
+   },
+   "values": {
+    "h2": {
+     "top": 1124,
+     "left": 128,
+     "w": 373,
+     "h": 44,
+     "bottom": 1167,
+     "font": "38px",
+     "lh": "43.7px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "rows": [
+     {
+      "top": 1124,
+      "h": 193,
+      "border": "1px",
+      "num": {
+       "top": 1149,
+       "left": 533,
+       "w": 779,
+       "h": 17,
+       "bottom": 1166,
+       "font": "12px",
+       "lh": "16.8px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "title": {
+       "top": 1178,
+       "left": 533,
+       "w": 779,
+       "h": 31,
+       "bottom": 1209,
+       "font": "24px",
+       "lh": "31.2px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "desc": {
+       "top": 1221,
+       "left": 533,
+       "w": 654,
+       "h": 56,
+       "bottom": 1277,
+       "font": "17px",
+       "lh": "28.05px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1317,
+      "h": 125,
+      "border": "1px",
+      "num": {
+       "top": 1342,
+       "left": 533,
+       "w": 779,
+       "h": 17,
+       "bottom": 1359,
+       "font": "12px",
+       "lh": "16.8px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "title": {
+       "top": 1371,
+       "left": 533,
+       "w": 779,
+       "h": 31,
+       "bottom": 1402,
+       "font": "24px",
+       "lh": "31.2px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "desc": {
+       "top": 1414,
+       "left": 533,
+       "w": 654,
+       "h": 28,
+       "bottom": 1442,
+       "font": "17px",
+       "lh": "28.05px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     }
+    ],
+    "cols": 2
+   },
+   "team": {
+    "header": {
+     "h2": {
+      "top": 1666,
+      "left": 128,
+      "w": 677,
+      "h": 44,
+      "bottom": 1710,
+      "font": "38px",
+      "lh": "43.7px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     "intro": {
+      "top": 1726,
+      "left": 128,
+      "w": 654,
+      "h": 56,
+      "bottom": 1782,
+      "font": "17px",
+      "lh": 28.05,
+      "color": "rgb(91, 100, 114)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "lines": 2
+     },
+     "link": {
+      "top": 1738,
+      "left": 1180,
+      "w": 132,
+      "h": 44,
+      "bottom": 1782,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "minH": "44px",
+      "text": "Lihat seluruh tim →"
+     },
+     "linkBottomToIntroBottom": 0
+    },
+    "cols": 4,
+    "rows": 1,
+    "cards": [
+     {
+      "top": 1830,
+      "left": 128,
+      "plate": {
+       "w": 272,
+       "h": 340,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 1976,
+       "left": 228,
+       "w": 71,
+       "h": 48,
+       "bottom": 2024,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2190,
+       "left": 128,
+       "w": 140,
+       "h": 29,
+       "bottom": 2218,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2224,
+       "left": 128,
+       "w": 156,
+       "h": 23,
+       "bottom": 2247,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1830,
+      "left": 432,
+      "plate": {
+       "w": 272,
+       "h": 340,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 1976,
+       "left": 536,
+       "w": 64,
+       "h": 48,
+       "bottom": 2024,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2190,
+       "left": 432,
+       "w": 138,
+       "h": 29,
+       "bottom": 2218,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2224,
+       "left": 432,
+       "w": 118,
+       "h": 23,
+       "bottom": 2247,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1830,
+      "left": 736,
+      "plate": {
+       "w": 272,
+       "h": 340,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 1976,
+       "left": 836,
+       "w": 71,
+       "h": 48,
+       "bottom": 2024,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2190,
+       "left": 736,
+       "w": 111,
+       "h": 29,
+       "bottom": 2218,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2224,
+       "left": 736,
+       "w": 142,
+       "h": 23,
+       "bottom": 2247,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     },
+     {
+      "top": 1830,
+      "left": 1040,
+      "plate": {
+       "w": 272,
+       "h": 340,
+       "ratio": 0.8,
+       "border": "1px",
+       "bg": "rgb(243, 240, 232)"
+      },
+      "initials": {
+       "top": 1976,
+       "left": 1142,
+       "w": 69,
+       "h": 48,
+       "bottom": 2024,
+       "font": "48px",
+       "lh": "48px",
+       "color": "rgb(122, 102, 8)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "name": {
+       "top": 2190,
+       "left": 1040,
+       "w": 134,
+       "h": 29,
+       "bottom": 2218,
+       "font": "22px",
+       "lh": "28.6px",
+       "color": "rgb(15, 23, 42)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      },
+      "role": {
+       "top": 2224,
+       "left": 1040,
+       "w": 111,
+       "h": 23,
+       "bottom": 2247,
+       "font": "15px",
+       "lh": "22.5px",
+       "color": "rgb(91, 100, 114)",
+       "bg": "rgba(0, 0, 0, 0)",
+       "border": "0px"
+      }
+     }
+    ]
+   },
+   "partners": {
+    "h2": {
+     "top": 2431,
+     "left": 128,
+     "w": 677,
+     "h": 36,
+     "bottom": 2467,
+     "font": "30px",
+     "lh": "36px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "sub": {
+     "top": 2440,
+     "left": 939,
+     "w": 373,
+     "h": 27,
+     "bottom": 2467,
+     "font": "17px",
+     "lh": "27.2px",
+     "color": "rgb(91, 100, 114)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px"
+    },
+    "list": {
+     "top": 2507,
+     "left": 128,
+     "w": 1184,
+     "h": 71,
+     "bottom": 2578,
+     "font": "16px",
+     "lh": "normal",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "1px",
+     "borderTop": "1px",
+     "borderBottom": "1px"
+    },
+    "columns": 5,
+    "items": [
+     {
+      "text": "BANK NUSANTARA",
+      "top": 2532,
+      "left": 128,
+      "w": 218,
+      "h": 21,
+      "bottom": 2553,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK CAKRAWALA",
+      "top": 2532,
+      "left": 370,
+      "w": 218,
+      "h": 21,
+      "bottom": 2553,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK SAMUDRA",
+      "top": 2532,
+      "left": 611,
+      "w": 218,
+      "h": 21,
+      "bottom": 2553,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK MITRA NIAGA",
+      "top": 2532,
+      "left": 853,
+      "w": 218,
+      "h": 21,
+      "bottom": 2553,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     },
+     {
+      "text": "BANK ANDALAN",
+      "top": 2532,
+      "left": 1094,
+      "w": 218,
+      "h": 21,
+      "bottom": 2553,
+      "font": "15px",
+      "lh": "21px",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px"
+     }
+    ]
+   },
+   "cta": {
+    "height": 380,
+    "h2": {
+     "top": 2738,
+     "left": 336,
+     "w": 769,
+     "h": 46,
+     "bottom": 2784,
+     "font": "40px",
+     "lh": 46,
+     "color": "rgb(250, 248, 243)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 1
+    },
+    "sub": {
+     "top": 2804,
+     "left": 415,
+     "w": 610,
+     "h": 58,
+     "bottom": 2861,
+     "font": "17px",
+     "lh": 28.9,
+     "color": "rgb(232, 230, 223)",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "0px",
+     "lines": 2
+    },
+    "btn": {
+     "top": 2893,
+     "left": 639,
+     "w": 163,
+     "h": 48,
+     "bottom": 2941,
+     "font": "15px",
+     "lh": "15px",
+     "color": "rgb(15, 23, 42)",
+     "bg": "rgb(212, 168, 67)",
+     "border": "0px",
+     "radius": "2px"
+    },
+    "subOverflowPx": -168
+   }
+  }
+ }
+}

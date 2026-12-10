@@ -1,0 +1,827 @@
+{
+  "file": "desktop.render.html",
+  "widths": {
+    "360": {
+      "documentHeight": 6397,
+      "overflow": true,
+      "scrollWidth": 552,
+      "innerWidth": 360,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 235,
+          "left": 0,
+          "w": 360,
+          "h": 653
+        },
+        {
+          "id": "rich-content",
+          "top": 888,
+          "left": 0,
+          "w": 360,
+          "h": 2012
+        },
+        {
+          "id": "related-case-studies",
+          "top": 2900,
+          "left": 0,
+          "w": 360,
+          "h": 1709
+        },
+        {
+          "id": "cta-band",
+          "top": 4609,
+          "left": 0,
+          "w": 360,
+          "h": 502
+        }
+      ],
+      "h1": {
+        "top": 419,
+        "left": 24,
+        "w": 352,
+        "h": 130,
+        "font": "40px",
+        "lh": "43.2px",
+        "lines": 3
+      },
+      "intro": {
+        "top": 573,
+        "left": 24,
+        "w": 352,
+        "h": 186,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 6,
+        "text": "Perancangan arsitektur pendanaan proyek modal intensif — menyelaraskan arus kas aset, alok"
+      },
+      "prose": {
+        "top": 1085,
+        "left": 24,
+        "w": 528,
+        "h": 1735,
+        "font": "18px",
+        "lh": "31.5px",
+        "align": "left",
+        "maxWidth": "784.38px",
+        "paraCount": 7,
+        "h2Count": 2,
+        "h3Count": 3,
+        "liCount": 4
+      },
+      "proseCol": {
+        "top": 1085,
+        "left": 24,
+        "w": 528,
+        "h": 1735
+      },
+      "ch68": 517,
+      "gridColumns": "0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px",
+      "rail": {
+        "top": "120px",
+        "left": 24,
+        "w": 528,
+        "h": 101,
+        "position": "static",
+        "width": 528
+      },
+      "railCta": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none",
+        "label": "Hubungi Kami"
+      },
+      "railDividers": [
+        {
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none"
+        }
+      ],
+      "cards": 0,
+      "card": {
+        "gapLeft": null
+      },
+      "cardImg": {
+        "top": 3103,
+        "left": 24,
+        "w": 312,
+        "h": 208,
+        "ratio": 1.5
+      },
+      "band": {
+        "top": 4609,
+        "left": 0,
+        "w": 360,
+        "h": 502,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "32px",
+        "h2Text": "Diskusikan Struktur Pembiayaan Anda",
+        "btnLabel": "Hubungi Kami",
+        "btnH": 48
+      },
+      "trigger": {
+        "exists": true,
+        "cls": "nav-trigger nav-trigger--active",
+        "ariaCurrent": null,
+        "underline": "underline"
+      },
+      "shellMinHeight": "1024px",
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      },
+      "focusRule": 1
+    },
+    "390": {
+      "documentHeight": 6329,
+      "overflow": true,
+      "scrollWidth": 552,
+      "innerWidth": 390,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 235,
+          "left": 0,
+          "w": 390,
+          "h": 653
+        },
+        {
+          "id": "rich-content",
+          "top": 888,
+          "left": 0,
+          "w": 390,
+          "h": 2012
+        },
+        {
+          "id": "related-case-studies",
+          "top": 2900,
+          "left": 0,
+          "w": 390,
+          "h": 1698
+        },
+        {
+          "id": "cta-band",
+          "top": 4598,
+          "left": 0,
+          "w": 390,
+          "h": 465
+        }
+      ],
+      "h1": {
+        "top": 419,
+        "left": 24,
+        "w": 352,
+        "h": 130,
+        "font": "40px",
+        "lh": "43.2px",
+        "lines": 3
+      },
+      "intro": {
+        "top": 573,
+        "left": 24,
+        "w": 352,
+        "h": 186,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 6,
+        "text": "Perancangan arsitektur pendanaan proyek modal intensif — menyelaraskan arus kas aset, alok"
+      },
+      "prose": {
+        "top": 1085,
+        "left": 24,
+        "w": 528,
+        "h": 1735,
+        "font": "18px",
+        "lh": "31.5px",
+        "align": "left",
+        "maxWidth": "784.38px",
+        "paraCount": 7,
+        "h2Count": 2,
+        "h3Count": 3,
+        "liCount": 4
+      },
+      "proseCol": {
+        "top": 1085,
+        "left": 24,
+        "w": 528,
+        "h": 1735
+      },
+      "ch68": 517,
+      "gridColumns": "0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px 0px",
+      "rail": {
+        "top": "120px",
+        "left": 24,
+        "w": 528,
+        "h": 101,
+        "position": "static",
+        "width": 528
+      },
+      "railCta": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none",
+        "label": "Hubungi Kami"
+      },
+      "railDividers": [
+        {
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none"
+        }
+      ],
+      "cards": 0,
+      "card": {
+        "gapLeft": null
+      },
+      "cardImg": {
+        "top": 3061,
+        "left": 24,
+        "w": 342,
+        "h": 228,
+        "ratio": 1.5
+      },
+      "band": {
+        "top": 4598,
+        "left": 0,
+        "w": 390,
+        "h": 465,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "32px",
+        "h2Text": "Diskusikan Struktur Pembiayaan Anda",
+        "btnLabel": "Hubungi Kami",
+        "btnH": 48
+      },
+      "trigger": {
+        "exists": true,
+        "cls": "nav-trigger nav-trigger--active",
+        "ariaCurrent": null,
+        "underline": "underline"
+      },
+      "shellMinHeight": "1024px",
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      },
+      "focusRule": 1
+    },
+    "768": {
+      "documentHeight": 5345,
+      "overflow": false,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 137,
+          "left": 0,
+          "w": 768,
+          "h": 473
+        },
+        {
+          "id": "rich-content",
+          "top": 610,
+          "left": 0,
+          "w": 768,
+          "h": 1823
+        },
+        {
+          "id": "related-case-studies",
+          "top": 2433,
+          "left": 0,
+          "w": 768,
+          "h": 1220
+        },
+        {
+          "id": "cta-band",
+          "top": 3653,
+          "left": 0,
+          "w": 768,
+          "h": 426
+        }
+      ],
+      "h1": {
+        "top": 321,
+        "left": 24,
+        "w": 720,
+        "h": 43,
+        "font": "40px",
+        "lh": "43.2px",
+        "lines": 1
+      },
+      "intro": {
+        "top": 388,
+        "left": 24,
+        "w": 720,
+        "h": 93,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 3,
+        "text": "Perancangan arsitektur pendanaan proyek modal intensif — menyelaraskan arus kas aset, alok"
+      },
+      "prose": {
+        "top": 808,
+        "left": 24,
+        "w": 697,
+        "h": 1546,
+        "font": "18px",
+        "lh": "31.5px",
+        "align": "left",
+        "maxWidth": "784.38px",
+        "paraCount": 7,
+        "h2Count": 2,
+        "h3Count": 3,
+        "liCount": 4
+      },
+      "proseCol": {
+        "top": 808,
+        "left": 24,
+        "w": 697,
+        "h": 1546
+      },
+      "ch68": 517,
+      "gridColumns": "16px 16px 16px 16px 16px 16px 16px 16px 16px 16px 16px 16px",
+      "rail": {
+        "top": "120px",
+        "left": 24,
+        "w": 720,
+        "h": 101,
+        "position": "static",
+        "width": 720
+      },
+      "railCta": {
+        "top": 0,
+        "left": 0,
+        "w": 0,
+        "h": 0,
+        "display": "none",
+        "label": "Hubungi Kami"
+      },
+      "railDividers": [
+        {
+          "top": 0,
+          "left": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none"
+        }
+      ],
+      "cards": 0,
+      "card": {
+        "gapLeft": null
+      },
+      "cardImg": {
+        "top": 2595,
+        "left": 24,
+        "w": 344,
+        "h": 229,
+        "ratio": 1.5
+      },
+      "band": {
+        "top": 3653,
+        "left": 0,
+        "w": 768,
+        "h": 426,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "40px",
+        "h2Text": "Diskusikan Struktur Pembiayaan Anda",
+        "btnLabel": "Hubungi Kami",
+        "btnH": 48
+      },
+      "trigger": {
+        "exists": true,
+        "cls": "nav-trigger nav-trigger--active",
+        "ariaCurrent": null,
+        "underline": "underline"
+      },
+      "shellMinHeight": "1024px",
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      },
+      "focusRule": 1
+    },
+    "1024": {
+      "documentHeight": 4412,
+      "overflow": false,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1024,
+          "h": 534
+        },
+        {
+          "id": "rich-content",
+          "top": 622,
+          "left": 0,
+          "w": 1024,
+          "h": 1769
+        },
+        {
+          "id": "related-case-studies",
+          "top": 2391,
+          "left": 0,
+          "w": 1024,
+          "h": 711
+        },
+        {
+          "id": "cta-band",
+          "top": 3102,
+          "left": 0,
+          "w": 1024,
+          "h": 426
+        }
+      ],
+      "h1": {
+        "top": 272,
+        "left": 24,
+        "w": 640,
+        "h": 104,
+        "font": "48px",
+        "lh": "51.84px",
+        "lines": 2
+      },
+      "intro": {
+        "top": 400,
+        "left": 24,
+        "w": 640,
+        "h": 93,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 3,
+        "text": "Perancangan arsitektur pendanaan proyek modal intensif — menyelaraskan arus kas aset, alok"
+      },
+      "prose": {
+        "top": 702,
+        "left": 365,
+        "w": 635,
+        "h": 1577,
+        "font": "18px",
+        "lh": "31.5px",
+        "align": "left",
+        "maxWidth": "784.38px",
+        "paraCount": 7,
+        "h2Count": 2,
+        "h3Count": 3,
+        "liCount": 4
+      },
+      "proseCol": {
+        "top": 702,
+        "left": 365,
+        "w": 635,
+        "h": 1577
+      },
+      "ch68": 517,
+      "gridColumns": "37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px 37.3281px",
+      "rail": {
+        "top": "120px",
+        "left": 24,
+        "w": 293,
+        "h": 282,
+        "position": "sticky",
+        "width": 293
+      },
+      "railCta": {
+        "top": 876,
+        "left": 24,
+        "w": 293,
+        "h": 48,
+        "display": "flex",
+        "label": "Hubungi Kami"
+      },
+      "railDividers": [
+        {
+          "top": 843,
+          "left": 24,
+          "w": 293,
+          "h": 1,
+          "display": "block"
+        }
+      ],
+      "cards": 0,
+      "card": {
+        "gapLeft": null
+      },
+      "cardImg": {
+        "top": 2552,
+        "left": 24,
+        "w": 304,
+        "h": 203,
+        "ratio": 1.5
+      },
+      "band": {
+        "top": 3102,
+        "left": 0,
+        "w": 1024,
+        "h": 426,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "40px",
+        "h2Text": "Diskusikan Struktur Pembiayaan Anda",
+        "btnLabel": "Hubungi Kami",
+        "btnH": 48
+      },
+      "trigger": {
+        "exists": true,
+        "cls": "nav-trigger nav-trigger--active",
+        "ariaCurrent": null,
+        "underline": "underline"
+      },
+      "shellMinHeight": "1024px",
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      },
+      "focusRule": 1
+    },
+    "1280": {
+      "documentHeight": 4265,
+      "overflow": false,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1280,
+          "h": 551
+        },
+        {
+          "id": "rich-content",
+          "top": 639,
+          "left": 0,
+          "w": 1280,
+          "h": 1824
+        },
+        {
+          "id": "related-case-studies",
+          "top": 2462,
+          "left": 0,
+          "w": 1280,
+          "h": 757
+        },
+        {
+          "id": "cta-band",
+          "top": 3220,
+          "left": 0,
+          "w": 1280,
+          "h": 426
+        }
+      ],
+      "h1": {
+        "top": 272,
+        "left": 48,
+        "w": 779,
+        "h": 121,
+        "font": "56px",
+        "lh": "60.48px",
+        "lines": 2
+      },
+      "intro": {
+        "top": 417,
+        "left": 48,
+        "w": 743,
+        "h": 93,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 3,
+        "text": "Perancangan arsitektur pendanaan proyek modal intensif — menyelaraskan arus kas aset, alok"
+      },
+      "prose": {
+        "top": 719,
+        "left": 459,
+        "w": 697,
+        "h": 1632,
+        "font": "19px",
+        "lh": "33.25px",
+        "align": "left",
+        "maxWidth": "827.957px",
+        "paraCount": 7,
+        "h2Count": 2,
+        "h3Count": 3,
+        "liCount": 4
+      },
+      "proseCol": {
+        "top": 719,
+        "left": 459,
+        "w": 697,
+        "h": 1632
+      },
+      "ch68": 517,
+      "gridColumns": "54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px",
+      "rail": {
+        "top": "120px",
+        "left": 48,
+        "w": 363,
+        "h": 282,
+        "position": "sticky",
+        "width": 363
+      },
+      "railCta": {
+        "top": 893,
+        "left": 48,
+        "w": 363,
+        "h": 48,
+        "display": "flex",
+        "label": "Hubungi Kami"
+      },
+      "railDividers": [
+        {
+          "top": 860,
+          "left": 48,
+          "w": 363,
+          "h": 1,
+          "display": "block"
+        }
+      ],
+      "cards": 0,
+      "card": {
+        "gapLeft": null
+      },
+      "cardImg": {
+        "top": 2624,
+        "left": 48,
+        "w": 373,
+        "h": 249,
+        "ratio": 1.5
+      },
+      "band": {
+        "top": 3220,
+        "left": 0,
+        "w": 1280,
+        "h": 426,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "40px",
+        "h2Text": "Diskusikan Struktur Pembiayaan Anda",
+        "btnLabel": "Hubungi Kami",
+        "btnH": 48
+      },
+      "trigger": {
+        "exists": true,
+        "cls": "nav-trigger nav-trigger--active",
+        "ariaCurrent": null,
+        "underline": "underline"
+      },
+      "shellMinHeight": "1024px",
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      },
+      "focusRule": 1
+    },
+    "1440": {
+      "documentHeight": 4265,
+      "overflow": false,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "sections": [
+        {
+          "id": "detail-hero",
+          "top": 88,
+          "left": 0,
+          "w": 1440,
+          "h": 551
+        },
+        {
+          "id": "rich-content",
+          "top": 639,
+          "left": 0,
+          "w": 1440,
+          "h": 1824
+        },
+        {
+          "id": "related-case-studies",
+          "top": 2462,
+          "left": 0,
+          "w": 1440,
+          "h": 757
+        },
+        {
+          "id": "cta-band",
+          "top": 3220,
+          "left": 0,
+          "w": 1440,
+          "h": 426
+        }
+      ],
+      "h1": {
+        "top": 272,
+        "left": 128,
+        "w": 779,
+        "h": 121,
+        "font": "56px",
+        "lh": "60.48px",
+        "lines": 2
+      },
+      "intro": {
+        "top": 417,
+        "left": 128,
+        "w": 743,
+        "h": 93,
+        "font": "20px",
+        "lh": "31px",
+        "lines": 3,
+        "text": "Perancangan arsitektur pendanaan proyek modal intensif — menyelaraskan arus kas aset, alok"
+      },
+      "prose": {
+        "top": 719,
+        "left": 539,
+        "w": 697,
+        "h": 1632,
+        "font": "19px",
+        "lh": "33.25px",
+        "align": "left",
+        "maxWidth": "827.957px",
+        "paraCount": 7,
+        "h2Count": 2,
+        "h3Count": 3,
+        "liCount": 4
+      },
+      "proseCol": {
+        "top": 719,
+        "left": 539,
+        "w": 697,
+        "h": 1632
+      },
+      "ch68": 517,
+      "gridColumns": "54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px 54.6562px",
+      "rail": {
+        "top": "120px",
+        "left": 128,
+        "w": 363,
+        "h": 282,
+        "position": "sticky",
+        "width": 363
+      },
+      "railCta": {
+        "top": 893,
+        "left": 128,
+        "w": 363,
+        "h": 48,
+        "display": "flex",
+        "label": "Hubungi Kami"
+      },
+      "railDividers": [
+        {
+          "top": 860,
+          "left": 128,
+          "w": 363,
+          "h": 1,
+          "display": "block"
+        }
+      ],
+      "cards": 0,
+      "card": {
+        "gapLeft": null
+      },
+      "cardImg": {
+        "top": 2624,
+        "left": 128,
+        "w": 373,
+        "h": 249,
+        "ratio": 1.5
+      },
+      "band": {
+        "top": 3220,
+        "left": 0,
+        "w": 1440,
+        "h": 426,
+        "padTop": "88px",
+        "padBottom": "88px",
+        "h2Font": "40px",
+        "h2Text": "Diskusikan Struktur Pembiayaan Anda",
+        "btnLabel": "Hubungi Kami",
+        "btnH": 48
+      },
+      "trigger": {
+        "exists": true,
+        "cls": "nav-trigger nav-trigger--active",
+        "ariaCurrent": null,
+        "underline": "underline"
+      },
+      "shellMinHeight": "1024px",
+      "fonts": {
+        "h1": "Merriweather, Georgia, serif",
+        "body": "Figtree, system-ui, -apple-system, sans-serif"
+      },
+      "focusRule": 1
+    }
+  }
+}

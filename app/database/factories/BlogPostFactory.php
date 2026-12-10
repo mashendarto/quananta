@@ -24,7 +24,7 @@ class BlogPostFactory extends Factory
             'excerpt' => fake()->paragraph(2),
             'content' => [
                 [
-                    'type' => 'paragraph',
+                    'type' => 'text',
                     'data' => ['text' => fake()->paragraph()],
                 ],
             ],

@@ -7,6 +7,85 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Login admin lokal Quananta
+
+Pastikan `.env` menggunakan `APP_ENV=local` dan koneksi database pengembangan yang benar. Lingkungan lokal saat perbaikan login memakai PostgreSQL database `quananta`; `.env.example` masih menyediakan pilihan SQLite.
+
+Dari direktori ini, jalankan:
+
+```sh
+php artisan migrate
+php artisan db:seed
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+Buka `http://localhost:8000/admin/login` dengan email **admin@quananta.com** dan password awal **password**. Seeder membuat role `admin` dan `editor` untuk guard `web`, lalu memberikan role `admin` ke akun tersebut. Pengguna lain tidak dihapus. Menjalankan seeder ulang tidak menggandakan akun/role atau menimpa password dan profil yang sudah diubah.
+
+Kredensial demo ini hanya disediakan pada environment `local` dan `testing`. Seeder tidak membuat akun demo di staging atau production, termasuk ketika dipanggil dengan `--force`.
+
+Tes regresi login dapat dijalankan tanpa mengubah database pengembangan:
+
+```sh
+DB_CONNECTION=sqlite DB_DATABASE=:memory: DB_URL='' ./vendor/bin/pest tests/Feature/Admin/LocalAdminSeederTest.php tests/Feature/Admin/AuthTest.php tests/Feature/Admin/MiddlewareTest.php tests/Feature/Admin/AdminLayoutTest.php
+```
+
+## Testing
+
+Seluruh suite (unit, feature, browser):
+
+```sh
+VIEW_COMPILED_PATH=$PWD/storage/framework/views ./vendor/bin/pest
+```
+
+Browser test memakai Pest Browser + Playwright:
+
+```sh
+npm install playwright && npx playwright install chromium firefox webkit
+./vendor/bin/pest tests/Browser                 # Chromium (default)
+./vendor/bin/pest tests/Browser --browser firefox
+./vendor/bin/pest tests/Browser --browser safari  # WebKit
+```
+
+Cakupan lintas browser + viewport 320–1920 (butuh aset build):
+
+```sh
+npm run build && npm run qa:cross-browser
+```
+
+Laporan: `docs/qa/cross-browser-latest.md` + screenshot di
+`docs/qa/screenshots/`. Di macOS ini Firefox butuh `CFFIXED_USER_HOME` yang
+writable; harness mengaturnya otomatis. Jika menjalankan Pest `--browser
+firefox` langsung, set sendiri:
+
+```sh
+CFFIXED_USER_HOME=$(mktemp -d) ./vendor/bin/pest tests/Browser --browser firefox
+```
+
+Konten demo bilingual untuk pengembangan (butuh minimal satu user):
+
+```sh
+php artisan db:seed --class=ServiceContentSeeder
+php artisan db:seed --class=CaseStudyContentSeeder
+php artisan db:seed --class=BlogPostContentSeeder
+php artisan db:seed --class=PageContentSeeder
+```
+
+Audit konten, tautan, gambar, dan meta (68 halaman ID + EN):
+
+```sh
+npm run build && npm run qa:content
+```
+
+Laporan: `docs/qa/content-audit-latest.md`; checklist review dan klaim yang
+butuh persetujuan: `docs/qa/content-review.md`.
+
+Coverage butuh driver `pcov` atau Xdebug; tanpa driver PHPUnit berhenti
+dengan "No code coverage driver is available". Batas minimum 80%:
+
+```sh
+./vendor/bin/pest --coverage --min=80
+```
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

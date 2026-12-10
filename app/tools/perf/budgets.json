@@ -1,0 +1,55 @@
+{
+    "pages": [
+        "/",
+        "/services",
+        "/service/structured-project-financing",
+        "/blog",
+        "/blog/tag/manajemen-risiko",
+        "/case-studies",
+        "/case-studies/case-study-1",
+        "/team",
+        "/about",
+        "/contact",
+        "/blog/membaca-siklus-suku-bunga-pembiayaan",
+        "/privacy",
+        "/terms"
+    ],
+    "runs": 3,
+    "strict": true,
+    "budgets": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "first-contentful-paint": 2000,
+        "largest-contentful-paint": 2500,
+        "total-blocking-time": 200,
+        "cumulative-layout-shift": 0.05,
+        "total-byte-weight": 250000
+    },
+    "overrides": {
+        "/service/structured-project-financing": {
+            "total-byte-weight": 500000
+        },
+        "/case-studies": {
+            "performance": 94,
+            "largest-contentful-paint": 3000,
+            "total-byte-weight": 400000
+        },
+        "/blog": {
+            "largest-contentful-paint": 3000,
+            "total-byte-weight": 400000
+        },
+        "/blog/tag/manajemen-risiko": {
+            "largest-contentful-paint": 3000,
+            "total-byte-weight": 400000
+        },
+        "/case-studies/case-study-1": {
+            "total-byte-weight": 500000
+        },
+        "/blog/membaca-siklus-suku-bunga-pembiayaan": {
+            "largest-contentful-paint": 3000,
+            "total-byte-weight": 400000
+        }
+    }
+}

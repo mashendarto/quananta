@@ -1,20 +1,12 @@
 import './bootstrap';
 
 import Alpine from 'alpinejs';
-import collapse from '@alpinejs/collapse';
-import focus from '@alpinejs/focus';
-import intersect from '@alpinejs/intersect';
-import mask from '@alpinejs/mask';
-import morph from '@alpinejs/morph';
-import persist from '@alpinejs/persist';
+import { initAnalytics } from './analytics';
+import { registerChrome } from './chrome';
 
-Alpine.plugin(collapse);
-Alpine.plugin(focus);
-Alpine.plugin(intersect);
-Alpine.plugin(mask);
-Alpine.plugin(morph);
-Alpine.plugin(persist);
-
-window.Alpine = Alpine;
-
+// Shared plugins and window.Alpine are registered once by bootstrap.
+registerChrome(Alpine);
 Alpine.start();
+
+// No-op unless the server rendered a GA config block (consent-aware).
+initAnalytics();

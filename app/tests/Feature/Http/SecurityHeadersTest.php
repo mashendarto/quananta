@@ -17,3 +17,10 @@ test('security headers are present on 404 responses too', function () {
         ->assertHeader('X-Content-Type-Options', 'nosniff')
         ->assertHeader('X-Frame-Options', 'DENY');
 });
+
+test('cross-origin and cross-domain headers lock the response down', function () {
+    $this->get('/')
+        ->assertHeader('Cross-Origin-Opener-Policy', 'same-origin')
+        ->assertHeader('Cross-Origin-Resource-Policy', 'same-origin')
+        ->assertHeader('X-Permitted-Cross-Domain-Policies', 'none');
+});

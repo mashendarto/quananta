@@ -14,14 +14,14 @@
 | Phase | Status | Progress | Target Completion |
 |-------|--------|----------|-------------------|
 | Phase 0: Foundation | ✅ **COMPLETE** | 100% | 2026-12-04 |
-| Phase 1: Admin CMS | 🟡 **IN PROGRESS** | ~50% (1.4.1–1.4.3 ✅) | 2026-12-18 |
-| Phase 1.5: Design System & Wireframes | 🟡 **IN PROGRESS** | ~10% (1.5.1 ✅) | 2026-12-11 |
-| Phase 2: Public Website | 🔴 **NOT STARTED** | 0% | 2026-01-08 |
-| Phase 3: SEO, Performance & Polish | 🔴 **NOT STARTED** | 0% | 2026-01-22 |
-| Phase 4: Testing, QA & Deploy | 🔴 **NOT STARTED** | 0% | 2026-01-29 |
+| Phase 1: Admin CMS | ✅ **COMPLETE** | 100% (Gates 1A, 1B, 1C, 2A) | 2026-12-18 |
+| Phase 1.5: Design System & Wireframes | ✅ **COMPLETE** | 100% | 2026-12-11 |
+| Phase 2: Public Website | ✅ **COMPLETE** | 100% (Gate 2 approved) | 2026-01-08 |
+| Phase 3: SEO, Performance & Polish | ✅ **COMPLETE** | 100% (Gate 3 approved 2026-12-08) | 2026-01-22 |
+| Phase 4: Testing, QA & Deploy | 🟡 **IN PROGRESS** | 4.1–4.2 selesai; 4.3 teknis selesai, menunggu konten/aset final; 4.4–4.5 ditunda | 2026-01-29 |
 
-**Overall Progress**: ~15%  
-**Estimated Completion**: 2026-01-29 (27-36 working days from start)
+**Overall Progress**: ~90% (kode + QA lokal; deploy belum)  
+**Estimated Completion**: 2026-01-29 (27-36 working days from start; tanggal deploy menunggu keputusan hosting)
 
 ---
 
@@ -39,45 +39,45 @@
 
 ### PHASE 1: ADMIN CMS (Content Management System)
 
-#### Phase 1A: Core Admin Infrastructure (Current Sprint)
+#### Phase 1A: Core Admin Infrastructure ✅ **DONE (Gate 1A)**
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 4 | 1.3.1 | **Complete Admin Layout** (fix failing tests + dark mode + mobile drawer + user dropdown) | ✅ **Done** | 0.3, 1.2 | 3 | Gate 1A |
-| 5 | 1.3.2 | Fix `Page` model - add `HasOrdering` trait + `sort_order` migration | ✅ **Done** | 1.1 | 1 | Gate 1A |
-| 6 | 1.3.3 | Fix `admin::app-layout` component for AuthTest | ✅ **Done** | 1.3 | 1 | Gate 1A |
-| 7 | 1.3.4 | Implement dark mode toggle (Alpine + localStorage) | ✅ **Done** | 1.3 | 1 | Gate 1A |
-| 8 | 1.3.5 | Implement mobile sidebar drawer (Alpine) | ✅ **Done** | 1.3 | 1 | Gate 1A |
-| 9 | 1.3.6 | Implement user profile dropdown in header | ✅ **Done** | 1.2 | 1 | Gate 1A |
-| 10 | 1.3.7 | Breadcrumbs component | ✅ **Done** | 1.3 | 1 | Gate 1A |
+| 4 | 1.3.1 | **Complete Admin Layout** (fix failing tests + dark mode + mobile drawer + user dropdown) | ✅ Done | 0.3, 1.2 | 3 | Gate 1A |
+| 5 | 1.3.2 | Fix `Page` model - add `HasOrdering` trait + `sort_order` migration | ✅ Done | 1.1 | 1 | Gate 1A |
+| 6 | 1.3.3 | Fix `admin::app-layout` component for AuthTest | ✅ Done | 1.3 | 1 | Gate 1A |
+| 7 | 1.3.4 | Implement dark mode toggle (Alpine + localStorage) | ✅ Done | 1.3 | 1 | Gate 1A |
+| 8 | 1.3.5 | Implement mobile sidebar drawer (Alpine) | ✅ Done | 1.3 | 1 | Gate 1A |
+| 9 | 1.3.6 | Implement user profile dropdown in header | ✅ Done | 1.2 | 1 | Gate 1A |
+| 10 | 1.3.7 | Breadcrumbs component | ✅ Done | 1.3 | 1 | Gate 1A |
 
 > **Gate 1A Criteria**: All 135+ tests pass (0 failed), admin layout fully functional, dark mode persisted, mobile drawer works, user dropdown works.
 
-#### Phase 1B: Block-Based Content Editor
+#### Phase 1B: Block-Based Content Editor ✅ **DONE (Gate 1B)**
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 11 | 1.4.1 | Define block types schema (hero, text, image, gallery, cta, stats, testimonial, accordion, tabs, divider) | ✅ **Done** (`988edf4`) | Gate 1A | 2 | Gate 1B |
-| 12 | 1.4.2 | Create `HasContentBlocks` trait + JSON serialization | ✅ **Done** (`988edf4`) | 1.4.1 | 3 | Gate 1B |
-| 13 | 1.4.3 | Build block editor UI (Blade + Alpine: drag-drop, add/remove, reorder) | ✅ **Done** (`c59ded5`) | 1.4.2 | 8 | Gate 1B |
-| 14 | 1.4.4 | Live preview in editor | 🔴 **Next** | 1.4.3 | 4 | Gate 1B |
-| 15 | 1.4.5 | Frontend block render components | 🔴 Not Started | 1.4.2 | 4 | Gate 1B |
-| 16 | 1.4.6 | Block validation per type | 🔴 Not Started | 1.4.3 | 2 | Gate 1B |
-| 17 | 1.4.7 | Tests: Block CRUD, JSON serialization, frontend render match | 🔴 Not Started | 1.4.3-1.4.6 | 3 | Gate 1B |
+| 11 | 1.4.1 | Define block types schema (hero, text, image, gallery, cta, stats, testimonial, accordion, tabs, divider) | ✅ Done | Gate 1A | 2 | Gate 1B |
+| 12 | 1.4.2 | Create `HasContentBlocks` trait + JSON serialization | ✅ Done | 1.4.1 | 3 | Gate 1B |
+| 13 | 1.4.3 | Build block editor UI (Blade + Alpine: drag-drop, add/remove, reorder) | ✅ Done | 1.4.2 | 8 | Gate 1B |
+| 14 | 1.4.4 | Live preview in editor | ✅ Done | 1.4.3 | 4 | Gate 1B |
+| 15 | 1.4.5 | Frontend block render components | ✅ Done | 1.4.2 | 4 | Gate 1B |
+| 16 | 1.4.6 | Block validation per type | ✅ Done | 1.4.3 | 2 | Gate 1B |
+| 17 | 1.4.7 | Tests: Block CRUD, JSON serialization, frontend render match | ✅ Done | 1.4.3-1.4.6 | 3 | Gate 1B |
 
 > **Gate 1B Criteria**: Block editor functional end-to-end, JSON save/load works, frontend render matches preview, all block tests pass.
 > **Progress (2026-12-05)**: 1.4.1–1.4.3 selesai di branch `feature/block-editor` (commit `988edf4`, `c59ded5`); berikutnya Task 1.4.4 live preview.
 
-#### Phase 1C: Admin CRUD Modules (Parallel after Gate 1B)
+#### Phase 1C: Admin CRUD Modules ✅ **DONE (Gate 1C)**
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 18 | 1.5 | Page Management CRUD | 🔴 Not Started | Gate 1B | 8 | Gate 1C |
-| 19 | 1.6 | Service Management CRUD | 🔴 Not Started | Gate 1B | 6 | Gate 1C |
-| 20 | 1.7 | Team Member Management CRUD | 🔴 Not Started | Gate 1B | 5 | Gate 1C |
-| 21 | 1.8 | Case Study / Project Management CRUD | 🔴 Not Started | Gate 1B | 8 | Gate 1C |
-| 22 | 1.9 | Blog / Insights Management CRUD | 🔴 Not Started | Gate 1B | 8 | Gate 1C |
-| 23 | 1.10 | Contact Form Submissions Management | 🔴 Not Started | Gate 1B | 6 | Gate 1C |
+| 18 | 1.5 | Page Management CRUD | ✅ Done | Gate 1B | 8 | Gate 1C |
+| 19 | 1.6 | Service Management CRUD | ✅ Done | Gate 1B | 6 | Gate 1C |
+| 20 | 1.7 | Team Member Management CRUD | ✅ Done | Gate 1B | 5 | Gate 1C |
+| 21 | 1.8 | Case Study / Project Management CRUD | ✅ Done | Gate 1B | 8 | Gate 1C |
+| 22 | 1.9 | Blog / Insights Management CRUD | ✅ Done | Gate 1B | 8 | Gate 1C |
+| 23 | 1.10 | Contact Form Submissions Management | ✅ Done | Gate 1B | 6 | Gate 1C |
 
 > **Gate 1C Criteria**: All 6 admin CRUD modules functional, tests pass, audit logging works, media library integrated.
 >
@@ -92,14 +92,14 @@
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
 | 24 | 1.5.1 | **Brand Discovery & Guidelines** (logo, colors, typography, tone, personality) | ✅ **Done** | — | 4 | Gate 1.5 |
-| 25 | 1.5.2 | **Design Tokens Definition** (Tailwind v4 `@theme`: colors, spacing, typography, shadows, radius, breakpoints, z-index) | 🔴 Not Started | 1.5.1 | 3 | Gate 1.5 |
-| 26 | 1.5.3 | **Component Inventory & Specs** (Button, Card, Input, Modal, Dropdown, Table, Badge, Avatar, Toast, Accordion, Tabs, Carousel, Form, Navigation, Footer, Hero, Section, Grid, Container) | 🔴 Not Started | 1.5.1 | 4 | Gate 1.5 |
-| 27 | 1.5.4 | **Page Wireframes/Figma** (Homepage, About, Services Listing, Service Detail ×5, Case Study Listing, Case Study Detail, Team, Blog Listing, Blog Detail, Category/Tag Archive, Contact) | 🔴 Not Started | 1.5.1 | 8 | Gate 1.5 |
-| 28 | 1.5.5 | **Responsive Strategy** (breakpoints: 320, 375, 768, 1024, 1440, 1920; mobile-first approach) | 🔴 Not Started | 1.5.2 | 1 | Gate 1.5 |
-| 29 | 1.5.6 | **Accessibility Baseline** (WCAG AA: contrast ratios, focus states, ARIA patterns, semantic HTML, skip links) | 🔴 Not Started | 1.5.2 | 2 | Gate 1.5 |
-| 30 | 1.5.7 | **Icon System Selection** (Heroicons / Lucide / Custom SVG sprite) | 🔴 Not Started | 1.5.2 | 1 | Gate 1.5 |
-| 31 | 1.5.8 | **Motion/Animation Guidelines** (duration, easing, reduced-motion, scroll animations, micro-interactions) | 🔴 Not Started | 1.5.2 | 2 | Gate 1.5 |
-| 32 | 1.5.9 | **Design Handoff & Implementation** (implement tokens in `resources/css/app.css`, build component library in `resources/views/components/`) | 🔴 Not Started | 1.5.2-1.5.8, Gate 1B | 6 | Gate 1.5 |
+| 25 | 1.5.2 | **Design Tokens Definition** (Tailwind v4 `@theme`: colors, spacing, typography, shadows, radius, breakpoints, z-index) | ✅ **Done** | 1.5.1 | 3 | Gate 1.5 |
+| 26 | 1.5.3 | **Component Inventory & Specs** (Button, Card, Input, Modal, Dropdown, Table, Badge, Avatar, Toast, Accordion, Tabs, Carousel, Form, Navigation, Footer, Hero, Section, Grid, Container) | ✅ **Done** | 1.5.1 | 4 | Gate 1.5 |
+| 27 | 1.5.4 | **Page Wireframes/Figma** (Homepage, About, Services Listing, Service Detail ×3 core (+2 support), Case Study Listing, Case Study Detail, Team, Blog Listing, Blog Detail, Category/Tag Archive, Contact) | ✅ **Done** | 1.5.1 | 8 | Gate 1.5 |
+| 28 | 1.5.5 | **Responsive Strategy** (breakpoints: 320, 375, 768, 1024, 1440, 1920; mobile-first approach) | ✅ **Done** | 1.5.2 | 1 | Gate 1.5 |
+| 29 | 1.5.6 | **Accessibility Baseline** (WCAG AA: contrast ratios, focus states, ARIA patterns, semantic HTML, skip links) | ✅ **Done** | 1.5.2 | 2 | Gate 1.5 |
+| 30 | 1.5.7 | **Icon System Selection** (Heroicons / Lucide / Custom SVG sprite) | ✅ **Done** | 1.5.2 | 1 | Gate 1.5 |
+| 31 | 1.5.8 | **Motion/Animation Guidelines** (duration, easing, reduced-motion, scroll animations, micro-interactions) | ✅ **Done** | 1.5.2 | 2 | Gate 1.5 |
+| 32 | 1.5.9 | **Design Handoff & Implementation** (implement tokens in `resources/css/app.css`, build component library in `resources/views/components/`) | ✅ **Done** | 1.5.2-1.5.8, Gate 1B | 6 | Gate 1.5 |
 
 > **Gate 1.5 Criteria**: Design tokens implemented in Tailwind config, component library built and documented, all wireframes approved, accessibility baseline verified.
 >
@@ -117,23 +117,23 @@
 
 ---
 
-### PHASE 2: PUBLIC WEBSITE - CORE PAGES
+### PHASE 2: PUBLIC WEBSITE - CORE PAGES ✅ **COMPLETED (Gate 2 APPROVED)**
 
 > **Dependencies**: Gate 1C (Admin CRUD done) + Gate 1.5 (Design System ready)
 > **Bilingual**: Semua halaman tersedia dalam ID (default) + EN via language switcher di header (Task 2.0)
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 32.5 | 2.0 | **Locale & i18n Architecture** (Spatie Translatable pada content models, locale routing `/` + `/en`, SetLocale middleware, language switcher component) | 🔴 Not Started | Gate 1C (i18n-ready models), Gate 1.5 | 6 | Gate 2 |
-| 33 | 2.1 | Public Layout & Design System Implementation (incl. language switcher di header) | 🔴 Not Started | 2.0, Gate 1C, Gate 1.5 | 8 | Gate 2 |
-| 34 | 2.2 | Homepage (CMS-driven: hero, services overview, stats, featured case studies, testimonials, CTA) | 🔴 Not Started | 2.1 | 6 | Gate 2 |
-| 35 | 2.3 | About Page (company story, mission/vision/values, team section, certifications) | 🔴 Not Started | 2.1 | 4 | Gate 2 |
-| 36 | 2.4 | Services Listing Page (grid, filter, JSON-LD Service catalog) | 🔴 Not Started | 2.1, 1.6 | 4 | Gate 2 |
-| 37 | 2.5 | Service Detail Pages (5 core services: hero, blocks, related case studies, CTA, share, JSON-LD) | 🔴 Not Started | 2.1, 1.6 | 10 | Gate 2 |
-| 38 | 2.6 | Case Studies Listing & Detail (filter, search, pagination, gallery, metrics, JSON-LD) | 🔴 Not Started | 2.1, 1.8 | 8 | Gate 2 |
-| 39 | 2.7 | Team Page (grid, modal/detail, LinkedIn, responsive) | 🔴 Not Started | 2.1, 1.7 | 4 | Gate 2 |
-| 40 | 2.8 | Blog/Insights Pages (listing, detail, category/tag archive, RSS, JSON-LD) | 🔴 Not Started | 2.1, 1.9 | 8 | Gate 2 |
-| 41 | 2.9 | Contact Page (form, honeypot, rate limit, Turnstile, success toast, JSON-LD) | 🔴 Not Started | 2.1, 1.10 | 6 | Gate 2 |
+| 32.5 | 2.0 | **Locale & i18n Architecture** (Spatie Translatable pada content models, locale routing `/` + `/en`, SetLocale middleware, language switcher component) | ✅ Done | Gate 1C (i18n-ready models), Gate 1.5 | 6 | Gate 2 |
+| 33 | 2.1 | Public Layout & Design System Implementation (incl. language switcher di header) | ✅ Done | 2.0, Gate 1C, Gate 1.5 | 8 | Gate 2 |
+| 34 | 2.2 | Homepage (CMS-driven: hero, services overview, stats, featured case studies, testimonials, CTA) | ✅ Done | 2.1 | 6 | Gate 2 |
+| 35 | 2.3 | About Page (company story, mission/vision/values, team section, certifications) | ✅ Done | 2.1 | 4 | Gate 2 |
+| 36 | 2.4 | Services Listing Page (grid, filter, JSON-LD Service catalog) | ✅ Done | 2.1, 1.6 | 4 | Gate 2 |
+| 37 | 2.5 | Service Detail Pages (3 core services + 2 support: hero, blocks, related case studies, CTA, share, JSON-LD) | ✅ Done | 2.1, 1.6 | 10 | Gate 2 |
+| 38 | 2.6 | Case Studies Listing & Detail (filter, search, pagination, gallery, metrics, JSON-LD) | ✅ Done | 2.1, 1.8 | 8 | Gate 2 |
+| 39 | 2.7 | Team Page (grid, modal/detail, LinkedIn, responsive) | ✅ Done | 2.1, 1.7 | 4 | Gate 2 |
+| 40 | 2.8 | Blog/Insights Pages (listing, detail, category/tag archive, RSS, JSON-LD) | ✅ Done | 2.1, 1.9 | 8 | Gate 2 |
+| 41 | 2.9 | Contact Page (form, honeypot, rate limit, Turnstile, success toast, JSON-LD) | ✅ Done | 2.1, 1.10 | 6 | Gate 2 |
 
 > **Gate 2 Criteria**: All 9 public pages functional, responsive on all breakpoints, CMS-driven content, JSON-LD validates, forms work end-to-end.
 
@@ -145,11 +145,11 @@
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 42 | 3.1 | SEO Implementation (meta tags, JSON-LD, canonical, sitemap.xml per locale, robots.txt, OG images, hreflang ID↔EN) | 🔴 Not Started | Gate 2 | 6 | Gate 3 |
-| 43 | 3.2 | Performance Optimization (image optimization, lazy loading, critical CSS, font optimization, asset versioning, cache headers, Redis caching) | 🔴 Not Started | Gate 2 | 8 | Gate 3 |
-| 44 | 3.3 | Accessibility Audit & Fixes (semantic HTML, contrast, focus management, ARIA, form labels, alt text, keyboard nav, screen reader) | 🔴 Not Started | Gate 2, 1.5.6 | 6 | Gate 3 |
-| 45 | 3.4 | Security Hardening (CSP headers, security headers, CSRF, rate limiting, input sanitization, file upload validation, admin 2FA) | 🔴 Not Started | Gate 2 | 4 | Gate 3 |
-| 46 | 3.5 | Analytics & Monitoring (GA4 consent-aware, custom events, Sentry, health check, uptime monitoring) | 🔴 Not Started | Gate 2 | 3 | Gate 3 |
+| 42 | 3.1 | SEO Implementation (meta tags, JSON-LD, canonical, sitemap.xml per locale, robots.txt, OG images, hreflang ID↔EN) | ✅ Done | Gate 2 | 6 | Gate 3 |
+| 43 | 3.2 | Performance Optimization (image optimization, lazy loading, critical CSS, font optimization, asset versioning, cache headers, Redis caching) | ✅ Done | Gate 2 | 8 | Gate 3 |
+| 44 | 3.3 | Accessibility Audit & Fixes (semantic HTML, contrast, focus management, ARIA, form labels, alt text, keyboard nav, screen reader) | ✅ Done | Gate 2, 1.5.6 | 6 | Gate 3 |
+| 45 | 3.4 | Security Hardening (CSP headers, security headers, CSRF, rate limiting, input sanitization, file upload validation, admin 2FA) | ✅ Done | Gate 2 | 4 | Gate 3 |
+| 46 | 3.5 | Analytics & Monitoring (GA4 consent-aware, custom events, Sentry, health check, uptime monitoring) | ✅ Done | Gate 2 | 3 | Gate 3 |
 
 > **Gate 3 Criteria**: Lighthouse CI passes (LCP < 2.5s, CLS < 0.1), axe-core > 95, security headers present, GA4 events firing, Sentry capturing errors.
 
@@ -161,11 +161,11 @@
 
 | Order | Task ID | Task Name | Status | Dependencies | Est. Hours | Review Gate |
 |-------|---------|-----------|--------|--------------|------------|-------------|
-| 47 | 4.1 | Test Suite Completion (unit 80%+, feature all CRUD, browser tests critical flows) | 🔴 Not Started | Gate 3 | 8 | Gate 4 |
-| 48 | 4.2 | Cross-Browser & Device Testing (Chrome, Firefox, Safari, Edge; iOS Safari, Chrome Android; viewports 320-1920) | 🔴 Not Started | 4.1 | 4 | Gate 4 |
-| 49 | 4.3 | Content Population & Review (ID + EN copy, images, SEO fields, form testing) | 🔴 Not Started | Gate 3 | 6 | Gate 4 |
-| 50 | 4.4 | Staging Deployment & Verification (SSL, env vars, migrations, seed admin, perf test, security scan) | 🔴 Not Started | 4.3 | 4 | Gate 4 |
-| 51 | 4.5 | Production Deployment (DNS cutover, health verify, Sentry monitor, GSC sitemap, uptime monitoring, handover) | 🔴 Not Started | 4.4 | 3 | **PROJECT COMPLETE** |
+| 47 | 4.1 | Test Suite Completion (unit 80%+, feature all CRUD, browser tests critical flows) | ✅ Done (approved 2026-12-08) | Gate 3 | 8 | Gate 4 |
+| 48 | 4.2 | Cross-Browser & Device Testing (Chrome, Firefox, Safari, Edge; iOS Safari, Chrome Android; viewports 320-1920) | ✅ Done + approved (2026-12-08) | 4.1 | 4 | Gate 4 |
+| 49 | 4.3 | Content Population & Review (ID + EN copy, images, SEO fields, form testing) | 🟡 Technical complete (2026-12-08); final copy/assets pending | Gate 3 | 6 | Gate 4 |
+| 50 | 4.4 | Staging Deployment & Verification (SSL, env vars, migrations, seed admin, perf test, security scan) | ⏸️ Ditunda (2026-12-08) | 4.3 | 4 | Gate 4 |
+| 51 | 4.5 | Production Deployment (DNS cutover, health verify, Sentry monitor, GSC sitemap, uptime monitoring, handover) | ⏸️ Ditunda (2026-12-08) | 4.4 | 3 | **PROJECT COMPLETE** |
 
 > **Gate 4 / Project Complete Criteria**: All tests pass, staging verified, production deployed, monitoring active, documentation handed over.
 

@@ -1,0 +1,430 @@
+[
+  {
+    "page": "home",
+    "path": "/",
+    "width": 1440,
+    "status": 200,
+    "height": 5862,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "Pembiayaan Proyek yang Terstruktur, Tidak Hanya Produk Keuangan."
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/home-1440.jpg"
+  },
+  {
+    "page": "services",
+    "path": "/services",
+    "width": 1440,
+    "status": 200,
+    "height": 1255,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "Layanan Kami"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/services-1440.jpg"
+  },
+  {
+    "page": "case-studies",
+    "path": "/case-studies",
+    "width": 1440,
+    "status": 200,
+    "height": 1251,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "Studi Kasus"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/case-studies-1440.jpg"
+  },
+  {
+    "page": "blog",
+    "path": "/blog",
+    "width": 1440,
+    "status": 200,
+    "height": 2161,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "Terbaru dari Blog"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/blog-1440.jpg"
+  },
+  {
+    "page": "about",
+    "path": "/about",
+    "width": 1440,
+    "status": 200,
+    "height": 2532,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "Tentang Quananta"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/about-1440.jpg"
+  },
+  {
+    "page": "team",
+    "path": "/team",
+    "width": 1440,
+    "status": 200,
+    "height": 1488,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "Tim Ahli Keuangan"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/team-1440.jpg"
+  },
+  {
+    "page": "contact",
+    "path": "/contact",
+    "width": 1440,
+    "status": 200,
+    "height": 1513,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "Kontak Kami"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/contact-1440.jpg"
+  },
+  {
+    "page": "service-detail",
+    "path": "/service/structured-project-financing",
+    "width": 1440,
+    "status": 200,
+    "height": 1776,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "Pembiayaan Proyek Terstruktur"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/service-detail-1440.jpg"
+  },
+  {
+    "page": "case-detail",
+    "path": "/case-studies/case-study-1",
+    "width": 1440,
+    "status": 200,
+    "height": 1916,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "Restrukturisasi Utang Korporasi"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/case-detail-1440.jpg"
+  },
+  {
+    "page": "post-detail",
+    "path": "/blog/membaca-siklus-suku-bunga-pembiayaan",
+    "width": 1440,
+    "status": 200,
+    "height": 2676,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/post-detail-1440.jpg"
+  },
+  {
+    "page": "privacy",
+    "path": "/privacy",
+    "width": 1440,
+    "status": 404,
+    "height": 900,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "404"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/privacy-1440.jpg"
+  },
+  {
+    "page": "terms",
+    "path": "/terms",
+    "width": 1440,
+    "status": 404,
+    "height": 900,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "404"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/terms-1440.jpg"
+  },
+  {
+    "page": "home-en",
+    "path": "/en",
+    "width": 1440,
+    "status": 200,
+    "height": 5707,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "h1": [
+      "Structured Project Financing, Not Just Financial Products."
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/home-en-1440.jpg"
+  },
+  {
+    "page": "home",
+    "path": "/",
+    "width": 390,
+    "status": 200,
+    "height": 10682,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "Pembiayaan Proyek yang Terstruktur, Tidak Hanya Produk Keuangan."
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/home-390.jpg"
+  },
+  {
+    "page": "services",
+    "path": "/services",
+    "width": 390,
+    "status": 200,
+    "height": 2645,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "Layanan Kami"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/services-390.jpg"
+  },
+  {
+    "page": "case-studies",
+    "path": "/case-studies",
+    "width": 390,
+    "status": 200,
+    "height": 2601,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "Studi Kasus"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/case-studies-390.jpg"
+  },
+  {
+    "page": "blog",
+    "path": "/blog",
+    "width": 390,
+    "status": 200,
+    "height": 3612,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "Terbaru dari Blog"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/blog-390.jpg"
+  },
+  {
+    "page": "about",
+    "path": "/about",
+    "width": 390,
+    "status": 200,
+    "height": 4310,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "Tentang Quananta"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/about-390.jpg"
+  },
+  {
+    "page": "team",
+    "path": "/team",
+    "width": 390,
+    "status": 200,
+    "height": 2935,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "Tim Ahli Keuangan"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/team-390.jpg"
+  },
+  {
+    "page": "contact",
+    "path": "/contact",
+    "width": 390,
+    "status": 200,
+    "height": 2805,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "Kontak Kami"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/contact-390.jpg"
+  },
+  {
+    "page": "service-detail",
+    "path": "/service/structured-project-financing",
+    "width": 390,
+    "status": 200,
+    "height": 2351,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "Pembiayaan Proyek Terstruktur"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/service-detail-390.jpg"
+  },
+  {
+    "page": "case-detail",
+    "path": "/case-studies/case-study-1",
+    "width": 390,
+    "status": 200,
+    "height": 2714,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "Restrukturisasi Utang Korporasi"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/case-detail-390.jpg"
+  },
+  {
+    "page": "post-detail",
+    "path": "/blog/membaca-siklus-suku-bunga-pembiayaan",
+    "width": 390,
+    "status": 200,
+    "height": 3577,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "Membaca Siklus Suku Bunga untuk Keputusan Pembiayaan"
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/post-detail-390.jpg"
+  },
+  {
+    "page": "privacy",
+    "path": "/privacy",
+    "width": 390,
+    "status": 404,
+    "height": 844,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "404"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/privacy-390.jpg"
+  },
+  {
+    "page": "terms",
+    "path": "/terms",
+    "width": 390,
+    "status": 404,
+    "height": 844,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "404"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/terms-390.jpg"
+  },
+  {
+    "page": "home-en",
+    "path": "/en",
+    "width": 390,
+    "status": 200,
+    "height": 10581,
+    "scrollWidth": 390,
+    "overflow": false,
+    "h1": [
+      "Structured Project Financing, Not Just Financial Products."
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/home-en-390.jpg"
+  },
+  {
+    "page": "home",
+    "path": "/",
+    "width": 1280,
+    "status": 200,
+    "height": 5862,
+    "scrollWidth": 1280,
+    "overflow": false,
+    "h1": [
+      "Pembiayaan Proyek yang Terstruktur, Tidak Hanya Produk Keuangan."
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/home-1280.jpg"
+  },
+  {
+    "page": "home",
+    "path": "/",
+    "width": 1024,
+    "status": 200,
+    "height": 6043,
+    "scrollWidth": 1024,
+    "overflow": false,
+    "h1": [
+      "Pembiayaan Proyek yang Terstruktur, Tidak Hanya Produk Keuangan."
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/home-1024.jpg"
+  },
+  {
+    "page": "home",
+    "path": "/",
+    "width": 768,
+    "status": 200,
+    "height": 6969,
+    "scrollWidth": 768,
+    "overflow": false,
+    "h1": [
+      "Pembiayaan Proyek yang Terstruktur, Tidak Hanya Produk Keuangan."
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/home-768.jpg"
+  },
+  {
+    "page": "home",
+    "path": "/",
+    "width": 360,
+    "status": 200,
+    "height": 10894,
+    "scrollWidth": 360,
+    "overflow": false,
+    "h1": [
+      "Pembiayaan Proyek yang Terstruktur, Tidak Hanya Produk Keuangan."
+    ],
+    "consoleErrors": [],
+    "file": "/Users/mashendarto/orca/workspaces/Quananta/seadragon/design/baseline/screens/home-360.jpg"
+  }
+]

@@ -1,0 +1,670 @@
+{
+ "path": "/services",
+ "dark": false,
+ "widths": {
+  "390": {
+   "status": 200,
+   "documentHeight": 3905,
+   "overflowX": false,
+   "sections": [
+    {
+     "id": "page-hero",
+     "top": 64,
+     "left": 0,
+     "width": 390,
+     "height": 272,
+     "bottom": 336,
+     "hidden": false
+    },
+    {
+     "id": "search",
+     "top": 336,
+     "left": 0,
+     "width": 390,
+     "height": 172,
+     "bottom": 508,
+     "hidden": false
+    },
+    {
+     "id": "image-band",
+     "top": 508,
+     "left": 0,
+     "width": 390,
+     "height": 261,
+     "bottom": 769,
+     "hidden": false
+    },
+    {
+     "id": "service-grid",
+     "top": 769,
+     "left": 0,
+     "width": 390,
+     "height": 1722,
+     "bottom": 2491,
+     "hidden": false
+    }
+   ],
+   "h1": {
+    "top": 128,
+    "left": 20,
+    "width": 350,
+    "height": 41,
+    "bottom": 169,
+    "font": "36px",
+    "lh": "41.04px"
+   },
+   "sub": {
+    "top": 185,
+    "left": 20,
+    "width": 350,
+    "height": 54,
+    "bottom": 239,
+    "font": "17px"
+   },
+   "img": {
+    "top": 572,
+    "left": 20,
+    "width": 350,
+    "height": 197,
+    "bottom": 769,
+    "ratio": 1.78,
+    "alt": "",
+    "loading": null,
+    "src": "/images/services/index-band.webp",
+    "natural": "1200x400"
+   },
+   "rows": [
+    {
+     "top": 841,
+     "left": 20,
+     "width": 350,
+     "height": 246,
+     "bottom": 1087,
+     "title": "Pembiayaan Proyek Terstruktur",
+     "titleFont": "22px",
+     "titleHeight": 27,
+     "descWidth": 350,
+     "descHeight": 56,
+     "linkTop": 1011,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1087,
+     "left": 20,
+     "width": 350,
+     "height": 246,
+     "bottom": 1332,
+     "title": "Manajemen Relasi Bank",
+     "titleFont": "22px",
+     "titleHeight": 27,
+     "descWidth": 350,
+     "descHeight": 56,
+     "linkTop": 1256,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1332,
+     "left": 20,
+     "width": 350,
+     "height": 246,
+     "bottom": 1578,
+     "title": "Advisory Portofolio Kredit",
+     "titleFont": "22px",
+     "titleHeight": 27,
+     "descWidth": 350,
+     "descHeight": 56,
+     "linkTop": 1502,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1578,
+     "left": 20,
+     "width": 350,
+     "height": 246,
+     "bottom": 1823,
+     "title": "Instrumen Bank & Penjaminan",
+     "titleFont": "22px",
+     "titleHeight": 27,
+     "descWidth": 350,
+     "descHeight": 56,
+     "linkTop": 1747,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1823,
+     "left": 20,
+     "width": 350,
+     "height": 272,
+     "bottom": 2096,
+     "title": "Transaksi Perdagangan Internasional",
+     "titleFont": "22px",
+     "titleHeight": 54,
+     "descWidth": 350,
+     "descHeight": 56,
+     "linkTop": 2020,
+     "linkFont": "16px"
+    },
+    {
+     "top": 2096,
+     "left": 20,
+     "width": 350,
+     "height": 274,
+     "bottom": 2369,
+     "title": "Risk Advisory",
+     "titleFont": "22px",
+     "titleHeight": 27,
+     "descWidth": 350,
+     "descHeight": 84,
+     "linkTop": 2293,
+     "linkFont": "16px"
+    }
+   ],
+   "closingRule": {
+    "top": 2393,
+    "left": 20,
+    "width": 48,
+    "height": 2,
+    "bottom": 2395
+   },
+   "bodyFont": "Figtree, ui-sans-serif, system-ui, sans-serif"
+  },
+  "768": {
+   "status": 200,
+   "documentHeight": 3303,
+   "overflowX": false,
+   "sections": [
+    {
+     "id": "page-hero",
+     "top": 72,
+     "left": 0,
+     "width": 768,
+     "height": 291,
+     "bottom": 363,
+     "hidden": false
+    },
+    {
+     "id": "search",
+     "top": 363,
+     "left": 0,
+     "width": 768,
+     "height": 120,
+     "bottom": 483,
+     "hidden": false
+    },
+    {
+     "id": "image-band",
+     "top": 483,
+     "left": 0,
+     "width": 768,
+     "height": 304,
+     "bottom": 787,
+     "hidden": false
+    },
+    {
+     "id": "service-grid",
+     "top": 787,
+     "left": 0,
+     "width": 768,
+     "height": 1489,
+     "bottom": 2275,
+     "hidden": false
+    }
+   ],
+   "h1": {
+    "top": 160,
+    "left": 24,
+    "width": 720,
+    "height": 45,
+    "bottom": 205,
+    "font": "40px",
+    "lh": "44.8px"
+   },
+   "sub": {
+    "top": 221,
+    "left": 24,
+    "width": 590,
+    "height": 29,
+    "bottom": 250,
+    "font": "20px"
+   },
+   "img": {
+    "top": 547,
+    "left": 24,
+    "width": 720,
+    "height": 240,
+    "bottom": 787,
+    "ratio": 3,
+    "alt": "",
+    "loading": null,
+    "src": "/images/services/index-band.webp",
+    "natural": "1200x400"
+   },
+   "rows": [
+    {
+     "top": 859,
+     "left": 24,
+     "width": 720,
+     "height": 211,
+     "bottom": 1070,
+     "title": "Pembiayaan Proyek Terstruktur",
+     "titleFont": "26px",
+     "titleHeight": 63,
+     "descWidth": 344,
+     "descHeight": 56,
+     "linkTop": 994,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1070,
+     "left": 24,
+     "width": 720,
+     "height": 211,
+     "bottom": 1281,
+     "title": "Manajemen Relasi Bank",
+     "titleFont": "26px",
+     "titleHeight": 32,
+     "descWidth": 344,
+     "descHeight": 56,
+     "linkTop": 1205,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1281,
+     "left": 24,
+     "width": 720,
+     "height": 211,
+     "bottom": 1492,
+     "title": "Advisory Portofolio Kredit",
+     "titleFont": "26px",
+     "titleHeight": 32,
+     "descWidth": 344,
+     "descHeight": 56,
+     "linkTop": 1416,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1492,
+     "left": 24,
+     "width": 720,
+     "height": 211,
+     "bottom": 1703,
+     "title": "Instrumen Bank & Penjaminan",
+     "titleFont": "26px",
+     "titleHeight": 63,
+     "descWidth": 344,
+     "descHeight": 56,
+     "linkTop": 1627,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1703,
+     "left": 24,
+     "width": 720,
+     "height": 211,
+     "bottom": 1914,
+     "title": "Transaksi Perdagangan Internasional",
+     "titleFont": "26px",
+     "titleHeight": 63,
+     "descWidth": 344,
+     "descHeight": 56,
+     "linkTop": 1838,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1914,
+     "left": 24,
+     "width": 720,
+     "height": 239,
+     "bottom": 2153,
+     "title": "Risk Advisory",
+     "titleFont": "26px",
+     "titleHeight": 32,
+     "descWidth": 344,
+     "descHeight": 84,
+     "linkTop": 2077,
+     "linkFont": "16px"
+    }
+   ],
+   "closingRule": {
+    "top": 2177,
+    "left": 24,
+    "width": 48,
+    "height": 2,
+    "bottom": 2179
+   },
+   "bodyFont": "Figtree, ui-sans-serif, system-ui, sans-serif"
+  },
+  "1024": {
+   "status": 200,
+   "documentHeight": 3247,
+   "overflowX": false,
+   "sections": [
+    {
+     "id": "page-hero",
+     "top": 88,
+     "left": 0,
+     "width": 1024,
+     "height": 298,
+     "bottom": 386,
+     "hidden": false
+    },
+    {
+     "id": "search",
+     "top": 386,
+     "left": 0,
+     "width": 1024,
+     "height": 120,
+     "bottom": 506,
+     "hidden": false
+    },
+    {
+     "id": "image-band",
+     "top": 506,
+     "left": 0,
+     "width": 1024,
+     "height": 389,
+     "bottom": 895,
+     "hidden": false
+    },
+    {
+     "id": "service-grid",
+     "top": 895,
+     "left": 0,
+     "width": 1024,
+     "height": 1461,
+     "bottom": 2356,
+     "hidden": false
+    }
+   ],
+   "h1": {
+    "top": 176,
+    "left": 24,
+    "width": 976,
+    "height": 52,
+    "bottom": 228,
+    "font": "48px",
+    "lh": "51.84px"
+   },
+   "sub": {
+    "top": 244,
+    "left": 24,
+    "width": 590,
+    "height": 29,
+    "bottom": 273,
+    "font": "20px"
+   },
+   "img": {
+    "top": 570,
+    "left": 24,
+    "width": 976,
+    "height": 325,
+    "bottom": 895,
+    "ratio": 3,
+    "alt": "",
+    "loading": null,
+    "src": "/images/services/index-band.webp",
+    "natural": "1200x400"
+   },
+   "rows": [
+    {
+     "top": 967,
+     "left": 24,
+     "width": 976,
+     "height": 211,
+     "bottom": 1178,
+     "title": "Pembiayaan Proyek Terstruktur",
+     "titleFont": "26px",
+     "titleHeight": 32,
+     "descWidth": 472,
+     "descHeight": 56,
+     "linkTop": 1102,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1178,
+     "left": 24,
+     "width": 976,
+     "height": 211,
+     "bottom": 1389,
+     "title": "Manajemen Relasi Bank",
+     "titleFont": "26px",
+     "titleHeight": 32,
+     "descWidth": 472,
+     "descHeight": 56,
+     "linkTop": 1313,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1389,
+     "left": 24,
+     "width": 976,
+     "height": 211,
+     "bottom": 1600,
+     "title": "Advisory Portofolio Kredit",
+     "titleFont": "26px",
+     "titleHeight": 32,
+     "descWidth": 472,
+     "descHeight": 56,
+     "linkTop": 1524,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1600,
+     "left": 24,
+     "width": 976,
+     "height": 211,
+     "bottom": 1812,
+     "title": "Instrumen Bank & Penjaminan",
+     "titleFont": "26px",
+     "titleHeight": 32,
+     "descWidth": 472,
+     "descHeight": 56,
+     "linkTop": 1736,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1812,
+     "left": 24,
+     "width": 976,
+     "height": 211,
+     "bottom": 2023,
+     "title": "Transaksi Perdagangan Internasional",
+     "titleFont": "26px",
+     "titleHeight": 32,
+     "descWidth": 472,
+     "descHeight": 56,
+     "linkTop": 1947,
+     "linkFont": "16px"
+    },
+    {
+     "top": 2023,
+     "left": 24,
+     "width": 976,
+     "height": 211,
+     "bottom": 2234,
+     "title": "Risk Advisory",
+     "titleFont": "26px",
+     "titleHeight": 32,
+     "descWidth": 472,
+     "descHeight": 56,
+     "linkTop": 2158,
+     "linkFont": "16px"
+    }
+   ],
+   "closingRule": {
+    "top": 2258,
+    "left": 24,
+    "width": 48,
+    "height": 2,
+    "bottom": 2260
+   },
+   "bodyFont": "Figtree, ui-sans-serif, system-ui, sans-serif"
+  },
+  "1440": {
+   "status": 200,
+   "documentHeight": 2895,
+   "overflowX": false,
+   "sections": [
+    {
+     "id": "page-hero",
+     "top": 88,
+     "left": 0,
+     "width": 1440,
+     "height": 261,
+     "bottom": 349,
+     "hidden": false
+    },
+    {
+     "id": "search",
+     "top": 349,
+     "left": 0,
+     "width": 1440,
+     "height": 120,
+     "bottom": 469,
+     "hidden": false
+    },
+    {
+     "id": "image-band",
+     "top": 469,
+     "left": 0,
+     "width": 1440,
+     "height": 459,
+     "bottom": 928,
+     "hidden": false
+    },
+    {
+     "id": "service-grid",
+     "top": 928,
+     "left": 0,
+     "width": 1440,
+     "height": 1461,
+     "bottom": 2389,
+     "hidden": false
+    }
+   ],
+   "h1": {
+    "top": 176,
+    "left": 128,
+    "width": 677,
+    "height": 60,
+    "bottom": 236,
+    "font": "56px",
+    "lh": "60.48px"
+   },
+   "sub": {
+    "top": 178,
+    "left": 939,
+    "width": 373,
+    "height": 58,
+    "bottom": 236,
+    "font": "20px"
+   },
+   "img": {
+    "top": 533,
+    "left": 128,
+    "width": 1184,
+    "height": 395,
+    "bottom": 928,
+    "ratio": 3,
+    "alt": "",
+    "loading": null,
+    "src": "/images/services/index-band.webp",
+    "natural": "1200x400"
+   },
+   "rows": [
+    {
+     "top": 1000,
+     "left": 128,
+     "width": 1184,
+     "height": 211,
+     "bottom": 1211,
+     "title": "Pembiayaan Proyek Terstruktur",
+     "titleFont": "30px",
+     "titleHeight": 37,
+     "descWidth": 501,
+     "descHeight": 56,
+     "linkTop": 1135,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1211,
+     "left": 128,
+     "width": 1184,
+     "height": 211,
+     "bottom": 1422,
+     "title": "Manajemen Relasi Bank",
+     "titleFont": "30px",
+     "titleHeight": 37,
+     "descWidth": 501,
+     "descHeight": 56,
+     "linkTop": 1346,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1422,
+     "left": 128,
+     "width": 1184,
+     "height": 211,
+     "bottom": 1633,
+     "title": "Advisory Portofolio Kredit",
+     "titleFont": "30px",
+     "titleHeight": 37,
+     "descWidth": 501,
+     "descHeight": 56,
+     "linkTop": 1557,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1633,
+     "left": 128,
+     "width": 1184,
+     "height": 211,
+     "bottom": 1845,
+     "title": "Instrumen Bank & Penjaminan",
+     "titleFont": "30px",
+     "titleHeight": 37,
+     "descWidth": 501,
+     "descHeight": 56,
+     "linkTop": 1769,
+     "linkFont": "16px"
+    },
+    {
+     "top": 1845,
+     "left": 128,
+     "width": 1184,
+     "height": 211,
+     "bottom": 2056,
+     "title": "Transaksi Perdagangan Internasional",
+     "titleFont": "30px",
+     "titleHeight": 37,
+     "descWidth": 501,
+     "descHeight": 56,
+     "linkTop": 1980,
+     "linkFont": "16px"
+    },
+    {
+     "top": 2056,
+     "left": 128,
+     "width": 1184,
+     "height": 211,
+     "bottom": 2267,
+     "title": "Risk Advisory",
+     "titleFont": "30px",
+     "titleHeight": 37,
+     "descWidth": 501,
+     "descHeight": 56,
+     "linkTop": 2191,
+     "linkFont": "16px"
+    }
+   ],
+   "closingRule": {
+    "top": 2291,
+    "left": 128,
+    "width": 48,
+    "height": 2,
+    "bottom": 2293
+   },
+   "bodyFont": "Figtree, ui-sans-serif, system-ui, sans-serif"
+  }
+ }
+}

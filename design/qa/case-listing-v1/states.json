@@ -1,0 +1,34 @@
+{
+  "filtered": {
+    "390": {
+      "cards": 1,
+      "clear": true,
+      "results": "Hasil untuk \"Nusantara\"",
+      "empty": null,
+      "pagination": false
+    },
+    "1440": {
+      "cards": 1,
+      "clear": true,
+      "results": "Hasil untuk \"Nusantara\"",
+      "empty": null,
+      "pagination": false
+    }
+  },
+  "empty": {
+    "390": {
+      "cards": 0,
+      "clear": true,
+      "results": "Hasil untuk \"zzzznothing\"",
+      "empty": "Belum ada konten.",
+      "pagination": false
+    },
+    "1440": {
+      "cards": 0,
+      "clear": true,
+      "results": "Hasil untuk \"zzzznothing\"",
+      "empty": "Belum ada konten.",
+      "pagination": false
+    }
+  }
+}

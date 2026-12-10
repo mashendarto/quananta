@@ -1,0 +1,13 @@
+{
+    "name": "quananta-perf",
+    "private": true,
+    "type": "module",
+    "description": "Isolated Lighthouse harness. Kept out of the app package.json so the frontend install and CI stay untouched.",
+    "scripts": {
+        "audit": "node run.mjs"
+    },
+    "devDependencies": {
+        "chrome-launcher": "^1.2.0",
+        "lighthouse": "13.0.1"
+    }
+}
