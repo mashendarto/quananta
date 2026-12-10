@@ -494,10 +494,10 @@ Header ringkas satu kolom (bukan masthead 7/5), badan satu kolom baca 68ch.
 
 Isi legal **placeholder** — bukan teks final. Jangan mengarang kewajiban hukum.
 
-**Status: A disetujui 4,70** — `design/stitch/legal/v1/score-a.md`. Blok B
-(mobile 390) belum dijalankan. Body 779 px (kolom 5–12), measure 741 px (68ch),
-sticky mati di ≤1024. `/terms` memakai layar yang sama; hanya judul dan bagian
-yang berbeda.
+**Status: disetujui** (A 4,70 · B 4,80) — `design/stitch/legal/v1` →
+`public/page.blade.php`. Body 779 px (kolom 5–12), measure 741 px (68ch), sticky
+mati di ≤1024; mobile padding 20 px, H1 36 px, TOC datar 44 px. `/terms` memakai
+layar yang sama; hanya judul dan bagian yang berbeda.
 
 **Prompt: `design/prompts/legal-v1.md`** (satu layar untuk `/privacy` dan
 `/terms`); halaman CMS non-legal memakai turunannya, `page-v1.md`. Port memakai

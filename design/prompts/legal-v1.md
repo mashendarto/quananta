@@ -1,7 +1,7 @@
 # Prompt 10 — Legal v1 (`/privacy`, `/terms`)
 
-**Status: A disetujui 4,70** — skor `design/stitch/legal/v1/score-a.md`.
-Blok B (mobile 390) belum dijalankan.
+**Status: disetujui** (A 4,70 · B 4,80) — skor
+`design/stitch/legal/v1/score-a.md` dan `score-b.md`. Siap diport.
 
 Dua halaman memakai template ini: `/privacy` (Kebijakan Privasi) dan `/terms`
 (Syarat & Ketentuan). Isi badan **placeholder** — bukan teks final. Stitch hanya
