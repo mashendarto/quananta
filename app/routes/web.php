@@ -163,6 +163,10 @@ Route::prefix('admin')
         Route::resource('blog-posts', BlogPostController::class)
             ->names('blog-posts');
 
+        // Blog block preview (detail-prose variant, same views as public)
+        Route::post('/blog-posts/preview', [BlogPostController::class, 'preview'])
+            ->name('blog-posts.preview');
+
         // Contact Submissions
         Route::resource('contact-submissions', ContactSubmissionController::class)
             ->names('contact-submissions')

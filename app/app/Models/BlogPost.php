@@ -7,9 +7,11 @@ use App\Models\Concerns\HasContentStatus;
 use App\Models\Concerns\HasOrdering;
 use App\Models\Concerns\HasTranslatable;
 use App\Models\Concerns\ResolvesMediaUrls;
+use App\Support\Translations;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 use Spatie\Image\Enums\Constraint;
@@ -67,6 +69,35 @@ class BlogPost extends Model implements HasMedia
     public function getSeoDescriptionAttribute(): ?string
     {
         return filled($this->meta_description) ? $this->meta_description : $this->excerpt;
+    }
+
+    /**
+     * The post body as normalized blocks, for the admin block editor.
+     *
+     * `content` is a translatable JSON column; this returns the active-locale
+     * value with the same fallback the public page uses.
+     *
+     * @return array<int, array{id: string, type: string, data: array<string, mixed>}>
+     */
+    public function contentBlocks(): array
+    {
+        $raw = Translations::unwrap($this->getTranslations('content')) ?? [];
+
+        if (! is_array($raw)) {
+            return [];
+        }
+
+        return array_values(array_map(function ($block): array {
+            $block = is_array($block) ? $block : [];
+
+            return [
+                'id' => is_string($block['id'] ?? null) && $block['id'] !== ''
+                    ? $block['id']
+                    : (string) Str::ulid(),
+                'type' => (string) ($block['type'] ?? ''),
+                'data' => is_array($block['data'] ?? null) ? $block['data'] : [],
+            ];
+        }, $raw));
     }
 
     public function author(): BelongsTo

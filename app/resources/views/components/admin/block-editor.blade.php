@@ -182,8 +182,12 @@
                                 x-model="blocks[index].data[field.name]"
                             >
 
-                            {{-- Media field: URL input plus the shared library picker. --}}
-                            <div x-show="field.type === 'media'" x-cloak class="flex items-start gap-3">
+                            {{-- Media field: URL input plus the shared library picker.
+                                 Rendered with x-if (not x-show) so the preview image
+                                 only exists for media fields; otherwise every other
+                                 field would set an <img src> to its own text value. --}}
+                            <template x-if="field.type === 'media'">
+                            <div class="flex items-start gap-3">
                                 <div class="flex h-16 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-900/40">
                                     <template x-if="blocks[index].data[field.name]">
                                         <img :src="blocks[index].data[field.name]" alt="" class="h-full w-full object-cover">
@@ -209,10 +213,12 @@
                                     </button>
                                 </div>
                             </div>
+                            </template>
 
                             {{-- Gallery field: repeatable image items. --}}
-                            <div x-show="field.type === 'gallery'" x-cloak class="space-y-3">
-                                <template x-for="(item, itemIndex) in (blocks[index].data[field.name] || [])" :key="itemIndex">
+                            <template x-if="field.type === 'gallery'">
+                            <div class="space-y-3">
+                                <template x-for="(item, itemIndex) in (Array.isArray(blocks[index].data[field.name]) ? blocks[index].data[field.name] : [])" :key="itemIndex">
                                     <div class="flex items-start gap-3 rounded-lg border border-gray-200 p-3 dark:border-gray-600">
                                         <img :src="item.url" alt="" x-show="item.url"
                                              class="h-16 w-24 shrink-0 rounded-lg bg-gray-100 object-cover dark:bg-gray-900">
@@ -253,8 +259,8 @@
 
                                 <button
                                     type="button"
-                                    :disabled="(blocks[index].data[field.name] || []).length >= 12"
-                                    @click="$dispatch('media-picker:open', { apply: (item) => { if (! blocks[index].data[field.name]) { blocks[index].data[field.name] = [] } blocks[index].data[field.name].push({ url: item.url, alt: item.alt ?? '', caption: '' }) }, trigger: $el })"
+                                    :disabled="(Array.isArray(blocks[index].data[field.name]) ? blocks[index].data[field.name] : []).length >= 12"
+                                    @click="$dispatch('media-picker:open', { apply: (item) => { if (! Array.isArray(blocks[index].data[field.name])) { blocks[index].data[field.name] = [] } blocks[index].data[field.name].push({ url: item.url, alt: item.alt ?? '', caption: '' }) }, trigger: $el })"
                                     class="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:border-indigo-400 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700"
                                 >
                                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -265,6 +271,7 @@
 
                                 <p class="text-xs text-gray-500 dark:text-gray-400">Maksimal 12 gambar. Keterangan tampil di bawah tiap gambar.</p>
                             </div>
+                            </template>
                         </div>
                     </template>
 

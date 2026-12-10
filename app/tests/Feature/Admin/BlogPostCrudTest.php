@@ -37,7 +37,9 @@ test('admin can save a new blog post', function () {
             'title' => 'Artikel Baru',
             'slug' => 'artikel-baru',
             'excerpt' => 'Ringkasan artikel',
-            'content' => [['id' => '1', 'type' => 'text', 'data' => ['content' => '<p>Isi artikel</p>']]],
+            'content' => json_encode([
+                ['type' => 'text', 'data' => ['text' => 'Isi artikel']],
+            ]),
             'tags' => ['tag1', 'tag2'],
             'status' => Status::ACTIVE->value,
         ])
@@ -46,6 +48,50 @@ test('admin can save a new blog post', function () {
     $this->assertDatabaseHas('blog_posts', ['slug' => 'artikel-baru']);
     $post = BlogPost::where('slug', 'artikel-baru')->first();
     $this->assertEquals($this->admin->id, $post->author_id);
+    expect($post->content[0]['type'])->toBe('text')
+        ->and($post->content[0]['data']['text'])->toBe('Isi artikel');
+});
+
+test('the blog editor is the shared block editor, not a JSON textarea', function () {
+    $blogPost = BlogPost::factory()->create(['author_id' => $this->admin->id]);
+
+    $this->actingAs($this->admin)
+        ->get(route('admin.blog-posts.edit', $blogPost))
+        ->assertOk()
+        ->assertSee('data-block-editor', false)
+        ->assertSee('name="content"', false)
+        ->assertSee('previewUrl', false)
+        ->assertDontSee('<textarea id="content"', false);
+});
+
+test('the blog block editor strips fields the block does not declare', function () {
+    $this->actingAs($this->admin)
+        ->post(route('admin.blog-posts.store'), [
+            'title' => 'Blok Bersih',
+            'slug' => 'blok-bersih',
+            'content' => json_encode([
+                ['type' => 'text', 'data' => ['text' => 'Aman', 'script' => '<script>alert(1)</script>']],
+            ]),
+            'status' => Status::ACTIVE->value,
+        ])
+        ->assertRedirect(route('admin.blog-posts.index'));
+
+    $post = BlogPost::query()->where('slug', 'blok-bersih')->firstOrFail();
+
+    expect($post->content[0]['data'])->toBe(['text' => 'Aman']);
+});
+
+test('the blog preview renders the detail variant server-side', function () {
+    $html = $this->actingAs($this->admin)
+        ->postJson(route('admin.blog-posts.preview'), [
+            'content_blocks' => json_encode([
+                ['type' => 'text', 'data' => ['text' => 'Pratinjau artikel']],
+            ]),
+        ])
+        ->assertOk()
+        ->json('html');
+
+    expect($html)->toContain('Pratinjau artikel');
 });
 
 test('admin can view blog post show page', function () {

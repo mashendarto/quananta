@@ -5,11 +5,21 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\Status;
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
+use App\Rules\ValidContentBlocks;
+use App\Services\Blocks\BlockRegistry;
+use App\Services\Blocks\BlockRenderer;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class BlogPostController extends Controller
 {
+    /**
+     * The post body renders inside the prose column of the detail page
+     * (`BlockRenderer::render(..., 'detail')`), so the layout-level blocks
+     * (hero, cta, testimonial) are not offered here.
+     */
+    private const CONTENT_BLOCKS = ['text', 'heading', 'list', 'image', 'divider', 'accordion', 'stats'];
+
     public function index()
     {
         $blogPosts = BlogPost::with('author')->ordered()->paginate(15);
@@ -21,16 +31,20 @@ class BlogPostController extends Controller
     {
         return view('admin.blog-posts.create-edit', [
             'blogPost' => null,
+            'types' => $this->blockTypes(),
+            'initialBlocks' => $this->oldBlocks(),
         ]);
     }
 
     public function store(Request $request)
     {
+        $blocksRule = new ValidContentBlocks(allowedTypes: self::CONTENT_BLOCKS);
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:blog_posts,slug',
             'excerpt' => 'nullable|string',
-            'content' => 'nullable|array',
+            'content' => ['nullable', $blocksRule],
             'tags' => 'nullable|array',
             'tags.*' => 'string|max:100',
             'category' => 'nullable|string|max:255',
@@ -39,8 +53,9 @@ class BlogPostController extends Controller
         ]);
 
         $validated['author_id'] = auth()->id();
+        $validated['content'] = $blocksRule->normalized() ?? [];
 
-        $blogPost = BlogPost::create($validated);
+        BlogPost::create($validated);
 
         return redirect()->route('admin.blog-posts.index')
             ->with('success', 'Postingan blog berhasil dibuat.');
@@ -55,22 +70,30 @@ class BlogPostController extends Controller
 
     public function edit(BlogPost $blogPost)
     {
-        return view('admin.blog-posts.create-edit', compact('blogPost'));
+        return view('admin.blog-posts.create-edit', [
+            'blogPost' => $blogPost,
+            'types' => $this->blockTypes(),
+            'initialBlocks' => $this->oldBlocks() ?: $blogPost->contentBlocks(),
+        ]);
     }
 
     public function update(Request $request, BlogPost $blogPost)
     {
+        $blocksRule = new ValidContentBlocks(allowedTypes: self::CONTENT_BLOCKS);
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'slug' => 'required|string|max:255|unique:blog_posts,slug,'.$blogPost->id,
             'excerpt' => 'nullable|string',
-            'content' => 'nullable|array',
+            'content' => ['nullable', $blocksRule],
             'tags' => 'nullable|array',
             'tags.*' => 'string|max:100',
             'category' => 'nullable|string|max:255',
             'status' => ['nullable', Rule::enum(Status::class)],
             'published_at' => 'nullable|date|before_or_now',
         ]);
+
+        $validated['content'] = $blocksRule->normalized() ?? [];
 
         $blogPost->update($validated);
 
@@ -89,5 +112,49 @@ class BlogPostController extends Controller
 
         return redirect()->route('admin.blog-posts.index')
             ->with('success', 'Postingan blog berhasil dihapus.');
+    }
+
+    /**
+     * Render the submitted blocks with the same detail variant the public post
+     * uses, so the preview matches the published page.
+     */
+    public function preview(Request $request)
+    {
+        $blocksRule = new ValidContentBlocks(allowedTypes: self::CONTENT_BLOCKS);
+
+        $request->validate([
+            'content_blocks' => ['nullable', 'string', $blocksRule],
+        ]);
+
+        return response()->json([
+            'html' => app(BlockRenderer::class)->render($blocksRule->normalized() ?? [], 'detail'),
+        ]);
+    }
+
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    private function blockTypes(): array
+    {
+        return array_intersect_key((new BlockRegistry)->getTypes(), array_flip(self::CONTENT_BLOCKS));
+    }
+
+    /**
+     * Initial blocks for the editor: the flashed payload first (so a failed
+     * save keeps the editor state), then the stored post body.
+     *
+     * @return array<int, array{id?: string, type: string, data: array<string, mixed>}>
+     */
+    private function oldBlocks(): array
+    {
+        $old = old('content');
+
+        if (is_string($old) && $old !== '') {
+            $decoded = json_decode($old, true);
+
+            return is_array($decoded) ? array_values($decoded) : [];
+        }
+
+        return is_array($old) ? array_values($old) : [];
     }
 }

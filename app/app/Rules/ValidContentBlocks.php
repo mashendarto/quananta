@@ -38,15 +38,20 @@ class ValidContentBlocks implements ValidationRule
             return;
         }
 
-        if (! is_string($value)) {
-            $fail('Konten blok harus berupa JSON yang valid.');
+        // The admin forms submit a JSON string (the block editor serializes its
+        // state), but callers that already hold a decoded array are accepted
+        // too so tests and future inline editors do not have to re-encode.
+        if (is_array($value)) {
+            $decoded = $value;
+        } elseif (is_string($value)) {
+            $decoded = json_decode($value, true);
 
-            return;
-        }
+            if (json_last_error() !== JSON_ERROR_NONE) {
+                $fail('Konten blok harus berupa JSON yang valid.');
 
-        $decoded = json_decode($value, true);
-
-        if (json_last_error() !== JSON_ERROR_NONE) {
+                return;
+            }
+        } else {
             $fail('Konten blok harus berupa JSON yang valid.');
 
             return;

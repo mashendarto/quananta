@@ -55,11 +55,13 @@
             </div>
 
             <div>
-                <label for="content" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Konten (Array JSON - Blok Editor)</label>
-                <textarea id="content" name="content" rows="10"
-                          class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors font-mono text-sm"
-                          placeholder='[{"id": "1", "type": "hero", "data": {"title": "Judul", "subtitle": "Subjudul"}}, {"id": "2", "type": "text", "data": {"content": "<p>Isi artikel...</p>"}}]'>{{ old('content', is_array($blogPost->content ?? null) ? json_encode($blogPost->content, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) : ($blogPost->content ?? '')) }}</textarea>
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Format array JSON blok editor. Gunakan tipe: hero, text, image, gallery, cta, stats, divider, accordion, tabs, testimonial.</p>
+                <span class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Isi Artikel</span>
+                <x-admin.block-editor
+                    :types="$types ?? []"
+                    :initial-blocks="$initialBlocks ?? []"
+                    :preview-url="route('admin.blog-posts.preview')"
+                    name="content"
+                />
                 @error('content')
                     <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
                 @enderror
