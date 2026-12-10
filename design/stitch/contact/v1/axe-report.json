@@ -1,0 +1,81 @@
+{
+ "360": {
+  "violations": []
+ },
+ "390": {
+  "violations": []
+ },
+ "768": {
+  "violations": []
+ },
+ "1024": {
+  "violations": []
+ },
+ "1440": {
+  "violations": []
+ },
+ "tab": {
+  "stops": 40,
+  "withoutIndicator": [
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false,
+    "outline": "none 3px rgb(15, 23, 42)",
+    "shadow": "none"
+   },
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false,
+    "outline": "none 3px rgb(15, 23, 42)",
+    "shadow": "none"
+   },
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false,
+    "outline": "none 3px rgb(15, 23, 42)",
+    "shadow": "none"
+   },
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false,
+    "outline": "none 3px rgb(15, 23, 42)",
+    "shadow": "none"
+   },
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false,
+    "outline": "none 3px rgb(15, 23, 42)",
+    "shadow": "none"
+   },
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false,
+    "outline": "none 3px rgb(15, 23, 42)",
+    "shadow": "none"
+   },
+   {
+    "tag": "iframe",
+    "label": "",
+    "indicator": false,
+    "outline": "none 3px rgb(15, 23, 42)",
+    "shadow": "none"
+   }
+  ],
+  "sample": [
+   "a:Langsung ke konten utama",
+   "a:Quananta",
+   "a:Beranda",
+   "button:Layanan",
+   "a:Studi Kasus",
+   "button:Wawasan",
+   "button:Tentang",
+   "a:ID"
+  ]
+ }
+}

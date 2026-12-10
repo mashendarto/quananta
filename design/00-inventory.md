@@ -405,8 +405,9 @@ Catatan port yang mengikat implementasi:
 State yang harus digambar: default, error validasi (ringkasan + 2 field error),
 sukses, dan Turnstile aktif. Tanpa state, hasil Stitch hanya happy path.
 
-**Status: prompt v1 siap** — `design/prompts/contact-v1.md` (A desktop, B mobile,
-C state). Layar belum digenerate; port menunggu skor ≥4,5.
+**Status: A disetujui 4,65** — skor `design/stitch/contact/v1/score-a.md`.
+Blok B (mobile 390) belum dijalankan; blok C tidak perlu karena state sudah ada
+di HTML A dan sudah diuji.
 
 Keputusan yang mengikat prompt (dan port):
 
@@ -432,6 +433,19 @@ Keputusan yang mengikat prompt (dan port):
   (`/admin/contact-settings`, pola `AboutSettings`, JSON `{id, en}`, simpan →
   `ContentCache::bump()`). Email dan telepon dipakai juga oleh JSON-LD
   `ContactPage`. Bbox peta tetap di kode.
+
+Catatan port yang mengikat implementasi:
+
+- Form 677 px (7 kolom) + rail 373 px (4 kolom) dengan kolom 8 kosong di ≥1025;
+  jarak visual 134 px. Angka 778 di prompt lama adalah salah hitung 8 kolom.
+- Di ≤1024 form dan rail ditumpuk; rail dibatasi 560 px dan peta maksimal
+  560×420. Tanpa batas ini peta menjadi 976×732 di tablet.
+- Fokus field memakai garis bawah 2 px + outline 2 px `gold-text` offset 2 px;
+  ekspor Stitch memakai kotak emas penuh, tetapi kontrak garis dipertahankan.
+- Iframe peta bisa difokuskan, jadi port menambahkan outline 2 px `gold-text`
+  offset 2 px dan latar frame `ivory-deep` selama tile dimuat.
+- Nama field mock dipetakan ke nama Laravel (`nama`→`name`, `telepon`→`phone`,
+  `perusahaan`→`company`, `layanan`→`service_interest`, `pesan`→`message`).
 
 ---
 

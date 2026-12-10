@@ -1,7 +1,8 @@
 # Prompt 09 — Kontak v1 (`/contact`)
 
-**Status: prompt v1 siap** — blok A desktop. Layar belum digenerate; port
-menunggu skor ≥4,5.
+**Status: A disetujui 4,65** — skor di `design/stitch/contact/v1/score-a.md`.
+Blok B (mobile 390) belum dijalankan; C tidak perlu karena state sudah ada di
+HTML A dan sudah diuji.
 
 Halaman ini adalah satu-satunya halaman publik yang punya formulir. Struktur,
 urutan field, nama field, dan perilaku form tidak boleh berubah. Stitch hanya
@@ -63,7 +64,7 @@ Build the contact page (/contact) inside the existing approved chrome project.
 Keep the approved header and footer exactly as they are — same markup, colors,
 fonts, nav items, dropdowns, language switcher and "Hubungi Kami" CTA. On this
 page no nav link is active: "Beranda", "Layanan", "Studi Kasus", "Wawasan" and
-"Tentang" are all inactive, and the "Hubungi Kami" CTA keeps its approved gold
+"Tentang" are all inactive, and the "Hubungi Kami" CTA keeps its approved ink
 style while carrying aria-current="page". Do not add a "Kontak" item to the nav.
 
 Start from the approved About screen and replace only the content area between
@@ -138,9 +139,12 @@ bottom edge of the H1 block, 32px gutter.
 SECTION 2 — data-section="contact-form"  (paper #FFFFFF)
 
 88px top padding, 112px bottom padding. 12-column grid with a 32px gutter:
-the form occupies columns 1–7 (778px), the contact rail occupies columns 9–12
-(373px). Both start at the same top edge. Vertical gap between form rows: 32px;
-between the two fields of a pair: 32px.
+the form occupies columns 1–7 (677px on the 1184px content row), the contact
+rail occupies columns 9–12 (373px). Column 8 stays empty, so the visible gap
+between the form and the rail is one column plus two gutters (134px); that is
+deliberate breathing room, not a missing element. Both start at the same top
+edge. Vertical gap between form rows: 32px; between the two fields of a pair:
+32px.
 
 FORM — 7/12 column, no panel, no background, no border around the form:
 - Row 1: Nama, one field, full form width.
@@ -216,7 +220,7 @@ with the following design, because the next round will show them:
 
 RESPONSIVE RULES FOR THIS BLOCK
 At 1440 the layout is exactly as described. The content area must not exceed
-1280px. The form column never grows wider than 778px and the rail never wider
+1280px. The form column never grows wider than 677px and the rail never wider
 than 373px. At narrower widths the rail moves below the form; that is block B,
 not this screen.
 
@@ -268,7 +272,7 @@ its 2px left border, 16px padding, and full width. Field errors sit 6px below
 their field at 14px.
 
 Nothing is centered except the footer. No nav item is active; the "Hubungi
-Kami" CTA keeps its gold style and aria-current="page".
+Kami" CTA keeps its approved ink style and aria-current="page".
 ```
 
 ---
@@ -313,20 +317,21 @@ frames inside one page; they are two separate artboards.
 
 ## Setelah generate
 
-1. Simpan HTML ke `design/stitch/contact/v1/desktop.html` (A), `mobile.html`
-   (B), dan `states.html` (C). Jangan menaruhnya di folder layar lain.
-2. Screenshot penuh 1440 (A) dan 390 (B), plus dua frame state (C).
-3. Jalankan pengukuran sebelum menilai. Yang diperiksa: lebar form 778 dan rail
+1. Simpan HTML ke `design/stitch/contact/v1/desktop.html` (A) dan
+   `mobile.html` (B). Jangan menaruhnya di folder layar lain.
+2. Screenshot penuh 1440 (A) dan 390 (B).
+3. Jalankan pengukuran sebelum menilai. Yang diperiksa: lebar form 677 dan rail
    373 di 1440, posisi H1 dan subjudul, tinggi field 48, jarak antar baris 32,
    border 1 px, radius tombol 2, dan tidak ada overflow horizontal di 390.
 4. Skor dengan rubrik 7 dimensi yang sama. Ambang minimum 4,5. Di bawah itu,
    revisi maksimal 3 putaran dan maksimal 5 catatan per putaran.
-5. Jangan port sebelum skor ≥4,5 dan state C disetujui.
+5. Jangan port sebelum skor ≥4,5. State error, sukses, dan mengirim sudah diuji
+   dari HTML A; blok C hanya perlu bila B mengubah markup form.
 
 ## Checklist cepat sebelum kirim
 
 - [ ] H1 persis "Kontak Kami", subjudul persis seperti prompt, hero 7/5.
-- [ ] Tidak ada nav item aktif; CTA "Hubungi Kami" tetap emas.
+- [ ] Tidak ada nav item aktif; CTA "Hubungi Kami" tetap ink.
 - [ ] Delapan kontrol dan urutannya persis; tidak ada field atau checkbox baru.
 - [ ] Label field kapital 12 px, input garis bawah 1 px, tinggi 48 px.
 - [ ] Textarea satu-satunya field berbingkai; peta satu-satunya elemen berbingkai.
@@ -334,7 +339,7 @@ frames inside one page; they are two separate artboards.
 - [ ] Peta 4:3, grayscale, iframe OSM dengan bbox yang sama.
 - [ ] Tombol "Kirim Pesan" ink 48 px, radius 2 px, rata kiri di desktop.
 - [ ] Tidak ada CTA band penutup dan tidak ada copy tambahan.
-- [ ] State error, sukses, dan mengirim ada di markup/frame C.
+- [ ] State error, sukses, dan mengirim ada di markup A, bukan frame terpisah.
 
 ## Kontrak port (mengikat implementasi)
 
@@ -346,11 +351,18 @@ frames inside one page; they are two separate artboards.
   `team.blade.php`: H1 36/40/48/56/64, subjudul 20 px rata bawah, hairline
   `footer-line` 48 px di bawah blok. H1 dari `pages.title` bila ada, fallback
   `site.contact.title`.
+- **Form 7 kolom / rail 4 kolom dengan kolom 8 kosong** di ≥1025: form 677 px,
+  rail 373 px, jarak visual 134 px. Di ≤1024 keduanya ditumpuk; form selebar
+  kontainer, rail `max-width: 560px`, peta `max-width: 560px` dengan rasio 4:3.
+  Tanpa aturan ini rail dan peta menjadi 976 px di tablet — sudah diuji dan
+  terlalu lebar.
 - **Form tidak berubah perilaku.** Action tetap `localized_route('contact.store')`,
   `@csrf`, honeypot `website`, validasi server tetap, Turnstile kondisional,
   error summary memakai `role="alert"`, toast sukses memakai `role="status"`.
   Tambahan satu-satunya: state mengirim (Alpine `x-data`, disable tombol,
-  teks "Mengirim...") yang sudah diminta inventory.
+  teks "Mengirim...") yang sudah diminta inventory. Nama field mock
+  (`nama`, `telepon`, `perusahaan`, `layanan`, `pesan`) dipetakan ke nama
+  Laravel (`name`, `phone`, `company`, `service_interest`, `message`).
 - **Tanpa checkbox consent** sampai halaman Kebijakan Privasi berisi teks nyata;
   dicatat sebagai pekerjaan terbuka, bukan lupa.
 - **CMS.** Seluruh teks halaman harus bisa diedit dari dashboard. H1 dan meta
@@ -366,8 +378,9 @@ frames inside one page; they are two separate artboards.
   `tools/perf/README.md`; opsi pertama adalah menunda iframe sampai interaksi.
 - **Aksesibilitas.** Semua field punya `<label for>`, wajib ditandai
   `required` + teks sr-only, error memakai `aria-invalid` dan `aria-describedby`.
-  Fokus terlihat di semua kontrol, termasuk select dan textarea. Peta punya
-  `title`. Tab walk dan axe harus 0 di 1440–360.
+  Fokus terlihat di semua kontrol, termasuk select dan textarea; iframe peta
+  juga butuh outline 2 px `gold-text` offset 2 px karena ia bisa difokuskan.
+  Peta punya `title`. Tab walk dan axe harus 0 di 1440–360.
 - **Dark mode.** Di port, paper→night, line→footer-line, ink→slate-100,
   muted→footer-muted, dan error memakai versi kontras yang tetap lolos axe.
   Layar Stitch tetap versi terang.
