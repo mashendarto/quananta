@@ -16,11 +16,11 @@ yang ditandai **kode**.
 | 2 | Studi kasus 2 | PT Arunika Pangan Sejahtera · 24 bulan · Rp 420 miliar · hasil +35% / 3 bank / 7 bulan | `/admin/case-studies` | Nama klien fiktif. |
 | 3 | Studi kasus 3 | PT Cakrawala Niaga · 12 bulan · Rp 1,2 triliun · hasil NPL 3,8% → 1,9% / −18% / 6 minggu | `/admin/case-studies` | Nama klien fiktif. |
 | 4 | Anggota tim | Budi Santoso, Aulia Rahayu, Citra Dewi, Dewi Lestari (bio menyebut 20 tahun pengalaman) | `/admin/team-members` | Nama dan bio fiktif; belum ada foto (sesuai aturan tanpa wajah AI). |
-| 5 | Byline artikel | Akun contoh "Yahya Hadi Sinaga" (`jatmiko77@example.com`) | `/admin/users` + `/admin/blog-posts` | Nama penulis tampil di halaman artikel dan kartu blog. |
-| 6 | Metrik hero | Rp 2T+, 15+, 92% | `/admin/settings` (sakelar) | **Default mati**; hanya dinyalakan setelah sign-off tertulis. Nilainya ada di `config/site.php` (**kode**). |
-| 7 | Strip bank mitra | 5 nama bank | `/admin/settings` (sakelar) | Sama seperti metrik: default mati, menunggu konfirmasi kemitraan. |
+| 5 | Byline artikel | Akun contoh "Yahya Hadi Sinaga" (`jatmiko77@example.com`) | `/admin/blog-posts` (pilih Penulis) | Nama penulis tampil di halaman artikel dan kartu blog. Akun baru dibuat oleh developer; belum ada layar pengguna. |
+| 6 | Metrik hero | Rp 2T+, 15+, 92% | `/admin/home-settings` (sakelar) | **Default mati**; hanya dinyalakan setelah sign-off tertulis. Nilainya ada di `config/site.php` (**kode**). |
+| 7 | Strip bank mitra | 5 nama bank | `/admin/home-settings` (sakelar) | Sama seperti metrik: default mati, menunggu konfirmasi kemitraan. |
 | 8 | Halaman Privasi & Syarat | Template dengan `[ISI OLEH PENASIHAT HUKUM]` | `/admin/pages` | Teks legal wajib dari penasihat hukum. |
-| 9 | Checkbox persetujuan Kontak | Mengacu ke Kebijakan Privasi | `/admin/settings` (Kontak) | Nyalakan setelah teks Privasi final, agar tautannya tidak menunjuk placeholder. |
+| 9 | Checkbox persetujuan Kontak | Mengacu ke Kebijakan Privasi | `/admin/contact-settings` | Nyalakan setelah teks Privasi final, agar tautannya tidak menunjuk placeholder. |
 | 10 | Gambar studi kasus | Aset abstrak `images/home/*.webp` | `/admin/case-studies` | Stand-in desain; ganti dengan visual proyek bila tersedia. |
 
 ## 2. Data yang dibutuhkan per item
@@ -38,7 +38,9 @@ yang ditandai **kode**.
 
 **Artikel**:
 - Nama penulis yang ingin ditampilkan, atau putuskan byline memakai nama firma.
-- Bila memakai akun penulis: buat user editor/penulis yang sebenarnya.
+- Bila memakai nama orang: minta developer membuat akun penulis (belum ada layar
+  pengguna), lalu pilih akun itu di kolom Penulis pada form artikel.
+- Judul SEO dan deskripsi SEO opsional; kosong berarti memakai judul/ringkasan.
 
 **Metrik & bank mitra**:
 - Angka final + dasar perhitungannya (mis. "Rp 2T+" = total fasilitas yang
