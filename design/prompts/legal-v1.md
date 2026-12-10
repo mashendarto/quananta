@@ -117,11 +117,11 @@ share one column starting at column 1; they stack in that order.
   below the summary. Nothing else in this section.
 
 ────────────────────────────────────────
-SECTION 2 — data-section="legal-body"  (paper #FFFFFF)
+SECTION 2 — data-section="legal-content"  (paper #FFFFFF)
 
 88px top padding, 112px bottom padding. 12-column grid with a 32px gutter. The
 sticky table of contents (a <nav data-section="legal-toc">) occupies columns
-1–3, column 4 stays empty, and the body (<article data-section="legal-body">)
+1–3, column 4 stays empty, and the body (<article data-section="legal-document">)
 occupies columns 5–12 (760px on the 1184px content row). The 96px of air between
 them is deliberate. No vertical rule between the two, no box around either.
 
@@ -254,8 +254,8 @@ LAYOUT
 ## Kontrak port (mengikat implementasi)
 
 - **View.** `public/page.blade.php` diganti total: `legal-header`,
-  `legal-toc` (nav, kolom 1–3), `legal-body` (kolom 5–12), dan
-  `legal-contact`. H1 dari `pages.title`, ringkasan
+  `legal-content` (band putih), `legal-toc` (nav, kolom 1–3),
+  `legal-document` (kolom 5–12), dan `legal-contact`. H1 dari `pages.title`, ringkasan
   dari `pages.excerpt`, badan dari blok konten yang dirender `BlockRenderer`.
   `/terms` memakai view yang sama; tidak ada cabang terpisah per slug.
 - **Tanggal "Terakhir diperbarui"** diambil dari `pages.updated_at` yang
