@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HomeSettingsController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\MediaLibraryController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\SecurityController;
 use App\Http\Controllers\Admin\ServiceController;
@@ -116,6 +117,23 @@ Route::prefix('admin')
             ->middleware('throttle:30,1');
         Route::delete('/media/{media}', [MediaController::class, 'destroy'])
             ->name('media.destroy');
+
+        // Media library — reusable images picked by URL from any editor.
+        Route::get('/media-library', [MediaLibraryController::class, 'index'])
+            ->name('media-library.index');
+        Route::post('/media-library', [MediaLibraryController::class, 'store'])
+            ->name('media-library.store')
+            ->middleware('throttle:30,1');
+        Route::get('/media-library/picker', [MediaLibraryController::class, 'picker'])
+            ->name('media-library.picker')
+            ->middleware('throttle:120,1');
+        Route::post('/media-library/attach', [MediaLibraryController::class, 'attach'])
+            ->name('media-library.attach')
+            ->middleware('throttle:30,1');
+        Route::patch('/media-library/{mediaAsset}', [MediaLibraryController::class, 'update'])
+            ->name('media-library.update');
+        Route::delete('/media-library/{mediaAsset}', [MediaLibraryController::class, 'destroy'])
+            ->name('media-library.destroy');
 
         // Pages
         Route::resource('pages', PageController::class)

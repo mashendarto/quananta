@@ -72,7 +72,7 @@ test('each block definition declares a fields schema for the editor', function (
         expect($field)->toHaveKeys(['name', 'label', 'type'])
             ->and($field['name'])->toBeString()->not->toBeEmpty()
             ->and($field['label'])->toBeString()->not->toBeEmpty()
-            ->and($field['type'])->toBeIn(['text', 'textarea', 'url', 'number']);
+            ->and($field['type'])->toBeIn(['text', 'textarea', 'url', 'number', 'media', 'gallery']);
     }
 })->with([
     'hero',

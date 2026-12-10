@@ -2,6 +2,7 @@
 
 use App\Models\BlogPost;
 use App\Models\CaseStudy;
+use App\Models\Page;
 use App\Models\Service;
 
 test('sitemap lists both locales with hreflang alternates', function () {
@@ -68,6 +69,20 @@ test('pages fall back to a default og image', function () {
         ->assertSee(url('/images/og-default.png'), false)
         ->assertSee('property="og:image"', false)
         ->assertSee('name="twitter:image"', false);
+});
+
+test('a page renders the share image chosen in the admin', function () {
+    $page = Page::factory()->published()->create([
+        'og_image' => '/storage/media/1/gambar-bagikan.png',
+    ]);
+
+    $this->get(route('pages.show', $page->slug))
+        ->assertOk()
+        ->assertSee(
+            '<meta property="og:image" content="'.url('/storage/media/1/gambar-bagikan.png').'"',
+            false,
+        )
+        ->assertDontSee('property="og:image" content="'.url('/images/og-default.png').'"', false);
 });
 
 test('json-ld blocks are valid and declare schema.org context', function () {

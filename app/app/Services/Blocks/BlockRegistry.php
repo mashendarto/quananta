@@ -62,7 +62,7 @@ class BlockRegistry
             'defaults' => ['url' => '', 'alt' => '', 'caption' => ''],
             'rules' => ['url' => ['nullable', 'string', 'max:2048'], 'alt' => ['nullable', 'string', 'max:255']],
             'fields' => [
-                ['name' => 'url', 'label' => 'URL Gambar', 'type' => 'url'],
+                ['name' => 'url', 'label' => 'Gambar', 'type' => 'media'],
                 ['name' => 'alt', 'label' => 'Teks Alternatif', 'type' => 'text'],
                 ['name' => 'caption', 'label' => 'Keterangan', 'type' => 'text'],
             ],
@@ -71,10 +71,17 @@ class BlockRegistry
             'label' => 'Galeri',
             'icon' => 'heroicons-o-photograph',
             'category' => 'Media',
-            'defaults' => ['title' => ''],
-            'rules' => ['title' => ['nullable', 'string', 'max:255']],
+            'defaults' => ['title' => '', 'items' => []],
+            'rules' => [
+                'title' => ['nullable', 'string', 'max:255'],
+                'items' => ['nullable', 'array', 'max:12'],
+                'items.*.url' => ['nullable', 'string', 'max:2048'],
+                'items.*.alt' => ['nullable', 'string', 'max:255'],
+                'items.*.caption' => ['nullable', 'string', 'max:255'],
+            ],
             'fields' => [
                 ['name' => 'title', 'label' => 'Judul Galeri', 'type' => 'text'],
+                ['name' => 'items', 'label' => 'Gambar Galeri', 'type' => 'gallery'],
             ],
         ],
         'cta' => [

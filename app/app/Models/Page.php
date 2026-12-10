@@ -10,6 +10,7 @@ use App\Models\Concerns\HasTranslatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Sluggable\HasSlug;
@@ -74,6 +75,23 @@ class Page extends Model implements HasMedia
     public function getSeoDescriptionAttribute(): ?string
     {
         return $this->meta_description !== '' ? $this->meta_description : null;
+    }
+
+    /**
+     * Absolute URL for the share image, or null when the page has none.
+     *
+     * The picker stores a root-relative `/storage/…` path, and a URL typed by
+     * hand may already be absolute, so both are accepted.
+     */
+    public function ogImageUrl(): ?string
+    {
+        $value = trim((string) $this->og_image);
+
+        if ($value === '') {
+            return null;
+        }
+
+        return Str::startsWith($value, ['http://', 'https://', '//']) ? $value : url($value);
     }
 
     public function author(): BelongsTo

@@ -181,6 +181,90 @@
                                 class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                                 x-model="blocks[index].data[field.name]"
                             >
+
+                            {{-- Media field: URL input plus the shared library picker. --}}
+                            <div x-show="field.type === 'media'" x-cloak class="flex items-start gap-3">
+                                <div class="flex h-16 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-900/40">
+                                    <template x-if="blocks[index].data[field.name]">
+                                        <img :src="blocks[index].data[field.name]" alt="" class="h-full w-full object-cover">
+                                    </template>
+                                </div>
+
+                                <div class="min-w-0 flex-1 space-y-2">
+                                    <input
+                                        type="text"
+                                        class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                                        placeholder="/storage/media/… atau https://…"
+                                        x-model="blocks[index].data[field.name]"
+                                    >
+                                    <button
+                                        type="button"
+                                        @click="$dispatch('media-picker:open', { apply: (item) => { blocks[index].data[field.name] = item.url; if (! blocks[index].data.alt && item.alt) { blocks[index].data.alt = item.alt } }, trigger: $el })"
+                                        class="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700"
+                                    >
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        Pilih dari pustaka
+                                    </button>
+                                </div>
+                            </div>
+
+                            {{-- Gallery field: repeatable image items. --}}
+                            <div x-show="field.type === 'gallery'" x-cloak class="space-y-3">
+                                <template x-for="(item, itemIndex) in (blocks[index].data[field.name] || [])" :key="itemIndex">
+                                    <div class="flex items-start gap-3 rounded-lg border border-gray-200 p-3 dark:border-gray-600">
+                                        <img :src="item.url" alt="" x-show="item.url"
+                                             class="h-16 w-24 shrink-0 rounded-lg bg-gray-100 object-cover dark:bg-gray-900">
+
+                                        <div class="min-w-0 flex-1 space-y-2">
+                                            <input
+                                                type="text"
+                                                class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                                                placeholder="URL gambar"
+                                                x-model="item.url"
+                                            >
+                                            <input
+                                                type="text"
+                                                class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                                                placeholder="Teks alternatif"
+                                                x-model="item.alt"
+                                            >
+                                            <input
+                                                type="text"
+                                                class="block w-full px-3 py-1.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                                                placeholder="Keterangan (opsional)"
+                                                x-model="item.caption"
+                                            >
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            @click="blocks[index].data[field.name].splice(itemIndex, 1)"
+                                            class="rounded-lg p-1.5 text-gray-500 hover:bg-red-50 hover:text-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 dark:hover:bg-gray-700 dark:hover:text-red-300"
+                                            aria-label="Hapus gambar dari galeri"
+                                        >
+                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </template>
+
+                                <button
+                                    type="button"
+                                    :disabled="(blocks[index].data[field.name] || []).length >= 12"
+                                    @click="$dispatch('media-picker:open', { apply: (item) => { if (! blocks[index].data[field.name]) { blocks[index].data[field.name] = [] } blocks[index].data[field.name].push({ url: item.url, alt: item.alt ?? '', caption: '' }) }, trigger: $el })"
+                                    class="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:border-indigo-400 hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-40 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700"
+                                >
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                    </svg>
+                                    Tambah gambar
+                                </button>
+
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Maksimal 12 gambar. Keterangan tampil di bawah tiap gambar.</p>
+                            </div>
                         </div>
                     </template>
 

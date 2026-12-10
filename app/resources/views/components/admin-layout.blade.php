@@ -52,5 +52,7 @@
     </div>
 
     @stack('scripts')
+
+    <x-admin.media-picker />
 </body>
 </html>

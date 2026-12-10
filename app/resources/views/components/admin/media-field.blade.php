@@ -9,9 +9,17 @@
 @php
     $media = $model?->getFirstMedia($collection);
     $previewUrl = $media?->getUrl();
+
+    // Spatie builds an absolute URL from APP_URL. Keep it root-relative so the
+    // preview works on whatever host the admin is served from (and stays
+    // inside the img-src 'self' CSP).
+    $appUrl = rtrim((string) config('app.url'), '/');
+    if ($previewUrl && $appUrl !== '' && str_starts_with($previewUrl, $appUrl.'/')) {
+        $previewUrl = substr($previewUrl, strlen($appUrl));
+    }
 @endphp
 
-<div>
+<div x-data>
     <span class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{{ $label }}</span>
 
     @if (! $model)
@@ -57,6 +65,24 @@
                     class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-colors">
                 Unggah
             </button>
+
+            <button
+                type="button"
+                @click="$dispatch('media-picker:open', { apply: (item) => { $refs.assetId.value = item.id; $refs.attachForm.requestSubmit() }, trigger: $el })"
+                class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                Pilih dari pustaka
+            </button>
+        </form>
+
+        {{-- Picking a library image copies the file into this record's
+             collection, so the public page keeps its image even if the
+             library entry is deleted later. --}}
+        <form x-ref="attachForm" action="{{ route('admin.media-library.attach') }}" method="POST" class="hidden">
+            @csrf
+            <input type="hidden" name="media_asset_id" x-ref="assetId">
+            <input type="hidden" name="target" value="{{ $target }}">
+            <input type="hidden" name="target_id" value="{{ $model->getKey() }}">
+            <input type="hidden" name="collection" value="{{ $collection }}">
         </form>
 
         <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">

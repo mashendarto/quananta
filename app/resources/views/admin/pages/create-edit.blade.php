@@ -248,23 +248,12 @@
             </div>
 
             <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
-                <label for="og_image" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                    OG Image URL
-                </label>
-                <input
-                    type="url"
-                    id="og_image"
+                <x-admin.media-url-field
                     name="og_image"
-                    value="{{ old('og_image', $page->og_image ?? '') }}"
-                    placeholder="/images/og/default.png"
-                    class="{{ $inputClasses }}"
-                >
-                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                    Gambar bagikan untuk kedua bahasa. Kosongkan untuk memakai gambar default situs.
-                </p>
-                @error('og_image')
-                    <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
-                @enderror
+                    label="Gambar Bagikan (OG Image)"
+                    :value="old('og_image', $page->og_image ?? '')"
+                    hint="Dipakai saat halaman dibagikan di media sosial. Kosongkan untuk memakai gambar default situs."
+                />
             </div>
 
             <div class="flex items-center justify-end gap-3">

@@ -99,7 +99,12 @@ test('block renderer renders every registered type with fully populated data', f
     $registry = new BlockRegistry;
     $definition = $registry->getDefinition($type);
 
-    $data = array_map(fn () => 'Nilaikes', $definition['defaults']);
+    $data = array_map(
+        fn ($value) => is_array($value)
+            ? [['url' => 'Nilaikes', 'alt' => 'Nilaikes', 'caption' => 'Nilaikes']]
+            : 'Nilaikes',
+        $definition['defaults'],
+    );
 
     $html = (new BlockRenderer)->render([
         ['id' => '01Y', 'type' => $type, 'data' => $data],

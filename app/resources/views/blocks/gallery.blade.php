@@ -1,11 +1,12 @@
-{{-- Gallery block: titled image grid (items come from the media library in a later phase) --}}
+{{-- Gallery block: titled image grid of items picked from the media library --}}
+@php($galleryItems = is_array($items ?? null) ? $items : [])
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
     @if (filled($title ?? ''))
         <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">{{ $title }}</h2>
     @endif
 
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-        @forelse ($items ?? [] as $item)
+        @forelse ($galleryItems as $item)
             <figure>
                 <img src="{{ $item['url'] ?? '' }}" alt="{{ $item['alt'] ?? '' }}" decoding="async" class="w-full aspect-[4/3] rounded-lg object-cover" loading="lazy">
 

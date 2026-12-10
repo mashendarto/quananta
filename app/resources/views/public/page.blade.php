@@ -3,6 +3,10 @@
 @section('meta_title', $page->seo_title)
 @section('meta_description', $page->seo_description ?? Str::limit(strip_tags((string) $page->excerpt), 160))
 
+@if ($page->ogImageUrl())
+    @section('og_image', $page->ogImageUrl())
+@endif
+
 @section('content')
     @php
         $isLegal = $page->isLegal();

@@ -176,7 +176,7 @@
                              label="Gambar Utama (Featured Image)" />
 
         @if ($caseStudy)
-            <div>
+            <div x-data>
                 <span class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Galeri</span>
 
                 @php($gallery = $caseStudy->getMedia('gallery'))
@@ -223,6 +223,20 @@
                             class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:bg-indigo-500 dark:hover:bg-indigo-600 transition-colors">
                         Unggah
                     </button>
+
+                    <button type="button"
+                            @click="$dispatch('media-picker:open', { apply: (item) => { $refs.galleryAssetId.value = item.id; $refs.attachGallery.requestSubmit() }, trigger: $el })"
+                            class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                        Pilih dari pustaka
+                    </button>
+                </form>
+
+                <form x-ref="attachGallery" action="{{ route('admin.media-library.attach') }}" method="POST" class="hidden">
+                    @csrf
+                    <input type="hidden" name="media_asset_id" x-ref="galleryAssetId">
+                    <input type="hidden" name="target" value="case-study">
+                    <input type="hidden" name="target_id" value="{{ $caseStudy->getKey() }}">
+                    <input type="hidden" name="collection" value="gallery">
                 </form>
 
                 <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
