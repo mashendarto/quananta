@@ -1,8 +1,8 @@
 # Prompt 09 — Kontak v1 (`/contact`)
 
-**Status: A disetujui 4,65** — skor di `design/stitch/contact/v1/score-a.md`.
-Blok B (mobile 390) belum dijalankan; C tidak perlu karena state sudah ada di
-HTML A dan sudah diuji.
+**Status: diport** (A 4,65 · B 4,75) — skor di
+`design/stitch/contact/v1/score-a.md` dan `score-b.md`. Blok C tidak dijalankan
+karena state sudah ada di HTML A dan sudah diuji.
 
 Halaman ini adalah satu-satunya halaman publik yang punya formulir. Struktur,
 urutan field, nama field, dan perilaku form tidak boleh berubah. Stitch hanya
@@ -372,10 +372,13 @@ frames inside one page; they are two separate artboards.
   `settings`, simpan → `ContentCache::bump()`). Email dan telepon dipakai juga
   oleh JSON-LD `ContactPage`, jadi controller harus membaca nilai yang sama.
   Bbox peta tetap di kode (teknis, bukan konten).
-- **Perf.** Halaman ini tidak menambah gambar; peta adalah iframe `loading="lazy"`.
-  Budget default tetap: perf 95, LCP 2500 ms, 250 kB. Bila iframe OSM membuat
-  LCP atau byte melewati budget, override hanya boleh dengan alasan tertulis di
-  `tools/perf/README.md`; opsi pertama adalah menunda iframe sampai interaksi.
+- **Perf.** Halaman ini tidak menambah gambar; peta adalah iframe OSM. Budget
+  default tetap: perf 95, LCP 2500 ms, 250 kB. `loading="lazy"` saja tidak cukup —
+  Chrome memuat frame sebelum terlihat dan embed membawa ±350 kB Leaflet + tile —
+  jadi port memasang iframe saat frame masuk 300 px dari viewport (atau langsung
+  bila sudah terlihat di layar lebar), dengan `<noscript>` sebagai fallback.
+  Tidak ada override byte: `/contact` 99 / LCP 1.968 ms / CLS 0 pada budget
+  default, dan audit bf-cache Lighthouse lolos.
 - **Aksesibilitas.** Semua field punya `<label for>`, wajib ditandai
   `required` + teks sr-only, error memakai `aria-invalid` dan `aria-describedby`.
   Fokus terlihat di semua kontrol, termasuk select dan textarea; iframe peta

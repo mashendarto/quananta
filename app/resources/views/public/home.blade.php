@@ -19,14 +19,14 @@
                     'description' => __('site.meta.default_description'),
                     'address' => [
                         '@type' => 'PostalAddress',
-                        'addressLocality' => __('site.contact.address_value'),
+                        'addressLocality' => $contact['address'],
                         'addressCountry' => 'ID',
                     ],
                     'contactPoint' => [
                         '@type' => 'ContactPoint',
                         'contactType' => 'sales',
-                        'email' => 'info@quananta.com',
-                        'telephone' => '+62-21-1234-5678',
+                        'email' => $contact['email'],
+                        'telephone' => $contact['phone'],
                         'availableLanguage' => ['id', 'en'],
                     ],
                 ],

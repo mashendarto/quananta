@@ -405,9 +405,9 @@ Catatan port yang mengikat implementasi:
 State yang harus digambar: default, error validasi (ringkasan + 2 field error),
 sukses, dan Turnstile aktif. Tanpa state, hasil Stitch hanya happy path.
 
-**Status: A disetujui 4,65** — skor `design/stitch/contact/v1/score-a.md`.
-Blok B (mobile 390) belum dijalankan; blok C tidak perlu karena state sudah ada
-di HTML A dan sudah diuji.
+**Status: diport** (A 4,65 · B 4,75) — `design/stitch/contact/v1` →
+`public/contact.blade.php`. Blok B (mobile 390) disetujui 4,75; blok C tidak
+dijalankan karena state sudah ada di HTML A dan sudah diuji.
 
 Keputusan yang mengikat prompt (dan port):
 
@@ -446,6 +446,26 @@ Catatan port yang mengikat implementasi:
   offset 2 px dan latar frame `ivory-deep` selama tile dimuat.
 - Nama field mock dipetakan ke nama Laravel (`nama`→`name`, `telepon`→`phone`,
   `perusahaan`→`company`, `layanan`→`service_interest`, `pesan`→`message`).
+- Masthead memakai spasi bersama `/about` dan `/team`
+  (`pb-12 pt-16` → `min-[769px]:pb-[72px] pt-[88px]`, hairline `mt-10` →
+  `min-[769px]:mt-12`), bukan hero 32/40 milik layar B. Alasannya bukan selera:
+  halaman live di 390 memang 64 px padding atas dengan H1 di 128 px, dan tiga
+  halaman yang berdampingan di menu tidak boleh punya tinggi hero berbeda.
+  Ukuran huruf B (H1 36, subjudul 17, field 48) tetap dipakai.
+- Jarak tombol kirim ke field di atasnya tetap 32 px (`gap-8` form), bukan trik
+  `-24px` milik layar B; trik itu hanya menutup celah grid, bukan keputusan desain.
+- Peta tidak dimuat saat halaman dibuka: iframe dipasang saat frame masuk 300 px
+  dari viewport (scroll/wheel/touchmove pertama) atau langsung bila sudah terlihat
+  di layar lebar. `loading="lazy"` saja tidak cukup — Chrome sudah memuat frame
+  sebelum terlihat, dan embed OSM membawa ±350 kB Leaflet + tile. Tanpa JS,
+  `<noscript>` memuat peta seperti biasa. Efeknya `/contact` tetap di budget
+  default (tanpa override byte) dan bf-cache Lighthouse tidak lagi gagal karena
+  frame yang belum selesai dimuat.
+- Email, telepon, dan alamat pada satu layar ini juga dipakai footer, dialog menu
+  mobile, dan JSON-LD `Organization` di beranda, supaya satu suntingan admin tidak
+  meninggalkan alamat lama di tempat lain.
+- Perf: `/contact` 99 / LCP 1.968 ms / CLS 0, lolos budget default tanpa override.
+  axe 0 dan Tab walk 0 tanpa indikator fokus.
 
 ---
 

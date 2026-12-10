@@ -14,6 +14,7 @@ use App\Models\Service;
 use App\Models\TeamMember;
 use App\Services\Blocks\BlockRenderer;
 use App\Support\AboutSettings;
+use App\Support\ContactSettings;
 use App\Support\ContentCache;
 use App\Support\HomeHeroSettings;
 use App\Support\Translations;
@@ -126,12 +127,19 @@ class PublicPageController extends Controller
             // Admin switches for the hero proof points. Cached with the rest of
             // the Home data; HomeSettingsController bumps the cache on save.
             'heroSettings' => HomeHeroSettings::current(),
+            // The organization JSON-LD reads the same address, email and phone
+            // as the Kontak screen, so an admin edit cannot leave the homepage
+            // advertising a stale address.
+            'contact' => ContactSettings::forLocale(),
         ]);
 
         return view('public.home', $data + [
             // Reuse the already-loaded services for the footer instead of
             // running a second, near-identical query on every request.
             'footerServices' => $data['services'],
+            // Same reasoning for the contact block: the footer and the mobile
+            // dialog read the copy the page already resolved.
+            'footerContact' => $data['contact'],
         ]);
     }
 
@@ -513,7 +521,20 @@ class PublicPageController extends Controller
             ->ordered()
             ->get());
 
+        // The title/meta live on the page row; everything else in the masthead
+        // and the info rail is edited from the Kontak screen, already resolved
+        // for this locale. The cache key carries the locale.
+        $data = $cache->remember('contact-page', fn () => [
+            'page' => Page::query()
+                ->published()
+                ->where('slug', 'contact')
+                ->first(),
+            'contact' => ContactSettings::forLocale(),
+        ]);
+
         return view('public.contact', [
+            'page' => $data['page'],
+            'contact' => $data['contact'],
             'services' => $services,
             'footerServices' => $services,
         ]);

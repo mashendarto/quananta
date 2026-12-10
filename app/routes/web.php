@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AboutSettingsController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\CaseStudyController;
+use App\Http\Controllers\Admin\ContactSettingsController;
 use App\Http\Controllers\Admin\ContactSubmissionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HomeSettingsController;
@@ -85,6 +86,13 @@ Route::prefix('admin')
             ->name('about-settings.edit');
         Route::put('/about-settings', [AboutSettingsController::class, 'update'])
             ->name('about-settings.update');
+
+        // Contact page copy (hero subtitle, info rail, map title) — the title
+        // and meta stay in Pages, the form labels are UI copy.
+        Route::get('/contact-settings', [ContactSettingsController::class, 'edit'])
+            ->name('contact-settings.edit');
+        Route::put('/contact-settings', [ContactSettingsController::class, 'update'])
+            ->name('contact-settings.update');
 
         // Profile (stub — full profile management comes later)
         Route::get('/profile', fn () => view('admin.profile'))

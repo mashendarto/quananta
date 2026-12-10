@@ -8,11 +8,13 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 
 /**
- * Bilingual CMS shell for the About page.
+ * Bilingual CMS shell for the About and Contact pages.
  *
- * The title and meta live on the page; every other string on /about is edited
- * from the Tentang screen (App\Support\AboutSettings) and falls back to
- * lang/site.php. firstOrCreate keeps re-runs from overwriting admin edits.
+ * On both pages the title and meta live on the page row. Every other string on
+ * /about is edited from the Tentang screen (App\Support\AboutSettings) and on
+ * /contact from the Kontak screen (App\Support\ContactSettings), each falling
+ * back to lang/site.php. The form labels stay UI copy, not content.
+ * firstOrCreate keeps re-runs from overwriting admin edits.
  *
  * Not registered in DatabaseSeeder — run explicitly when demo data is needed:
  *   php artisan db:seed --class=PageContentSeeder
@@ -40,6 +42,22 @@ class PageContentSeeder extends Seeder
                 ],
                 'status' => Status::ACTIVE,
                 'sort_order' => 1,
+                'published_at' => now(),
+                'author_id' => $authorId,
+            ]
+        );
+
+        Page::query()->firstOrCreate(
+            ['slug' => 'contact'],
+            [
+                'title' => ['id' => 'Kontak Kami', 'en' => 'Contact Us'],
+                'meta_title' => ['id' => 'Kontak Kami', 'en' => 'Contact Us'],
+                'meta_description' => [
+                    'id' => 'Hubungi Quananta untuk konsultasi gratis atau pertanyaan lebih lanjut.',
+                    'en' => 'Reach out to Quananta for a free consultation or further questions.',
+                ],
+                'status' => Status::ACTIVE,
+                'sort_order' => 2,
                 'published_at' => now(),
                 'author_id' => $authorId,
             ]

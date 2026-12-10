@@ -129,6 +129,13 @@
     /* Dark-mode canvas; the footer itself stays navy in both themes. */
     --color-night: #0b1120;
 
+    /* Error surface (design/stitch/contact/v1, approved). Only the contact
+       form uses it; the dark variants live in the utilities next to the
+       markup because a red that passes contrast on paper fails on night. */
+    --color-error: #9b2c2c;
+    --color-error-wash: #fcf6f5;
+    --color-error-line: #e7c9c4;
+
     /* Layout breakpoint from the design contract: the editorial chrome is
        full-width at ≥1025px, and the content grids switch from stacked to
        multi-column on exactly the same edge. Tailwind's built-in `lg` starts
@@ -326,6 +333,71 @@ body.menu-open {
     .article-prose a:hover {
         color: var(--color-gold);
         text-decoration-color: var(--color-gold);
+    }
+}
+
+/* Contact form controls (design/stitch/contact/v1, approved).
+   Blade sets aria-invalid only when the server rejected the field, so the
+   attribute doubles as the visual state and there is no class to keep in sync.
+   The underline grows from 1px to 2px, matching the focus rule, so an invalid
+   field is unmistakable without turning the form into a wall of boxes. */
+.contact-control[aria-invalid="true"] {
+    border-bottom-color: var(--color-error);
+    box-shadow: inset 0 -2px 0 0 var(--color-error);
+}
+
+textarea.contact-control[aria-invalid="true"] {
+    border-color: var(--color-error);
+    box-shadow: inset 0 0 0 1px var(--color-error);
+}
+
+.contact-control[aria-invalid="true"]:focus-visible {
+    outline-color: var(--color-error);
+}
+
+/* Submit spinner. currentColor keeps the ring readable on the ink button in
+   light mode and on the ivory button in dark mode without a second token. */
+.contact-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    border: 1.5px solid color-mix(in srgb, currentColor 35%, transparent);
+    border-top-color: currentColor;
+    border-radius: 9999px;
+    animation: contact-spin 0.8s linear infinite;
+}
+
+@keyframes contact-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* The map iframe is a tab stop, and Chrome does not paint :focus-visible on
+   an iframe, so the ring is bound to :focus to keep the tab walk visible. */
+.contact-map {
+    filter: grayscale(1) contrast(1.03) opacity(0.92);
+}
+
+.contact-map:focus {
+    outline: 2px solid var(--color-gold-text);
+    outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .contact-control[aria-invalid="true"] {
+        border-bottom-color: #f0b4ab;
+        box-shadow: inset 0 -2px 0 0 #f0b4ab;
+    }
+
+    textarea.contact-control[aria-invalid="true"] {
+        border-color: #f0b4ab;
+        box-shadow: inset 0 0 0 1px #f0b4ab;
+    }
+
+    .contact-map:focus {
+        outline-color: var(--color-gold);
     }
 }
 

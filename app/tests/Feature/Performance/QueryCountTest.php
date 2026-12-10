@@ -64,8 +64,10 @@ test('home page query count stays bounded', function () {
 
     $queries = captureQueries(fn () => $this->get(route('home'))->assertOk());
 
-    // services, 3 listings, 3 media batches, footer (shared, no extra query).
-    expect(count($queries))->toBeLessThanOrEqual(8);
+    // services, 3 listings, 3 media batches, footer (shared, no extra query),
+    // plus one read of the contact settings for the JSON-LD. Cold cache only:
+    // the whole payload is cached, so a warm request runs none of these.
+    expect(count($queries))->toBeLessThanOrEqual(9);
 });
 
 test('home page eager loads media instead of one query per record', function () {

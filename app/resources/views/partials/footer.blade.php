@@ -15,7 +15,7 @@
                 <p class="mb-4 max-w-[30ch] text-sm font-normal leading-[1.7] text-footer-text">
                     {{ __('site.footer.tagline') }}
                 </p>
-                <p class="text-[13px] leading-[1.5] text-footer-muted">{{ __('site.footer.location') }}</p>
+                <p class="text-[13px] leading-[1.5] text-footer-muted">{{ $footerContact['address'] }}</p>
             </div>
 
             {{-- Layanan --}}
@@ -82,15 +82,15 @@
                 <h2 class="mb-5 font-sans text-xs font-semibold uppercase leading-[1.4] tracking-[0.14em] text-footer-muted">{{ __('site.footer.kontak') }}</h2>
                 <ul>
                     <li>
-                        <a href="mailto:info@quananta.com"
-                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">info@quananta.com</a>
+                        <a href="mailto:{{ $footerContact['email'] }}"
+                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">{{ $footerContact['email'] }}</a>
                     </li>
                     <li>
-                        <a href="tel:+622112345678"
-                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">+62 21 1234 5678</a>
+                        <a href="{{ \App\Support\ContactSettings::phoneHref($footerContact['phone']) }}"
+                           class="inline-flex min-h-11 items-center text-sm leading-[1.5] text-footer-text hover:text-gold hover:underline hover:decoration-gold hover:decoration-1 hover:underline-offset-4 lg:min-h-0 lg:py-[5px] lg:leading-[1.45]">{{ $footerContact['phone'] }}</a>
                     </li>
                     <li>
-                        <span class="flex items-center py-[5px] text-sm leading-[1.45] text-footer-text">{{ __('site.footer.location') }}</span>
+                        <span class="flex items-center py-[5px] text-sm leading-[1.45] text-footer-text">{{ $footerContact['address'] }}</span>
                     </li>
                     <li>
                         <a href="{{ localized_route('contact') }}"

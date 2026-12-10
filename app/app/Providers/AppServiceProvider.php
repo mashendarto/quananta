@@ -48,7 +48,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Footer service links are shared from a composer instead of a query
         // inside the Blade template (one query per request, not per render).
-        View::composer('partials.footer', FooterComposer::class);
+        View::composer(['partials.footer', 'partials.mobile-menu'], FooterComposer::class);
 
         // The header dropdown and the mobile dialog list the same services; the
         // composer reuses the controller's collection or the footer's cache entry.

@@ -160,8 +160,8 @@
     <div class="shrink-0 space-y-4 border-t border-line bg-ivory p-5 dark:border-footer-line dark:bg-night">
         <div class="flex items-end justify-between gap-4">
             <div class="flex flex-col">
-                <a href="mailto:info@quananta.com" class="inline-flex min-h-8 items-center text-sm leading-normal text-ink dark:text-slate-100">info@quananta.com</a>
-                <a href="tel:+622112345678" class="inline-flex min-h-8 items-center text-sm leading-normal text-ink dark:text-slate-100">+62 21 1234 5678</a>
+                <a href="mailto:{{ $footerContact['email'] }}" class="inline-flex min-h-8 items-center text-sm leading-normal text-ink dark:text-slate-100">{{ $footerContact['email'] }}</a>
+                <a href="{{ \App\Support\ContactSettings::phoneHref($footerContact['phone']) }}" class="inline-flex min-h-8 items-center text-sm leading-normal text-ink dark:text-slate-100">{{ $footerContact['phone'] }}</a>
             </div>
             <x-public.language-switcher variant="dialog" />
         </div>
