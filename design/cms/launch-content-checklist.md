@@ -84,10 +84,14 @@ yang ditandai **kode**.
 1. `php artisan migrate` — menambah `pages.excerpt` dan tabel `media_assets`.
 2. `php artisan db:seed --class=LegalPageSeeder` — membuat baris halaman
    Privasi & Syarat. Saat ini halaman itu hanya ada di DB pengembangan, jadi
-   tanpa seeder ini `/privacy` dan `/terms` akan 404 di produksi. Isinya tetap
-   placeholder `[ISI OLEH PENASIHAT HUKUM]` sampai teks final masuk.
+   tanpa seeder ini `/privacy` dan `/terms` akan 404 di produksi. Seeder
+   melewati dirinya sendiri bila tabel `users` kosong, jadi buat akun admin
+   dulu (`app/deploy/oracle-cloud.md` langkah 5). Isinya tetap placeholder
+   `[ISI OLEH PENASIHAT HUKUM]` sampai teks final masuk.
 3. `npm run build` — aset admin & publik.
 4. `php artisan view:clear && php artisan config:clear`.
+   Panduan server lengkap (Oracle Cloud, Nginx, TLS, backup):
+   `app/deploy/oracle-cloud.md`.
 5. Seeder demo **tidak** dijalankan di produksi. `DatabaseSeeder` hanya memanggil
    `LocalAdminSeeder`, dan seeder itu berhenti sendiri di luar `local`/`testing`.
 6. Periksa `/sitemap.xml` dan `/robots.txt` setelah slug final.

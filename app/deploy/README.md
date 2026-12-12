@@ -237,3 +237,19 @@ TELESCOPE_ALLOWED_EMAILS=ops@quananta.com,lead@quananta.com
 
 The allowlist is parsed from `TELESCOPE_ALLOWED_EMAILS`; an empty list grants
 nobody access.
+
+## 8. Full production runbook
+
+- `deploy/oracle-cloud.md` — Oracle Cloud free-tier VPS from zero: Ubuntu
+  24.04, Nginx + PHP-FPM 8.4, PostgreSQL, DNS, TLS, backups, monitoring, and
+  the go-live checklist.
+- `deploy/nginx-quananta.conf.example` — the `server { }` blocks for
+  `quananta.com` that include the cache-header snippet from section 3.
+- `deploy/deploy.sh` — repeatable update deploy (maintenance window, pull,
+  Composer, Vite build, migrations, caches, FPM reload). It never seeds.
+- `deploy/backup.sh` — dated tarball of `.env`, a database dump (PostgreSQL,
+  MySQL/MariaDB, or SQLite), and `storage/app/public`, with retention.
+
+The app is developed and tested against PostgreSQL (`phpunit.xml`), so the
+production database should be PostgreSQL as well: differences in collation and
+`json` behaviour between engines only show up after data exists.
