@@ -197,7 +197,7 @@ Route::prefix('admin')
             ->name('login');
 
         Route::post('/login', [AuthController::class, 'authenticate'])
-            ->name('login');
+            ->name('login.attempt');
         // The `login` limiter is enforced inside AuthController through
         // LoginThrottle, not as route middleware: ThrottleRequests charges every
         // request before the controller runs, so a correct password would spend
